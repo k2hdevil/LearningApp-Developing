@@ -20,7 +20,7 @@
 >
 > - 🆕 강의에서 다루지 않은 내용. AWS 공식 문서로 확인해 더한 항목입니다.
 > - 🔄 강의 당시와 달라져 교정한 항목입니다. 무엇이 어떻게 달라졌는지는 [9장](#9-교재-대비-변경-사항)에 모아 두었습니다.
-> - 검증일: 2026년 8월 30일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
+> - 검증일: 2026년 12월 22일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
 
 ---
 
@@ -72,7 +72,7 @@
 | 그래프 | 데이터 분석, 사기 행위 탐지, 소셜 네트워킹, 추천 엔진 | Amazon Neptune |
 | 인 메모리 캐싱 | 캐싱, 세션 관리, 게임 순위표 | Amazon ElastiCache |
 
-현재 AWS 데이터베이스 결정 안내서는 **15개 이상의 데이터베이스 옵션**을 소개하고, 데이터 모델을 관계형·키 값·문서·인 메모리·그래프·시계열·벡터·와이드 컬럼으로 분류합니다. 위의 단순화된 4분류와 달라진 지점이 세 곳 있습니다.
+현재 AWS 데이터베이스 결정 안내서는 **15개 이상의 데이터베이스 옵션**을 소개하고, 데이터 모델을 관계형·키 값·문서·인 메모리·그래프·시계열·벡터·와이드 컬럼으로 분류합니다. 위의 단순화된 4분류와 다른 지점은 다음과 같습니다.
 
 | 구분 | 데이터 모델 | 서비스 |
 |---|---|---|
@@ -81,25 +81,27 @@
 | 비관계형 | 문서 | Amazon DocumentDB(MongoDB 호환) |
 | 비관계형 | 캐싱·인 메모리 | Amazon ElastiCache, Amazon MemoryDB |
 | 비관계형 | 그래프 | Amazon Neptune |
-| 비관계형 | 시계열 | Amazon Timestream |
+| 비관계형 | 시계열 | Amazon Timestream for InfluxDB |
 | 비관계형 | 와이드 컬럼 | Amazon Keyspaces(Apache Cassandra용) |
 
 - **Amazon Aurora는 RDS가 지원하는 엔진 중 하나가 아니라 별도 계열**로 분류됩니다.
 - **Db2**가 RDS 엔진 목록에 포함됩니다.
 - **Amazon Redshift는 OLAP(데이터 웨어하우징) 서비스**로, 이 OLTP 표에 포함되지 않습니다.
 - Amazon MemoryDB, Aurora DSQL, Aurora PostgreSQL Limitless Database, 벡터 데이터 모델도 이 분류에 함께 등장합니다.
+- 시계열 서비스는 **Amazon Timestream for InfluxDB**로 소개됩니다. **Amazon Timestream for LiveAnalytics**는 2025년 6월 20일부터 신규 고객 접근이 닫혔고 기존 고객은 계속 사용할 수 있습니다. 문서는 신규 고객에게 Timestream for InfluxDB를 평가하도록 권장합니다.
 
-이 결정 안내서는 2026년 6월 2일에 갱신되었습니다.
+이 결정 안내서의 최종 갱신일은 2026년 12월 17일입니다.
 
 #### ElastiCache 지원 엔진 🔄
 
 | 구분 | 내용 |
 |---|---|
 | 지원 엔진 | **Valkey, Memcached, Redis OSS** 세 엔진을 지원. 서버리스와 노드 기반 배포 옵션 제공 |
-| 성능 | 마이크로초 읽기와 1밀리초 미만 쓰기를 지원하는 임시(ephemeral) 캐시로 최적화 |
-| 구분선 | 완전한 데이터 지속성과 1밀리초 미만 읽기 지연이 함께 필요하면 **Amazon MemoryDB** |
+| 성능 | 캐시로서 마이크로초 읽기와 1밀리초 미만 쓰기 |
+| 지속성 | 노드 기반 클러스터에서 지속성(durability)을 켜면 지속성 있는 기본 저장소로도 사용 가능. 지속성에는 Valkey 9.0 이상의 노드 기반 클러스터가 필요 |
+| MemoryDB와의 구분 | **Amazon MemoryDB**는 둘 이상의 리전에서 active-active 쓰기를 받는 인 메모리 기본 데이터베이스가 필요할 때 선택. 단일 리전 워크로드는 지속성을 켠 노드 기반 ElastiCache for Valkey 클러스터도 지속성 있는 쓰기와 마이크로초 읽기를 제공 |
 
-> — 출처: [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html)
+> — 출처: [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html), [Amazon Timestream for LiveAnalytics availability change](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html)
 
 ### 2.2 관계형 데이터베이스와 비관계형 데이터베이스 🔄
 
@@ -136,14 +138,14 @@ DynamoDB는 DynamoDB 트랜잭션을 통해 ACID를 지원합니다. 확인된 �
 
 | 항목 | 내용 |
 |---|---|
-| 보장 범위 | 여러 테이블 내부와 테이블 간에 조정된 all-or-nothing 변경. ACID 보장 |
-| `TransactWriteItems` | 최대 **100개**의 쓰기 작업을 하나의 all-or-nothing 연산으로 묶음 |
-| `TransactGetItems` | 최대 **100개**의 Get 작업을 묶음 |
-| 크기 한도 | 트랜잭션 하나의 항목 합계 크기는 **4MB** 초과 불가 |
+| 보장 범위 | 여러 항목에 대한 조정된 all-or-nothing 변경을 테이블 내부와 테이블 간에 수행. ACID 보장 |
+| `TransactWriteItems` | 최대 **100개**의 쓰기 작업을 하나의 all-or-nothing 연산으로 묶음. 요청 전체 크기는 **4MB**를 넘을 수 없음 |
+| `TransactGetItems` | 최대 **100개**의 Get 작업을 묶음. 항목 합계 크기는 **4MB**를 넘을 수 없음 |
+| 트랜잭션당 한도 | 트랜잭션 하나에 고유 항목은 **100개**, 데이터는 **4MB**를 넘을 수 없음 |
 | 비용 | 트랜잭션 활성화에 추가 비용 없음. 읽기·쓰기 비용만 지불. 단 DynamoDB가 항목마다 **준비와 커밋 두 번**의 읽기·쓰기를 수행 |
 | 제약 | 트랜잭션은 **인덱스로는 수행할 수 없음** |
 
-> — 출처: [Managing complex workflows with DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html)
+> — 출처: [Managing complex workflows with DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html), [Amazon DynamoDB Transactions: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html), [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html)
 
 ### 2.3 같은 데이터를 SQL과 NoSQL로 표현하기
 
@@ -176,7 +178,7 @@ DynamoDB는 DynamoDB 트랜잭션을 통해 ACID를 지원합니다. 확인된 �
 | 부가 서비스 | Amazon Polly, Dictate |
 | 운영 | AWS X-Ray, Amazon CloudWatch, AWS SAM |
 
-### 2.5 애플리케이션 개발에 DynamoDB를 선택하는 이유 🔄
+### 2.5 애플리케이션 개발에 DynamoDB를 선택하는 이유
 
 애플리케이션 개발에 DynamoDB를 선택하는 이점은 다음과 같습니다.
 
@@ -186,13 +188,15 @@ DynamoDB는 DynamoDB 트랜잭션을 통해 ACID를 지원합니다. 확인된 �
 | 서버리스 | 소프트웨어를 설치하거나 유지 관리할 필요가 없음 |
 | 기업 환경 지원 | 문서 모델과 키 값 스토어 모델을 모두 지원하는 완전관리형 클라우드 데이터베이스 |
 | 완전관리형 | 테이블을 생성하고 오토 스케일링 목표 사용률을 설정하면 나머지는 서비스가 처리. 하드웨어·소프트웨어 프로비저닝, 설정, 패칭, 분산 클러스터 오케스트레이션, 데이터 파티셔닝을 대신 수행 |
-| 지연 시간이 짧은 쿼리 | 🔄 규모와 관계없이 **한 자리 밀리초(single-digit millisecond)** 성능 |
+| 지연 시간이 짧은 쿼리 | 규모와 관계없이 **한 자리 밀리초(single-digit millisecond)** 성능 |
 | 세분화된 액세스 제어 | IAM과 통합되어 조직 내 사용자의 액세스를 세부적으로 제어. 사용자별 고유 보안 인증 정보 할당 |
 | 유연성 | 문서의 저장·쿼리·업데이트를 지원. AWS SDK로 JSON 문서를 테이블에 바로 저장할 수 있어 코드량이 줄어듦 |
 
-#### 지연 시간 표기 🔄
+#### 지연 시간 표현
 
-현재 공식 표현은 규모와 관계없이 **한 자리 밀리초(single-digit millisecond)** 성능입니다. '10밀리초 미만'이라는 수치를 쓰기도 하지만, 그 수치가 과거 공식 표현이었는지는 확인하지 못했으므로([9.5절](#95-검증하지-못한-항목) 참조) 현재 표현을 쓰는 것이 안전합니다.
+공식 문서의 표현은 규모와 관계없이 **한 자리 밀리초(single-digit millisecond)** 성능입니다. 이 자료는 문서가 쓰는 이 표현을 따릅니다. '10밀리초 미만'이라는 표현이 문서에 있는지는 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목) 참조).
+
+> — 출처: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
 
 #### 복원력과 백업 🆕
 
@@ -248,7 +252,7 @@ DynamoDB는 데이터를 **파티션**에 저장하고, 테이블의 항목을 �
 | 파티션 추가 할당 조건 | 프로비저닝된 처리량을 기존 파티션이 지원하지 못할 만큼 늘렸을 때, 또는 기존 파티션이 가득 찼을 때 |
 | 글로벌 보조 인덱스 | GSI도 파티션으로 구성되며 **인덱스 데이터는 기본 테이블과 별도로 저장** |
 
-데이터 볼륨과 성능 요구가 증가하면 DynamoDB가 자동 파티셔닝과 SSD 기술로 처리량 요구를 충족합니다. 문서가 실제로 기술하는 파티션 추가 할당 조건은 위 표의 두 가지입니다.
+문서가 기술하는 파티션 추가 할당 조건은 위 표의 두 가지입니다.
 
 > — 출처: [Partitions and data distribution in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
 
@@ -342,12 +346,12 @@ DynamoDB는 데이터를 **파티션**에 저장하고, 테이블의 항목을 �
 
 테이블에는 각 항목을 고유하게 식별하는 기본 키가 있습니다. 유형은 두 가지입니다.
 
-| 유형 | 구성 | 고유성 판정 | 생성되는 인덱스 |
-|---|---|---|---|
-| 파티션 기본 키(단순 기본 키) | 파티션 키 속성 1개 | 파티션 키 값으로 고유 식별. 두 항목이 같은 파티션 키 값을 가질 수 없음 | 파티션 키 속성 기반 **정렬되지 않은(unordered) 인덱스** |
-| 파티션 및 정렬 기본 키(복합 기본 키) | 파티션 키 + 정렬 키 | 두 값의 **조합**으로 고유 식별. 여러 항목이 같은 파티션 키 값을 가질 수 있지만 정렬 키 값은 달라야 함 | 파티션 키는 정렬되지 않은 인덱스, 정렬 키는 **정렬된 인덱스** |
+| 유형 | 구성 | 고유성 판정 |
+|---|---|---|
+| 파티션 기본 키(단순 기본 키) | 파티션 키 속성 1개 | 파티션 키 값으로 고유 식별. 두 항목이 같은 파티션 키 값을 가질 수 없음 |
+| 파티션 및 정렬 기본 키(복합 기본 키) | 파티션 키 + 정렬 키 | 두 값의 **조합**으로 고유 식별. 여러 항목이 같은 파티션 키 값을 가질 수 있지만 정렬 키 값은 달라야 함 |
 
-- 파티션 키만 있는 테이블에서 DynamoDB는 파티션 키 값을 **내부 해시 함수의 입력**으로 사용해 항목이 저장될 파티션을 결정합니다.
+- 파티션 키만 있는 테이블에서 DynamoDB는 파티션 키 값을 **내부 해시 함수의 입력**으로 사용해 항목이 저장될 파티션을 결정합니다. 항목은 정렬된 순서로 저장되지 않습니다.
 - 복합 기본 키 테이블에서는 파티션 키 값이 같은 모든 항목이 **정렬 키 값 순서로 함께 저장**됩니다.
 
 아래는 `UserId`가 파티션 키, `NoteId`가 정렬 키인 Notes 테이블 예제입니다. 각 `UserId`에 여러 노트가 있을 수 있으므로 **특정 사용자와 관련된 모든 메모를 쿼리**할 수 있습니다.
@@ -362,7 +366,7 @@ DynamoDB는 데이터를 **파티션**에 저장하고, 테이블의 항목을 �
 
 DynamoDB를 키 값 스토어와 문서 스토어로 모두 사용할 수 있습니다. **기본 키 값(파티션 키와 정렬 키(있는 경우))이 키이고 나머지 속성이 값을 구성합니다.**
 
-> — 출처: [Core components of Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
+> — 출처: [Core components of Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html), [Partitions and data distribution in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
 
 ### 3.6 읽기 및 쓰기 용량 단위 🆕
 
@@ -449,9 +453,9 @@ DynamoDB를 키 값 스토어와 문서 스토어로 모두 사용할 수 있습
 | 온디맨드 모드의 RRU·WRU | **사용된** 용량 |
 | 프로비저닝된 용량 모드의 RCU·WCU | **예약(프로비저닝)된** 용량 |
 
-온디맨드 요금 정보는 현재 통합 요금 페이지에 있습니다.
+온디맨드 전용 요금 페이지의 옛 주소(`aws.amazon.com/dynamodb/pricing/on-demand/`)는 DynamoDB 요금 페이지로 리디렉션됩니다(301 뒤 200).
 
-> — 출처: [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html), [Amazon DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/on-demand/)
+> — 출처: [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html), [Amazon DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/)
 
 ### 3.8 온디맨드 테이블의 최대 처리량 🆕
 
@@ -508,10 +512,11 @@ DynamoDB는 테이블의 기본 키에 근거하여 인덱스를 자동으로 �
 | 테이블당 로컬 보조 인덱스 | 최대 **5개** |
 | 테이블당 글로벌 보조 인덱스 | 기본 할당량 **20개** |
 | 프로젝션 속성 합산 | 테이블의 LSI·GSI 전체에 대해 사용자가 지정한 프로젝션 속성은 합산 **100개**까지. `ProjectionType`이 `INCLUDE`인 경우에만 적용되고 `KEYS_ONLY`·`ALL`에는 적용되지 않음. 같은 속성 이름을 두 인덱스에 프로젝션하면 2개로 계산 |
+| GSI 생성 시 허용 목록 없이 지원하는 기본 테이블 최대 크기 | **50TB**. AWS Support에 문의해 조정 가능. 2026년 11월 11일 문서 이력 항목으로 추가 |
 
 🔄 할당량 문서는 두 페이지로 나뉘어 있습니다. 조정 가능한 서비스 할당량은 **ServiceQuotas.html**, 항목 크기·키 길이·데이터 형식 같은 고정 제약은 **Constraints.html** 에 있습니다.
 
-> — 출처: [Quotas in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html)
+> — 출처: [Quotas in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html), [Document history](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html)
 
 ### 3.11 로컬 보조 인덱스 예 🔄
 
@@ -555,7 +560,7 @@ DynamoDB는 테이블의 기본 키에 근거하여 인덱스를 자동으로 �
 
 이 제약이 LSI에만 생기는 이유는 지역성입니다. GSI의 항목 컬렉션은 기본 테이블과 독립적이지만, LSI는 인덱싱된 뷰가 테이블 항목과 **같은 파티션에 함께 배치**되고 같은 파티션 키 속성을 공유합니다. 그래서 테이블에 LSI가 하나라도 있으면 항목 컬렉션을 여러 파티션에 분산할 수 없습니다.
 
-> — 출처: [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html), [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html)
+> — 출처: [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html), [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html), [Error handling with DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html)
 
 ### 3.12 글로벌 보조 인덱스 예
 
@@ -605,7 +610,7 @@ DynamoDB는 테이블의 기본 키에 근거하여 인덱스를 자동으로 �
 
 ### 3.14 벡터 인덱스 🆕
 
-현재 DynamoDB는 두 계열의 인덱스를 지원합니다.
+현재 DynamoDB는 두 계열의 인덱스를 지원합니다. DynamoDB 문서 이력은 2026년 8월 5일 항목으로 벡터 인덱스 문서가 추가되었다고 기록합니다.
 
 | 계열 | 목적 | 읽기 작업 |
 |---|---|---|
@@ -614,14 +619,14 @@ DynamoDB는 테이블의 기본 키에 근거하여 인덱스를 자동으로 �
 
 | 벡터 인덱스 할당량 | 값 |
 |---|---|
-| 테이블당 벡터 인덱스 | 5개 (조정 가능) |
+| 테이블당 벡터 인덱스 | 기본 5개. AWS Support에 문의해 최대 20개까지 늘릴 수 있음(2026년 10월 26일 문서 이력). 벡터 인덱스는 테이블당 글로벌 보조 인덱스 할당량(기본 20개)에도 포함됨 |
 | 벡터 인덱스당 최대 차원 | 4,096 |
 | `SearchVectors` 요청당 최대 TopK | 100 |
 | 벡터 인덱스당 최대 파티션 키(`HASH`) | 1개 |
 | 파티션 키당 벡터 검색 속도 | 1GBps |
 | 파티션 키당 벡터 인덱스 쓰기 속도 | 10MBps |
 
-> — 출처: [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)
+> — 출처: [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html), [Quotas in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [Document history](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html)
 
 ---
 
@@ -661,9 +666,11 @@ DynamoDB에 접근하는 경로는 다음과 같습니다.
 
 다른 리전의 AWS 계정 간, 또는 DynamoDB local과 AWS 계정 간에 **테이블을 직접 복제**할 수 있습니다.
 
+릴리스 기록에서 시각화 도구(Visualizer)를 언급하는 항목은 3.2.0(2021년 10월 11일)과 3.9.0(2023년 11월 3일)입니다. 두 도구 구성으로 정리된 릴리스는 기록에서 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목) 참조).
+
 Amazon Keyspaces 쪽 문서에는 여전히 시각화 항목이 있습니다. Keyspaces에서는 키스페이스·테이블·열을 정의해 데이터 모델을 만들거나 기존 모델을 가져와 수정하고, 데이터 모델을 Amazon Keyspaces 또는 Apache Cassandra에 커밋해 키스페이스와 테이블을 자동으로 만들 수 있습니다. 데이터 모델을 시각화해 애플리케이션의 쿼리와 액세스 패턴을 지원하는지 확인할 수 있습니다.
 
-> — 출처: [NoSQL Workbench for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html), [Using NoSQL Workbench with Amazon Keyspaces](https://docs.aws.amazon.com/keyspaces/latest/devguide/workbench.html)
+> — 출처: [NoSQL Workbench for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html), [Using NoSQL Workbench with Amazon Keyspaces](https://docs.aws.amazon.com/keyspaces/latest/devguide/workbench.html), [Release history for NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkbenchDocumentHistory.html)
 
 #### 릴리스 기록에서 확인할 지점 🆕
 
@@ -687,8 +694,22 @@ Amazon Keyspaces 쪽 문서에는 여전히 시각화 항목이 있습니다. Ke
 | 절감 효과 | 처리량, 데이터 스토리지, 데이터 전송 요금을 절약. 개발 중 인터넷 연결 불필요 |
 | 프로덕션 전환 | 코드에서 로컬 엔드포인트를 제거하면 애플리케이션이 DynamoDB 웹 서비스를 가리킴 |
 | 배포 형태 | **다운로드(JRE 필요)**, **Apache Maven 종속성**, **도커 이미지** |
-| SDK 지원 | AWS SDK for Java 1.x와 2.x를 모두 지원 |
+| SDK 지원 | AWS SDK for Java 1.x와 2.x를 모두 지원. 1.x는 2025년 12월 31일 지원이 종료되었으므로 새 코드는 2.x를 씁니다([6.2절](#62-java-종속성) 참조) |
 | 용도 제한 | **개발·테스트 목적 전용** |
+
+#### ExtendDB 🆕
+
+DynamoDB local 문서는 첫머리에서 **새 로컬 개발과 테스트에는 ExtendDB를 권장**한다고 안내합니다.
+
+| 항목 | 내용 |
+|---|---|
+| 성격 | DynamoDB API와 호환되는 오픈 소스 어댑터. AWS가 Apache License 2.0으로 공개했고 AWS가 관리하는 독립 프로젝트. DynamoDB가 아니며 DynamoDB 소스 코드를 포함하지 않음 |
+| 동작 방식 | SQLite나 PostgreSQL 같은 스토리지 백엔드로 DynamoDB API를 제공. DynamoDB 와이어 프로토콜을 쓰므로 AWS SDK, AWS CLI 같은 DynamoDB 도구는 엔드포인트 URL과 요청 서명용 자격 증명만 바꾸면 그대로 동작 |
+| 로컬 개발용 이미지 | `extenddb/extenddb-dev`. 외부 데이터베이스와 Java 런타임이 필요 없는 단일 컨테이너 이미지. 모든 요청을 AWS Signature Version 4(SigV4)로 검증 |
+| 용도 제한 | 일반 HTTP로 제공하므로 로컬 개발과 지속적 통합(CI)에만 쓰고 프로덕션이나 공유 네트워크에는 쓰지 않음 |
+| 문서 이력 | 2026년 11월 18일 항목으로 추가 |
+
+> — 출처: [Setting up DynamoDB local (downloadable version)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html), [Setting up ExtendDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.html), [Document history](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html)
 
 #### 로컬 엔드포인트 지정
 
@@ -727,7 +748,7 @@ DynamoDB local은 웹 서비스와 동작이 다른 지점이 있습니다.
 | 읽기 일관성 | 최종 일관성이지만 속도 때문에 대부분 강력한 일관성처럼 보임 |
 | 항목 컬렉션 지표·크기 | 추적되지 않음 |
 
-> — 출처: [Setting up DynamoDB local (downloadable version)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html), [Usage notes for DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)
+> — 출처: [Setting up DynamoDB local (downloadable version)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html), [Usage notes for DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)
 
 ### 4.4 PartiQL 🔄
 
@@ -828,7 +849,7 @@ aws dynamodb put-item --table-name Notes --item '{"UserId":{"S":"StudentA"},"Not
 | 인터페이스 | 데이터 형식 설명자 | 지원 언어 | 특징 |
 |---|---|---|---|
 | 객체 지속성 인터페이스 | 매핑된 데이터 형식 | Java, .NET | 객체 중심 코드 |
-| 문서 인터페이스 | 데이터 형식 설명자가 내포됨 | Java, .NET, Node.js, **AWS SDK for JavaScript in the Browser** | 기본 제공 JSON 도구 |
+| 문서 인터페이스 | 데이터 형식 설명자가 내포됨 | Java, .NET, Node.js, **JavaScript SDK** | 기본 제공 JSON 도구 |
 | 하위 수준 인터페이스 | 데이터 형식 설명자가 식별되어야 함 | 모든 AWS SDK를 지원 | — |
 
 확인된 내용입니다.
@@ -839,23 +860,23 @@ aws dynamodb put-item --table-name Notes --item '{"UserId":{"S":"StudentA"},"Not
 | 문서 인터페이스 | 테이블·인덱스에서 데이터 영역 작업(생성·읽기·업데이트·삭제)을 수행. 데이터 형식 설명자를 지정할 필요가 없고 데이터 형식이 데이터 자체의 의미 체계에 내포됨. JSON 문서를 네이티브 DynamoDB 데이터 형식으로 상호 변환하는 방법도 제공 | Java, .NET, Node.js, **JavaScript SDK** |
 | 객체 지속성 인터페이스 | 데이터 영역 작업을 직접 수행하지 않고, 테이블·인덱스의 항목을 나타내는 **객체를 만들어 그 객체만** 다룸. 데이터베이스 중심이 아닌 **객체 중심 코드**를 작성 | Java, .NET |
 
-🔄 문서 인터페이스의 지원 대상은 현재 문서에서 **JavaScript SDK**(AWS SDK for JavaScript v3 문서)로 표기됩니다("AWS SDK for JavaScript in the Browser"가 아닙니다).
-
 #### 상위 수준 인터페이스의 실체 🔄
 
 | 언어 | 상위 수준 인터페이스 |
 |---|---|
-| Java 1.x | `DynamoDBMapper` |
+| Java 1.x (2025년 12월 31일 지원 종료) | `DynamoDBMapper` |
 | **Java 2.x** | **DynamoDB Enhanced Client** |
 | .NET | 문서 모델, 객체 지속성 모델 |
 
+Java 1.x는 [6.2절](#62-java-종속성)에서 설명하듯 지원이 종료되었으므로 새 코드는 2.x의 DynamoDB Enhanced Client를 씁니다.
+
 상위 수준 인터페이스로 프로그램의 객체와 그 데이터를 저장하는 데이터베이스 테이블 사이의 관계를 정의하면, `save`·`load`·`delete` 같은 단순한 객체 메서드 호출로 하위 수준 DynamoDB 작업이 자동으로 실행됩니다.
 
-> — 출처: [Programmatic interfaces that work with DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html), [Higher-level programming interfaces for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HigherLevelInterfaces.html)
+> — 출처: [Programmatic interfaces that work with DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html), [Higher-level programming interfaces for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HigherLevelInterfaces.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html)
 
 ### 5.3 계정 기반 엔드포인트 🆕
 
-AWS는 DynamoDB용 **AWS 계정 기반 엔드포인트**에 대한 SDK 지원을 배포하고 있으며, AWS SDK for Java V1부터 **2024년 9월 4일**에 시작했습니다.
+AWS는 DynamoDB용 **AWS 계정 기반 엔드포인트**에 대한 SDK 지원을 배포하고 있으며, AWS SDK for Java V1부터 **2024년 9월 4일**에 시작했습니다. AWS SDK for Java 1.x는 이후 2025년 12월 31일 지원이 종료되었습니다([6.2절](#62-java-종속성) 참조).
 
 | 항목 | 내용 |
 |---|---|
@@ -864,7 +885,7 @@ AWS는 DynamoDB용 **AWS 계정 기반 엔드포인트**에 대한 SDK 지원을
 | 주의 | 하나의 SDK 클라이언트 인스턴스로 여러 계정에 요청을 보내면 **연결 재사용 기회가 줄어듦**. SDK 클라이언트 인스턴스당 연결 계정 수를 줄이도록 권장 |
 | 대안 | `ACCOUNT_ID_ENDPOINT_MODE` 설정으로 리전 엔드포인트를 계속 사용 |
 
-> — 출처: [Overview of AWS SDK support for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKOverview.html)
+> — 출처: [Overview of AWS SDK support for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKOverview.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html)
 
 ---
 
@@ -879,7 +900,9 @@ AWS는 DynamoDB용 **AWS 계정 기반 엔드포인트**에 대한 SDK 지원을
 | 하위 수준 | `boto3.dynamodb.conditions`<br>`boto3.dynamodb.types` | `Amazon.DynamoDBv2.Model` | `com.amazonaws.services.dynamodbv2.AmazonDynamoDB` |
 | 상위 수준 | *(빈 칸)* | `Amazon.DynamoDBv2.DataModel` | `com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper` |
 
-이 표는 언어마다 현재 권장 네임스페이스와 다른 지점이 있습니다. 아래 절에서 언어별로 나눠 정리합니다.
+이 표는 언어마다 현재 권장 네임스페이스와 다른 지점이 있습니다. 특히 Java 열의 `com.amazonaws.services.dynamodbv2.*` 는 2025년 12월 31일 지원이 종료된 AWS SDK for Java 1.x 네임스페이스입니다. 아래 절에서 언어별로 나눠 정리합니다.
+
+> — 출처: [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html)
 
 ### 6.2 Java 종속성 🔄
 
@@ -954,7 +977,7 @@ boto3에서 상위 수준에 해당하는 것은 **리소스(resources) 인터�
 | 리소스의 성격 | 서비스 클라이언트의 원시 하위 수준 호출보다 높은 수준의 추상화를 제공하는 **객체 지향 인터페이스**. `Session` 의 `resource()` 메서드에 서비스 이름을 넘겨 사용 |
 | 스레드 안전성 | 리소스 인스턴스는 **스레드 안전하지 않음**. 스레드·프로세스 간에 공유하지 말고 스레드·프로세스마다 새로 만들어야 함 |
 
-> — 출처: [Boto3 DynamoDB customizations](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/customizations/dynamodb.html), [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html)
+> — 출처: [Boto3 DynamoDB customizations](https://docs.aws.amazon.com/boto3/latest/reference/customizations/dynamodb.html), [Boto3 Amazon DynamoDB guide](https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html), [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
 ### 6.4 .NET 종속성 🔄
 
@@ -1078,7 +1101,7 @@ table = dynamodb.create_table(
 | 클라이언트 | `boto3.client('dynamodb')` | 하위 수준. 최신 서비스 기능이 여기로 제공됨 |
 | 리소스 | `boto3.resource('dynamodb')` | 상위 수준 추상화. 신규 기능 추가 계획 없음 ([6.3절](#63-pythonboto3-종속성) 참조) |
 
-> — 출처: [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html)
+> — 출처: [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
 ### 7.3 `create_table` 의 `BillingMode` 🆕
 
@@ -1228,7 +1251,7 @@ X-Amz-Target: DynamoDB_20120810.DescribeTable
 - **`CreateTable` 직후 `DescribeTable` 을 호출하면 `ResourceNotFoundException` 이 반환될 수 있습니다.** `DescribeTable` 이 최종 일관성 쿼리를 사용하므로 그 시점에 테이블 메타데이터를 아직 사용할 수 없기 때문입니다. 몇 초 기다린 뒤 다시 요청해야 합니다.
 - `DescribeTable` 이 반환하는 각 보조 인덱스의 **스토리지 크기와 항목 수는 실시간으로 갱신되지 않고 약 6시간마다** 새로 고쳐집니다.
 
-> — 출처: [DescribeTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html)
+> — 출처: [DescribeTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html), [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)
 
 ### 8.5 응답 오류 코드 🔄
 
@@ -1315,7 +1338,7 @@ AWS에서 해결해야 하는 문제를 나타냅니다. 일시적인 오류일 
 | RCU·WCU의 소속 모드 | "온디맨드 모드의 RRU와 WRU는 사용된 용량을 나타내는 반면 **온디맨드 모드의 RCU와 WCU**는 예약 용량을 나타낸다" | RCU·WCU는 **프로비저닝된 용량 모드**의 단위입니다. 두 번째 '온디맨드'는 '프로비저닝'의 오기입니다 | [DynamoDB 제약](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html) |
 | 항목 컬렉션 10GB 한도 | "항목 컬렉션의 총 크기는 10GB를 초과할 수 없습니다" — 조건 없이 기재 | **LSI가 하나 이상 있는 테이블에만** 적용되는 제약입니다. LSI가 없으면 DynamoDB가 항목 컬렉션을 여러 파티션에 자동 분할합니다. 10GB는 파티션의 최대 크기입니다 | [DynamoDB 제약](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html) |
 | LSI 정렬 키 제약 | "이 정렬 키는 스칼라 속성이 될 수 있습니다" | **문자열·숫자·이진 형식의 키가 아닌 기본 테이블 최상위 속성**이어야 합니다. LSI 기본 키는 반드시 복합이고, 인덱스 키 스키마에 문서·세트 형식은 쓸 수 없습니다 | [보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html) |
-| Python 예제의 주석 | `dynamodb = boto3.client('dynamodb')` 바로 위에 "서비스 리소스 가져오기" 주석 | boto3에서 `client()` 와 `resource()` 는 **별개의 인터페이스**입니다. 리소스는 `boto3.resource('dynamodb')` 로 가져옵니다 | [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html) |
+| Python 예제의 주석 | `dynamodb = boto3.client('dynamodb')` 바로 위에 "서비스 리소스 가져오기" 주석 | boto3에서 `client()` 와 `resource()` 는 **별개의 인터페이스**입니다. 리소스는 `boto3.resource('dynamodb')` 로 가져옵니다 | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 | 결과 표의 열 이름 | 헤더가 `UserId \| NoteId \| Notes \| Favorite` | 속성 이름은 `Note` 입니다. 다른 예제와 `put-item` 명령의 항목 JSON이 모두 `Note` 를 씁니다. `Notes` 는 **테이블 이름과 혼동된 오기**입니다 | [DynamoDB 주요 구성 요소](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html) |
 | JSON 예제 문법 | `"Tags": ["DynamoDB", "NoSQL"]` 뒤에 쉼표가 없어 다음 `"Meta"` 항목과 이어지지 않음. 원문 그대로는 유효한 JSON이 아님 | 이 자료에서는 쉼표를 넣어 유효한 JSON으로 고쳐 실었습니다 ([3.3절](#33-항목-및-속성-유형)) | [데이터 형식과 명명 규칙](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html) |
 
@@ -1323,20 +1346,20 @@ AWS에서 해결해야 하는 문제를 나타냅니다. 일시적인 오류일 
 
 | 항목 | 교재 기재 | 현재 | 근거 |
 |---|---|---|---|
-| 지연 시간 표기 | "규모와 관계없이 10밀리초 미만의 대기 시간", "평균 서비스 지연 시간은 보통 10밀리초 미만" | 규모와 관계없이 **한 자리 밀리초(single-digit millisecond)** 성능 | [DynamoDB 소개](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
-| ElastiCache 지원 엔진 | "완전관리형 Redis 또는 Memcached 엔진" | **Valkey, Memcached, Redis OSS** 세 엔진. 서버리스와 노드 기반 배포 옵션 | [AWS 데이터베이스 선택 안내서](https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html) |
-| AWS 데이터베이스 서비스 비교 표 | 관계형 행에 RDS와 Redshift를 함께 넣고, Aurora를 RDS가 지원하는 엔진 중 하나로 기재 | OLTP 관계형은 **Aurora 계열 + RDS 엔진 6종 = 9개 엔진**이고 Aurora는 별도 계열입니다. **Db2**가 추가되었고 **Redshift는 OLAP** 로 분리됩니다. MemoryDB·Aurora DSQL·Aurora PostgreSQL Limitless Database·벡터 데이터 모델은 교재에 없습니다 | [AWS 데이터베이스 선택 안내서](https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html) |
+| ElastiCache 지원 엔진 | "완전관리형 Redis 또는 Memcached 엔진" | **Valkey, Memcached, Redis OSS** 세 엔진. 서버리스와 노드 기반 배포 옵션 | [AWS 데이터베이스 선택 안내서](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html) |
+| AWS 데이터베이스 서비스 비교 표 | 관계형 행에 RDS와 Redshift를 함께 넣고, Aurora를 RDS가 지원하는 엔진 중 하나로 기재 | OLTP 관계형은 **Aurora 계열 + RDS 엔진 6종 = 9개 엔진**이고 Aurora는 별도 계열입니다. RDS 사용자 안내서도 Aurora를 제외한 엔진을 다룹니다. RDS 엔진에 **Db2**가 포함됩니다. 결정 안내서는 OLTP 데이터베이스를 다루며 **Redshift는 OLAP** 서비스로 따로 안내합니다. MemoryDB·Aurora DSQL·Aurora PostgreSQL Limitless Database·벡터 데이터 모델은 교재에 없습니다 | [AWS 데이터베이스 선택 안내서](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html), [Amazon RDS 사용자 안내서](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) |
 | NoSQL Workbench 도구 구성 | 데이터 모델러 / 시각화 프로그램 / 작업 빌더 **3개** | DynamoDB 문서는 **데이터 모델러와 작업 빌더 2개**만 나열하고 시각화를 별도 도구로 두지 않습니다. 데이터 모델러가 샘플 데이터 구성과 액세스 패턴 검증까지 담당하며, 현재 NoSQL Workbench에는 **DynamoDB local이 포함**됩니다. Amazon Keyspaces 쪽 문서에는 여전히 시각화 항목이 있습니다 | [NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html) |
 | 할당량 문서 경로 | `developerguide/Limits.html` | `ServiceQuotas.html` 로 리디렉션되고, 문서가 둘로 나뉘었습니다. 조정 가능한 할당량은 **ServiceQuotas.html**, 항목 크기·키 길이·데이터 형식 같은 고정 제약은 **Constraints.html** | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | Java SDK 문서 경로 | `sdk-for-java/latest/developer-guide/using.html` 을 '서비스 클라이언트 생성' 항목으로 직접 인용 | 해당 URL은 **챕터 목차 페이지**입니다. 내용은 하위 페이지 `work-witih-clients.html` 의 "Create a service client" 절에 있습니다 | [Java SDK 서비스 요청](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/work-witih-clients.html) |
-| 온디맨드 요금 페이지 경로 | `aws.amazon.com/dynamodb/pricing/on-demand/` | 통합 요금 페이지 `aws.amazon.com/dynamodb/pricing/` 으로 리디렉션됩니다 | [DynamoDB 요금](https://aws.amazon.com/dynamodb/pricing/on-demand/) |
+| 온디맨드 요금 페이지 경로 | `aws.amazon.com/dynamodb/pricing/on-demand/` | 통합 요금 페이지 `aws.amazon.com/dynamodb/pricing/` 으로 리디렉션됩니다 | [DynamoDB 요금](https://aws.amazon.com/dynamodb/pricing/) |
 
 ### 9.3 비권장·지원 종료된 항목
 
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
 | Java의 `com.amazonaws.services.dynamodbv2.*` 네임스페이스 (AWS SDK for Java 1.x) | **2025년 12월 31일 지원 종료** | 하위 수준은 `software.amazon.awssdk.services.dynamodb.DynamoDbClient` 와 `software.amazon.awssdk.services.dynamodb.model.*`, 상위 수준은 `software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient`(DynamoDB Enhanced Client) | [Java SDK 1.x 지원 종료](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html) |
-| boto3 리소스 인터페이스 (`boto3.resource('dynamodb')`, `dynamodb.Table`) | 신규 기능 추가 계획 없음. 기존 인터페이스는 boto3 수명 주기 동안 계속 동작 | 클라이언트 인터페이스 `boto3.client('dynamodb')` | [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html) |
+| Amazon Timestream for LiveAnalytics | **2025년 6월 20일부터 신규 고객 접근 종료**. 기존 고객은 계속 사용할 수 있음 | Amazon Timestream for InfluxDB(문서가 신규 고객에게 평가를 권장) | [Timestream for LiveAnalytics 가용성 변경](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html) |
+| boto3 리소스 인터페이스 (`boto3.resource('dynamodb')`, `dynamodb.Table`) | 신규 기능 추가 계획 없음. 기존 인터페이스는 boto3 수명 주기 동안 계속 동작 | 클라이언트 인터페이스 `boto3.client('dynamodb')` | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 
 boto3에서 상위 수준에 해당하는 것이 바로 이 리소스 인터페이스입니다([6.3절](#63-pythonboto3-종속성) 참조).
 
@@ -1345,19 +1368,21 @@ boto3에서 상위 수준에 해당하는 것이 바로 이 리소스 인터페�
 | 항목 | 왜 더했는가 | 요약 | 근거 |
 |---|---|---|---|
 | 온디맨드 테이블의 최대 처리량 | 온디맨드에서 예상치 못한 트래픽으로 비용이 튀는 것을 막는 안전장치인데 교재에 없음 | 개별 테이블과 GSI에 초당 최대 읽기·쓰기 처리량을 지정. 초과 시 `ThrottlingException`. 기본적으로 미적용 | [온디맨드 최대 처리량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode-max-throughput.html) |
-| 벡터 인덱스 | 생성형 AI 워크로드에서 쓰는 새 인덱스 계열이라 개념을 알아 둘 가치가 있음 | 벡터 임베딩 유사도 검색용 인덱스 계열. `Query`·`Scan` 이 아니라 `SearchVectors` 로 읽음. 테이블당 5개(조정 가능), 최대 차원 4,096 | [보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html) |
+| 벡터 인덱스 | 생성형 AI 워크로드에서 쓰는 인덱스 계열이고 문서 이력에 2026년 8월 5일 항목으로 추가되어 개념을 알아 둘 가치가 있음 | 벡터 임베딩 유사도 검색용 인덱스 계열. `Query`·`Scan` 이 아니라 `SearchVectors` 로 읽음. 테이블당 기본 5개(최대 20개까지 조정 가능), 최대 차원 4,096 | [보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html), [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [문서 이력](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html) |
 | 용량 모드 전환 횟수 규칙 | 모드 전환에 횟수 제한이 있어 운영 계획에 영향을 주는데 교재에 없음 | 프로비저닝 → 온디맨드는 24시간 롤링 윈도우 안에서 최대 4회, 온디맨드 → 프로비저닝은 언제든 | [DynamoDB 제약](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html) |
 | AWS 계정 기반 엔드포인트 | 갱신된 SDK가 자동으로 새 엔드포인트를 쓰므로 동작 변화를 알아야 함 | `https://(account-id).ddb.(region).amazonaws.com`. Java V1부터 2024년 9월 4일 배포 시작. 갱신된 SDK가 자동 사용 | [SDK 지원 개요](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKOverview.html) |
 | Java 2.x DynamoDB Enhanced Client | 교재의 1.x `DynamoDBMapper` 를 2.x에서 대체하는 상위 수준 인터페이스를 보여야 함 | 2.x의 상위 수준 인터페이스. 1.x의 `DynamoDBMapper` 를 대체 | [상위 수준 프로그래밍 인터페이스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HigherLevelInterfaces.html) |
 | .NET 문서 모델 네임스페이스 | 교재의 .NET 종속성 표가 문서 모델 계층을 누락함 | `Amazon.DynamoDBv2.DocumentModel`(`Table`, `Document`) | [.NET 문서 모델](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html) |
 | `CreateTable` 신규 파라미터 | 삭제 보호·태그·최대 처리량 등 실무에서 자주 쓰는 파라미터가 교재 예제에 없음 | `DeletionProtectionEnabled`, `OnDemandThroughput`, `WarmThroughput`, `ResourcePolicy`, `TableClass`, `Tags`, `VectorIndexes`. GSI의 다중 파티션 키·정렬 키 지원 | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
-| 트랜잭션 세부 한도 | ACID를 언급만 하고 실제 설계에 필요한 한도를 다루지 않음 | `TransactWriteItems`·`TransactGetItems` 각 최대 100개 작업, 트랜잭션당 항목 합계 4MB, 항목마다 준비·커밋 두 번의 읽기·쓰기 소비, 인덱스에는 사용 불가 | [DynamoDB 트랜잭션](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html) |
+| 트랜잭션 세부 한도 | ACID를 언급만 하고 실제 설계에 필요한 한도를 다루지 않음 | `TransactWriteItems`·`TransactGetItems` 각 최대 100개 작업, 트랜잭션당 데이터 4MB, 항목마다 준비·커밋 두 번의 읽기·쓰기 소비, 인덱스에는 사용 불가 | [DynamoDB 트랜잭션](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html), [트랜잭션 동작 방식](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) |
 | PITR 보존 기간 | "시점 복구 제공"만으로는 실제 복원 범위·가용성을 알 수 없음 | 최근 35일 이내 임의 시점(초 단위) 복원. 복구 기간 1~35일 설정 가능. 3 AZ 복제, 99.99% 가용성 SLA(글로벌 테이블 99.999%) | [DynamoDB 소개](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
 | 프로젝션 속성 합산 한도 | 인덱스를 여러 개 설계할 때 부딪히는 합산 한도인데 교재에 없음 | 테이블의 LSI·GSI 전체에 대해 사용자 지정 프로젝션 속성 합산 100개. `ProjectionType`이 `INCLUDE`인 경우에만 적용 | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | DynamoDB local 제약 목록 | 로컬로 개발할 때 웹 서비스와 다른 동작을 모르면 디버깅이 어긋남 | PITR 미지원, `billingModeSummary` 는 항상 `null`, 프로비저닝된 처리량 설정 무시, 병렬 스캔 미지원, 항목 컬렉션 지표·크기 미추적 | [DynamoDB local 사용 참고](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html) |
 | NoSQL Workbench 기본 용량 모드 변경 | 예전 캡처와 실습 화면이 달라지는 원인이라 실습에서 바로 체감됨 | 3.13.5(2025년 2월 24일)부터 기본 테이블 설정의 용량 모드가 온디맨드. 기본 설정으로 만들면 온디맨드 테이블이 생성됨 | [NoSQL Workbench 릴리스 기록](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkbenchDocumentHistory.html) |
 | `DescribeTable` 의 최종 일관성 함정 | 생성 직후 조회가 실패할 수 있는 흔한 함정인데 교재에 없음 | `CreateTable` 직후 호출하면 `ResourceNotFoundException` 이 반환될 수 있음. 인덱스 크기·항목 수는 약 6시간마다 갱신 | [DescribeTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html) |
-| `ThrottlingReason` 필드 | 스로틀링 원인을 진단하는 데 유용한 최신 필드 | 스로틀링 계열 예외에 원인을 알려주는 필드 목록이 포함됨 | [오류 처리](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
+| ExtendDB | DynamoDB local 문서가 새 로컬 개발·테스트에 권장하는 도구라 로컬 개발 흐름이 달라짐 | DynamoDB API와 호환되는 오픈 소스 어댑터. `extenddb/extenddb-dev` 단일 컨테이너 이미지, Java 런타임 불필요. 2026년 11월 18일 문서 이력에 추가. 로컬 개발·CI 전용 | [ExtendDB 설정](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.html), [DynamoDB local 설정](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html), [문서 이력](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html) |
+| GSI 생성 시 기본 테이블 크기 한도 | 큰 테이블에 GSI를 추가할 때 부딪히는 한도인데 교재에 없음 | 허용 목록 없이 GSI를 만들 수 있는 기본 테이블 최대 크기 50TB(AWS Support로 조정 가능). 2026년 11월 11일 문서 이력에 추가 | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [문서 이력](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html) |
+| `ThrottlingReason` 필드 | 스로틀링 원인을 진단하는 데 유용한 필드 | 스로틀링 계열 예외에 원인을 알려주는 필드 목록이 포함됨 | [오류 처리](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
 
 ### 9.5 검증하지 못한 항목
 
@@ -1365,8 +1390,7 @@ boto3에서 상위 수준에 해당하는 것이 바로 이 리소스 인터페�
 
 | 항목 | 상태 |
 |---|---|
-| Amazon Timestream 하위 제품 구성 | AWS 데이터베이스 선택 안내서는 시계열 서비스를 'Amazon Timestream'으로 표기하면서 서버리스 목록에서는 'Amazon Timestream for LiveAnalytics'로 표기합니다. 하위 제품 구성(LiveAnalytics / InfluxDB)과 각각의 현재 상태를 Timestream 문서로 직접 확인하지 못했습니다. 이 자료에서는 서비스명과 데이터 모델(시계열)만 남겼습니다 |
-| 교재의 '10밀리초 미만' 수치 | 이 수치가 과거의 공식 표현이었는지 확인하지 못했습니다. 현재 공식 표현이 '한 자리 밀리초'라는 것만 확인했습니다. 따라서 "10밀리초 미만이 과거에는 맞았다"고는 쓰지 않았습니다 |
-| 시각화 프로그램이 통합된 시점 | 현재 DynamoDB NoSQL Workbench 문서가 도구를 두 개로만 소개하는 것은 확인했습니다. 그러나 시각화 프로그램이 **어느 릴리스에서** 데이터 모델러로 통합되었는지는 릴리스 기록을 일부만 조회해 확정하지 못했습니다 |
+| 교재의 '10밀리초 미만' 표현 | 현재 공식 문서가 '한 자리 밀리초'로 쓴다는 것은 확인했습니다. '10밀리초 미만'이라는 표현이 DynamoDB 문서에 있는지는 확인하지 못했고, 본문에는 문서의 표현만 썼습니다 |
+| 시각화 프로그램이 통합된 시점 | 현재 DynamoDB NoSQL Workbench 문서가 도구를 두 개로만 소개하는 것은 확인했습니다. 릴리스 기록에서 시각화 도구(Visualizer)를 언급하는 항목은 3.2.0(2021년 10월 11일)과 3.9.0(2023년 11월 3일)이지만, **어느 릴리스에서** 두 도구 구성으로 정리되었는지는 기록에서 확인하지 못했습니다 |
 | "데이터 볼륨과 성능 요구가 증가하면 자동 파티셔닝으로 처리량 요구를 충족한다"는 인과 서술 | 파티션이 SSD 기반이고 DynamoDB가 파티션을 자동 관리·추가 할당한다는 것은 확인했습니다. 그러나 교재의 인과 서술을 그대로 뒷받침하는 문서 서술은 찾지 못해, 본문에는 문서가 실제로 기술한 추가 할당 조건만 실었습니다 ([3.2절](#32-파티션과-데이터-분산)) |
 | `put-item` 명령 예제 | 이 명령 자체를 AWS CLI 문서로 조회해 확인하지 않았습니다. 문서로 확인한 CLI 사용 패턴은 DynamoDB local 문서의 `list-tables` 예제입니다 ([4.5절](#45-aws-cli)) |
