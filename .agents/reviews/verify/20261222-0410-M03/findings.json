@@ -1,0 +1,326 @@
+{
+  "module": "M03",
+  "commit": "c43b973",
+  "content_commit": "0070833",
+  "scope": "전체",
+  "verdict": "FAIL",
+  "counts": {
+    "block": 2,
+    "advise": 8,
+    "note": 7
+  },
+  "sources_reread": {
+    "body_unique_urls": 52,
+    "citation_only_urls": 1,
+    "courseware_legacy_urls_curl": 10,
+    "extra_lookups": 4
+  },
+  "unverifiable": [],
+  "on_hold": [
+    "L3 ko·en 812/1049 '세 가지(뿐)' 강도"
+  ],
+  "user_decisions": [
+    "3.7 Python v4 유지 여부(verifier: 유지 권장)",
+    "Cloud9 상태 M03 discouraged vs M04 ended 통일",
+    "C3 차단 해소 방식(신규 등재 vs 행 병합)"
+  ],
+  "findings": [
+    {
+      "severity": "block",
+      "code": "C3",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 987,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 989
+        },
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 991
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 987
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 989
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 991
+        }
+      ],
+      "quote": "8.1 rows: 'Java 예외 클래스명과 인용 링크', 'Java waiter 예제 코드', 'AWS 소유가 아닌 도메인 인용'",
+      "evidence": "pipeline/facts/deprecations/M03.yaml: incorrect 5건 vs 8.1 표 8행. 세 행에 대응하는 incorrect 항목 없음(java-sdk-v1[ended], courseware-broken-doc-urls detail에만 섞여 있음)",
+      "suggestion": "(가) 세 행을 incorrect 항목으로 각각 등재하거나 (나) Java 두 행은 8.3 Java 1.x 행/본문 5.5·5.6으로, boto3.readthedocs 행은 '끊어진 문서 링크' 행으로 합친다. ko·en 동시"
+    },
+    {
+      "severity": "block",
+      "code": "C3",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 998,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 1001
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 998
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 1001
+        }
+      ],
+      "quote": "8.2 rows: '자격 증명 제공 방식', '문서 경로 이전'",
+      "evidence": "pipeline/facts/deprecations/M03.yaml: changed 3건 vs 8.2 표 5행. 자격 증명 행은 iam-user-long-term-access-keys(discouraged, 8.3과 중복), 문서 경로 행은 courseware-broken-doc-urls(incorrect)에만 대응",
+      "suggestion": "자격 증명 행은 8.3 IAM 장기 키 행에 합치거나 changed 항목 등재. 문서 경로 행은 8.1 '끊어진 문서 링크' 행에 합치거나 changed 항목(courseware-doc-redirects 등) 등재"
+    },
+    {
+      "severity": "advise",
+      "code": "L4",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 217,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 1010
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 217
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 1010
+        },
+        {
+          "file": "pipeline/facts/deprecations/M03.yaml",
+          "line": 56
+        }
+      ],
+      "quote": "AWS SDK for .NET 3.x도 위 표에서 지원 종료로 분류되지만 종료일은 표에서 확인하지 못했습니다",
+      "evidence": "https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/ ('reached end-of-support as of June 1, 2026'; maintenance from March 1, 2026), linked from https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/net-dg-v37.html",
+      "suggestion": "3.2 문장과 8.3 행에 '2026년 6월 1일 지원 종료'를 넣고 블로그(web_fetch)를 출처 줄·citations에 추가, dotnet-sdk-v3 detail에도 날짜 기재"
+    },
+    {
+      "severity": "advise",
+      "code": "L6",
+      "file": "webapp/public/content/en/M03-Environment_Summary.md",
+      "line": 217,
+      "quote": "The table also classifies AWS SDK for .NET 3.x as end-of-support, but it does not give an end date.",
+      "evidence": "ko 217 '종료일은 표에서 확인하지 못했습니다'(확인 못 함) vs en 단정. 표에는 6/01/2026 값이 있음",
+      "suggestion": "위 L4 권고로 날짜를 넣으면 해소. 아니면 en을 ko와 같은 뜻으로"
+    },
+    {
+      "severity": "advise",
+      "code": "L2",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 162,
+      "also": [
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 162
+        }
+      ],
+      "quote": "관리 콘솔과 AWS CLI는 모두 SDK를 기준으로 만들어졌습니다.",
+      "evidence": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html, https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html 에 없음. unverified[cli-botocore-and-console-sdk-based]",
+      "suggestion": "본문에서 '이 서술은 AWS 공식 문서로 확인하지 못했습니다([8.5절])'라고 밝힌다(교재 대조 문구 없이)"
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 338,
+      "also": [
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 338
+        }
+      ],
+      "quote": "이 모듈의 waiter 예제(5.4절)와 자격 증명 설정(7.2절)이 쓰는 기능이 v4 Developer Preview에는 아직 없습니다.",
+      "evidence": "https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html (v4는 환경 변수·공유 파일·process·static 등 지원, 미지원은 IAM Identity Center·콘솔 로그인만)",
+      "suggestion": "'5.4절의 waiter와 7.2절의 콘솔 자격 증명(aws login)·IAM Identity Center 자격 증명은 v4 Developer Preview에서 아직 지원하지 않습니다'로 좁힌다"
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 636,
+      "also": [
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 636
+        }
+      ],
+      "quote": "현재 .NET SDK(v4) 코드 예제는 … 비동기 메서드로 구현합니다. 위 예제는 동기 호출 형태입니다.",
+      "evidence": "https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html (.NET 8+·.NET Standard 2.0 빌드는 비동기만, 동기는 .NET Framework 4.7.2 빌드만)",
+      "suggestion": "동기 메서드가 .NET Framework 4.7.2 빌드에만 있다는 한 문장과 출처·citations 추가"
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 369,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 370
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 369
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 370
+        }
+      ],
+      "quote": "| 수명 주기 단계 | 유지 관리 모드(Maintenance). AWS 공지 기준으로 2026년 7월 15일부터 | … / | 유지 관리 모드 진입 | 2026년 7월 15일 |",
+      "evidence": "webapp/public/content/M03-Environment_Summary.md",
+      "suggestion": "둘째 행을 지우거나 첫 행에서 날짜를 빼 한 곳에만 둔다"
+    },
+    {
+      "severity": "advise",
+      "code": "C3",
+      "file": "pipeline/facts/deprecations/M03.yaml",
+      "line": 94,
+      "also": [
+        {
+          "file": "pipeline/facts/deprecations/M04.yaml",
+          "line": 19
+        }
+      ],
+      "quote": "aws-cloud9 state: discouraged (M03) vs aws-cloud9-new-customers state: ended (M04)",
+      "evidence": "https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html ('no longer available to new customers. Existing customers … can continue to use the service as normal.')",
+      "suggestion": "두 모듈 상태를 하나로 맞춘다(사용자 판단). cross-module-notes.md에 행 없음"
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "pipeline/facts/citations/M03.json",
+      "line": 19,
+      "quote": "sdk-version-lifecycle claim: '이 문서에 등재된 공식 SDK 언어는 C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, Swift 이다.'",
+      "evidence": "https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html (SDK for SAP ABAP 1.x GA 행 있음), 본문 3.2 표 208행",
+      "suggestion": "claim 언어 목록에 SAP ABAP 추가"
+    },
+    {
+      "severity": "note",
+      "code": "R1",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 324,
+      "also": [
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 324
+        }
+      ],
+      "quote": "### 3.7 AWS SDK for Python v4 (Developer Preview) 🆕",
+      "evidence": "https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html, https://docs.aws.amazon.com/sdk-for-python/v4/guide/doc-history.html",
+      "suggestion": "범위 안, 유지 권장(사용자 판단). 원하면 첫 문단과 겹치는 표 2행 삭제"
+    },
+    {
+      "severity": "note",
+      "code": "L5",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 380,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 211
+        },
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 369
+        },
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 1012
+        }
+      ],
+      "quote": "다만 AWS SDK 및 도구 수명 주기 표(2026년 12월 22일 조회)에는 v1이 아직 Maintenance Announcement 단계로 적혀 있어…",
+      "evidence": "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/, https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html",
+      "suggestion": "시제 처리 적절. 고칠 것 없음"
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 1049,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 812
+        },
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 1049
+        }
+      ],
+      "quote": "공식 문서가 안내하는 AWS IDE 도구 키트는 JetBrains·VS Code·Visual Studio 세 가지뿐이지만",
+      "evidence": "https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/downloads.html ('In addition to the AWS Toolkit for JetBrains, AWS also offers IDE Toolkits for VS Code and Visual Studio.')",
+      "suggestion": "판단 보류. '뿐'(en 'only')을 빼면 원문 범위와 같아짐"
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 654,
+      "also": [
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 654
+        }
+      ],
+      "quote": "table.meta.client.get_waiter('table_exists').wait(TableName='Notes')",
+      "evidence": "https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html (예제는 table.wait_until_exists())",
+      "suggestion": "교재 예제라 유지 가능. 원하면 주석으로 안내서 호출 방식 병기"
+    },
+    {
+      "severity": "note",
+      "code": "C8",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 211,
+      "also": [
+        {
+          "file": "webapp/public/content/en/M03-Environment_Summary.md",
+          "line": 211
+        }
+      ],
+      "quote": "| AWS CLI | 2.x | 🔄 1.x는 2026년 7월 15일 유지 관리 모드에 진입 |",
+      "evidence": "3.2 표 열 이름 '지원 종료된 메이저 버전'",
+      "suggestion": "열 이름과 셀 상태가 어긋남. 필요하면 열 이름을 '지원 종료·유지 관리 중인 메이저 버전'으로"
+    },
+    {
+      "severity": "note",
+      "code": "R2",
+      "file": "webapp/public/content/M03-Environment_Summary.md",
+      "line": 66,
+      "also": [
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 468
+        },
+        {
+          "file": "webapp/public/content/M03-Environment_Summary.md",
+          "line": 469
+        }
+      ],
+      "quote": "🆕 SigV4a 한 줄, AKIA/ASIA 접두사 표",
+      "evidence": "webapp/public/content/M04-Permissions_Summary.md 1051, 128, 754",
+      "suggestion": "M03은 짧은 요약이라 유지 가능. 원하면 M04 상호 참조 한 줄"
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "pipeline/check_consistency.py",
+      "line": null,
+      "quote": "M16(ko/en) 2.1 표 M03: 문서 (16, 4, 2, 5, 5) / deprecations (18, 5, 3, 5, 5); README 근거·출처 수치",
+      "evidence": "pipeline/facts/deprecations/M03.yaml",
+      "suggestion": "M16 재집계 때 맞춤. 차단 2건 수정 뒤 M03 건수가 다시 바뀜"
+    }
+  ]
+}

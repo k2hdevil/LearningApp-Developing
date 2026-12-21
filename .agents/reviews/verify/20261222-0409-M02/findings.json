@@ -1,0 +1,352 @@
+{
+  "module": "M02",
+  "commit": "c43b973",
+  "content_commit": "3cb6692",
+  "scope": "전체",
+  "diff_base": "ff1360f..3cb6692",
+  "builder_report": ".agents/tasks/builder/20261222-0350-M02-revalidation.md",
+  "sources_reread": 24,
+  "supplementary_reads": 4,
+  "verdict": "FAIL",
+  "counts": {
+    "block": 1,
+    "advise": 13,
+    "note": 14
+  },
+  "on_hold_count": 3,
+  "user_decisions": [
+    {
+      "id": "a",
+      "item": "dynamodb-fast-and-predictable-wording",
+      "opinion": "빼야 함(두 문장 모두 AWS가 씀)",
+      "impact": "M02 총 -1, changed -1, M16 75·531행"
+    },
+    {
+      "id": "b",
+      "item": "cognito-builtin-signup-signin-ui",
+      "opinion": "빼고 9.4로",
+      "impact": "M02 총 -1, changed -1, M16 505행"
+    },
+    {
+      "id": "c",
+      "item": "cognito-feature-plans-added",
+      "opinion": "빼고 9.4로 권함. 남기면 N.2에 Note 근거",
+      "impact": "M02 총 -1, changed -1"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "block",
+      "code": "C3",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 469,
+      "quote": "9장이 9.1 교재와 다른 점 / 9.2 이 자료에서 더한 점 / 9.3 검증하지 못한 항목 세 절. 9.1에 incorrect 4(473·474·484·485), changed 8(475~481·483), discouraged 1(482)이 섞임",
+      "evidence": "content-rules 3장 N.1~N.5, module-consistency-review C3 (incorrect→N.1, changed→N.2, discouraged·ended→N.3). M01·M03~M13은 5절",
+      "suggestion": "9.1 incorrect / 9.2 changed / 9.3 비권장·지원 종료(X-Ray 콘솔, 지원 종료 없음 한 줄) / 9.4 더한 점(현 9.2) / 9.5 검증하지 못한 항목(현 9.3)으로 나눈다. ko·en 같게. #92·#93 앵커 링크 0건이라 깨질 링크 없음. Cognito 중복(480↔497, 483↔496) 정리",
+      "en_line": 469,
+      "also_lines": [
+        487,
+        505
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "C3",
+      "file": "pipeline/facts/deprecations/M02.yaml",
+      "line": 475,
+      "quote": "dynamodb-fast-and-predictable-wording (changed), 9.1 DynamoDB 정의 행",
+      "evidence": "https://docs.aws.amazon.com/dynamodb/ 가 지금도 'fully managed NoSQL database service that provides fast and predictable performance with seamless scalability' 사용 (교재 M02.txt 315행과 같은 문장)",
+      "suggestion": "deprecations와 9장 행에서 뺀다(두 표기 모두 쓰임). 6.1 본문은 유지. M16 75·531행은 재집계 때",
+      "user_decision": "a",
+      "en_line": 475
+    },
+    {
+      "severity": "advise",
+      "code": "C3",
+      "file": "pipeline/facts/deprecations/M02.yaml",
+      "line": 480,
+      "quote": "cognito-builtin-signup-signin-ui (changed), 9.1 Cognito 로그인 화면 행",
+      "evidence": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html ('A ready-to-use user interface', 'Later, Amazon Cognito introduced managed login' 날짜 없음). 교재 M02.txt 468행은 지금도 맞음",
+      "suggestion": "deprecations와 9.1 행에서 빼고 9.4(현 9.2) 497행만 남긴다. 497행 '바뀌어'는 '두 가지 있어'로",
+      "user_decision": "b",
+      "en_line": 480
+    },
+    {
+      "severity": "advise",
+      "code": "C3",
+      "file": "pipeline/facts/deprecations/M02.yaml",
+      "line": 483,
+      "quote": "cognito-feature-plans-added (changed), 9.1 Cognito 요금제 행",
+      "evidence": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html Note 'Previously ... advanced security features ... now under either the Essentials or Plus plan'. 교재는 요금 구조를 적지 않음(생략)",
+      "suggestion": "deprecations에서 빼고 9.4에만 둔다. 남기면 N.2에 두고 detail에 위 Note를 근거로",
+      "user_decision": "c",
+      "en_line": 483
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 496,
+      "quote": "사용자 풀을 만들 때 반드시 만나는 선택이고",
+      "evidence": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html 콘솔 절차는 사용자 풀 선택 후 Settings → Feature plans 탭. M12 ko:520 '생성 단계에는 기능 요금제를 고르는 지점이 없습니다'",
+      "suggestion": "'신규 사용자 풀은 기본값 Essentials로 만들어지고, 요금제는 Settings → Feature plans 탭에서 확인·변경합니다'. 483행, deprecations cognito-feature-plans-added detail, citations cognito-feature-plans corrects_courseware도 맞춘다",
+      "en_line": 496,
+      "also_lines": [
+        483
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 130,
+      "quote": "이 구성이 Pollynotes의 경로와 같습니다.",
+      "evidence": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html Synchronous API backend (API Gateway→Lambda→DynamoDB + Cognito + SAM). Pollynotes는 S3 호스팅·Polly·자격 증명 풀도 씀",
+      "suggestion": "'Pollynotes의 API 경로(API Gateway → Lambda → DynamoDB)가 이 구성에 해당합니다'",
+      "en_line": 130
+    },
+    {
+      "severity": "advise",
+      "code": "C3",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 220,
+      "quote": "### 5.3 MP3를 만드는 쪽: Amazon Polly 🔄 / ### 6.3 AWS Lambda (표기 없음)",
+      "evidence": "Polly는 9장에 교정 행·deprecations 없음(9.2 더한 점에만). 6.3은 9.1 477행 changed 항목의 본문",
+      "suggestion": "5.3을 🆕로, 6.3에 🔄 추가. 끝 이모지는 슬러그에서 빠지므로 앵커 불변",
+      "en_line": 220,
+      "also_lines": [
+        275
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L5",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 432,
+      "quote": "관측 영역에 추가된 기능도 있습니다.",
+      "evidence": "날짜 없는 '추가된'. https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html 에 도입일 없음",
+      "suggestion": "'관측 영역에는 다음 기능도 있습니다.'",
+      "en_line": 432
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 457,
+      "quote": "실습 7(모듈 14)의 화면 경로가 달라지는 지점입니다. / 9.1 X-Ray 행 '…Trace Map으로 옮겨졌습니다'",
+      "evidence": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html 'You can use either the Amazon CloudWatch console … or the X-Ray console'. M01 재검증에서 '에서도'로 고침",
+      "suggestion": "457행 '실습 7(모듈 14)의 추적 맵은 CloudWatch 콘솔의 X-Ray traces → Trace Map에서도 볼 수 있습니다.', 482행도 '…에서도 볼 수 있습니다'",
+      "en_line": 457,
+      "also_lines": [
+        482
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 392,
+      "quote": "7.5 managed login 제약 표(392–396)와 요금제 표(410–412)",
+      "evidence": "M12 ko:281–283, 305–316이 같은 내용을 같은 출처로 다룸",
+      "suggestion": "두 표를 한두 문장과 모듈 12 참조로 줄인다(약 10줄)",
+      "en_line": 392,
+      "also_lines": [
+        410
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 340,
+      "quote": "주요 차이를 몇 개 더 보면, 엔드포인트 유형에서 … 자동 배포는 HTTP만 지원합니다.",
+      "evidence": "M10 ko:115–125 비교 표와 중복",
+      "suggestion": "권한 부여 문장(JWT 포함)만 남기고 나머지는 모듈 10 참조",
+      "en_line": 340
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 269,
+      "quote": "| 모드 전환 | 프로비저닝 → 온디맨드는 24시간 롤링 윈도우에서 최대 4회 …",
+      "evidence": "M07 ko:438, M08 ko:204",
+      "suggestion": "행 삭제",
+      "en_line": 269
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "pipeline/facts/deprecations/M02.yaml",
+      "line": null,
+      "quote": "ec2-vs-lambda-cost-framing replacement '요청·이벤트 구동 CRUD 는 Lambda Functions'",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html Note (Event Functions가 원래 Lambda 함수 유형의 이름)",
+      "suggestion": "'Lambda Event Functions'로"
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "pipeline/facts/citations/M02.json",
+      "line": null,
+      "quote": "cognito-managed-login corrects_courseware '…이 교재 이후 달라졌다'",
+      "evidence": "managed login 도입 날짜를 문서 이력으로 확인한 기록 없음(steering 'M01에서 나온 지적 패턴')",
+      "suggestion": "(b) 결정과 함께 '교재는 화면 이름을 적지 않는다. 현재 문서에는 두 브랜딩 버전이 있다'로"
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "README.md",
+      "line": null,
+      "quote": "check_consistency.py 불일치 8건 (M02 행 없음)",
+      "evidence": "pipeline/check_consistency.py",
+      "suggestion": "M16 재집계 때"
+    },
+    {
+      "severity": "note",
+      "code": "C4",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+      "line": 505,
+      "quote": "managed login(권장 브랜딩 버전) … '더 얇고 덜 사용자 지정 가능한 선행 버전' [M02]; 531행 DynamoDB '빠르고 예측 가능한' [M02][M07]",
+      "evidence": "M02가 '권장' 표현과 인용 위치를 바로잡음. cross-module-notes에 행 없음",
+      "suggestion": "builder가 cross-module-notes에 M16 행 추가, 재집계 때 수정"
+    },
+    {
+      "severity": "note",
+      "code": "C4",
+      "file": "webapp/public/content/M10-Gateway_Summary.md",
+      "line": 121,
+      "quote": "REST 'Amazon Cognito 직접 지원', 'JWT 권한 부여자 미지원'",
+      "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html (JWT 두 유형 Yes, Cognito Yes¹), history.html 2026-11-17. cross-module-notes에 행 없음",
+      "suggestion": "builder가 cross-module-notes에 M10 행 추가"
+    },
+    {
+      "severity": "note",
+      "code": "C4",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 80,
+      "quote": "managed login(최신), 278행 '선행 버전'을 managed login 문서 서술로",
+      "evidence": "M02가 같은 출처로 고친 내용과 어긋남. cross-module-notes에 행 없음",
+      "suggestion": "M12 재검증에서 맞춤. builder가 행 추가"
+    },
+    {
+      "severity": "note",
+      "code": "C4",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 539,
+      "quote": "15분(900초)",
+      "evidence": "cross-module-notes #1에 있음",
+      "suggestion": "확인만"
+    },
+    {
+      "severity": "note",
+      "code": "C4",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": null,
+      "quote": "serverless/latest/devguide 인용",
+      "evidence": "cross-module-notes #3에 있음. curl -sI 301 → choosing-aws-serverless-service.html",
+      "suggestion": "확인만"
+    },
+    {
+      "severity": "note",
+      "code": "C4",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 127,
+      "quote": "Lambda 세 프리미티브, 합산 8시간",
+      "evidence": "M02 6.3·9.1·9.2와 일치. cross-module-notes #2의 M02 몫은 처리됨",
+      "suggestion": "없음"
+    },
+    {
+      "severity": "note",
+      "code": "L5",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 405,
+      "quote": "최신 사용자 풀 인증 기능 전체",
+      "evidence": "원문 'Essentials has all of the latest user pool authentication features' (cognito-sign-in-feature-plans.html). 따옴표 없음",
+      "suggestion": "따옴표로 인용 표시",
+      "en_line": 405
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 422,
+      "quote": "### 8.1 추적은 CloudWatch 안으로 들어왔습니다 🔄",
+      "evidence": "X-Ray 콘솔이 남아 있음(aws-xray-interface-console.html)",
+      "suggestion": "헤딩은 다음 재검증 때(링크 없음)",
+      "en_line": 422
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 515,
+      "quote": "9.3 '어느 쪽 갱신 때문인지는 확인하지 못했습니다' / citations lambda-two-primitives recheck_note '15분에서 30분으로 바뀌었다'",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html 'Function timeout 1,800 seconds (30 minutes)'. lambda-releases.html에 '30 minutes'·'1,800' 0건, 2018-10-10 5→15분만",
+      "suggestion": "9.3에 할당량 문서를 두 번째 근거로 추가 가능. recheck_note는 '이전 본문의 15분을 현재 문서의 30분으로 고쳤다'로",
+      "en_line": 515
+    },
+    {
+      "severity": "note",
+      "code": "L1",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 120,
+      "quote": "컴퓨팅, API 계층, 데이터 스토리지, 배포와 IaC, 관측 같은 범주로 나눕니다",
+      "evidence": "안내서 Choose 표는 일곱 범주(애플리케이션 통합·오케스트레이션 포함)",
+      "suggestion": "'일곱 범주 가운데 Pollynotes가 쓰는 다섯'",
+      "en_line": 120
+    },
+    {
+      "severity": "note",
+      "code": "term",
+      "file": "webapp/public/content/en/M02-WebApp_Summary.md",
+      "line": 497,
+      "quote": "Cognito managed login and the branding designer",
+      "evidence": "en 385행·문서는 'branding editor'",
+      "suggestion": "'branding editor'로 통일"
+    },
+    {
+      "severity": "note",
+      "code": "C7",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 513,
+      "quote": "M09도 같은 항목을 같은 이유로 남겼습니다",
+      "evidence": "M09 ko:1913은 MicroVMs·durable만, Web Functions 없음",
+      "suggestion": "M09 재검증 뒤 확인",
+      "en_line": 513
+    },
+    {
+      "severity": "note",
+      "code": "R7",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 136,
+      "quote": "3.4 '이 모듈에서는 애플리케이션 아키텍처와 개별 구성 요소를 소개했습니다…'",
+      "evidence": "교재 요약 슬라이드 유래로 보임",
+      "suggestion": "남겨도 됨",
+      "en_line": 136
+    }
+  ],
+  "on_hold": [
+    {
+      "code": "C3",
+      "file": "pipeline/facts/deprecations/M02.yaml",
+      "quote": "courseware_internal 5건이 9장에 없음",
+      "reason": "M01은 5.1에 넣었고 M11~M13은 대부분 넣지 않음. 프로젝트 기준 미정",
+      "suggestion": "넣기로 하면 새 9.1에 5행 추가(M16 집계 불변)"
+    },
+    {
+      "code": "C3",
+      "file": "pipeline/facts/deprecations/M02.yaml",
+      "quote": "dynamodb-capacity-sizing-default-mode(changed), apigateway-rest-api-only(incorrect)",
+      "reason": "교재 생략을 변경·오류로 둔 같은 유형. 이번 diff 밖, 온디맨드 기본값 날짜 미확인",
+      "suggestion": "(b)·(c)를 빼기로 하면 같은 기준으로 재검토"
+    },
+    {
+      "code": "L1",
+      "file": "webapp/public/content/M02-WebApp_Summary.md",
+      "line": 428,
+      "quote": "CloudWatch 에이전트 … 지표·로그·추적을 함께 수집",
+      "reason": "문서 절 제목엔 traces, 문단엔 지표·로그만",
+      "suggestion": "맞다고 보고 발견으로 올리지 않음"
+    }
+  ]
+}
