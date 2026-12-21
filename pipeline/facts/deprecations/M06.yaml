@@ -18,14 +18,16 @@ verified_on: 2026-12-22
 items:
   - id: bucket-quota-100-1000
     module: M06
-    state: incorrect
+    state: changed
     title: 계정당 버킷 한도 100개 / 최대 1,000개
     courseware_location: 슬라이드 6 "버킷 생성" 강사 노트
     detail: >-
       교재는 "AWS 계정은 기본값으로 최대 100개의 버킷을 생성할 수 있지만 최대 1,000개
-      버킷으로 서비스 한도 증가를 요청할 수 있습니다"라고 기재합니다. 현재 기본 한도는
-      계정당 범용 버킷 10,000개이며, 그 이상은 Service Quotas 콘솔에서 증가를 요청합니다.
-      상업 리전 할당량은 US East(N. Virginia)에서만 조회·관리할 수 있습니다.
+      버킷으로 서비스 한도 증가를 요청할 수 있습니다"라고 기재합니다. S3 문서 이력의
+      2015년 8월 4일 항목은 기본 100개 한도와 증가 요청을 기록하므로 이 서술은 당시
+      기본값과 맞습니다. 현재 기본 한도는 계정당 범용 버킷 10,000개이며, 그 이상은
+      Service Quotas 콘솔에서 증가를 요청합니다. 상업 리전 할당량은 US East(N. Virginia)에서만
+      조회·관리할 수 있습니다.
     replacement: 기본 10,000개 · Service Quotas 콘솔에서 증가 요청
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html
 
@@ -92,7 +94,7 @@ items:
     courseware_location: '슬라이드 20 "예제: 객체 가져오기(Python)"의 s3.Object(...)'
     detail: >-
       AWS Python SDK 팀은 boto3 리소스 인터페이스에 새 기능을 추가할 계획이 없습니다.
-      기존 인터페이스는 계속 동작하지만 최신 서비스 기능은 클라이언트 인터페이스로
+      기존 인터페이스는 계속 동작하지만 더 새로운 서비스 기능은 클라이언트 인터페이스로
       제공됩니다. 교재 예제는 리소스 API(s3.Object)를 사용하며, 같은 예제에 정의되지 않은
       bucketname 을 참조하는 오류도 있습니다.
     replacement: boto3.client('s3').get_object(Bucket=..., Key=...)
@@ -169,12 +171,13 @@ items:
     title: 버전 관리 상태 "Disabled"
     courseware_location: '슬라이드 13 "예: 버킷 버전 관리 업데이트"의 스켈레톤 출력'
     detail: >-
-      교재 스켈레톤 출력은 "Status": "Disabled", "MFADelete": "Disabled" 로 표기합니다.
-      PutBucketVersioning 이 받는 상태 값은 Enabled 와 Suspended 두 가지뿐이고, 버전 관리를
-      한 번도 설정하지 않은 버킷은 상태 값 자체가 반환되지 않습니다. 필드 이름도 MFADelete 가
-      아니라 MfaDelete 입니다. 게다가 --generate-cli-skeleton output 은 값이 채워진 결과가
-      아니라 빈 템플릿을 출력합니다.
-    replacement: 'Enabled / Suspended (미설정 시 값 없음). 스켈레톤은 빈 템플릿'
+      교재 스켈레톤 출력은 "Status": "Disabled" 로 표기합니다. PutBucketVersioning 이 받는
+      상태 값은 Enabled 와 Suspended 두 가지뿐이고, 버전 관리를 한 번도 설정하지 않은 버킷은
+      상태 값 자체가 반환되지 않습니다. 같은 출력의 "MFADelete": "Disabled" 는 AWS CLI
+      출력 기준으로 유효한 필드 이름과 값이며(값은 Enabled·Disabled, MFA Delete를 구성한
+      적이 있을 때만 반환), 요청 XML 구문의 태그만 MfaDelete 입니다. --generate-cli-skeleton
+      output 은 실제 버킷 상태가 아니라 출력 형식을 보여 주는 샘플 JSON 을 출력합니다.
+    replacement: 'Enabled / Suspended (미설정 시 값 없음). 스켈레톤은 출력 형식을 보여 주는 샘플 JSON'
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html
 
   - id: website-endpoint-https-scheme

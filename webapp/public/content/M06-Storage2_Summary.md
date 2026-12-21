@@ -69,15 +69,7 @@ AWS SDK 또는 AWS Command Line Interface(AWS CLI)가 구성되면 애플리케�
 | 속성 | 버킷이 작동하고 객체를 관리하는 방식을 지정. 버전 관리 활성화, 이벤트 알림 설정, 로그, 웹 사이트 호스팅 등 |
 | 관리 | 객체를 관리. 객체 복제 규칙으로 버킷 간 자동·비동기 복사, 수명 주기 규칙으로 스토리지 클래스 전환·아카이빙·지정 기간 후 삭제 |
 
-권한 구성의 주 수단은 버킷 정책과 IAM 정책입니다. S3 Object Ownership의 기본값은 **버킷 소유자 적용(Bucket owner enforced)** 이고, 이 설정에서는 모든 ACL이 비활성화됩니다. 신규 생성 버킷은 ACL이 기본 비활성화이며, AWS는 개별 객체 단위 액세스 제어가 반드시 필요한 경우를 제외하면 ACL을 비활성화 상태로 유지하도록 권장합니다.
-
-| Object Ownership 설정 | ACL |
-|---|---|
-| Bucket owner enforced (기본값) | 비활성화 |
-| Bucket owner preferred | 활성화 |
-| Object writer | 활성화 |
-
-ACL이 비활성화된 버킷에서는 ACL을 지정하지 않은 PUT 또는 `bucket-owner-full-control` ACL을 지정한 PUT만 허용됩니다. 그 외 ACL을 포함한 PUT은 **HTTP 400 오류와 오류 코드 `AccessControlListNotSupported`** 로 실패합니다. ACL 읽기 요청은 계속 지원됩니다.
+Object Ownership 설정 3가지와 기본값은 모듈 5 4.4절에서 다룹니다. 신규 버킷은 기본값(버킷 소유자 적용) 때문에 ACL이 비활성화되어 있고, ACL이 비활성화된 버킷에서는 ACL을 지정하지 않은 PUT 또는 `bucket-owner-full-control` ACL을 지정한 PUT만 허용됩니다. 그 외 ACL을 포함한 PUT은 **HTTP 400 오류와 오류 코드 `AccessControlListNotSupported`** 로 실패합니다. ACL 읽기 요청은 계속 지원됩니다.
 
 > — 출처: [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
 
@@ -214,8 +206,8 @@ def verifyBucketName(s3Client, bucket):
             # AWS 내 어디에도 존재하지 않는다
             print('Existing Bucket Not Found, please proceed')
         if error_code == 403:
-            # 403 오류 코드를 받으면 해당 이름의 버킷이
-            # 다른 AWS 계정에 존재한다
+            # 403 오류 코드를 받으면 버킷은 있지만 이 자격 증명에
+            # 접근 권한이 없다(다른 AWS 계정 소유일 수 있다)
             raise SystemExit('This bucket exists and you do not have permission to head it')
 ```
 
@@ -241,12 +233,10 @@ async Task VerifyBucketName(IAmazonS3 s3Client, string bucketName)
 }
 ```
 
-같은 문서에서 확인한 버전 4의 그 밖의 S3 변경 사항: 🆕
+같은 문서에서 확인한 버전 4의 S3 변경 중 이 모듈의 예제와 닿는 것: 🆕
 
 - `S3Region` 열거형에서 사용되지 않는 AWS 리전 식별자가 제거되었습니다.
-- SDK가 항상 SigV4로 요청에 서명하며 `AWSConfigsS3.UseSignatureVersion4`와 `ClientConfig.SignatureVersion` 속성이 제거되었습니다.
 - `us-east-1` 리전으로 구성된 S3 서비스 클라이언트는 더 이상 다른 리전의 버킷에 액세스할 수 없습니다.
-- `AmazonS3Client`의 `GetACL`·`PutACL`이 사용되지 않음으로 표시되었고 `GetBucketACL`·`PutBucketACL`·`GetObjectACL`·`PutObjectACL`을 대신 사용합니다.
 
 > — 출처: [What's new in AWS SDK for .NET version 4 — Changes specific to S3](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html)
 
@@ -269,16 +259,15 @@ CreateBucketRequest createRequest = CreateBucketRequest.builder()
         .build();
 s3Client.createBucket(createRequest);
 
-GetBucketLocationRequest locationRequest = GetBucketLocationRequest.builder()
-        .bucket(bucketName)
-        .build();
-System.out.println("Bucket location: "
-        + s3Client.getBucketLocation(locationRequest).locationConstraintAsString());
+// 버킷 리전은 GetBucketLocation 대신 HeadBucket 응답으로 확인한다.
+HeadBucketResponse headResponse = s3Client.headBucket(
+        HeadBucketRequest.builder().bucket(bucketName).build());
+System.out.println("Bucket region: " + headResponse.bucketRegion());
 ```
 
-> — 출처: [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html), [S3Client (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html)
+> — 출처: [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html), [S3Client (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html), [HeadBucketResponse (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/model/HeadBucketResponse.html)
 
-위 예제의 `getBucketLocation`은 버킷의 리전을 확인하는 호출입니다. 문서는 `GetBucketLocation` 사용이 더 이상 모범 사례가 아니라고 설명하고, 리전을 확인할 때는 `HeadBucket`을 쓰도록 권장합니다. `GetBucketLocation`은 하위 호환을 위해 계속 지원됩니다. `us-east-1`에 있는 버킷의 `LocationConstraint`는 `null`입니다.
+위 예제는 `headBucket` 응답의 `bucketRegion()`으로 버킷의 리전을 확인합니다. 문서는 `GetBucketLocation` 사용이 더 이상 모범 사례가 아니라고 설명하고, 리전을 확인할 때는 `HeadBucket`을 쓰도록 권장합니다. `GetBucketLocation`은 하위 호환을 위해 계속 지원되며, `us-east-1`에 있는 버킷의 `LocationConstraint`는 `null`입니다.
 
 > — 출처: [GetBucketLocation API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html)
 
@@ -342,7 +331,7 @@ WaiterResponse<HeadBucketResponse> waiterResponse = s3Waiter.waitUntilBucketExis
 exists = await AmazonS3Util.DoesS3BucketExistV2Async(s3Client, bucketName);
 ```
 
-🆕 참고: boto3 리소스에도 waiter가 있어 `bucket.wait_until_exists()` 형태로 상태를 폴링할 수 있습니다. 다만 리소스 인스턴스는 스레드 안전하지 않으므로 스레드·프로세스 간에 공유하지 말고 각 스레드마다 새로 만들어야 합니다.
+🆕 참고: boto3 리소스에도 waiter가 있어 `bucket.wait_until_exists()` 형태로 상태를 폴링할 수 있습니다. 다만 리소스 인스턴스는 스레드 안전하지 않으므로 스레드·프로세스 간에 공유하지 말고, 문서는 스레드·프로세스마다 새 리소스를 만들도록 권장합니다.
 
 > — 출처: [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
@@ -359,13 +348,13 @@ exists = await AmazonS3Util.DoesS3BucketExistV2Async(s3Client, bucketName);
 }
 ```
 
-버전 관리 스켈레톤 출력을 `"Status": "Disabled"`, `"MFADelete": "Disabled"`로 오해하기 쉽지만, 다음 세 가지에 유의합니다.
+버전 관리 스켈레톤 출력에서는 다음 세 가지를 짚어 둡니다.
 
 | 흔한 오해 | 실제 동작 |
 |---|---|
 | `"Status": "Disabled"` | `PutBucketVersioning`이 받는 상태 값은 **`Enabled`와 `Suspended` 두 가지뿐**입니다. 버킷에 버전 관리 상태를 한 번도 설정하지 않았다면 상태가 없으며, `GetBucketVersioning` 요청은 **버전 관리 상태 값을 반환하지 않습니다** |
-| `"MFADelete"` | 필드 이름은 **`MfaDelete`** 입니다 |
-| 값이 채워진 스켈레톤 출력 | `--generate-cli-skeleton`은 명령이 지원하는 파라미터가 포함된 **빈 템플릿**을 생성해 표시합니다 |
+| `"MFADelete": "Disabled"` | AWS CLI 출력의 필드 이름은 **`MFADelete`** 이고 값은 `Enabled`·`Disabled`입니다. MFA Delete를 구성한 적이 없으면 이 필드는 반환되지 않습니다. `PutBucketVersioning` 요청 XML의 요소 이름은 `MfaDelete`입니다 |
+| 값이 채워진 스켈레톤 출력 | `--generate-cli-skeleton output`은 실제 버킷 상태가 아니라 명령의 출력 형식을 보여 주는 **샘플 JSON(파라미터 템플릿)** 을 출력합니다 |
 
 | 버전 관리 상태 | 동작 |
 |---|---|
@@ -374,7 +363,7 @@ exists = await AmazonS3Util.DoesS3BucketExistV2Async(s3Client, bucketName);
 
 MFA Delete를 활성화하려면 **버킷 소유자여야 하고** `x-amz-mfa` 헤더와 함께 `Status`·`MfaDelete` 요청 요소를 모두 보내야 합니다. MFA Delete는 버킷의 버전 관리 상태를 바꾸거나 객체 버전을 영구 삭제하는 요청에 추가 인증(MFA 장치의 일련번호와 인증 코드)을 요구합니다. AWS Management Console로는 켤 수 없고 AWS CLI 또는 API를 써야 합니다. 버킷에 버전 관리를 처음 활성화하면 전파에 시간이 걸리므로 **15분 대기 후** 객체 쓰기(PUT·DELETE)를 하도록 권장합니다.
 
-> — 출처: [PutBucketVersioning API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html), [Configuring MFA delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html)
+> — 출처: [PutBucketVersioning API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html), [get-bucket-versioning (AWS CLI)](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html), [Configuring MFA delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html)
 
 #### `--generate-cli-skeleton` 사용 조건 🆕
 
@@ -410,7 +399,7 @@ MFA Delete를 활성화하려면 **버킷 소유자여야 하고** `x-amz-mfa` �
 - 여러 Amazon S3 위치에 걸쳐 객체 이동
 - 객체 메타데이터 업데이트
 
-Amazon S3는 **강력한 쓰기 후 읽기 일관성**을 제공합니다. 새 객체를 성공적으로 쓴 후 또는 기존 객체를 덮어쓴 후, 후속 읽기 요청은 즉시 객체의 최신 버전을 수신합니다. 나열 작업에도 강력한 일관성을 제공합니다.
+Amazon S3의 일관성 모델(객체 쓰기·덮어쓰기 뒤의 읽기와 나열 작업)은 모듈 5 3.2절에서 다룹니다.
 
 업로드 경로별 크기 상한은 다음과 같습니다.
 
@@ -419,7 +408,7 @@ Amazon S3는 **강력한 쓰기 후 읽기 일관성**을 제공합니다. 새 �
 | 단일 PUT 작업 | 최대 **5GB** 객체 하나 |
 | Amazon S3 콘솔 업로드 | 단일 객체 최대 **160GB** 🆕 |
 | 멀티파트 업로드 API | 단일 대용량 객체 최대 **50TB**, 5MB~50TB 범위에 사용 |
-| 5TB보다 큰 파일 | Java v1/v2, Python 또는 AWS CLI SDK의 **S3 Transfer Manager** 사용 🆕 |
+| 5TB보다 큰 파일 | Java 2.x(Java 1.x는 2025년 12월 31일 지원 종료), Python 또는 AWS CLI SDK의 **S3 Transfer Manager** 사용 🆕 |
 | 멀티파트 권장 기준 | 객체 크기가 **100MB**에 도달하면 단일 작업 업로드 대신 멀티파트 업로드를 고려 |
 
 🆕 객체를 업로드하면 기본적으로 **SSE-S3로 자동 암호화**됩니다.
@@ -471,8 +460,6 @@ Amazon S3는 **강력한 쓰기 후 읽기 일관성**을 제공합니다. 새 �
 | 멀티파트 전환 권장 기준 | 객체 크기 100MB |
 
 > — 출처: [Amazon S3 multipart upload limits](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html)
-
-파트로 분할할 때 각 파트는 상한 5GiB뿐 아니라 **최소 5MiB** 조건도 지켜야 합니다(마지막 파트는 예외).
 
 최대 객체 크기는 두 공식 페이지가 서로 다른 값을 제시합니다. 멀티파트 업로드 한도 페이지는 48.8TiB, 객체 업로드 페이지는 최대 50TB입니다. 어느 쪽이 정본인지는 문서로 판별하지 못했으므로 두 값을 각각의 출처와 함께 제시합니다([7.5절](#75-검증하지-못한-항목)).
 
@@ -592,7 +579,7 @@ def get_object(s3_client, bucket, object_key):
 
 객체를 가져올 때 응답 헤더의 몇몇 측면을 재정의할 수 있습니다. 예를 들어 단일 객체의 `Content-Disposition` 헤더를 호출자마다 다른 파일 이름으로 보이도록 동적으로 변경할 수 있습니다.
 
-`ResponseHeaderOverrides` 클래스와 `new GetObjectRequest(bucketName, key).withResponseHeaders(...)` 는 **AWS SDK for Java 1.x 문법**입니다. 2.x의 `GetObjectRequest.Builder`는 응답 헤더 재정의를 별도 클래스가 아니라 **요청 빌더의 메서드**로 제공합니다: `responseCacheControl`, `responseContentDisposition`, `responseContentEncoding`, `responseContentLanguage`, `responseContentType`, `responseExpires`, 그리고 `range`, `versionId`, `ifMatch`, `ifNoneMatch`, `ifModifiedSince`, `ifUnmodifiedSince`, `partNumber`, `checksumMode`.
+`ResponseHeaderOverrides` 클래스와 `new GetObjectRequest(bucketName, key).withResponseHeaders(...)` 는 **AWS SDK for Java 1.x 문법**입니다. 2.x의 `GetObjectRequest.Builder`는 응답 헤더 재정의를 별도 클래스가 아니라 **요청 빌더의 메서드**로 제공합니다. 예를 들어 `responseCacheControl`, `responseContentDisposition` 등입니다. 전체 메서드는 `GetObjectRequest.Builder` API 문서에 있습니다.
 
 ```java
 // AWS SDK for Java 2.x. 응답 헤더 재정의는 요청 빌더의 메서드로 지정한다.
@@ -878,7 +865,7 @@ url = boto3.client('s3').generate_presigned_url(
 
 #### 스토리지 클래스 전환 예시 🔄
 
-복사 작업의 대표 활용으로 스토리지 클래스 전환을 꼽지만, 그 대상으로 Reduced Redundancy Storage(RRS)를 쓰는 것은 권장되지 않습니다. **현재 AWS는 RRS 사용을 권장하지 않습니다.**
+스토리지 클래스 전환에 Reduced Redundancy Storage(RRS)를 대상으로 쓰는 것은 권장되지 않습니다. **현재 AWS는 RRS 사용을 권장하지 않습니다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -888,8 +875,6 @@ url = boto3.client('s3').generate_presigned_url(
 | 손실 후 요청 | 손실된 RRS 객체를 요청하면 **405 오류** 반환 |
 | 스토리지 클래스 미지정 업로드 | 버킷에 기본 스토리지 클래스를 따로 설정하지 않았다면 S3 Standard가 적용됨 |
 | 버킷 기본 스토리지 클래스 🆕 | 문서 이력의 2026년 11월 29일 항목은 S3 Intelligent-Tiering을 범용 버킷의 기본 스토리지 클래스로 설정할 수 있다고 안내합니다. `x-amz-storage-class` 헤더 없이 쓰는 새 객체에 적용되고, 이미 있는 객체의 스토리지 클래스는 바뀌지 않습니다 |
-
-스토리지 클래스 관련 내용은 아래 사용자 안내서 페이지로 통합되어 있습니다.
 
 > — 출처: [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html), [Setting the default storage class for a bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html), [Amazon S3 User Guide document history](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html)
 
@@ -909,7 +894,7 @@ url = boto3.client('s3').generate_presigned_url(
 
 > — 출처: [ListBuckets API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
 
-`List<Bucket> buckets = s3.listBuckets();` 와 `b.getName()` 은 SDK for Java 1.x 문법입니다. 2.x에서는 `listBuckets()` 응답의 `buckets()` 를 사용하거나 `listBucketsPaginator()` 를 사용합니다. 2.x의 `S3Client`는 `listBuckets`·`listBucketsPaginator`·`listObjectsV2`·`listObjectsV2Paginator`·`listObjectVersions`·`listObjectVersionsPaginator`·`listMultipartUploads`·`listMultipartUploadsPaginator`·`listParts`·`listPartsPaginator`·`headBucket`·`headObject` 를 제공합니다. 즉 **버킷 나열과 객체 나열 모두에 paginator 변형이 있습니다.**
+`List<Bucket> buckets = s3.listBuckets();` 와 `b.getName()` 은 SDK for Java 1.x 문법입니다. 2.x에서는 `listBuckets()` 응답의 `buckets()` 를 사용하거나 `listBucketsPaginator()` 를 사용합니다. 2.x의 `S3Client`는 `listBucketsPaginator`·`listObjectsV2Paginator`처럼 나열 작업마다 paginator 변형을 제공하므로 **버킷 나열과 객체 나열 모두에 paginator 변형이 있습니다.**
 
 ```java
 // AWS SDK for Java 2.x. 페이지 매김된 버킷 나열
@@ -1083,19 +1068,19 @@ S3 배치 작업은 Amazon S3 객체에 대해 대규모 작업을 수행합니�
 
 배치 작업이 지원하는 작업은 다음 11가지입니다.
 
-| 작업 | 자주 소개되는 7가지에 포함 |
-|---|---|
-| 객체 복사(Copy objects) | 있음 |
-| 객체 복원(Restore objects) | 있음 |
-| 액세스 제어 목록(ACL) 교체 | 있음 |
-| 모든 객체 태그 교체 | 있음 |
-| S3 Object Lock 보존(retention) | 있음 |
-| S3 Object Lock 법적 보존(legal hold) | 있음 |
-| AWS Lambda 함수 호출 | 있음 |
-| **체크섬 계산(Compute checksums)** | 없음 🆕 |
-| **모든 객체 태그 삭제** | 없음 🆕 |
-| **객체 암호화 업데이트** | 없음 🆕 |
-| **기존 객체 복제(Batch Replication)** | 없음 🆕 |
+| 작업 |
+|---|
+| 객체 복사(Copy objects) |
+| 객체 복원(Restore objects) |
+| 액세스 제어 목록(ACL) 교체 |
+| 모든 객체 태그 교체 |
+| S3 Object Lock 보존(retention) |
+| S3 Object Lock 법적 보존(legal hold) |
+| AWS Lambda 함수 호출 |
+| **체크섬 계산(Compute checksums)** 🆕 |
+| **모든 객체 태그 삭제** 🆕 |
+| **객체 암호화 업데이트** 🆕 |
+| **기존 객체 복제(Batch Replication)** 🆕 |
 
 > — 출처: [Operations supported by S3 Batch Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-operations.html)
 
@@ -1134,8 +1119,6 @@ S3 버킷을 정적 웹 사이트로 구성할 수 있습니다. 정적 웹 사�
 | **AWS Amplify Hosting** | S3에 저장된 정적 웹 사이트 콘텐츠 호스팅에 문서가 **권장**하는 방식. Amazon CloudFront 기반 전역 CDN에 배포하는 완전 관리형 서비스로, 범용 버킷 내 객체 위치를 선택해 관리형 CDN에 배포하고 **공개 HTTPS URL을 생성** |
 | CloudFront + OAC | 버킷이 **SSE-KMS로 암호화된 경우 필수**(SSE-KMS는 익명 사용자를 지원하지 않음). 오리진 보호에는 OAI가 아니라 **OAC(origin access control)** 를 사용 |
 | S3 웹 사이트 엔드포인트 | HTTPS와 액세스 포인트를 지원하지 않음([6.2절](#62-웹-사이트-엔드포인트)) |
-
-HTTPS가 필요하면 Amplify Hosting 또는 CloudFront를 씁니다. 버킷이 SSE-KMS로 암호화된 경우에는 CloudFront + OAC 경로가 필수입니다.
 
 > — 출처: [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
 
@@ -1185,7 +1168,7 @@ CloudFront로 정적 웹 사이트를 제공하는 방법은 [CloudFront로 정�
 | AWS 권장 | 계정과 각 버킷에 **네 설정을 모두 켜기**(AWS Security Hub 기본 보안 모범 사례 S3.8) |
 | 정적 웹 사이트 호스팅처럼 퍼블릭 액세스가 필요하면 | 개별 설정을 조정 |
 
-정리하면, "퍼블릭 읽기 액세스"는 기본 차단 설정을 의도적으로 해제해야 성립합니다. HTTPS가 필요하면 [6.1절](#61-정적-웹-사이트-호스팅)의 Amplify Hosting 또는 CloudFront 경로를 씁니다.
+정리하면, "퍼블릭 읽기 액세스"는 기본 차단 설정을 의도적으로 해제해야 성립합니다.
 
 > — 출처: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
 
@@ -1195,7 +1178,7 @@ CloudFront로 정적 웹 사이트를 제공하는 방법은 [CloudFront로 정�
 >> aws s3 website s3://notes-bucket/ --index-document index.html --error-document error.html
 ```
 
-`website`는 `aws s3api`가 아니라 **`aws s3` 명령 집합(상위 수준)에 속합니다.** 참고로 `aws s3` 같은 사용자 지정 명령은 `--generate-cli-skeleton`을 지원하지 않는데, 이것이 두 명령 집합의 성격 차이를 보여 줍니다.
+`website`는 `aws s3api`가 아니라 **`aws s3` 명령 집합(상위 수준)에 속합니다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -1255,8 +1238,6 @@ CORS 구성은 과거 XML 형식으로 작성했습니다. XML 예제는 다음�
 | `ExposeHeaders` (선택) | 애플리케이션에서 접근 가능하게 노출할 응답 헤더 |
 | `MaxAgeSeconds` (선택) | 브라우저가 사전 요청 응답을 캐시하는 초 |
 
-CORS 관련 내용은 아래 사용자 안내서 페이지에 있습니다.
-
 > — 출처: [Elements of a CORS configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html)
 
 ### 6.6 이벤트 알림 트리거 🆕
@@ -1303,10 +1284,9 @@ SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형(일부):
 
 | 항목 | 교재의 서술 | 확인된 내용 | 근거 |
 |---|---|---|---|
-| 계정당 버킷 한도 | "기본값으로 최대 100개, 최대 1,000개로 증가 요청" | 기본 한도는 **범용 버킷 10,000개**이며 그 이상은 Service Quotas 콘솔에서 요청. 상업 리전 할당량은 US East(N. Virginia)에서만 조회·관리 | [버킷 할당량과 제한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html) |
 | HeadBucket 400 해석 | `case 400` 을 "다른 리전에서 버킷에 액세스하려고 했음"으로 처리 | 400은 버킷이 없거나 권한이 없을 때 반환되는 일반 코드(400·403·404) 중 하나. 오히려 파티션 내 다른 리전 이름으로 호출해도 올바른 위치 헤더를 받음 | [HeadBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html) |
 | 버킷 이름 `notes_bucket` | .NET 예제의 `BucketName` 에 밑줄 사용 | 범용 버킷 이름에는 소문자·숫자·마침표·하이픈만 사용 가능하고 **밑줄은 불가**. 2018년 3월 1일 이후 생성 버킷은 전 리전 동일 규칙 | [버킷 명명 규칙](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
-| 버전 관리 상태 "Disabled" | 스켈레톤 출력이 `"Status": "Disabled"`, `"MFADelete": "Disabled"` | 상태 값은 **`Enabled`·`Suspended`** 두 가지뿐. 미설정 버킷은 상태 값이 반환되지 않음. 필드 이름은 **`MfaDelete`**. `--generate-cli-skeleton output` 은 값이 채워진 결과가 아니라 **빈 템플릿** | [PutBucketVersioning API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html) |
+| 버전 관리 상태 "Disabled" | 스켈레톤 출력이 `"Status": "Disabled"`, `"MFADelete": "Disabled"` | 상태 값은 **`Enabled`·`Suspended`** 두 가지뿐이라 `"Status": "Disabled"`는 유효하지 않음. 미설정 버킷은 상태 값이 반환되지 않음. `MFADelete` 필드(값 `Enabled`·`Disabled`)는 MFA Delete를 구성한 적이 있을 때만 반환. `--generate-cli-skeleton output` 은 실제 버킷 상태가 아니라 출력 형식을 보여 주는 **샘플 JSON** | [PutBucketVersioning API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html), [get-bucket-versioning (AWS CLI)](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html) |
 | "버킷이 종료될 때까지 기다리는 waiter" | 강사 노트의 서술 | `bucket_exists`·`waitUntilBucketExists` 는 **버킷이 존재할 때까지** 기다림. boto3 `BucketExists` 는 `head_bucket` 을 5초마다 폴링하고 20회 실패 시 오류 | [S3.Waiter.BucketExists](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/waiter/BucketExists.html) |
 | 웹 사이트 엔드포인트 스킴 | 표는 `https://...s3-website-[Region]...` | 공식 문서 기준 스킴은 **`http`**(웹 사이트 엔드포인트는 HTTPS 미지원). 리전에 따라 하이픈·마침표 두 형식 | [웹 사이트 엔드포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
 | "API 수준 `s3api` 명령 `website`" | 강사 노트의 서술 | `website` 는 **`aws s3` 명령 집합(상위 수준)** 에 속함. 예제 명령 자체는 맞음 | [aws s3 website](https://docs.aws.amazon.com/cli/latest/reference/s3/website.html) |
@@ -1318,6 +1298,7 @@ SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형(일부):
 
 | 항목 | 교재 기재 | 현재 | 근거 |
 |---|---|---|---|
+| 계정당 버킷 한도 | "기본값으로 최대 100개, 최대 1,000개로 증가 요청" | 문서 이력의 2015년 8월 4일 항목은 기본 100개 한도와 증가 요청을 기록합니다. 현재 기본 한도는 **범용 버킷 10,000개**이며 그 이상은 Service Quotas 콘솔에서 요청. 상업 리전 할당량은 US East(N. Virginia)에서만 조회·관리 | [버킷 할당량과 제한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html), [Amazon S3 사용자 안내서 문서 이력](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html) |
 | 멀티파트 최대 객체 크기 | "< 5 TB" | 멀티파트 한도 페이지는 **48.8TiB**, 객체 업로드 페이지는 **최대 50TB**·"5MB~50TB 범위". 문서 이력은 2025년 12월 2일 최대 객체 크기가 5TB에서 50TB로 늘었다고 기록. 단일 PUT 5GB는 그대로 유효. 5TB 초과 파일에는 S3 Transfer Manager 안내 | [멀티파트 업로드 한도](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html) |
 | `S3Region.EU` | .NET 예제의 `BucketRegion` | SDK for .NET V4의 `S3Region` 필드 목록에 문자열 `EU` 필드가 없음. `EUCentral1`·`EUWest1` 처럼 리전 코드 대응 필드만 존재. API 수준 `LocationConstraint` 값 `EU`는 여전히 유효(`eu-west-1`) | [Amazon.S3.S3Region 필드](https://docs.aws.amazon.com/sdkfornet/v4/apidocs/items/S3/TS3Region.html) |
 | `CannedACL = S3CannedACL.PublicRead` | 버킷 생성 시 퍼블릭 읽기 canned ACL 지정 | Object Ownership 기본값이 '버킷 소유자 적용'이라 ACL 비활성화. 퍼블릭 ACL PUT은 **400 `AccessControlListNotSupported`** 로 실패. 계정 수준 `BlockPublicAcls` 가 켜져 있으면 `PUT Bucket` 요청도 실패 | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
@@ -1358,9 +1339,9 @@ SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형(일부):
 | CORS 규칙 평가 방식 | 규칙이 여러 개일 때 어느 것이 적용되는지, CORS와 ACL·정책의 관계를 짚어야 오작동을 피함 | 일치하는 **첫 번째** `CORSRule` 만 적용되고, CORS를 켜도 ACL·정책은 계속 적용 | [CORS 개요](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html) |
 | `aws s3 sync --delete` | 동기화의 삭제 동작과 기본 스토리지 클래스는 실무에서 자주 필요하나 교재에 없음 | 대상에만 있고 소스에 없는 파일 삭제. `--storage-class` 기본값 `STANDARD` | [aws s3 sync](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html) |
 | `--generate-cli-skeleton` 지원 범위 | 교재 예제가 이 옵션을 쓰는데 지원 값·명령 집합별 제약을 모르면 오해하기 쉬움 | `input`·`yaml-input`·`output` 세 값. `output` 은 YAML 불가. `aws s3` 같은 사용자 지정 명령은 미지원 | [CLI 스켈레톤](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html) |
-| SDK for .NET V4의 S3 변경 | 교재 .NET 예제를 AWS SDK for .NET V4에서 돌리려면 제거·변경된 API를 알아야 함 | `DoesS3BucketExist(Async)` 제거, 항상 SigV4 서명, `us-east-1` 클라이언트로 타 리전 버킷 액세스 불가, `GetACL`·`PutACL` 사용 중단 | [.NET SDK V4 변경 사항](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
+| SDK for .NET V4의 S3 변경 | 교재 .NET 예제를 AWS SDK for .NET V4에서 돌리려면 제거·변경된 API를 알아야 함 | `DoesS3BucketExist(Async)` 제거, `S3Region` 열거형 정리, `us-east-1` 클라이언트로 타 리전 버킷 액세스 불가 | [.NET SDK V4 변경 사항](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
 | Java 2.x paginator 목록 | 나열 작업마다 paginator 변형이 있다는 점을 알면 수동 루프를 피할 수 있음 | 버킷 나열과 객체 나열 모두에 paginator 변형 존재(`listBucketsPaginator`·`listObjectsV2Paginator` 등) | [S3Client (Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html) |
-| boto3 리소스 스레드 안전성 | 리소스 인터페이스를 계속 쓰는 경우 스레드 안전성 함정을 반드시 알아야 함 | 리소스 인스턴스는 스레드 안전하지 않아 스레드마다 새로 생성해야 함. `wait_until_exists()` 형태의 waiter 제공 | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
+| boto3 리소스 스레드 안전성 | 리소스 인터페이스를 계속 쓰는 경우 스레드 안전성 함정을 반드시 알아야 함 | 리소스 인스턴스는 스레드 안전하지 않아 문서가 스레드·프로세스마다 새로 만들도록 권장. `wait_until_exists()` 형태의 waiter 제공 | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 | `ListObjectsV2` 세부 동작 | 연속 토큰과 정렬 동작을 잘못 이해하면 페이지 매김 로직이 어긋남 | 연속 토큰은 난독화된 값이며 실제 키가 아님. 범용 버킷은 키 사전순 반환 | [ListObjectsV2 API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) |
 | Object Lambda 지원 요청 범위 | GET만 변환한다고 오해하기 쉬워 지원 범위와 디렉터리 버킷 제약을 명시함 | GET뿐 아니라 LIST·HEAD도 변환 가능. Object Lambda Access Point는 디렉터리 버킷 미지원 | [Object Lambda](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html) |
 | 정적 웹 사이트 호스팅 권장 경로 | 신규 버킷은 퍼블릭 액세스가 기본 차단이고 HTTPS 필요 여부에 따라 선택지가 달라져, 호스팅 경로를 고를 기준이 필요함 | 문서는 S3에 저장한 정적 웹 사이트 콘텐츠 호스팅에 AWS Amplify Hosting을 권장. 웹 사이트 엔드포인트는 HTTPS 미지원이고 SSE-KMS 버킷은 CloudFront + OAC 필수. AWS는 퍼블릭 액세스 차단 네 설정을 모두 켜도록 권장 | [정적 웹 사이트 호스팅](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) |
