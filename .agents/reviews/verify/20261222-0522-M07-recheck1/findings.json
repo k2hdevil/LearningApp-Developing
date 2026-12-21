@@ -1,0 +1,86 @@
+{
+  "module": "M07",
+  "commit": "599c25a",
+  "scope": "바뀐 절만 (git diff dff8d1d..599c25a)",
+  "previous_report": ".agents/reviews/verify/20261222-0503-M07/report.md",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 2, "note": 5},
+  "previous_findings_status": {
+    "block": {"resolved": 2, "unresolved": 0},
+    "advise": {"resolved": 13, "unresolved": 0}
+  },
+  "sources_reread": 18,
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "C7",
+      "file": "webapp/public/content/M07-Database1_Summary.md",
+      "line": 571,
+      "also": ["webapp/public/content/en/M07-Database1_Summary.md:571"],
+      "quote": "키 스키마, 크기 제약, 쿼리 범위, 처리량, 프로젝션 속성을 항목별로 비교한 표는 모듈 8을 참조하세요.",
+      "evidence": "webapp/public/content/M08-Database2_Summary.md:140-147 (GSI·LSI 표 행: 파티션 키, 정렬 키, 고유성, 개수, 읽기 일관성, 크기 제한. 쿼리 범위·처리량·프로젝션 속성·키 스키마 행 없음); https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html",
+      "suggestion": "참조 문구를 M08 2.4의 실제 행에 맞춤(예: '파티션 키·정렬 키, 읽기 일관성, 개수 할당량, 크기 제약 비교는 모듈 8의 2.4절을 참조하세요'). M07에서 빠져 두 모듈 어디에도 없는 '프로젝션 속성 요청 방식(GSI는 프로젝션된 속성만, LSI는 테이블에서 자동으로 가져옴)'은 3.13에 한 문장으로 남기는 것을 권함. 또는 cross-module-notes 13행에 M08 2.4 보완을 덧붙임. ko·en 동시"
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M07-Database1_Summary.md",
+      "line": 1305,
+      "also": ["webapp/public/content/en/M07-Database1_Summary.md:1305", "pipeline/facts/deprecations/M07.yaml (aws-database-service-table)"],
+      "quote": "교재 기재: …Aurora를 RDS가 지원하는 엔진 중 하나로 기재 / 현재: …Aurora 계열과 Amazon RDS를 별도 항목으로 소개합니다",
+      "evidence": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html ('Aurora is part of the managed database service Amazon Relational Database Service'); yaml detail '교재 서술 자체는 틀리지 않습니다'",
+      "suggestion": "'교재 기재' 열을 변경 근거에 맞춰 '관계형 행에 RDS와 Redshift를 함께 넣고, 강사 노트의 RDS 엔진 목록(Aurora, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server)에 Db2가 없음'으로 바꾸거나, '현재' 열에 'Aurora 문서는 Aurora를 Amazon RDS의 일부로 설명합니다'와 Aurora 안내서 근거를 더함. changed 분류는 유지. ko·en 동시"
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "README.md, webapp/public/content/M16-*.md",
+      "line": null,
+      "quote": "M16 2.1 표 M07: 문서 (15, 6, 7, 1, 1) / deprecations (16, 6, 7, 2, 1)",
+      "evidence": "python3 pipeline/check_consistency.py",
+      "suggestion": "M16 재집계 때 맞춤(cross-module-notes M07-4)"
+    },
+    {
+      "severity": "note",
+      "code": "L6",
+      "file": "webapp/public/content/M07-Database1_Summary.md",
+      "line": 1351,
+      "also": ["webapp/public/content/en/M07-Database1_Summary.md:1351"],
+      "quote": "교재의 \"기본 키 속성을 기반으로 정렬되지 않은 인덱스, 정렬 키 속성을 기반으로 정렬된 인덱스를 생성한다\"",
+      "evidence": "pipeline/extracted/M07.txt:399 ('파티션 키 속성을 기반으로 정렬되지 않은 인덱스를, 정렬 키 속성을 기반으로 정렬된 인덱스를'); en은 'partition key attribute'",
+      "suggestion": "ko '기본 키 속성을'을 '파티션 키 속성을'로 맞춤(사실 차이 아님, 인용 문구 정렬)"
+    },
+    {
+      "severity": "note",
+      "code": "C8",
+      "file": "webapp/public/content/M07-Database1_Summary.md",
+      "line": 304,
+      "also": ["ko·en 1106, 1152, 1184"],
+      "quote": "[DynamoDB low-level API](…Programming.LowLevelAPI.html) vs [Working with the low-level DynamoDB API](…Programming.LowLevelAPI.html)",
+      "evidence": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html (현재 페이지 제목 'DynamoDB low-level API')",
+      "suggestion": "같은 URL의 링크 제목을 현재 페이지 제목으로 통일(ko·en)"
+    },
+    {
+      "severity": "note",
+      "code": "STYLE",
+      "file": "webapp/public/content/M07-Database1_Summary.md",
+      "line": 935,
+      "also": ["webapp/public/content/M07-Database1_Summary.md:1058", "pipeline/facts/deprecations/M07.yaml:43"],
+      "quote": "문서 표현으로 newer service features는 **클라이언트(client) 인터페이스**로 제공됩니다",
+      "evidence": "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
+      "suggestion": "윤문 단계에서 '더 새로운 서비스 기능(문서 표현: newer service features)은 …' 형태로 다듬음. 사실은 맞음"
+    },
+    {
+      "severity": "note",
+      "code": "R7",
+      "file": "webapp/public/content/M07-Database1_Summary.md",
+      "line": 771,
+      "also": ["webapp/public/content/en/M07-Database1_Summary.md:771"],
+      "quote": "[4.2절](#42-nosql-workbench)의 두 도구(데이터 모델러, 작업 빌더)를 직접 화면으로 다뤄 보면 이해가 굳어집니다.",
+      "evidence": "git diff dff8d1d..599c25a (반복 문장 삭제 뒤 4.6에 이 문장만 남음)",
+      "suggestion": "교재 실습 절 대응 H3이므로 유지 가능. 원하면 4.2 참조로 실습에서 확인할 점 한 줄을 적음"
+    }
+  ],
+  "unverifiable": [],
+  "on_hold": []
+}

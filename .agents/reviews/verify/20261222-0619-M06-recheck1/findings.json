@@ -1,0 +1,53 @@
+{
+  "module": "M06",
+  "scope": "바뀐 절만 (b25cd51..b68a76e)",
+  "commit": "b68a76e",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 6},
+  "previous": {
+    "report": ".agents/reviews/verify/20261222-0504-M06/report.md",
+    "block_resolved": ["B1 L1 MFADelete 필드명", "B2 L4 3.2 Java 1.x Transfer Manager 지원 종료 표시"],
+    "block_unresolved": [],
+    "advise_resolved": 12,
+    "advise_unresolved": 0
+  },
+  "bucket_quota_history_date": {
+    "confirmed": "2015-08-04",
+    "previous_report_value": "2015-09-01 (인접 행 AWS CloudTrail integration의 날짜를 잘못 읽음)",
+    "body_matches": true
+  },
+  "findings": [
+    {"severity": "advise", "code": "R3", "file": "webapp/public/content/M06-Storage2_Summary.md",
+     "line": 868, "quote": "스토리지 클래스 전환에 Reduced Redundancy Storage(RRS)를 대상으로 쓰는 것은 권장되지 않습니다. **현재 AWS는 RRS 사용을 권장하지 않습니다.**",
+     "evidence": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+     "suggestion": "연속 두 문장과 873행 표 행이 같은 사실을 반복. 한 문장으로 합침: '문서는 Reduced Redundancy Storage(RRS)를 쓰지 않도록 권장하므로 스토리지 클래스 전환 대상으로도 쓰지 않습니다.'"},
+    {"severity": "advise", "code": "R3", "file": "webapp/public/content/en/M06-Storage2_Summary.md",
+     "line": 868, "quote": "Using Reduced Redundancy Storage (RRS) as the target of a storage class transition is not recommended. **AWS does not recommend using RRS today.**",
+     "evidence": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+     "suggestion": "ko와 같은 항목(건수는 1건으로 셈). 'The documentation recommends not using Reduced Redundancy Storage (RRS), so do not use it as a storage class transition target either.'"},
+    {"severity": "note", "code": "L3", "file": "webapp/public/content/M06-Storage2_Summary.md",
+     "line": 353, "quote": "| 흔한 오해 | 실제 동작 | … | `\"MFADelete\": \"Disabled\"` | AWS CLI 출력의 필드 이름은 **`MFADelete`** …",
+     "evidence": "https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html",
+     "suggestion": "판단 보류. 표 머리글을 '스켈레톤 출력 항목 | 실제 동작'으로 바꾸는 것을 고려(ko·en 353행)."},
+    {"severity": "note", "code": "L7", "file": "webapp/public/content/M06-Storage2_Summary.md",
+     "line": 411, "quote": "Java 2.x(Java 1.x는 2025년 12월 31일 지원 종료)",
+     "evidence": "https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html",
+     "suggestion": "선택. 3.2 출처 줄에 Java 1.x 지원 종료 문서를 덧붙임(첫 등장 2.7에는 이미 있음)."},
+    {"severity": "note", "code": "L7", "file": "pipeline/facts/citations/M06.json",
+     "line": null, "quote": "bucket-quota-history.corrects_courseware: 교재가 말하는 '최대 1,000개'는 이 항목에 나오지 않는다",
+     "evidence": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html",
+     "suggestion": "2024-09-30 항목 'Amazon S3 now automatically approves bucket quota increases up to 1,000 buckets'를 다음 재검증 때 recheck_note에 기록. 본문 수정 불필요."},
+    {"severity": "note", "code": "L7", "file": "pipeline/facts/deprecations/M06.yaml",
+     "line": null, "quote": "versioning-status-disabled.evidence: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html",
+     "evidence": "https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html",
+     "suggestion": "detail이 CLI 출력을 근거로 삼음. evidence가 URL 하나만 받는 형식이면 그대로 둠."},
+    {"severity": "note", "code": "C2", "file": "README.md",
+     "line": null, "quote": "M16 2.1 표 M06 행 문서 (26, 10, 11, 4, 1) / deprecations (24, 9, 9, 5, 1)",
+     "evidence": "python3 pipeline/check_consistency.py",
+     "suggestion": "M16 재집계 때 맞춤(cross-module-notes M06-1)."},
+    {"severity": "note", "code": "L6", "file": "webapp/public/content/en/M06-Storage2_Summary.md",
+     "line": 1292, "quote": "The first sentence of the instructor notes",
+     "evidence": "webapp/public/content/M06-Storage2_Summary.md:1292 (강사 노트의 서술), :1181 (굵게 표시)",
+     "suggestion": "수정 전부터 있던 형식 차이. en 1292행 표현과 en 1181행 굵게 표시를 ko에 맞춤(윤문 단계에서)."}
+  ]
+}
