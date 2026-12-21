@@ -84,9 +84,9 @@ items:
     courseware_location: 슬라이드 5 "수강 전 권장 사항"의 두 선수 과정 이름
     detail: >-
       교재는 과정 이름만 제시합니다. aws.amazon.com 의 강의실 과정 페이지
-      (/training/classroom/<과정>/) 는 현재 HTTP 200 으로 응답하되 AWS Skill Builder
-      (skillbuilder.aws)의 과정 페이지로 리다이렉트됩니다. 확인한 것은 응답 코드와
-      리다이렉트 대상뿐이며 페이지 본문은 클라이언트 렌더링이라 읽지 못했습니다.
+      (/training/classroom/<과정>/) 는 현재 AWS Skill Builder(skillbuilder.aws)의
+      과정 페이지로 리다이렉트(HTTP 301)되고, 그 페이지가 HTTP 200 으로 응답합니다.
+      확인한 것은 응답 코드와 리다이렉트 대상뿐이며 페이지 본문은 클라이언트 렌더링이라 읽지 못했습니다.
       AWS Cloud Practitioner Essentials 는 13개 모듈로 개편되었고 AWS Skill Builder ·
       Coursera · edX 에서 제공된다고 블로그가 알립니다.
     replacement: AWS Skill Builder 의 과정 페이지. aws.amazon.com/training/classroom/<과정>/ 로 들어가도 자동으로 이동합니다

@@ -22,7 +22,7 @@
 
 ## 1. 모듈 개요
 
-이 모듈은 기술 모듈이 아니라 **과정 운영 모듈**입니다. 무엇을 배우는지(과정 목표), 무엇을 알고 와야 하는지(수강 전 권장 사항), 3일 동안 어떤 순서로 진행하는지(어젠다), 실습 환경과 가이드에 어떻게 접근하는지를 다룹니다. 기술 서비스를 직접 다루지 않으므로 이 문서도 짧습니다.
+이 모듈은 기술 모듈이 아니라 **과정 운영 모듈**입니다. 무엇을 배우는지(과정 목표), 무엇을 알고 와야 하는지(수강 전 권장 사항), 3일 동안 어떤 순서로 진행하는지(어젠다), 실습 환경과 가이드에 어떻게 접근하는지를 다룹니다.
 
 ### 과정 목표
 
@@ -48,7 +48,7 @@
 | 선수 과정 | AWS Technical Essentials 이수 |
 | 언어 | 최상위 프로그래밍 언어에 대한 기본 지식 — Python, .NET, Java |
 
-실습에서 쓸 언어는 **Python · .NET(C#) · Java** 중에서 고릅니다. 이 선택이 실습 IDE와 SDK를 결정하므로 첫날 오전에 정해 두는 편이 좋습니다. 교재는 두 곳에서 `.NET` 과 `C#` 을 섞어 적는데, `.NET` 은 플랫폼이고 `C#` 은 그 플랫폼의 언어입니다([5.1절](#51-교재-기술이-사실과-다른-항목)).
+실습에서 쓸 언어는 **Python · .NET(C#) · Java** 중에서 고릅니다. 이 선택이 실습 IDE와 SDK를 결정하므로 첫날 오전에 정해 두는 편이 좋습니다. `.NET` 은 플랫폼이고 `C#` 은 그 플랫폼의 언어입니다([5.1절](#51-교재-기술이-사실과-다른-항목)).
 
 ### 2.1 두 선수 과정의 현재 이름과 위치 🔄
 
@@ -63,7 +63,7 @@
 
 > — 출처: [Propel your technical career with AWS Technical Essentials course](https://aws.amazon.com/blogs/training-and-certification/propel-your-technical-career-with-aws-technical-essentials-course/)
 
-**과정 페이지 위치.** `aws.amazon.com` 의 강의실 과정 페이지는 지금 **AWS Skill Builder로 이동합니다.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) 세 주소 모두 HTTP 200으로 응답하지만 요청이 Skill Builder의 과정 페이지로 리다이렉트됩니다. 확인한 것은 응답 코드와 리다이렉트 대상까지이며, 이 페이지들은 클라이언트 렌더링이라 본문은 읽지 못했습니다([5.5절](#55-검증하지-못한-항목)).
+**과정 페이지 위치.** `aws.amazon.com` 의 강의실 과정 페이지는 지금 **AWS Skill Builder로 이동합니다.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) 세 주소는 모두 Skill Builder의 과정 페이지로 리다이렉트(HTTP 301)되고, 그 페이지가 HTTP 200으로 응답합니다. 확인한 것은 응답 코드와 리다이렉트 대상까지이며, 이 페이지들은 클라이언트 렌더링이라 본문은 읽지 못했습니다([5.5절](#55-검증하지-못한-항목)).
 
 ---
 
@@ -106,9 +106,9 @@
 | AWS Security Token Service(AWS STS) | 액세스 키 쌍과 세션 토큰이 포함된 **임시 보안 자격 증명**으로 새 세션을 만든다. 세션 권한은 역할 정책과 세션 정책의 교집합 | [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) |
 | Amazon Cognito | 웹·모바일 앱을 위한 **자격 증명 플랫폼**. 사용자 풀(인증·권한 부여)과 자격 증명 풀(AWS 리소스 액세스용 임시 자격 증명)로 구성되고 서로 독립적으로도 동작 | [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) |
 | Amazon API Gateway | 어떤 규모에서도 **REST·HTTP·WebSocket API**를 생성·게시·유지 관리·모니터링·보호하는 서비스 | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| AWS Lambda | 서버 프로비저닝·관리 없이 코드를 실행하는 서버리스 컴퓨팅 서비스. 문서는 **Lambda Event Functions**(이전 이름 Lambda functions), **Lambda Web Functions**, **Lambda MicroVMs** 세 컴퓨팅 프리미티브를 제시 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| AWS Lambda | 서버 프로비저닝·관리 없이 코드를 실행하는 서버리스 컴퓨팅 서비스. 달라진 점은 [3.4절](#34-지금은-달라진-세-지점) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | Amazon Polly | 텍스트를 사람 같은 음성으로 변환하는 클라우드 서비스. 합성한 텍스트에만 요금이 붙고 생성된 음성을 캐시·재생하는 데는 추가 비용이 없음 | [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
-| AWS X-Ray | 요청 추적. 콘솔은 **Amazon CloudWatch 콘솔** 또는 X-Ray 콘솔이며, 문서는 X-Ray 콘솔을 더 이상 개발하지 않는다고 명시 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| AWS X-Ray | 애플리케이션이 처리하는 요청을 추적. 달라진 점은 [3.4절](#34-지금은-달라진-세-지점) | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
 | Amazon CloudWatch | AWS 리소스와 애플리케이션을 실시간 모니터링. 지표·경보·대시보드, APM, 인프라 모니터링, 로그, OpenTelemetry 지원 | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | AWS Serverless Application Model(AWS SAM) | IaC로 서버리스 애플리케이션을 만드는 **오픈 소스 프레임워크**. AWS SAM CLI와 CloudFormation을 확장한 AWS SAM 템플릿으로 구성 | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
 | AWS CloudFormation | 템플릿으로 AWS 리소스를 모델링·프로비저닝. 문서 본문 표기는 접두사 없는 `CloudFormation` | [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
@@ -120,11 +120,11 @@
 
 실습을 다시 해 보거나 실무에 옮길 때 걸리는 지점입니다.
 
-| 항목 | 강의 당시 | 지금 | 근거 |
-|---|---|---|---|
-| 음성 모드 | 슬라이드 6 강사 노트는 "선택한 음성 모드"라고만 적고 선택지를 제시하지 않음 | Amazon Polly의 음성 엔진은 **Generative · Long-form · Neural · Standard** 네 가지입니다. 문서 이력상 Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일에 추가되었고 교재 노트는 이 선택지를 적지 않습니다. 엔진과 음성 합성 API 작업을 고르고 입력 텍스트와 오디오 출력 형식을 제공합니다 | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
-| AWS X-Ray 콘솔 | 슬라이드 6·12는 X-Ray와 CloudWatch를 나란히 놓인 별개 서비스로 제시 | 문서는 **"AWS는 X-Ray 콘솔을 더 이상 개발하지 않는다"** 고 명시합니다. X-Ray Service map과 CloudWatch ServiceLens map은 CloudWatch 콘솔 안의 **X-Ray trace map**으로 통합되었고, X-Ray Insights도 CloudWatch 콘솔의 Insights에 포함됩니다. 서비스 단위 관찰에는 CloudWatch **Application Signals**가 추가되었습니다. X-Ray 자체가 종료된 것은 아니고 **화면 경로가 달라진 것**입니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
-| AWS Lambda의 범위 | 슬라이드 9~11은 Lambda를 함수 하나의 개념으로만 다룸 | 문서는 워크로드 패턴에 따른 세 컴퓨팅 프리미티브를 제시합니다. **Lambda Event Functions**(이벤트·API 호출에 응답, 호출마다 독립 실행. 이전 이름은 Lambda functions), **Lambda Web Functions**(웹 애플리케이션·API 백엔드를 HTTP 서버로 실행)와 **Lambda MicroVMs**(거의 즉시 시작, 실행·일시 중지를 합쳐 최대 8시간). 이 과정의 실습은 Lambda Event Functions(교재의 Lambda 함수) 경로입니다. API 작업 이름(`CreateFunction`, `Invoke`)과 `AWS::Lambda::Function` 리소스 타입은 그대로 `function`을 씁니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| 항목 | 지금 | 근거 |
+|---|---|---|
+| 음성 모드 | Amazon Polly의 음성 엔진은 **Generative · Long-form · Neural · Standard** 네 가지입니다. 문서 이력상 Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일에 추가되었습니다. 엔진과 음성 합성 API 작업을 고르고 입력 텍스트와 오디오 출력 형식을 제공합니다 | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
+| AWS X-Ray 콘솔 | 문서는 **"AWS는 X-Ray 콘솔을 더 이상 개발하지 않는다"** 고 명시합니다. X-Ray Service map과 CloudWatch ServiceLens map은 CloudWatch 콘솔 안의 **X-Ray trace map**으로 통합되었고, X-Ray Insights도 CloudWatch 콘솔의 Insights에 포함됩니다. 서비스 단위 관찰에는 CloudWatch **Application Signals**가 추가되었습니다. X-Ray 자체가 종료된 것은 아니고 **화면 경로가 달라진 것**입니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| AWS Lambda의 범위 | Lambda 함수 유형의 이름이 **Lambda Event Functions**(이전 이름 Lambda functions)로 바뀌었고, 이 과정의 실습은 이 유형을 씁니다. 같은 문서에 **Lambda Web Functions**와 **Lambda MicroVMs**도 있습니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 
 > — 출처: [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html)
 
@@ -160,11 +160,9 @@
 |---|---|---|
 | 모듈 5 | 스토리지 시작하기 | 사용 가능한 AWS 스토리지 솔루션의 기능 세트 및 사용 사례 비교 |
 | 모듈 6 | 스토리지 작업 처리 | Amazon Simple Storage Service(Amazon S3)에 정적 웹 사이트 배포 |
-| 실습 2 | Amazon S3를 사용한 솔루션 개발 | (노트는 "빅 데이터 애플리케이션 워크로드에 적합한 AWS 솔루션 파악" 이라고 적어 상자 제목과 어긋남) |
+| 실습 2 | Amazon S3를 사용한 솔루션 개발 | AWS SDK로 Amazon S3를 사용하는 솔루션 개발 |
 
 다이어그램 조각: 개발자 → AWS 소프트웨어 개발 키트(AWS SDK) → AWS 클라우드 안의 Amazon S3(두 개, Notes).
-
-실습 2는 교재가 제목과 설명에서 서로 다른 실습을 가리킵니다. 다이어그램의 개발자 → AWS SDK → Amazon S3 흐름으로 보아 **제목 쪽**이 이 반나절의 실습입니다([5.1절](#51-교재-기술이-사실과-다른-항목)).
 
 ### 4.3 2일 차 오전
 
@@ -198,7 +196,7 @@
 
 다이어그램 조각: 사용자 → Amazon Cognito → AWS 클라우드 안의 API Gateway → Lambda 함수 → DynamoDB, S3 버킷, 개발자.
 
-여기 적힌 모듈 11·12의 제목은 각 모듈 표지의 제목과 조금씩 다릅니다. 같은 모듈이니 혼동하지 마세요([5.1절](#51-교재-기술이-사실과-다른-항목)).
+이 사이트의 모듈 11·12 제목은 '모던 애플리케이션(Modern Application) 구축', '내 애플리케이션의 사용자에게 액세스 권한 부여하기'입니다. 위 표와 표기가 조금 달라도 같은 모듈입니다([5.1절](#51-교재-기술이-사실과-다른-항목)).
 
 ### 4.6 3일 차 오후 🔄
 
@@ -210,7 +208,7 @@
 
 다이어그램 조각: 3장에서 본 Pollynotes 전체 아키텍처와 같은 레이블 집합입니다. 마지막 반나절에 처음의 그림으로 돌아옵니다.
 
-**실습 7은 이제 CloudWatch 콘솔에서 진행합니다.** 🔄 AWS는 X-Ray 콘솔을 더 이상 개발하지 않으며, X-Ray Service map과 CloudWatch ServiceLens map이 **Amazon CloudWatch 콘솔의 X-Ray trace map**으로 통합되었습니다. CloudWatch 콘솔 왼쪽 탐색 창의 `X-Ray traces` → `Trace Map` 에서 엽니다. 자세한 내용은 [3.4절](#34-지금은-달라진-세-지점)에 있습니다.
+**실습 7의 추적 화면은 CloudWatch 콘솔의 `X-Ray traces` → `Trace Map` 에서도 볼 수 있습니다.** 🔄 AWS는 X-Ray 콘솔을 더 이상 개발하지 않습니다([3.4절](#34-지금은-달라진-세-지점)).
 
 > — 출처: [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html)
 
@@ -240,9 +238,8 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 |---|---|---|---|
 | 음성 모드 | "선택한 노트의 음성 버전을 선택한 음성 모드로 재생" (선택지 없음) | Amazon Polly의 음성 엔진은 **Generative · Long-form · Neural · Standard** 네 가지. Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일 문서 이력에 추가 | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
 | AWS Lambda의 범위 | Lambda를 함수 하나의 개념으로 제시 | 문서는 **Lambda Event Functions**(이전 이름 Lambda functions), **Lambda Web Functions**, **Lambda MicroVMs** 세 컴퓨팅 프리미티브를 제시. 이 과정의 실습은 Lambda Event Functions 경로 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| 선수 과정 페이지 위치 | 과정 이름만 제시 | `aws.amazon.com/training/classroom/<과정>/` 은 HTTP 200으로 응답하되 **AWS Skill Builder로 리다이렉트**됩니다. AWS Cloud Practitioner Essentials는 **13개 모듈**로 개편되었고 AWS Skill Builder·Coursera·edX에서 제공됩니다 | [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/) |
+| 선수 과정 페이지 위치 | 과정 이름만 제시 | `aws.amazon.com/training/classroom/<과정>/` 은 **AWS Skill Builder의 과정 페이지로 리다이렉트**(HTTP 301)되고, 그 페이지가 HTTP 200으로 응답합니다. AWS Cloud Practitioner Essentials는 **13개 모듈**로 개편되었고 AWS Skill Builder·Coursera·edX에서 제공됩니다 | [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/) |
 | AWS Builder Labs 소개 위치 | 강의 실습 포털로만 제시 | AWS Skill Builder의 **몰입형 학습** 경험 중 하나로 제시되며 200개 이상의 실습과 **AI 기반 Learning Assistant**가 함께 안내됩니다. 강의 실습 접근 경로 자체는 교재와 같습니다 | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
-| AWS CloudFormation 표기 | `AWS CloudFormation` | 현재 문서의 제목과 본문은 접두사 없는 **`CloudFormation`** 을 씁니다. 두 표기 모두 통용되지만 문서 본문 표기는 이쪽입니다 | [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
 
 ### 5.3 비권장·지원 종료된 항목
 
@@ -256,10 +253,10 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 
 | 항목 | 요약 | 근거 |
 |---|---|---|
-| Amazon Polly의 Generative·Long-form 엔진 | 교재의 "음성 모드"가 가리키는 선택지가 네 가지(Generative·Long-form·Neural·Standard)로 늘었습니다. Neural TTS는 뉴스 내레이션용 Newscaster 말하기 스타일도 지원합니다 | [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
+| Amazon Polly의 Generative·Long-form 엔진 | 문서 이력상 Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일에 추가되었습니다. 교재 작성 시점과의 선후는 확인하지 못해 날짜만 적습니다. 음성 엔진은 Generative·Long-form·Neural·Standard 네 가지이고, Neural TTS는 뉴스 내레이션용 Newscaster 말하기 스타일도 지원합니다 | [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html) · [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
 | CloudWatch Application Signals | 애플리케이션 서비스·클라이언트·Synthetics canary·서비스 종속성을 검색·모니터링하고, SLO 기반 상태 지표에서 상관된 X-Ray 추적으로 내려갈 수 있습니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
 | Lambda MicroVMs | 거의 즉시 시작하고 실행·일시 중지 시간을 합쳐 최대 8시간까지 유지되는 격리된 컴퓨팅 환경. 개별 사용자·작업마다 전용 컴퓨팅 환경이 필요한 워크로드용입니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| Lambda Web Functions | 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행합니다. Node.js 코드가 포트를 열고 HTTP 요청을 직접 처리하며, Lambda가 HTTPS 엔드포인트를 제공합니다. 문서 이력에 2026년 9월 23일(배포·할당량)과 2026년 10월 12일(기능 문서)이 올라 있습니다 | [Document history (AWS Lambda)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html) |
+| Lambda Web Functions | 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행합니다. Node.js 코드가 포트를 열고 HTTP 요청을 직접 처리하며, Lambda가 HTTPS 엔드포인트를 제공합니다. 문서 이력에 2026년 9월 23일(배포·할당량)과 2026년 10월 12일(기능 문서)이 올라 있습니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Document history (AWS Lambda)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html) |
 | AWS SAM 커넥터·`sam sync` | AWS SAM 템플릿에서 리소스 간 권한을 정의하는 커넥터, 로컬 변경을 클라우드에 계속 동기화하는 `sam sync`, Terraform 서버리스 애플리케이션 지원 | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
 | AWS Builder Labs의 Learning Assistant | 실습 문맥 안에서 질문에 답하고 코드를 설명하는 AI 기반 도우미. 같은 페이지에 Lab Maker, AWS SimuLearn, AWS Jam, Microcredentials 등도 함께 제시됩니다 | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
 | AWS Builder Labs 무료 학습 계획 | `Introduction to AWS Cloud – AWS Builder Labs` 학습 계획에서 기초 수준 실습 10개를 무료로 제공합니다. 구독하면 200개 Builder Labs, 200개 SimuLearn, 17개 Jam Journey 전체 카탈로그를 이용할 수 있습니다 | [Begin your AWS journey with new free AWS Builder Labs learning plan on AWS Skill Builder](https://aws.amazon.com/blogs/training-and-certification/begin-your-aws-journey-with-new-free-aws-builder-labs-learning-plan-on-aws-skill-builder/) |
@@ -270,7 +267,7 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 
 | 항목 | 상태 |
 |---|---|
-| 강의실 과정 페이지의 본문 내용 | 세 과정 페이지(`developing-on-aws`, `aws-technical-essentials`, `aws-cloud-practitioner-essentials`)가 HTTP 200으로 응답하고 AWS Skill Builder로 리다이렉트된다는 것까지 확인했습니다. **페이지 본문은 클라이언트 렌더링이라 이 프로젝트의 조회 도구로 읽지 못했습니다.** 따라서 과정 일수·모듈 구성·현재 선수 과정 목록 같은 페이지 안의 값은 인용하지 않았습니다 |
+| 강의실 과정 페이지의 본문 내용 | 세 과정 페이지(`developing-on-aws`, `aws-technical-essentials`, `aws-cloud-practitioner-essentials`)가 AWS Skill Builder의 과정 페이지로 리다이렉트(HTTP 301)되고 그 페이지가 HTTP 200으로 응답한다는 것까지 확인했습니다. **페이지 본문은 클라이언트 렌더링이라 이 프로젝트의 조회 도구로 읽지 못했습니다.** 따라서 과정 일수·모듈 구성·현재 선수 과정 목록 같은 페이지 안의 값은 인용하지 않았습니다 |
 | AWS Technical Essentials의 현재 구성 | 1일 강의실 과정·실습 6개·4시간 디지털 과정은 **2021년 6월 블로그 글**로 확인한 값입니다. 그 뒤 구성이 바뀌었는지는 확인하지 못했습니다. 과정 페이지가 살아 있다는 것만 별도로 확인했습니다 |
 | `explore.skillbuilder.aws` 강사 가이드 (슬라이드 17 강사 노트) | 교재가 적어 둔 주소는 **강사 전용 내부 경로**입니다. 요청하면 응답은 오지만 Skill Builder가 해당 경로를 찾지 못했다는 표시와 함께 검색 페이지로 넘깁니다. 게다가 Skill Builder 도메인은 이 프로젝트의 인용 가능 도메인 목록에 없어 **근거로 쓸 수 없습니다.** FAQ와 동시 실습 한도는 강사가 직접 확인해야 합니다 |
 | eVantage Bookshelf(VitalSource)·Gilmore Global (슬라이드 18~19) | 가이드 배포처는 AWS가 아닌 제3자가 운영합니다. 인용 가능 도메인이 아니어서 **교재가 기재한 대로만** 옮겼고 절차·주소가 현재도 같은지는 확인하지 못했습니다 |

@@ -22,7 +22,7 @@
 
 ## 1. Module Overview
 
-This module is not a technical module. It is a **course administration module**. It covers what you will learn (course objectives), what you should already know (recommended prerequisites), how the three days are sequenced (the agenda), and how to reach the lab environment and the guides. Because it covers no technical services directly, this document is short.
+This module is not a technical module. It is a **course administration module**. It covers what you will learn (course objectives), what you should already know (recommended prerequisites), how the three days are sequenced (the agenda), and how to reach the lab environment and the guides.
 
 ### Course Objectives
 
@@ -48,7 +48,7 @@ The course assumes you already have the following.
 | Prerequisite course | Complete AWS Technical Essentials |
 | Languages | Working knowledge of a top-tier programming language — Python, .NET, Java |
 
-The introductions question on slide 15 asks the same thing as `Java, Python, C#`. `.NET` is a platform name and `C#` is a language on that platform, so the two lists are drawn on different axes. Because this feeds directly into the lab IDE and SDK choice, it is worth settling which axis you ask about at the start of class (see [Section 5.1](#51-courseware-statements-that-do-not-match-the-facts)).
+You choose the lab language from **Python · .NET (C#) · Java**. This choice determines the lab IDE and SDK, so it is best settled on the morning of the first day. `.NET` is a platform and `C#` is a language on that platform (see [Section 5.1](#51-courseware-statements-that-do-not-match-the-facts)).
 
 ### 2.1 Where the Two Prerequisite Courses Are Now 🔄
 
@@ -63,7 +63,7 @@ Both courses still exist under those names. What changed is **how you reach them
 
 > — Source: [Propel your technical career with AWS Technical Essentials course](https://aws.amazon.com/blogs/training-and-certification/propel-your-technical-career-with-aws-technical-essentials-course/)
 
-**Where the course pages live.** The classroom course pages on `aws.amazon.com` now **move you to AWS Skill Builder.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) all answer with HTTP 200, but the request is redirected to the course page on Skill Builder. We verified the response code and the redirect target, and no further: these pages are client-rendered, so we could not read their body (see [Section 5.5](#55-items-we-could-not-verify)).
+**Where the course pages live.** The classroom course pages on `aws.amazon.com` now **move you to AWS Skill Builder.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) all redirect (HTTP 301) to the course page on Skill Builder, and that page answers with HTTP 200. We verified the response code and the redirect target, and no further: these pages are client-rendered, so we could not read their body (see [Section 5.5](#55-items-we-could-not-verify)).
 
 ---
 
@@ -106,9 +106,9 @@ Here is a one-line summary of each service above, based on current official docu
 | AWS Security Token Service (AWS STS) | Creates a new session with **temporary security credentials** that include an access key pair and a session token. Session permissions are the intersection of the role's policies and the session policies | [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) |
 | Amazon Cognito | An **identity platform** for web and mobile apps. Made up of user pools (authentication and authorization) and identity pools (temporary credentials for AWS resource access); each works independently of the other | [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) |
 | Amazon API Gateway | A service for creating, publishing, maintaining, monitoring, and securing **REST, HTTP, and WebSocket APIs** at any scale | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| AWS Lambda | A serverless compute service that runs code without provisioning or managing servers. The documentation presents three compute primitives, **Lambda Event Functions** (formerly Lambda functions), **Lambda Web Functions**, and **Lambda MicroVMs** | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| AWS Lambda | A serverless compute service that runs code without provisioning or managing servers. What changed is in [Section 3.4](#34-three-things-that-have-changed-since-the-class) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | Amazon Polly | A cloud service that converts text into lifelike speech. You pay only for the text you synthesize, and caching and replaying generated speech costs nothing extra | [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
-| AWS X-Ray | Request tracing. The console is either the **Amazon CloudWatch console** or the X-Ray console, and the documentation states that AWS is no longer developing the X-Ray console | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| AWS X-Ray | Traces the requests an application handles. What changed is in [Section 3.4](#34-three-things-that-have-changed-since-the-class) | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
 | Amazon CloudWatch | Monitors AWS resources and applications in real time. Metrics, alarms, and dashboards, APM, infrastructure monitoring, logs, and OpenTelemetry support | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | AWS Serverless Application Model (AWS SAM) | An **open-source framework** for building serverless applications with infrastructure as code. Made up of the AWS SAM CLI and the AWS SAM template, an extension of CloudFormation | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
 | AWS CloudFormation | Models and provisions AWS resources from templates. The documentation body uses `CloudFormation` without the prefix | [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
@@ -120,11 +120,11 @@ Here is a one-line summary of each service above, based on current official docu
 
 These are the points that trip you up when you redo a lab or carry the work into production.
 
-| Item | At the time of the class | Now | Source |
-|---|---|---|---|
-| Voice mode | The slide 6 instructor notes say only "a selected voice mode" and offer no choices | Amazon Polly has four voice engines: **Generative, Long-form, Neural, and Standard.** The document history shows Long-form added on November 16, 2023 and Generative on March 28, 2024, and the courseware notes do not list these choices. You select an engine and a speech synthesis API operation, then provide input text and an audio output format | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
-| The AWS X-Ray console | Slides 6 and 12 present X-Ray and CloudWatch as separate services sitting side by side | The documentation states that **"AWS is no longer developing the X-Ray console."** The X-Ray Service map and the CloudWatch ServiceLens map have been combined into the **X-Ray trace map** inside the CloudWatch console, and X-Ray Insights is included under Insights in the CloudWatch console. CloudWatch **Application Signals** was added for service-level observability. X-Ray itself has not been discontinued: **the screen path changed** | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
-| The scope of AWS Lambda | Slides 9–11 treat Lambda purely as the concept of a function | The documentation presents three compute primitives for different workload patterns: **Lambda Event Functions** (run in response to events or API calls, each invocation independent; formerly Lambda functions), **Lambda Web Functions** (run web applications and API backends as HTTP servers), and **Lambda MicroVMs** (near-instant startup, up to 8 hours including running and suspended time). The labs in this course use the Lambda Event Functions path (the courseware's Lambda function). API operation names (`CreateFunction`, `Invoke`) and the `AWS::Lambda::Function` resource type still use `function` | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| Item | Now | Source |
+|---|---|---|
+| Voice mode | Amazon Polly has four voice engines: **Generative, Long-form, Neural, and Standard.** The document history shows Long-form added on November 16, 2023 and Generative on March 28, 2024. You select an engine and a speech synthesis API operation, then provide input text and an audio output format | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
+| The AWS X-Ray console | The documentation states that **"AWS is no longer developing the X-Ray console."** The X-Ray Service map and the CloudWatch ServiceLens map have been combined into the **X-Ray trace map** inside the CloudWatch console, and X-Ray Insights is included under Insights in the CloudWatch console. CloudWatch **Application Signals** was added for service-level observability. X-Ray itself has not been discontinued: **the screen path changed** | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| The scope of AWS Lambda | The Lambda function type is now named **Lambda Event Functions** (formerly Lambda functions), and the labs in this course use this type. The same documentation also describes **Lambda Web Functions** and **Lambda MicroVMs** | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 
 > — Source: [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html)
 
@@ -142,7 +142,7 @@ This is the sequence of modules and labs across the three days. Each half day st
 
 ### 4.1 Day 1 Morning
 
-| Item | Title | Learning objective from the instructor notes |
+| Item | Title | Learning objective |
 |---|---|---|
 | Module 1 | Course Overview | Course introduction |
 | Module 2 | Building Web Applications on AWS | Review the details of the AWS architecture used to create a complete cloud-native application |
@@ -156,19 +156,17 @@ Diagram fragment: you → EC2 instance contents inside the AWS Cloud (integrated
 
 ### 4.2 Day 1 Afternoon
 
-| Item | Title | Learning objective from the instructor notes |
+| Item | Title | Learning objective |
 |---|---|---|
 | Module 5 | Getting Started with Storage | Compare the feature sets and use cases of the available AWS storage solutions |
 | Module 6 | Processing Your Storage Operations | Deploy a static website to Amazon Simple Storage Service (Amazon S3) |
-| Lab 2 | Developing Solutions with Amazon S3 | (The notes say "Identify the AWS solutions that fit a big data application workload," which does not match the box title) |
+| Lab 2 | Developing Solutions with Amazon S3 | Develop a solution that uses Amazon S3 through the AWS SDK |
 
 Diagram fragment: developer → AWS software development kit (AWS SDK) → Amazon S3 (two, Notes) inside the AWS Cloud.
 
-For lab 2 the courseware title and description point at different labs. The diagram's developer → AWS SDK → Amazon S3 flow shows that **the title** is the lab for this half day (see [Section 5.1](#51-courseware-statements-that-do-not-match-the-facts)).
-
 ### 4.3 Day 2 Morning
 
-| Item | Title | Learning objective from the instructor notes |
+| Item | Title | Learning objective |
 |---|---|---|
 | Module 7 | Getting Started with Databases | Compare the feature sets and use cases of the available AWS database options, and configure an Amazon DynamoDB database to store data for the web application |
 | Module 8 | Processing Your Database Operations | Perform create, read, update, and delete (CRUD) operations with the DynamoDB SDK, and explore database caching options |
@@ -179,7 +177,7 @@ Diagram fragment: DynamoDB inside the AWS Cloud — Notes table and global secon
 
 ### 4.4 Day 2 Afternoon
 
-| Item | Title | Learning objective from the instructor notes |
+| Item | Title | Learning objective |
 |---|---|---|
 | Lab 4 | Developing Solutions with AWS Lambda | Build an AWS Lambda function to store the web application's data in DynamoDB |
 | Module 10 | Managing the APIs | Explore the ways Amazon API Gateway can be used to connect to AWS resources |
@@ -189,7 +187,7 @@ Diagram fragment: developer → Amazon Polly, Amazon S3 (two) / developer → AP
 
 ### 4.5 Day 3 Morning
 
-| Item | Title | Learning objective from the instructor notes |
+| Item | Title | Learning objective |
 |---|---|---|
 | Module 11 | Building Modern Applications | Evaluate the benefits of building a web application with a serverless approach |
 | Module 12 | Granting Access to Your Application Users | Review how Amazon Cognito controls user access to AWS resources |
@@ -198,11 +196,11 @@ Diagram fragment: developer → Amazon Polly, Amazon S3 (two) / developer → AP
 
 Diagram fragment: users → Amazon Cognito → API Gateway inside the AWS Cloud → Lambda function → DynamoDB, S3 bucket, developer.
 
-The titles given here for modules 11 and 12 differ slightly from the title pages of those modules. They are the same modules (see [Section 5.1](#51-courseware-statements-that-do-not-match-the-facts)).
+On this site, modules 11 and 12 are titled "Building a Modern Application" and "Granting Access to Your Application Users." The wording in the table above can differ slightly, but they are the same modules (see [Section 5.1](#51-courseware-statements-that-do-not-match-the-facts)).
 
 ### 4.6 Day 3 Afternoon 🔄
 
-| Item | Title | Learning objective from the instructor notes |
+| Item | Title | Learning objective |
 |---|---|---|
 | Module 14 | Observing Your Application | Identify the AWS services that support monitoring a web application |
 | Lab 7 | Observing Your Application with AWS X-Ray | Deploy, monitor, and maintain the web application using AWS resources |
@@ -210,7 +208,7 @@ The titles given here for modules 11 and 12 differ slightly from the title pages
 
 Diagram fragment: the same set of labels as the full Pollynotes architecture from Section 3. The last half day returns to the picture you started with.
 
-**Lab 7 now runs in the CloudWatch console.** 🔄 AWS is no longer developing the X-Ray console, and the X-Ray Service map and the CloudWatch ServiceLens map have been combined into the **X-Ray trace map in the Amazon CloudWatch console**. You open it from the CloudWatch console's left navigation pane under `X-Ray traces` → `Trace Map`. Details are in [Section 3.4](#34-three-things-that-have-changed-since-the-class).
+**The trace view for lab 7 is also available in the CloudWatch console under `X-Ray traces` → `Trace Map`.** 🔄 AWS is no longer developing the X-Ray console (see [Section 3.4](#34-three-things-that-have-changed-since-the-class)).
 
 > — Source: [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html)
 
@@ -240,9 +238,8 @@ M01 is a course administration module, so this section is thin. We found **no en
 |---|---|---|---|
 | Voice mode | "Plays back a spoken version of a selected note in a selected voice mode" (no choices given) | Amazon Polly has four voice engines: **Generative, Long-form, Neural, and Standard.** Long-form was added to the document history on November 16, 2023 and Generative on March 28, 2024 | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
 | The scope of AWS Lambda | Presents Lambda as the concept of a function | The documentation presents three compute primitives, **Lambda Event Functions** (formerly Lambda functions), **Lambda Web Functions**, and **Lambda MicroVMs.** The labs in this course use the Lambda Event Functions path | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| Where the prerequisite course pages live | Gives course names only | `aws.amazon.com/training/classroom/<course>/` answers with HTTP 200 but **redirects to AWS Skill Builder.** AWS Cloud Practitioner Essentials has been reorganized into **13 modules** and is offered on AWS Skill Builder, Coursera, and edX | [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/) |
+| Where the prerequisite course pages live | Gives course names only | `aws.amazon.com/training/classroom/<course>/` **redirects (HTTP 301) to the course page on AWS Skill Builder**, and that page answers with HTTP 200. AWS Cloud Practitioner Essentials has been reorganized into **13 modules** and is offered on AWS Skill Builder, Coursera, and edX | [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/) |
 | Where AWS Builder Labs is presented | Presents it purely as the class lab portal | It is presented as one of the **immersive learning** experiences in AWS Skill Builder, alongside more than 200 labs and an **AI-powered Learning Assistant.** The path to the class labs itself is unchanged | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
-| The AWS CloudFormation name | `AWS CloudFormation` | The current documentation title and body use **`CloudFormation`** without the prefix. Both forms are in circulation, but this is what the documentation body uses | [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
 
 ### 5.3 Discouraged and End-of-Support Items
 
@@ -256,10 +253,10 @@ There are no **end-of-support** items in this module.
 
 | Item | Summary | Source |
 |---|---|---|
-| Amazon Polly Generative and Long-form engines | The choices behind the courseware's "voice mode" have grown to four (Generative, Long-form, Neural, Standard). Neural TTS also supports a Newscaster speaking style for news narration | [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
+| Amazon Polly Generative and Long-form engines | The document history shows Long-form added on November 16, 2023 and Generative on March 28, 2024. We could not establish how these dates relate to when the courseware was written, so we give only the dates. The voice engines are Generative, Long-form, Neural, and Standard, and Neural TTS also supports a Newscaster speaking style for news narration | [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html) · [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
 | CloudWatch Application Signals | Discovers and monitors application services, clients, Synthetics canaries, and service dependencies, and lets you drill from SLO-based health metrics down to correlated X-Ray traces | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
 | Lambda MicroVMs | Isolated compute environments with near-instant startup and a lifespan of up to 8 hours including running and suspended time, for workloads that need a dedicated compute environment per user or job | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| Lambda Web Functions | Run web applications and API backends as HTTP servers. Node.js code listens on a port and handles HTTP requests directly, and Lambda provides an HTTPS endpoint. The document history lists September 23, 2026 (deployment and quotas) and October 12, 2026 (feature documentation) | [Document history (AWS Lambda)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html) |
+| Lambda Web Functions | Run web applications and API backends as HTTP servers. Node.js code listens on a port and handles HTTP requests directly, and Lambda provides an HTTPS endpoint. The document history lists September 23, 2026 (deployment and quotas) and October 12, 2026 (feature documentation) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Document history (AWS Lambda)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html) |
 | AWS SAM connectors and `sam sync` | Connectors that define permissions between resources in an AWS SAM template, `sam sync` for continuously syncing local changes to the cloud, and support for Terraform serverless applications | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
 | The AWS Builder Labs Learning Assistant | An AI-powered assistant that answers queries and explains code within the lab's context. The same page also presents Lab Maker, AWS SimuLearn, AWS Jam, and Microcredentials | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
 | The free AWS Builder Labs learning plan | The `Introduction to AWS Cloud – AWS Builder Labs` learning plan offers 10 foundational labs for free. A subscription unlocks the full catalog of 200 Builder Labs, 200 SimuLearns, and 17 Jam Journeys | [Begin your AWS journey with new free AWS Builder Labs learning plan on AWS Skill Builder](https://aws.amazon.com/blogs/training-and-certification/begin-your-aws-journey-with-new-free-aws-builder-labs-learning-plan-on-aws-skill-builder/) |
@@ -270,7 +267,7 @@ Left here honestly. Check these before stating them as fact in class.
 
 | Item | Status |
 |---|---|
-| The body content of the classroom course pages | We confirmed that all three course pages (`developing-on-aws`, `aws-technical-essentials`, `aws-cloud-practitioner-essentials`) answer with HTTP 200 and redirect to AWS Skill Builder. **The page bodies are client-rendered and this project's fetch tools could not read them.** We therefore did not cite values from inside those pages, such as course length, module structure, or the current prerequisite list |
+| The body content of the classroom course pages | We confirmed that all three course pages (`developing-on-aws`, `aws-technical-essentials`, `aws-cloud-practitioner-essentials`) redirect (HTTP 301) to the course page on AWS Skill Builder and that the page answers with HTTP 200. **The page bodies are client-rendered and this project's fetch tools could not read them.** We therefore did not cite values from inside those pages, such as course length, module structure, or the current prerequisite list |
 | The current structure of AWS Technical Essentials | The one-day classroom course, six labs, and four-hour digital course are values from a **June 2021 blog post.** We could not confirm whether the structure changed after that. We separately confirmed only that the course page is still live |
 | The `explore.skillbuilder.aws` instructor guide (slide 17 instructor notes) | The address printed in the courseware is an **instructor-only internal path.** A request does get a response, but Skill Builder reports that it could not find the path and hands off to a search page. On top of that, the Skill Builder domain is not on this project's list of citable domains, so it **cannot be used as a source.** Instructors must check the FAQ and concurrent lab limits themselves |
 | eVantage Bookshelf (VitalSource) and Gilmore Global (slides 18–19) | The guides are distributed by a third party, not AWS. These are not citable domains, so the content is carried over **exactly as the courseware states it**, and we could not confirm whether the procedure and address are still the same |
