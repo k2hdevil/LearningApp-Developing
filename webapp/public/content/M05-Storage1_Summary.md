@@ -58,9 +58,9 @@ Amazon EBS 볼륨 유형: 범용 SSD, 프로비저닝된 IOPS SSD, 처리량 최
 
 > — 출처: [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html), [AWS Overview: Storage](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html)
 
-### 2.1 Amazon S3 스토리지 클래스 🆕
+### 2.1 Amazon S3 스토리지 클래스
 
-객체마다 스토리지 클래스가 연결됩니다. 지정하지 않으면 **S3 Standard**가 적용됩니다. 모든 클래스가 동일한 내구성(99.999999999%)을 목표로 설계되었지만, **가용성과 가용 영역(AZ) 수는 클래스마다 다릅니다.**
+객체마다 스토리지 클래스가 연결됩니다. 지정하지 않으면 **S3 Standard**가 적용됩니다. Reduced Redundancy Storage(`REDUCED_REDUNDANCY`, 사용 비권장, 아래 참조)를 제외한 모든 클래스는 99.999999999% 내구성을 목표로 설계되었습니다(`REDUCED_REDUNDANCY`는 99.99%). **가용성과 가용 영역(AZ) 수는 클래스마다 다릅니다.**
 
 | 스토리지 클래스 | 설계 대상 | 가용성(설계 기준) | AZ 수 | 최소 보관 기간 | 최소 과금 크기 |
 |---|---|---|---|---|---|
@@ -227,7 +227,7 @@ readMe.txt
 
 > — 출처: [Organizing objects using prefixes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html)
 
-### 3.5 Amazon S3 이벤트 알림 🆕
+### 3.5 Amazon S3 이벤트 알림
 
 S3 버킷에서 특정 이벤트가 발생할 때 알림을 받을 수 있습니다. 게시 대상은 다음과 같습니다.
 
@@ -473,7 +473,7 @@ https://bucket-name.s3.region-code.amazonaws.com/key-name
 
 버킷 이름이 도메인 이름의 일부가 됩니다. 버킷 이름을 등록된 도메인 이름으로 지정하고 DNS 별칭을 만들면 `http://my.bucket-name.com/` 같은 형태로 URL을 완전히 커스터마이징할 수 있습니다. 버킷의 "루트 디렉터리"에 게시할 수도 있어서, `favicon.ico`, `robots.txt`, `crossdomain.xml`처럼 표준 위치를 찾는 애플리케이션과 호환됩니다.
 
-> **주의**: SSL과 함께 사용할 때 SSL 와일드카드 인증서는 **마침표(.)를 포함하지 않는 버킷 이름만** 매칭합니다.
+> **주의**: 마침표(.)가 든 버킷 이름은 SSL 와일드카드 인증서와 맞지 않습니다. 자세한 내용은 [3.3절](#33-amazon-s3-구성-요소)을 참고하세요.
 
 > — 출처: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html)
 
@@ -487,11 +487,11 @@ https://s3.region-code.amazonaws.com/bucket-name/key-name
 
 브라우저에서 접근하는 웹사이트 콘텐츠를 호스팅할 때는 경로 스타일 URL이 브라우저 동일 출처 보안 모델과 충돌할 수 있으므로 사용을 피하고, S3 웹사이트 엔드포인트나 CloudFront 배포를 사용하도록 권장됩니다.
 
-AWS 뉴스 블로그(2020년 9월 23일 업데이트)는 AWS SDK가 버킷 이름에 마침표(`.`)가 없으면 이미 가상 호스팅 스타일 참조를 쓴다고 설명합니다. `addressing_style = path` 같은 설정으로 경로 스타일을 강제하지 말고 SDK 기본값을 사용하세요.
+AWS 뉴스 블로그 본문은 AWS SDK가 버킷 이름에 마침표(`.`)가 없으면 이미 가상 호스팅 스타일 참조를 쓴다고 설명합니다. 이 글에는 폐기 시점 연기를 알리는 2020년 9월 23일 업데이트가 붙어 있습니다. `addressing_style = path` 같은 설정으로 경로 스타일을 강제하지 말고 SDK 기본값을 사용하세요.
 
 > — 출처: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html), [Amazon S3 Path Deprecation Plan – The Rest of the Story](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/)
 
-### 5.3 웹 사이트 엔드포인트 🆕
+### 5.3 웹 사이트 엔드포인트
 
 버킷을 정적 웹 사이트로 구성하면 리전별 웹사이트 엔드포인트에서 사이트를 제공합니다. 이 엔드포인트는 **REST API 요청을 보내는 엔드포인트와 다릅니다.**
 
@@ -605,24 +605,7 @@ SDK와 CLI가 엔드포인트를 해석하고 API와 상호 작용하려면 두 
 
 #### 자격 증명 공급자 체인 🆕
 
-**설정 값을 지정하는 방법의 우선순위**(작업별 파라미터 → 환경 변수 → 공유 자격 증명 파일 → 구성 파일)와, 자격 증명을 찾는 **자격 증명 공급자 체인**은 다른 개념입니다. 후자가 더 넓습니다.
-
-모든 SDK는 유효한 자격 증명을 찾기 위해 정해진 순서로 소스를 확인하고, 찾으면 탐색을 멈춥니다. 체인은 SDK마다 다르지만 일반적으로 다음을 포함합니다.
-
-| 공급자 | 설명 |
-|---|---|
-| AWS 액세스 키 | IAM 사용자의 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
-| 웹 자격 증명·OpenID Connect 페더레이션 | 외부 IdP로 로그인하고 STS의 JWT로 IAM 역할 수임 |
-| 로그인 자격 증명 공급자 | 로그인한 콘솔 세션의 자격 증명 사용 |
-| 🆕 IAM Identity Center 자격 증명 공급자 | AWS IAM Identity Center에서 자격 증명 획득 |
-| 역할 수임 자격 증명 공급자 | IAM 역할의 임시 자격 증명을 받아 사용 |
-| 🆕 컨테이너 자격 증명 공급자 | Amazon ECS·Amazon EKS의 컨테이너 애플리케이션용 자격 증명 |
-| 프로세스 자격 증명 공급자 | 외부 소스·프로세스에서 자격 증명 획득 (IAM Roles Anywhere 포함) |
-| 🆕 IMDS 자격 증명 공급자 | Amazon EC2 인스턴스 프로파일. 인스턴스 메타데이터 서비스로 임시 자격 증명 전달 |
-
-설정 값을 지정하는 방법의 우선순위: **코드에서 지정한 값이 항상 우선**하고, 그 밖에 환경 변수와 공유 `config`·`credentials` 파일이 있습니다.
-
-표준화된 자격 증명 공급자를 사용하면 **SDK가 만료 시 자격 증명을 자동으로 갱신합니다.** 추가 코드는 필요하지 않습니다.
+설정 값을 지정하는 방법의 우선순위(작업별 파라미터 → 환경 변수 → 공유 자격 증명 파일 → 구성 파일)와, 자격 증명을 찾는 **자격 증명 공급자 체인**은 다른 개념입니다. 체인이 더 넓어서 웹 자격 증명, IAM Identity Center, 컨테이너(Amazon ECS·Amazon EKS), IMDS(Amazon EC2 인스턴스 프로파일) 같은 공급자를 포함하고, SDK는 정해진 순서로 소스를 확인하다가 유효한 자격 증명을 찾으면 멈춥니다. 표준화된 공급자를 쓰면 SDK가 만료 시 자격 증명을 자동으로 갱신합니다. 공급자 목록과 우선순위는 모듈 4의 7.6절 "보안 인증 정보 우선 순위와 자격 증명 공급자 체인"에서 자세히 다룹니다.
 
 관련 환경 변수:
 
@@ -660,7 +643,7 @@ s3 =
 
 객체 수가 많으면 스레드 수(`max_concurrent_requests`)나 청크 크기(`multipart_chunksize`)를 늘려 복사 속도를 높일 수 있습니다.
 
-> 🔄 `addressing_style = path` 같은 경로 스타일 설정은 [5.2절](#52-경로-스타일-url)의 이유로 넣지 않았습니다. SDK 기본값인 가상 호스팅 스타일을 사용하세요.
+> 🔄 `addressing_style = path` 같은 경로 스타일 설정을 쓰지 않는 이유는 [5.2절](#52-경로-스타일-url)을 참고하세요.
 
 ### 7.2 2단계: 종속성 정의
 
@@ -685,7 +668,9 @@ s3 =
 | `Amazon.S3` | S3 REST API에 대한 하위 수준 구현 |
 | `Amazon.S3.Model` | 요청 생성·처리용 클래스 |
 | `Amazon.S3.Transfer` | 데이터 전송용 상위 수준 API |
-| `Amazon.S3.Encryption` | 암호화 클라이언트 |
+| `Amazon.S3.Encryption` 🔄 | 암호화 클라이언트. AWS SDK for .NET V4에서는 `AWSSDK.S3` 패키지에서 빠져 별도 패키지 `Amazon.Extensions.S3.Encryption`으로 옮겨졌습니다 |
+
+> — 출처: [Migrating to version 4 of the AWS SDK for .NET](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html)
 
 #### Python 패키지
 
@@ -702,9 +687,11 @@ API로 서비스를 호출하려면 먼저 S3 API를 참조하는 클라이언�
 
 Boto3는 하위 수준 **클라이언트(client)** API와 상위 수준 **리소스(resource)** API를 제공합니다.
 
-> **중요**: AWS Python SDK 팀은 **리소스 인터페이스에 새 기능을 추가할 계획이 없습니다.** 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작하지만, 새로 나오는 서비스 기능은 클라이언트 인터페이스로 제공됩니다. 신규 코드는 **클라이언트 인터페이스**를 기준으로 작성하세요.
+> **중요**: AWS Python SDK 팀은 **리소스 인터페이스에 새 기능을 추가할 계획이 없습니다.** 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작하지만, 새로 나오는 서비스 기능은 클라이언트 인터페이스로 제공됩니다.
 >
 > — 출처: [Boto3 – Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
+
+새로 나오는 서비스 기능은 클라이언트 인터페이스로 제공되므로, 신규 코드는 **클라이언트 인터페이스**를 쓰는 편이 낫습니다.
 
 ```python
 import boto3
@@ -848,10 +835,11 @@ Server: AmazonS3
 
 ### 7.5 5단계: S3 클라이언트 연결 닫기
 
-`close()`는 클라이언트 객체를 닫고 연결 풀 리소스를 해제합니다. 모범 사례로 따르는 것이 좋습니다.
+`close()`는 서비스 클라이언트를 닫아 그 클라이언트가 쓰던 리소스를 해제합니다. AWS SDK for Java 2.x 문서는 서비스 클라이언트 하나를 애플리케이션 수명 동안 여러 API 호출에 재사용하고, 한 번만 쓰거나 더 이상 필요 없을 때 `close()`를 호출해 스레드 같은 리소스를 해제하도록 안내합니다. 서비스 클라이언트는 `AutoCloseable`을 구현하므로, 일회성 호출은 try-with-resources 문으로 클라이언트를 만들어 쓸 수 있습니다.
 
-다만 대부분의 경우 SDK가 연결 풀에서 클라이언트를 자동으로 정리·종료·제거하므로 명시적인 `close()` 호출이 반드시 필요하지는 않습니다.
+Python·.NET 같은 다른 SDK가 클라이언트를 어떻게 정리하는지는 해당 SDK 문서로 확인하지 못했습니다([8.5절](#85-검증하지-못한-항목) 참조).
 
+> — 출처: [Making AWS service requests using the AWS SDK for Java 2.x](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/work-witih-clients.html), [Best practices for using the AWS SDK for Java 2.x](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/best-practices.html)
 ---
 
 ## 8. 교재 대비 변경 사항
@@ -870,6 +858,7 @@ Server: AmazonS3
 | 항목 | 교재 기재 | 현재 | 근거 |
 |---|---|---|---|
 | 문서 링크 경로 | `/AmazonS3/latest/dev/BucketRestrictions.html` (구버전 경로) | 이 경로는 HTTP 301 뒤 `/AmazonS3/latest/userguide/BucketRestrictions.html`(200)로 도착합니다. 현재 문서는 `userguide` 경로를 쓰고, 버킷 이름 규칙은 `bucketnamingrules.html`에 있습니다 | [버킷 명명 규칙](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
+| .NET 암호화 클라이언트 네임스페이스 | 슬라이드 24 ".NET 네임스페이스" 목록의 `Amazon.S3.Encryption - 암호화 클라이언트` | AWS SDK for .NET V4에서는 이 네임스페이스의 S3 암호화 클라이언트가 `AWSSDK.S3` 패키지에서 빠져 별도 NuGet 패키지 `Amazon.Extensions.S3.Encryption`으로 옮겨졌습니다 | [.NET V4 마이그레이션](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
 
 ### 8.3 비권장·지원 종료된 항목
 
@@ -889,15 +878,15 @@ Server: AmazonS3
 |---|---|---|
 | S3 Glacier Instant Retrieval | 아카이브 데이터에도 밀리초 검색이 필요한 경우를 위한 클래스라 더했습니다. 분기 1회 액세스 아카이브용 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | S3 Express One Zone | 지연에 민감한 워크로드의 선택지라 더했습니다. 단일 AZ 한 자리 밀리초, 디렉터리 버킷 전용 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| 스토리지 클래스별 가용성 | 교재는 S3 전체를 "99.99% 가용성"으로 단일 표기합니다. 문서는 클래스마다 99.5%~99.99%로 다르게 설계했다고 설명하므로 더했습니다. 내구성만 전 클래스 공통 99.999999999% | [스토리지 클래스 비교](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| 스토리지 클래스별 가용성 | 교재는 S3 전체를 "99.99% 가용성"으로 단일 표기합니다. 문서는 클래스마다 99.5%~99.99%로 다르게 설계했다고 설명하므로 더했습니다. 내구성은 Reduced Redundancy Storage(99.99%)를 뺀 클래스가 모두 99.999999999%로 같음 | [스토리지 클래스 비교](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | Reduced Redundancy Storage | 스토리지 클래스 목록에 남아 있으므로 상태를 알아야 해서 더했습니다. 문서는 사용하지 않기를 권장하고 S3 Standard가 더 비용 효율적이라고 설명합니다 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | 강력한 읽기 후 쓰기 일관성 | 교재는 "생성 후 읽기의 일관성"만 적습니다. 문서는 객체 PUT·DELETE 전반의 강력한 일관성과 버킷 구성의 최종 일관성을 함께 설명하므로 더했습니다 | [일관성 모델](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
 | ACL 기본 비활성화와 Object Ownership | 교재는 ACL을 레거시로 설명하고 IAM·버킷 정책을 권장합니다. 신규 버킷에서 ACL이 기본 비활성화라는 점과 Object Ownership 3가지 설정을 알아야 해서 더했습니다 | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
 | 기본 암호화 자동 적용 | 교재는 보안 특성으로 "기본 암호화"만 나열합니다. 2023년 1월 5일부터 모든 신규 객체에 SSE-S3(AES-256)가 추가 비용·성능 영향 없이 자동 적용되므로 더했습니다 | [기본 암호화 FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
 | 버킷 이름의 파티션 단위 고유성 | 교재는 "Amazon S3 전체에서 고유"로 적습니다. 고유성 범위가 파티션(`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`)이라 더했습니다 | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| 자격 증명 공급자 체인 | 교재는 4단계 우선순위만 제시합니다. 체인에 IAM Identity Center, 컨테이너(ECS·EKS), IMDS(EC2 인스턴스 프로파일) 등이 포함되므로 더했습니다 | [표준 자격 증명 공급자](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
+| 자격 증명 공급자 체인 | 교재는 4단계 우선순위만 제시합니다. 체인에 IAM Identity Center, 컨테이너(ECS·EKS), IMDS(EC2 인스턴스 프로파일) 등이 포함되므로 더했습니다. 공급자 목록은 모듈 4의 7.6절에서 다룹니다 | [표준 자격 증명 공급자](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
 | 웹사이트 엔드포인트 형식과 제약 | 교재는 하이픈 형식만 적습니다. 리전에 따라 하이픈·마침표 두 형식이 있고 HTTPS·액세스 포인트를 지원하지 않으므로 더했습니다 | [웹사이트 엔드포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
-| 계정 리전 네임스페이스 | 다른 계정이 삭제한 버킷 이름을 다시 만들 수 있는 문제를 피하는 방법으로 문서가 권장해서 더했습니다. 내 계정만 버킷을 만들 수 있는 예약 네임스페이스(`-an` 접미사) | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| 계정 리전 네임스페이스 | 내가 삭제한 버킷 이름을 다른 계정이 다시 만들 수 있는 문제를 피하는 방법으로 문서가 권장해서 더했습니다. 내 계정만 버킷을 만들 수 있는 예약 네임스페이스(`-an` 접미사) | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
 | 조건부 요청 | last-writer-wins 경합을 애플리케이션 코드 없이 다루는 방법이라 더했습니다. 조건부 읽기·쓰기·삭제, 추가 요금 없음 | [조건부 요청](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
 | 이벤트 알림 유형 확장 | 이벤트 유형을 4종으로만 알면 수명 주기 삭제 등을 놓치므로 더했습니다. 멀티파트 업로드·수명 주기·Intelligent-Tiering·태그·주석·ACL·보존 이벤트 | [이벤트 유형](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
 | 액세스 포인트 연결 대상 | 액세스 포인트가 버킷 외 대상에도 연결되므로 더했습니다. FSx for NetApp ONTAP·OpenZFS 볼륨, AWS Backup의 S3 복구 지점 | [액세스 포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
@@ -910,4 +899,4 @@ Server: AmazonS3
 | 항목 | 상태 |
 |---|---|
 | 파일 스토리지 세부 목록 | 교재는 파일 스토리지 세부 목록을 두 곳에서 서로 다르게 적습니다(한쪽은 EFS Standard·EFS Infrequent Access·FSx for Lustre·FSx for NetApp ONTAP·FSx for OpenZFS, 다른 쪽은 EFS·FSx for Windows File Server·FSx for Lustre). 이 문서는 서비스 이름만 남기고 세부 목록은 제외했습니다. EFS와 FSx 4종 파일 시스템(Lustre·NetApp ONTAP·OpenZFS·Windows File Server)이 서비스로 있다는 것은 AWS 개요 문서로 확인했지만, EFS 스토리지 클래스 세부 목록은 확인하지 못했습니다. EFS 문서로 별도 검증이 필요합니다 |
-| 7.5절 클라이언트 `close()` | `close()`가 연결 풀 리소스를 해제하고, 대부분의 경우 SDK가 클라이언트를 자동으로 정리한다는 서술을 공식 문서로 확인하지 못했습니다. SDK별 문서로 별도 검증이 필요합니다 |
+| 7.5절 클라이언트 `close()` | AWS SDK for Java 2.x 문서로 클라이언트 종료 방법을 확인해 본문을 그 범위로 썼습니다. Python·.NET 같은 다른 SDK의 클라이언트 종료 방식과, 교재 강사 노트의 "대부분의 경우 SDK가 클라이언트를 자동으로 정리하므로 명시적인 닫기가 필요하지 않다"는 서술은 공식 문서로 확인하지 못해 본문에 쓰지 않았습니다. SDK별 문서로 별도 검증이 필요합니다 |

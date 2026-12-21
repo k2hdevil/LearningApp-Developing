@@ -48,13 +48,14 @@
     },
     {
       "id": "storage-class-comparison",
-      "claim": "설계 기준 내구성은 모든 클래스가 99.999999999%. 설계 기준 가용성과 AZ 수는 다르다. S3 Standard 99.99%/AZ>=3, S3 Standard-IA 99.9%/AZ>=3, S3 Intelligent-Tiering 99.9%/AZ>=3, S3 One Zone-IA 99.5%/AZ 1, S3 Express One Zone 99.95%/AZ 1, S3 Glacier Instant Retrieval 99.9%/AZ>=3, S3 Glacier Flexible Retrieval 99.99%(복원 후)/AZ>=3, S3 Glacier Deep Archive 99.99%(복원 후)/AZ>=3. 최소 스토리지 기간: Standard·Intelligent-Tiering·Express One Zone 없음, Standard-IA·One Zone-IA 30일, Glacier IR·Glacier Flexible 90일, Deep Archive 180일. 최소 과금 객체 크기: Standard-IA·One Zone-IA·Glacier IR 128KB.",
+      "claim": "설계 기준 내구성은 Reduced Redundancy Storage(REDUCED_REDUNDANCY, 사용 비권장)를 제외한 모든 클래스가 99.999999999%이고 RRS는 99.99%. 설계 기준 가용성과 AZ 수는 다르다. S3 Standard 99.99%/AZ>=3, S3 Standard-IA 99.9%/AZ>=3, S3 Intelligent-Tiering 99.9%/AZ>=3, S3 One Zone-IA 99.5%/AZ 1, S3 Express One Zone 99.95%/AZ 1, S3 Glacier Instant Retrieval 99.9%/AZ>=3, S3 Glacier Flexible Retrieval 99.99%(복원 후)/AZ>=3, S3 Glacier Deep Archive 99.99%(복원 후)/AZ>=3. 최소 스토리지 기간: Standard·Intelligent-Tiering·Express One Zone 없음, Standard-IA·One Zone-IA 30일, Glacier IR·Glacier Flexible 90일, Deep Archive 180일. 최소 과금 객체 크기: Standard-IA·One Zone-IA·Glacier IR 128KB.",
       "corrects_courseware": "교재는 내구성 99.999999999%, 가용성 99.99%를 S3 전체 값처럼 단일 표기. 실제로는 가용성이 클래스별로 다르다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "fetched_with": "mcp",
       "section": "Comparing the Amazon S3 storage classes",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "partial",
+      "recheck_note": "2026-12-22 검증 수정 1차: 비교 표를 다시 읽으니 Reduced Redundancy Storage 행의 Durability가 99.99%다(나머지 8개 클래스는 99.999999999%). 이전 claim과 본문 2.1·8.4의 '모든 클래스 동일'을 'RRS를 제외한 클래스'로 고쳤다(ko·en)."
     },
     {
       "id": "consistency-model",
@@ -161,14 +162,14 @@
     },
     {
       "id": "boto3-resource-interface",
-      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 최신 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다.",
-      "corrects_courseware": "교재는 하위 수준(클라이언트)과 상위 수준(리소스) API를 동등한 선택지로 제시하고 예제도 리소스 API를 사용한다. 신규 코드는 클라이언트 인터페이스를 기준으로 작성해야 한다.",
+      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 더 새로운 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다(원문 'newer service features').",
+      "corrects_courseware": "교재는 하위 수준(클라이언트)과 상위 수준(리소스) API를 동등한 선택지로 제시하고 예제도 리소스 API를 사용한다. 문서는 리소스 인터페이스에 새 기능을 추가하지 않고 새로운 서비스 기능은 클라이언트 인터페이스로 제공한다고만 밝히며, 신규 코드 지침은 이 자료의 안내다.",
       "url": "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
       "fetched_with": "mcp",
       "section": "Overview",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "이전 주소 https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html 가 HTTP 301로 docs.aws.amazon.com(tier1)으로 이동했다. 새 주소를 MCP로 읽어 note 문구('does not intend to add new features to the resources interface')를 확인했고, 본문 출처 줄 URL을 ko·en 모두 바꿨다."
+      "recheck_note": "이전 주소 https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html 가 HTTP 301로 docs.aws.amazon.com(tier1)으로 이동했다. 새 주소를 MCP로 읽어 note 문구('does not intend to add new features to the resources interface')를 확인했고, 본문 출처 줄 URL을 ko·en 모두 바꿨다. 2026-12-22 검증 수정 1차: claim 표현을 본문과 맞췄고, '신규 코드는 클라이언트를 기준으로' 문장은 인용 블록 밖의 이 자료 안내로 옮겼다."
     },
     {
       "id": "create-bucket-api",
@@ -182,14 +183,14 @@
     },
     {
       "id": "url-replacements",
-      "claim": "교재의 링크 제목 '접두사(prefix)를 사용하여 객체 구성'은 현재 using-prefixes 페이지 제목(Organizing objects using prefixes)과 같고, 이 페이지가 접두사·구분 기호 예시를 설명한다. 교재가 단 주소 ListingKeysUsingAPIs.html은 지금도 열리지만 제목이 'Listing object keys programmatically'인 다른 페이지다. 태깅 모범 사례는 docs.aws.amazon.com 의 백서 페이지(Best Practices for Tagging AWS Resources, 2023-03-30 발행)로 읽었다.",
-      "corrects_courseware": "교재는 ListingKeysUsingAPIs.html 과 d1.awsstatic.com 의 PDF 백서를 인용한다. 두 주소 모두 지금도 열리지만, 이 자료는 허용 도메인(tier1)의 제목이 일치하는 페이지를 인용한다.",
+      "claim": "교재의 링크 제목 '접두사(prefix)를 사용하여 객체 구성'은 현재 using-prefixes 페이지 제목(Organizing objects using prefixes)과 같고, 이 페이지가 접두사·구분 기호 예시를 설명한다. 교재가 단 주소 ListingKeysUsingAPIs.html은 지금도 열리지만 제목이 'Listing object keys programmatically'인 다른 페이지다.",
+      "corrects_courseware": "교재는 ListingKeysUsingAPIs.html 과 d1.awsstatic.com 의 PDF 백서를 인용한다. 두 주소 모두 지금도 열리지만, 이 자료는 허용 도메인(tier1)의 제목이 일치하는 페이지를 인용한다(태깅 백서는 `tagging-best-practices` 항목).",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html",
       "fetched_with": "mcp",
-      "section": "Organizing objects using prefixes / Best Practices for Tagging AWS Resources",
+      "section": "Organizing objects using prefixes",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이전 기록은 link_check로 'URL이 유효하다'만 확인했다. 이번에 두 페이지를 MCP로 읽어 내용·제목을 대조했다. 교재 링크가 끊어졌다는 이전 서술은 틀렸다(두 주소 모두 HTTP 200). claim을 고쳤다."
+      "recheck_note": "이전 기록은 link_check로 'URL이 유효하다'만 확인했다. 이번에 두 페이지를 MCP로 읽어 내용·제목을 대조했다. 교재 링크가 끊어졌다는 이전 서술은 틀렸다(두 주소 모두 HTTP 200). claim을 고쳤다. 2026-12-22 검증 수정 1차: 태깅 백서 URL은 이 항목의 url이 아니어서 `tagging-best-practices` 항목으로 분리했다."
     },
     {
       "id": "java-sdk-v1-eos",
@@ -359,12 +360,13 @@
     },
     {
       "id": "path-deprecation-blog",
-      "claim": "AWS 뉴스 블로그(2020년 9월 23일 업데이트): 경로 스타일 URL 폐기 시점을 연기했다. AWS SDK는 버킷 이름에 마침표(.)가 있는 경우를 제외하면 이미 가상 호스팅 스타일 참조를 사용한다고 설명한다.",
+      "claim": "AWS 뉴스 블로그 본문('Moving Ahead'의 'Programmatic Access')은 AWS SDK가 버킷 이름에 마침표(.)가 하나라도 있는 경우를 제외하면 이미 가상 호스팅 스타일 참조를 쓴다고 설명한다. 같은 글 맨 앞의 2020년 9월 23일 업데이트는 경로 스타일 URL 폐기 시점을 연기했고, 마침표가 든 버킷 이름을 가상 호스팅이 지원하게 되면 새 버킷 대상 경로 스타일 폐기 전에 최소 1년의 기간을 두겠다고 밝힌다.",
       "url": "https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/",
       "fetched_with": "web_fetch",
-      "section": "Update (September 23, 2020) / Programmatic Access",
+      "section": "Update (September 23, 2020) / Moving Ahead – Programmatic Access",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "partial",
+      "recheck_note": "2026-12-22 검증 수정 1차: 'SDK는 마침표가 없으면 가상 호스팅 참조를 쓴다'는 문장은 2020년 9월 23일 업데이트가 아니라 본문 'Programmatic Access' 항목에 있다. 본문 5.2를 '블로그 본문은 … 설명한다(이 글에는 2020년 9월 23일 폐기 연기 업데이트가 붙어 있음)'로 고쳤다(ko·en)."
     },
     {
       "id": "dual-stack-endpoints",
@@ -383,6 +385,47 @@
       "section": "Virtual-hosted–style URI",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed"
+    },
+    {
+      "id": "tagging-best-practices",
+      "claim": "백서 'Best Practices for Tagging AWS Resources'(2023-03-30 발행)는 AWS 리소스에 붙이는 태그를 키와 선택적 값으로 이루어진 메타데이터 레이블로 설명하고, 일관된 태깅 전략이 리소스 필터·검색, 비용·사용량 모니터링, AWS 환경 관리를 쉽게 한다고 설명한다.",
+      "corrects_courseware": "교재는 d1.awsstatic.com 의 PDF 백서 주소를 인용한다. 이 자료는 같은 제목의 docs.aws.amazon.com 백서 페이지를 인용한다.",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html",
+      "fetched_with": "mcp",
+      "section": "Best Practices for Tagging AWS Resources (소개)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "dotnet-v4-s3-encryption-client",
+      "claim": "AWS SDK for .NET V4 마이그레이션 문서: Amazon S3 암호화 클라이언트(`Amazon.S3.Encryption` 네임스페이스)가 AWSSDK.S3 패키지에서 제거되어 별도 패키지 `Amazon.Extensions.S3.Encryption`으로 옮겨졌다. 마이그레이션은 'S3 Encryption Client Migration (V1 to V2)' 항목을 참조하도록 안내한다.",
+      "corrects_courseware": "교재 슬라이드 24는 `Amazon.S3.Encryption`(암호화 클라이언트)을 `Amazon.S3`·`Amazon.S3.Model`·`Amazon.S3.Transfer`와 같은 목록에 둔다. V4에서는 이 클라이언트가 AWSSDK.S3 안에 없다.",
+      "url": "https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html",
+      "fetched_with": "mcp",
+      "section": "S3 encryption client",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 수정 1차에서 추가. 본문 7.2 표와 N.2에 반영했다. .NET V3 지원 종료는 M03 `dotnet-sdk-v3`가 다룬다."
+    },
+    {
+      "id": "java-sdk-close-client",
+      "claim": "AWS SDK for Java 2.x 문서: 서비스 클라이언트는 스레드에 안전하고 오래 유지되는 객체로 다루며(각 클라이언트는 자체 연결 풀 리소스를 가진다), 애플리케이션 수명 동안 여러 API 호출에 쓰는 것이 모범 사례다. 한 번만 쓰거나 더 이상 필요 없으면 `close()`를 호출해 리소스를 해제하고, 서비스 클라이언트는 AutoCloseable을 구현하므로 일회성 호출은 try-with-resources로 쓸 수 있다.",
+      "corrects_courseware": "교재 슬라이드 31 강사 노트는 '대부분의 경우 SDK가 자동으로 정리하므로 닫기 요청이 명시적으로 필요하지 않다'고 한다. 이 문서는 그 내용을 말하지 않으며 오히려 필요 없을 때 닫도록 안내한다. 다른 SDK에는 해당 여부를 확인하지 못했다.",
+      "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/work-witih-clients.html",
+      "fetched_with": "mcp",
+      "section": "Create a service client / Close the service client",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 수정 1차에서 추가. 본문 7.5를 Java 2.x 문서 범위로 다시 썼다."
+    },
+    {
+      "id": "java-sdk-best-practices-close",
+      "claim": "AWS SDK for Java 2.x 모범 사례 문서: 서비스 클라이언트는 각자 HTTP 연결 풀을 가지므로 하나의 인스턴스를 공유하도록 권장한다(We recommend sharing a single instance). 클라이언트를 공유하지 않으면 더 이상 필요 없을 때 `close()`를 호출해 스레드 같은 리소스를 해제한다(Prevent resource leaks by closing unused service clients).",
+      "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/best-practices.html",
+      "fetched_with": "mcp",
+      "section": "Improve performance by reusing service clients / Prevent resource leaks by closing unused service clients",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ],
   "unverified": [
@@ -393,8 +436,8 @@
     },
     {
       "id": "sdk-client-close",
-      "reason": "7.5절의 'close()가 연결 풀 리소스를 해제한다', 'SDK가 대부분 자동으로 정리한다'는 서술을 이번에 공식 문서로 확인하지 못했다.",
-      "action": "본문 서술을 유지하되 N.5에 미확인으로 남긴다. SDK별 클라이언트 종료 문서로 별도 검증이 필요하다."
+      "reason": "7.5절 교재 서술 중 'SDK가 대부분 자동으로 정리하므로 명시적 close()가 필요하지 않다'는 공식 문서로 확인하지 못했다. 2026-12-22 검증 수정 1차에서 AWS SDK for Java 2.x 문서(`java-sdk-close-client`, `java-sdk-best-practices-close`)로 클라이언트 종료 방법만 확인했고, Python·.NET 등 다른 SDK의 클라이언트 종료 방식은 읽지 않았다.",
+      "action": "본문 7.5는 Java 2.x 문서가 말하는 범위로 쓰고 자동 정리 서술은 뺐다. 다른 SDK는 SDK별 문서로 별도 검증이 필요하며 N.5에 남긴다."
     }
   ]
 }

@@ -19,7 +19,7 @@
 >
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 8](#8-changes-from-the-courseware) for what changed and how.
-> - Example access key IDs have **characters 5 through 8 replaced with `#`**, as in `AKIA####ODNN7EXAMPLE`. This keeps credential scanners from mistaking them for real keys; the original example values in the AWS documentation have alphanumeric characters in those positions.
+> - Example access key IDs have **characters 5 through 8 replaced with `#`**, as in `AKIA####ODNN7EXAMPLE`. This keeps credential scanners from mistaking them for real keys.
 > - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 
 ---
@@ -58,9 +58,9 @@ Amazon EBS volume types: general purpose SSD, provisioned IOPS SSD, throughput o
 
 > — Source: [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html), [AWS Overview: Storage](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html)
 
-### 2.1 Amazon S3 Storage Classes 🆕
+### 2.1 Amazon S3 Storage Classes
 
-Every object has a storage class associated with it. If you do not specify one, **S3 Standard** is applied. All classes are designed for the same durability (99.999999999%), but **availability and the number of Availability Zones differ by class.**
+Every object has a storage class associated with it. If you do not specify one, **S3 Standard** is applied. All classes except Reduced Redundancy Storage (`REDUCED_REDUNDANCY`, not recommended, see below) are designed for 99.999999999% durability (`REDUCED_REDUNDANCY` is designed for 99.99%), but **availability and the number of Availability Zones differ by class.**
 
 | Storage class | Designed for | Availability (designed for) | AZs | Min storage duration | Min billable size |
 |---|---|---|---|---|---|
@@ -227,7 +227,7 @@ In the second case, `dev/awsservice/summary.txt` is returned as a key because it
 
 > — Source: [Organizing objects using prefixes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html)
 
-### 3.5 Amazon S3 Event Notifications 🆕
+### 3.5 Amazon S3 Event Notifications
 
 You can receive notifications when specific events occur in an S3 bucket. The publishing destinations are:
 
@@ -475,7 +475,7 @@ For example: `https://amzn-s3-demo-bucket1.s3.us-west-2.amazonaws.com/puppy.png`
 
 The bucket name becomes part of the domain name. By naming your bucket after your registered domain name and making that name a DNS alias, you can fully customize the URL, for example `http://my.bucket-name.com/`. You can also publish to the "root directory" of the bucket, which matters for applications that expect files such as `favicon.ico`, `robots.txt`, and `crossdomain.xml` in that standard location.
 
-> **Caution**: when using SSL, the SSL wildcard certificate matches **only bucket names that do not contain periods (.)**.
+> **Caution**: bucket names that contain periods (.) do not match an SSL wildcard certificate. See [Section 3.3](#33-amazon-s3-components) for details.
 
 > — Source: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html)
 
@@ -489,11 +489,11 @@ Path-style URLs are currently supported in all AWS Regions alongside virtual-hos
 
 When hosting website content that will be accessed from a web browser, avoid path-style URLs because they might interfere with the browser same-origin security model. Use S3 website endpoints or a CloudFront distribution instead.
 
-The AWS News Blog (September 23, 2020 update) explains that the AWS SDKs already use virtual-hosted-style references unless the bucket name contains a period (`.`). Do not force path-style with a setting such as `addressing_style = path`; use the SDK default.
+The body of the AWS News Blog post explains that the AWS SDKs already use virtual-hosted-style references unless the bucket name contains a period (`.`). The post carries a September 23, 2020 update announcing the delayed deprecation. Do not force path-style with a setting such as `addressing_style = path`; use the SDK default.
 
 > — Source: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html), [Amazon S3 Path Deprecation Plan – The Rest of the Story](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/)
 
-### 5.3 Website Endpoints 🆕
+### 5.3 Website Endpoints
 
 When you configure a bucket as a static website, the site is served from the Region-specific website endpoint. This endpoint is **different from the endpoint you send REST API requests to.**
 
@@ -607,24 +607,7 @@ For the SDK and CLI to resolve endpoints and interact with the API, they need tw
 
 #### Credential provider chain 🆕
 
-The **precedence of ways to specify settings** (operation parameters → environment variables → shared credentials file → config file) and the **credential provider chain** that finds credentials are different concepts. The latter is broader.
-
-Every SDK checks a series of sources in order to find valid credentials and stops once it finds them. The chain varies by SDK but most often includes the following.
-
-| Provider | Description |
-|---|---|
-| AWS access keys | `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for an IAM user |
-| Web identity / OpenID Connect federation | Sign in with an external IdP and assume an IAM role using a JWT from AWS STS |
-| Login credentials provider | Use credentials for a console session you are logged in to |
-| 🆕 IAM Identity Center credentials provider | Get credentials from AWS IAM Identity Center |
-| Assume role credentials provider | Retrieve and use temporary credentials for an IAM role |
-| 🆕 Container credentials provider | Credentials for containerized applications on Amazon ECS and Amazon EKS |
-| Process credentials provider | Get credentials from an external source or process, including IAM Roles Anywhere |
-| 🆕 IMDS credentials provider | Amazon EC2 instance profile. Temporary credentials delivered through the instance metadata service |
-
-Precedence for specifying setting values: **values specified in code always take precedence**, followed by environment variables and the shared `config` and `credentials` files.
-
-When you use the standardized credential providers, **the SDK automatically renews credentials when they expire.** No additional code is required.
+The precedence of ways to specify settings (operation parameters → environment variables → shared credentials file → config file) and the **credential provider chain** that finds credentials are different concepts. The chain is broader: it includes providers such as web identity, IAM Identity Center, containers (Amazon ECS and Amazon EKS), and IMDS (Amazon EC2 instance profile). The SDK checks the sources in a fixed order and stops once it finds valid credentials. When you use the standardized providers, the SDK automatically renews credentials when they expire. The provider list and the order are covered in detail in Module 4, Section 7.6, "Credential Precedence and the Credential Provider Chain".
 
 Related environment variables:
 
@@ -662,7 +645,7 @@ s3 =
 
 With a large number of objects, you can speed up the copy process by increasing the number of threads (`max_concurrent_requests`), the chunk size (`multipart_chunksize`), or both.
 
-> 🔄 A path-style setting such as `addressing_style = path` is omitted here for the reasons in [Section 5.2](#52-path-style-urls). Use the SDK default of virtual-hosted style.
+> 🔄 For why a path-style setting such as `addressing_style = path` is not used here, see [Section 5.2](#52-path-style-urls).
 
 ### 7.2 Step 2: Define the Dependencies
 
@@ -687,7 +670,9 @@ Each AWS service has a service interface with a method for each operation in the
 | `Amazon.S3` | Low-level implementation of the S3 REST API |
 | `Amazon.S3.Model` | Classes for building and handling requests |
 | `Amazon.S3.Transfer` | High-level API for transferring data |
-| `Amazon.S3.Encryption` | Encryption client |
+| `Amazon.S3.Encryption` 🔄 | Encryption client. In AWS SDK for .NET V4 it was removed from the `AWSSDK.S3` package and moved to its own package, `Amazon.Extensions.S3.Encryption` |
+
+> — Source: [Migrating to version 4 of the AWS SDK for .NET](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html)
 
 #### Python packages
 
@@ -704,9 +689,11 @@ To call the service through the API, you first create a client that references t
 
 Boto3 provides a low-level **client** API and a high-level **resource** API.
 
-> **Important**: the AWS Python SDK team **does not intend to add new features to the resources interface.** Existing interfaces continue to operate during boto3's lifecycle, but newer service features are available through the client interface. Write new code against the **client interface.**
+> **Important**: the AWS Python SDK team **does not intend to add new features to the resources interface.** Existing interfaces continue to operate during boto3's lifecycle, but newer service features are available through the client interface.
 >
 > — Source: [Boto3 – Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
+
+Because newer service features are available through the client interface, new code is better written against the **client interface.**
 
 ```python
 import boto3
@@ -851,10 +838,11 @@ Server: AmazonS3
 
 ### 7.5 Step 5: Close the S3 Client Connection
 
-`close()` closes the client object and releases all connection pool resources. Following it is a good practice.
+`close()` closes a service client and releases the resources that client was using. The AWS SDK for Java 2.x documentation advises reusing one service client for many API calls over the life of an application, and calling `close()` when a client is used only once or is no longer needed, so that resources such as threads are released. Service clients implement `AutoCloseable`, so a one-off call can create the client in a try-with-resources statement.
 
-That said, in most cases the SDK automatically cleans up, closes, and removes clients from the connection pool, so an explicit `close()` is not strictly required.
+How other SDKs, such as Python and .NET, clean up clients was not confirmed in their documentation (see [Section 8.5](#85-items-that-could-not-be-verified)).
 
+> — Source: [Making AWS service requests using the AWS SDK for Java 2.x](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/work-witih-clients.html), [Best practices for using the AWS SDK for Java 2.x](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/best-practices.html)
 ---
 
 ## 8. Changes from the Courseware
@@ -866,13 +854,14 @@ Since learners may have the official courseware in front of them, this section g
 | Item | Courseware states | Verified content | Source |
 |---|---|---|---|
 | Allowed characters in bucket names | "must use only lowercase letters, numbers, and hyphens (-)" | Periods (`.`) are also allowed. There are SSL wildcard certificate matching and Transfer Acceleration constraints, and the documentation does not recommend names with periods for uses other than static website hosting | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
-| Access point attachment | The courseware states in one place that access points are "not attached to a bucket," contradicting itself elsewhere | Access points **are attached** to a data source | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
+| Access point attachment | First paragraph of the instructor notes: "not attached to a bucket" (contradicts the later part of the same notes and the answer to knowledge check 6) | Access points **are attached** to a data source | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
 
 ### 8.2 Where Behavior or Defaults Changed
 
 | Item | Courseware states | Current | Source |
 |---|---|---|---|
 | Documentation link path | `/AmazonS3/latest/dev/BucketRestrictions.html` (older path) | This path returns HTTP 301 and then arrives at `/AmazonS3/latest/userguide/BucketRestrictions.html` (200). The current documentation uses the `userguide` path, and the bucket naming rules are in `bucketnamingrules.html` | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
+| .NET encryption client namespace | The ".NET namespaces" list on slide 24 gives `Amazon.S3.Encryption - encryption client` | In AWS SDK for .NET V4, the S3 encryption client in this namespace was removed from the `AWSSDK.S3` package and moved to its own NuGet package, `Amazon.Extensions.S3.Encryption` | [.NET V4 migration](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
 
 ### 8.3 Discouraged or End-of-Support Items
 
@@ -892,13 +881,13 @@ Each item was added because it is needed to understand S3 at a practical level.
 |---|---|---|
 | S3 Glacier Instant Retrieval | Added for archive data that still needs millisecond retrieval. For archives accessed once a quarter | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | S3 Express One Zone | An option for latency-sensitive workloads, so we added it. Single AZ, single-digit millisecond, directory buckets only | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| Availability by storage class | The courseware presents "99.99% availability" as a single value for all of S3. The documentation describes different designed availability per class (99.5% to 99.99%), so we added it. Only durability is common at 99.999999999% | [Comparing storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| Availability by storage class | The courseware presents "99.99% availability" as a single value for all of S3. The documentation describes different designed availability per class (99.5% to 99.99%), so we added it. Durability is the same 99.999999999% for every class except Reduced Redundancy Storage (99.99%) | [Comparing storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | Reduced Redundancy Storage | It remains in the storage class list, so you need to know its status. The documentation recommends not using it and says S3 Standard is more cost-effective | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | Strong read-after-write consistency | The courseware states only "read-after-write consistency". The documentation describes strong consistency for object `PUT` and `DELETE` together with eventual consistency for bucket configuration, so we added it | [Consistency model](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
 | ACLs disabled by default and Object Ownership | The courseware describes ACLs as legacy and recommends IAM and bucket policies. You also need to know that ACLs are disabled by default on new buckets and the three Object Ownership settings | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
 | Automatic default encryption | The courseware lists only "default encryption" as a security characteristic. Since January 5, 2023, SSE-S3 (AES-256) is applied automatically to all new objects at no additional cost and with no performance impact, so we added it | [Default encryption FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
 | Bucket name uniqueness per partition | The courseware states "unique across all of Amazon S3". The scope is a partition (`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`), so we added it | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| Credential provider chain | The courseware presents only a four-step precedence. The chain also includes IAM Identity Center, container credentials (ECS/EKS), and IMDS (EC2 instance profile), so we added it | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
+| Credential provider chain | The courseware presents only a four-step precedence. The chain also includes IAM Identity Center, container credentials (ECS/EKS), and IMDS (EC2 instance profile), so we added it. The provider list is covered in Module 4, Section 7.6 | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
 | Website endpoint formats and limits | The courseware shows only the hyphen form. There are two forms depending on the Region (hyphen and dot), and HTTPS and access points are not supported, so we added it | [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
 | Account regional namespace | The documentation recommends it as a way to avoid the problem of another account re-creating a bucket name you deleted, so we added it. A reserved namespace only your account can create buckets in (`-an` suffix) | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
 | Conditional requests | A way to handle last-writer-wins contention without application code, so we added it. Conditional reads, writes, and deletes, no additional charge | [Conditional requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
@@ -913,4 +902,4 @@ Recorded honestly. Confirm these before stating them definitively in class.
 | Item | Status |
 |---|---|
 | Detailed file storage list | The courseware gives two different file-storage lists (one is EFS Standard, EFS Infrequent Access, FSx for Lustre, FSx for NetApp ONTAP, FSx for OpenZFS; the other is EFS, FSx for Windows File Server, FSx for Lustre). This document keeps only the service names and omits the detailed class list. That EFS and the four FSx file systems (Lustre, NetApp ONTAP, OpenZFS, Windows File Server) exist as services was confirmed in the AWS overview documentation, but the detailed EFS storage class list was not confirmed. Separate verification against the EFS documentation is needed |
-| Client `close()` in Section 7.5 | The statements that `close()` releases connection pool resources and that in most cases the SDK cleans up clients automatically were not confirmed in official documentation. Separate verification against each SDK's documentation is needed |
+| Client `close()` in Section 7.5 | The AWS SDK for Java 2.x documentation was used to confirm how to close a client, and the text is limited to that scope. How other SDKs such as Python and .NET clean up clients, and the instructor note that "in most cases the SDK cleans up clients automatically, so an explicit close is not required," were not confirmed in official documentation, so the text does not state them. Separate verification against each SDK's documentation is needed |

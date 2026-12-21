@@ -116,3 +116,16 @@ items:
       서명 버전 4를 씁니다.
     replacement: AWS 서명 버전 4 (SDK·CLI 기본값)
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html
+  - id: dotnet-s3-encryption-namespace
+    module: M05
+    state: changed
+    title: .NET S3 암호화 클라이언트 네임스페이스 Amazon.S3.Encryption
+    courseware_location: '슬라이드 24 "2단계: 종속성 정의"의 .NET 네임스페이스 목록'
+    detail: >-
+      교재는 Amazon.S3.Encryption(암호화 클라이언트)을 Amazon.S3, Amazon.S3.Model,
+      Amazon.S3.Transfer와 같은 .NET 네임스페이스 목록에 둡니다. AWS SDK for .NET V4
+      마이그레이션 문서는 이 네임스페이스의 S3 암호화 클라이언트가 AWSSDK.S3 패키지에서
+      제거되어 별도 패키지 Amazon.Extensions.S3.Encryption으로 옮겨졌다고 설명합니다.
+      .NET V3의 지원 종료는 M03의 dotnet-sdk-v3 항목이 다룹니다.
+    replacement: NuGet 패키지 Amazon.Extensions.S3.Encryption
+    evidence: https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html
