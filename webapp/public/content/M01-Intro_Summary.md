@@ -236,7 +236,7 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 
 | 항목 | 교재 기재 | 현재 | 근거 |
 |---|---|---|---|
-| 음성 모드 | "선택한 노트의 음성 버전을 선택한 음성 모드로 재생" (선택지 없음) | Amazon Polly의 음성 엔진은 **Generative · Long-form · Neural · Standard** 네 가지. Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일 문서 이력에 추가 | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) |
+| 음성 모드 | "선택한 노트의 음성 버전을 선택한 음성 모드로 재생" (선택지 없음) | Amazon Polly의 음성 엔진은 **Generative · Long-form · Neural · Standard** 네 가지. Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일 문서 이력에 추가. Neural TTS는 뉴스 내레이션용 Newscaster 말하기 스타일도 지원 | [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html) · [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
 | AWS Lambda의 범위 | Lambda를 함수 하나의 개념으로 제시 | 문서는 **Lambda Event Functions**(이전 이름 Lambda functions), **Lambda Web Functions**, **Lambda MicroVMs** 세 컴퓨팅 프리미티브를 제시. 이 과정의 실습은 Lambda Event Functions 경로 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | 선수 과정 페이지 위치 | 과정 이름만 제시 | `aws.amazon.com/training/classroom/<과정>/` 은 **AWS Skill Builder의 과정 페이지로 리다이렉트**(HTTP 301)되고, 그 페이지가 HTTP 200으로 응답합니다. AWS Cloud Practitioner Essentials는 **13개 모듈**로 개편되었고 AWS Skill Builder·Coursera·edX에서 제공됩니다 | [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/) |
 | AWS Builder Labs 소개 위치 | 강의 실습 포털로만 제시 | AWS Skill Builder의 **몰입형 학습** 경험 중 하나로 제시되며 200개 이상의 실습과 **AI 기반 Learning Assistant**가 함께 안내됩니다. 강의 실습 접근 경로 자체는 교재와 같습니다 | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
@@ -253,7 +253,6 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 
 | 항목 | 요약 | 근거 |
 |---|---|---|
-| Amazon Polly의 Generative·Long-form 엔진 | 문서 이력상 Long-form은 2023년 11월 16일, Generative는 2024년 3월 28일에 추가되었습니다. 교재 작성 시점과의 선후는 확인하지 못해 날짜만 적습니다. 음성 엔진은 Generative·Long-form·Neural·Standard 네 가지이고, Neural TTS는 뉴스 내레이션용 Newscaster 말하기 스타일도 지원합니다 | [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html) · [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
 | CloudWatch Application Signals | 애플리케이션 서비스·클라이언트·Synthetics canary·서비스 종속성을 검색·모니터링하고, SLO 기반 상태 지표에서 상관된 X-Ray 추적으로 내려갈 수 있습니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
 | Lambda MicroVMs | 거의 즉시 시작하고 실행·일시 중지 시간을 합쳐 최대 8시간까지 유지되는 격리된 컴퓨팅 환경. 개별 사용자·작업마다 전용 컴퓨팅 환경이 필요한 워크로드용입니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | Lambda Web Functions | 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행합니다. Node.js 코드가 포트를 열고 HTTP 요청을 직접 처리하며, Lambda가 HTTPS 엔드포인트를 제공합니다. 문서 이력에 2026년 9월 23일(배포·할당량)과 2026년 10월 12일(기능 문서)이 올라 있습니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Document history (AWS Lambda)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html) |
