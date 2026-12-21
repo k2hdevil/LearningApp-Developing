@@ -13,12 +13,20 @@
 #        AWS 소유가 아니지만 본문에서 참고용으로 링크해도 되는 곳.
 #        출처 인용(`> — 출처:` / `> — Source:`)에는 쓸 수 없습니다.
 #
+# path_prefix
+#        AWS 가 운영하지 않는 호스트(github.com 등) 안에 AWS 소유 저장소가 있을 때 씁니다.
+#        값(문자열 또는 목록)으로 시작하는 경로만 허용합니다. 경계는 '/' 단위라
+#        /awslabs/aidlc-workflows 는 /awslabs/aidlc-workflows-x 를 허용하지 않습니다.
+#        호스트만 넣으면 그 호스트의 모든 저장소가 근거로 통과하므로 반드시 경로를 붙입니다.
+#        등재 기준: 저장소의 LICENSE 에 "Copyright Amazon.com, Inc. or its affiliates" 가 있을 것
+#
 # 목록에 없는 도메인은
 #   - 출처 인용에 쓰이면 게이트 실패
 #   - 그 밖의 본문 링크로 쓰이면 게이트 경고
 #
 # reachable_checked: 아래 도메인들이 응답하는지 확인한 날짜입니다.
 reachable_checked: 2026-08-25
+# 2026-12-22: github.com/awslabs/aidlc-workflows 를 추가하면서 그 URL 만 다시 확인했습니다
 
 tier1:
   - domain: docs.aws.amazon.com
@@ -50,6 +58,14 @@ tier2:
       AWS 가 운영하며 저작권도 AWS 입니다. HTML 문서가 아니라 PDF 자산에만 씁니다.
       2026-08-25 에 M15 백서 링크 확인에 사용했습니다
 
+  - domain: github.com
+    path_prefix: /awslabs/aidlc-workflows
+    note: >-
+      AI-DLC(AI-Driven Development Life Cycle) 워크플로 저장소. M17 의 1차 근거입니다.
+      LICENSE 가 MIT No Attribution 이고 "Copyright Amazon.com, Inc. or its affiliates" 로
+      표기되어 있습니다(2026-12-22 확인). awslabs 의 다른 저장소는 이 항목으로 허용되지 않으며,
+      필요하면 같은 기준으로 따로 등재합니다. 릴리스마다 내용이 바뀌므로 인용할 때는
+      README 나 문서 경로와 함께 조회한 릴리스 태그를 citations 의 section 에 적습니다
 informational:
   - domain: publicsuffix.org
     note: >-

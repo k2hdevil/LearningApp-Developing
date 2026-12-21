@@ -9,13 +9,21 @@
   2. 링크 생존             - 본문의 모든 http(s) 링크가 응답하는지 확인
   3. 목차 앵커             - 목차 링크가 실제 헤딩과 일치하는지 확인
   4. 코드 블록 언어 태그   - ``` 뒤에 언어가 없으면 실패
-  5. 폐기 항목 등장        - deprecations.yaml 의 state: ended 항목이 본문에 남아 있으면 경고
+  5. 폐기 항목 등장        - deprecations/*.yaml 의 state: ended 항목이 본문에 등장하면 경고.
+                             남겨 두는 것이 규칙이고, 지원 종료 표시가 있는지는 content-verifier 가 봅니다
   6. 출처 누락             - 🆕 또는 🔄 가 있는 H2 섹션에 출처 링크가 없으면 실패
+  7. 출처 도메인           - 출처 인용이 source-domains.yaml 의 tier1·tier2 인지(실패),
+                             그 밖의 본문 링크가 목록 밖이면 경고.
+                             path_prefix 가 있는 항목은 그 경로 아래만 허용합니다
+  8. 근거 대장             - facts/citations/*.json 의 fetched_with·url 도메인,
+                             재검증 필드(verdict·rechecked_on·recheck_note) 검사. 한 번만 실행
+  9. ko/en 구조 대응       - check_parity.py 로 헤딩·표·코드·출처·링크·표기 기호 비교(실패)
 
 사용법
   python3 pipeline/validate.py                       # app/public/content/*.md 전부
   python3 pipeline/validate.py M05-Storage1_Summary  # 특정 파일
   python3 pipeline/validate.py --skip-links          # 링크 확인 생략(오프라인)
+  python3 pipeline/validate.py --skip-parity         # ko/en 구조 대응 생략(번역 전 한국어만 볼 때)
 """
 
 from __future__ import annotations
@@ -31,6 +39,8 @@ import urllib.request
 from pathlib import Path
 
 import yaml
+
+from check_parity import compare as compare_parity
 
 # macOS의 python.org 배포판은 시스템 인증서 저장소를 사용하지 않아
 # HTTPS 검증이 실패합니다. certifi 번들이 있으면 그것을 사용합니다.
@@ -56,6 +66,15 @@ DEPRECATIONS_DIR = FACTS_DIR / "deprecations"
 #   link_check  URL 이 살아 있는지만 확인했다. 페이지 내용은 읽지 않았다.
 #               'URL 이 유효하다' 자체가 주장인 경우에만 쓸 수 있다.
 FETCH_METHODS = {"mcp", "web_fetch", "link_check"}
+
+# 재검증 판정 라벨(content-rules 2-3). 항목에 verdict 가 있으면 이 값 중 하나여야 합니다.
+#   confirmed       확인됨. 문서가 주장과 일치
+#   partial         부분 확인. 핵심은 맞지만 표현·범위·수치 수정이 필요
+#   refuted         반박됨. 문서가 주장과 다름
+#   not_found       근거 없음. 같은 내용을 담은 공식 문서를 찾지 못함
+#   time_sensitive  시점 의존. 지금은 맞지만 날짜가 지나면 다시 봐야 함
+VERDICTS = {"confirmed", "partial", "refuted", "not_found", "time_sensitive"}
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 USER_AGENT = "Mozilla/5.0 (compatible; ContentValidator/1.0)"
 LINK_TIMEOUT = 20
@@ -141,25 +160,64 @@ def check_link(url: str) -> tuple[str, int | str]:
     return url, "UNKNOWN"
 
 
-def load_source_domains() -> tuple[set[str], set[str], set[str]]:
+class SourceDomains:
     """
-    source-domains.yaml 을 읽어 (tier1, tier2, informational) 도메인 집합을 반환합니다.
+    source-domains.yaml 의 허용 목록입니다.
 
-    파일이 없으면 빈 집합을 반환해 도메인 검사를 건너뜁니다.
+    항목은 도메인 하나이고, path_prefix(문자열 또는 목록)가 있으면 그 경로 아래만 허용합니다.
+    github.com 처럼 AWS 가 운영하지 않는 호스트 안에 AWS 소유 저장소가 있을 때 씁니다.
+    호스트만 넣으면 그 호스트의 모든 저장소가 근거로 통과하기 때문입니다.
+    """
+
+    TIERS = ("tier1", "tier2", "informational")
+
+    def __init__(self, data: dict) -> None:
+        # tier -> {host: None(전체 허용) 또는 [경로 접두어, ...]}
+        self.rules: dict[str, dict[str, list[str] | None]] = {t: {} for t in self.TIERS}
+        for tier in self.TIERS:
+            for entry in data.get(tier) or []:
+                if not isinstance(entry, dict) or not entry.get("domain"):
+                    continue
+                host = entry["domain"].lower()
+                prefixes = entry.get("path_prefix")
+                if prefixes is None:
+                    self.rules[tier][host] = None
+                    continue
+                if isinstance(prefixes, str):
+                    prefixes = [prefixes]
+                known = self.rules[tier].get(host, [])
+                if known is not None:
+                    self.rules[tier][host] = known + [p.rstrip("/") for p in prefixes]
+
+    def __bool__(self) -> bool:
+        return bool(self.rules["tier1"] or self.rules["tier2"])
+
+    def tier_of(self, url: str) -> str | None:
+        """URL 이 속한 계층. 어느 목록에도 없으면 None."""
+        parsed = urllib.parse.urlparse(url)
+        host = (parsed.hostname or "").lower()
+        path = parsed.path or "/"
+        for tier in self.TIERS:
+            if host not in self.rules[tier]:
+                continue
+            prefixes = self.rules[tier][host]
+            if prefixes is None:
+                return tier
+            # 접두어 경계를 지킵니다. /awslabs/aidlc-workflows 가 /awslabs/aidlc-workflows-x 를 허용하면 안 됩니다
+            if any(path == p or path.startswith(p + "/") for p in prefixes):
+                return tier
+        return None
+
+
+def load_source_domains() -> SourceDomains:
+    """
+    source-domains.yaml 을 읽습니다.
+    파일이 없으면 빈 목록을 돌려주어 도메인 검사를 건너뜁니다.
     검사를 조용히 끄지 않도록 호출부에서 안내 문구를 출력합니다.
     """
     if not SOURCE_DOMAINS.is_file():
-        return set(), set(), set()
-    data = yaml.safe_load(SOURCE_DOMAINS.read_text(encoding="utf-8")) or {}
-
-    def names(key: str) -> set[str]:
-        return {
-            entry["domain"].lower()
-            for entry in (data.get(key) or [])
-            if isinstance(entry, dict) and entry.get("domain")
-        }
-
-    return names("tier1"), names("tier2"), names("informational")
+        return SourceDomains({})
+    return SourceDomains(yaml.safe_load(SOURCE_DOMAINS.read_text(encoding="utf-8")) or {})
 
 
 def host_of(url: str) -> str:
@@ -167,7 +225,7 @@ def host_of(url: str) -> str:
     return (urllib.parse.urlparse(url).hostname or "").lower()
 
 
-def check_citations_registry(tier1: set[str], tier2: set[str]) -> list[str]:
+def check_citations_registry(domains: SourceDomains) -> list[str]:
     """
     facts/citations/*.json 을 검사합니다.
 
@@ -175,6 +233,8 @@ def check_citations_registry(tier1: set[str], tier2: set[str]) -> list[str]:
       - 모든 항목에 fetched_with 가 있는지 (어떤 도구로 조회했는지 남겨야 재검증이 됩니다)
       - url 도메인이 허용 목록에 있는지
       - tier1 도메인인데 web_fetch 로 가져왔다고 되어 있으면 경고
+      - 재검증 필드가 있으면 값이 맞는지 (verdict 는 VERDICTS, rechecked_on 은 YYYY-MM-DD,
+        partial·refuted·not_found 에는 recheck_note 필수)
     """
     if not CITATIONS_DIR.is_dir():
         return []
@@ -182,8 +242,6 @@ def check_citations_registry(tier1: set[str], tier2: set[str]) -> list[str]:
     import json
 
     problems: list[str] = []
-    allowed = tier1 | tier2
-
     for path in sorted(CITATIONS_DIR.glob("*.json")):
         label = f"citations/{path.name}"
         try:
@@ -213,13 +271,31 @@ def check_citations_registry(tier1: set[str], tier2: set[str]) -> list[str]:
                 problems.append(f"  {label}[{cid}]: url 이 없습니다")
                 continue
 
-            host = host_of(url)
-            if allowed and host not in allowed:
+            verdict = entry.get("verdict")
+            if verdict is not None and verdict not in VERDICTS:
                 problems.append(
-                    f"  {label}[{cid}]: 허용 목록에 없는 도메인 {host} "
+                    f"  {label}[{cid}]: verdict={verdict!r} 는 허용값이 아닙니다 "
+                    f"({', '.join(sorted(VERDICTS))})"
+                )
+            rechecked = entry.get("rechecked_on")
+            if rechecked is not None and not DATE_RE.match(str(rechecked)):
+                problems.append(
+                    f"  {label}[{cid}]: rechecked_on={rechecked!r} 는 YYYY-MM-DD 형식이 아닙니다"
+                )
+            if verdict in ("refuted", "partial", "not_found") and not entry.get("recheck_note"):
+                problems.append(
+                    f"  {label}[{cid}]: verdict={verdict} 인데 recheck_note 가 없습니다 "
+                    f"(무엇이 다른지, 본문을 어떻게 고쳤는지 적어야 합니다)"
+                )
+
+            host = host_of(url)
+            tier = domains.tier_of(url)
+            if domains and tier not in ("tier1", "tier2"):
+                problems.append(
+                    f"  {label}[{cid}]: 허용 목록에 없는 출처 {host}{urllib.parse.urlparse(url).path} "
                     f"(source-domains.yaml 에 추가하거나 근거를 교체하세요)"
                 )
-            elif host in tier1 and method == "web_fetch":
+            elif tier == "tier1" and method == "web_fetch":
                 problems.append(
                     f"  [경고] {label}[{cid}]: {host} 는 MCP 로 조회할 수 있습니다. "
                     f"fetched_with=mcp 가 맞는지 확인하세요"
@@ -252,9 +328,7 @@ def load_ended_terms() -> list[dict]:
 def validate(
     path: Path,
     skip_links: bool,
-    tier1: set[str],
-    tier2: set[str],
-    informational: set[str],
+    domains: SourceDomains,
 ) -> list[str]:
     """파일 하나를 검사하고 오류 메시지 목록을 반환한다. 빈 목록이면 통과."""
     text = path.read_text(encoding="utf-8")
@@ -298,7 +372,8 @@ def validate(
         if title and title in prose_text:
             warnings.append(
                 f"  지원 종료 항목 '{title}' 이 본문에 등장합니다. "
-                f"설명·비교 목적이면 괜찮고, 권장 경로로 제시했다면 수정하세요."
+                f"본문에 남겨 두되 그 자리에 지원 종료 사실과 대체 수단을 적어야 합니다"
+                f"(content-rules 3-1). 현재 기능처럼 설명했다면 수정하세요."
             )
 
     # ── 6. 🆕/🔄 섹션의 출처 누락 ──
@@ -334,24 +409,23 @@ def validate(
     # 출처 인용에 쓰인 링크와 그 밖의 참고 링크를 구분해서 판정합니다.
     # 사실의 근거로 쓰는 인용은 AWS 공식 도메인이어야 하고(실패),
     # 참고용 링크는 목록에 없으면 알려만 줍니다(경고).
-    if tier1 or tier2:
-        allowed_citation = tier1 | tier2
-        allowed_any = allowed_citation | informational
-
+    if domains:
         for number, line in prose:
             is_citation = bool(SOURCE_RE.match(line))
             for match in LINK_RE.finditer(line):
-                host = host_of(match.group(1))
+                url = match.group(1)
+                host = host_of(url)
                 if not host:
                     continue
+                tier = domains.tier_of(url)
                 if is_citation:
-                    if host not in allowed_citation:
+                    if tier not in ("tier1", "tier2"):
                         errors.append(
                             f"  L{number}: 출처 인용에 허용되지 않은 도메인 {host} "
                             f"(AWS 공식 도메인만 근거로 쓸 수 있습니다. "
                             f"필요하면 facts/source-domains.yaml 에 추가하세요)"
                         )
-                elif host not in allowed_any:
+                elif tier is None:
                     warnings.append(
                         f"  L{number}: 목록에 없는 도메인 {host} 로 링크했습니다. "
                         f"참고용이면 source-domains.yaml 의 informational 에 등재하세요."
@@ -375,6 +449,7 @@ def validate(
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     skip_links = "--skip-links" in sys.argv
+    skip_parity = "--skip-parity" in sys.argv
 
     if not CONTENT_DIR.is_dir():
         print(f"[오류] 콘텐츠 디렉터리가 없습니다: {CONTENT_DIR}", file=sys.stderr)
@@ -392,8 +467,8 @@ def main() -> int:
         print("[오류] 검사할 파일이 없습니다", file=sys.stderr)
         return 1
 
-    tier1, tier2, informational = load_source_domains()
-    if not (tier1 or tier2):
+    domains = load_source_domains()
+    if not domains:
         print(
             f"[경고] {SOURCE_DOMAINS.name} 을 읽을 수 없어 출처 도메인 검사를 건너뜁니다"
         )
@@ -401,7 +476,7 @@ def main() -> int:
     failed = 0
 
     # citations.json 은 파일마다 볼 필요가 없으므로 한 번만 검사합니다.
-    registry_problems = check_citations_registry(tier1, tier2)
+    registry_problems = check_citations_registry(domains)
     if registry_problems:
         blocking = [p for p in registry_problems if "[경고]" not in p]
         print("\n=== facts/citations ===")
@@ -418,7 +493,12 @@ def main() -> int:
             print(f"[오류] 없는 파일: {path}", file=sys.stderr)
             return 1
         print(f"\n=== {path.relative_to(CONTENT_DIR)} ===")
-        errors = validate(path, skip_links, tier1, tier2, informational)
+        errors = validate(path, skip_links, domains)
+        # ko/en 구조 대응. 한국어 파일을 검사할 때 같은 이름의 영어본이 있으면 비교합니다.
+        # 영어본이 아직 없으면(번역 전) 건너뜁니다. 영어 파일 쪽에서는 중복으로 돌리지 않습니다.
+        en_pair = CONTENT_DIR / "en" / path.name
+        if not skip_parity and path.parent == CONTENT_DIR and en_pair.is_file():
+            errors.extend(f"  [ko↔en] {p}" for p in compare_parity(path, en_pair))
         if errors:
             failed += 1
             print(f"  실패 ({len(errors)}건)")

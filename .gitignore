@@ -63,3 +63,6 @@ amplifyconfiguration*.json
 
 # npm 로컬 캐시
 webapp/.npm/
+
+# 윤문 스킬의 중간 산출물(.kiro/skills/humanize-korean)
+_workspace/
