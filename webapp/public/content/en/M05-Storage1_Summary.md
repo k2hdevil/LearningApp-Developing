@@ -20,7 +20,7 @@
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 8](#8-changes-from-the-courseware) for what changed and how.
 > - Example access key IDs have **characters 5 through 8 replaced with `#`**, as in `AKIA####ODNN7EXAMPLE`. This keeps credential scanners from mistaking them for real keys; the original example values in the AWS documentation have alphanumeric characters in those positions.
-> - Verified on: August 25, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
+> - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 
 ---
 
@@ -56,7 +56,9 @@ AWS storage solutions consist of a portfolio of services for storing, accessing,
 
 Amazon EBS volume types: general purpose SSD, provisioned IOPS SSD, throughput optimized HDD, cold HDD
 
-### 2.1 Amazon S3 Storage Classes 🔄
+> — Source: [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html), [AWS Overview: Storage](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html)
+
+### 2.1 Amazon S3 Storage Classes 🆕
 
 Every object has a storage class associated with it. If you do not specify one, **S3 Standard** is applied. All classes are designed for the same durability (99.999999999%), but **availability and the number of Availability Zones differ by class.**
 
@@ -89,15 +91,17 @@ Amazon S3 provides developers and IT teams with secure, durable, and scalable ob
 | Characteristic | Detail |
 |---|---|
 | Durability | Designed for 99.999999999% |
-| Availability | Varies by storage class (see [Section 2.1](#21-amazon-s3-storage-classes)) 🔄 |
-| Scalability | Unlimited storage, batch operations |
-| Performance | Parallel requests, transfer acceleration, multipart upload, **strong read-after-write consistency** 🔄 |
+| Availability | Varies by storage class (see [Section 2.1](#21-amazon-s3-storage-classes)) 🆕 |
+| Scalability | Virtually unlimited storage capacity, batch operations |
+| Performance | Parallel requests, transfer acceleration, multipart upload, **strong read-after-write consistency** 🆕 |
 | Manageability | REST API, AWS SDKs, prefixes and tags, event notifications, storage classes, lifecycle management |
-| Security | Block Public Access, **default encryption (SSE-S3 applied automatically)** 🔄, fine-grained control, compliance, protection at rest and in transit |
+| Security | Block Public Access, **default encryption (SSE-S3 applied automatically)** 🆕, fine-grained control, compliance, protection at rest and in transit |
 
 Use cases: content storage and distribution, static website hosting, backup and archiving, big data analytics, disaster recovery
 
-### 3.2 Data Consistency Model 🔄
+> — Source: [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html), [Using Amazon S3 in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3.html)
+
+### 3.2 Data Consistency Model 🆕
 
 Amazon S3 provides strong consistency.
 
@@ -142,7 +146,7 @@ Things to watch out for:
 
 When hosting a website in a bucket, it is a good idea to name the bucket the same as your domain name. You can then use DNS resolution through your domain provider (for example, Amazon Route 53) to map an alias to the actual bucket name.
 
-#### Scope of bucket name uniqueness 🔄
+#### Scope of bucket name uniqueness 🆕
 
 The uniqueness scope of a bucket name is a **partition**. A bucket name must be unique across all AWS accounts in all Regions within a partition. AWS currently has four partitions.
 
@@ -161,6 +165,7 @@ The account regional namespace is a reserved subdivision of the global bucket na
 
 - Names end with the `-an` suffix. For example: `amzn-s3-demo-bucket-012345678910-us-west-2-an`
 - In the REST API you specify it with the `x-amz-bucket-namespace: account-regional` header.
+- You can create buckets in this namespace in all AWS Regions except Middle East (Bahrain) and Middle East (UAE).
 
 > — Source: [Namespaces for general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html), [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
 
@@ -178,9 +183,9 @@ The naming rules for general purpose bucket names are as follows. Besides lowerc
 - Buckets used with Transfer Acceleration cannot have periods in their names
 - Do not include sensitive information in the bucket name (it is visible in URLs that point to objects)
 
-Practical recommendation: even though periods are allowed, **avoid them.** An SSL wildcard certificate does not match bucket names containing periods, which can cause authentication errors over HTTPS, and such buckets cannot be used with Transfer Acceleration.
+Names that contain periods are valid, but the documentation **does not recommend them for uses other than static website hosting.** An SSL wildcard certificate does not match bucket names containing periods, which can cause authentication errors over HTTPS, and such buckets cannot be used with Transfer Acceleration.
 
-> — Source: [General purpose bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html)
+> — Source: [General purpose bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html), [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html)
 
 #### Virtual-hosted-style URL structure
 
@@ -222,7 +227,7 @@ In the second case, `dev/awsservice/summary.txt` is returned as a key because it
 
 > — Source: [Organizing objects using prefixes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html)
 
-### 3.5 Amazon S3 Event Notifications 🔄
+### 3.5 Amazon S3 Event Notifications 🆕
 
 You can receive notifications when specific events occur in an S3 bucket. The publishing destinations are:
 
@@ -233,14 +238,15 @@ You can receive notifications when specific events occur in an S3 bucket. The pu
 | AWS Lambda function | Invokes the function |
 | Amazon EventBridge | Sends the event to an event bus |
 
-The event types that can be published to SQS, SNS, and Lambda are as follows. Beyond object created, removed, restored, and replicated, there are lifecycle, tagging, and ACL types.
+The event types that can be published to SQS, SNS, and Lambda are as follows. Beyond object created, removed, restored, and replicated, there are multipart upload, lifecycle, tagging, ACL, and retention types.
 
 | Event type | Description |
 |---|---|
 | `s3:TestEvent` | Published when a notification is enabled, to confirm the destination exists and the bucket owner has permission to publish to it |
 | `s3:ObjectCreated:*`<br>`:Put` `:Post` `:Copy` `:CompleteMultipartUpload` | Object creation. You can be notified only for a specific API, or use `*` for all |
+| 🆕 `s3:MultipartUpload:*`<br>`:PartUploaded` `:PartCopied` `:Aborted` | A part of a multipart upload uploaded successfully, a part copied, or an upload aborted |
 | `s3:ObjectRemoved:*`<br>`:Delete` `:DeleteMarkerCreated` | Object removal. Deletion or permanent deletion of a versioned object (`:Delete`), or delete marker creation (`:DeleteMarkerCreated`) |
-| `s3:ObjectRestore:*`<br>`:Post` `:Completed` `:Delete` | Restore initiation and completion from Glacier classes and Intelligent-Tiering archive tiers, plus expiration of the restored copy |
+| `s3:ObjectRestore:*`<br>`:Post` `:Completed` `:Delete` | Restore initiation and completion from the S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive storage classes and the S3 Intelligent-Tiering Archive Access and Deep Archive Access tiers, plus expiration of the restored copy |
 | `s3:ReducedRedundancyLostObject` | Amazon S3 detected the loss of an RRS class object |
 | `s3:Replication:*` (4 types) | Replication failure, exceeding the 15-minute S3 RTC threshold, replication after the threshold, and replication metrics no longer tracked |
 | 🆕 `s3:LifecycleExpiration:*`<br>`:Delete` `:DeleteMarkerCreated` | Object deletion by an S3 Lifecycle configuration |
@@ -249,6 +255,7 @@ The event types that can be published to SQS, SNS, and Lambda are as follows. Be
 | 🆕 `s3:ObjectTagging:*`<br>`:Put` `:Delete` | Object tag added, updated, or removed |
 | 🆕 `s3:ObjectAnnotation:*`<br>`:Put` `:Delete` | Object annotation created, updated, or deleted |
 | 🆕 `s3:ObjectAcl:Put` | An object ACL was PUT or an existing ACL changed (no event if the request results in no change) |
+| 🆕 `s3:ObjectRetention:Put` | A retention configuration was set on an object with `PutObjectRetention`. Includes setting fixed or variable retention, releasing an event hold, modifying the event hold duration, and changing the retain-until date |
 
 Note: `ObjectRemoved` events **do not alert you for automatic deletes from lifecycle configurations or from failed operations.** If you need to detect lifecycle deletions, use `s3:LifecycleExpiration:*`.
 
@@ -256,7 +263,7 @@ Note: `ObjectRemoved` events **do not alert you for automatic deletes from lifec
 
 ### 3.6 Object Tags
 
-Tags are key-value pairs attached as metadata to AWS resources. You can create, update, delete, copy, or replace tags at any point in an object's lifetime.
+Tags are key-value pairs attached as metadata to AWS resources. You can add them to new objects when you upload them or to existing objects. An object can have up to 10 tags; keys can be up to 128 characters and values up to 256 characters, and both are case sensitive.
 
 | Use case | Description |
 |---|---|
@@ -268,11 +275,11 @@ Tags are key-value pairs attached as metadata to AWS resources. You can create, 
 
 🆕 You can also apply tags to a bucket at creation time. General purpose buckets require the `s3:TagResource` permission, and tag-based conditions (`aws:ResourceTag`, `s3:BucketTag`) apply only after ABAC is enabled on the bucket.
 
-> — Source: [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html), [AWS tagging best practices](https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html)
+> — Source: [Tagging your objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html), [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html), [AWS tagging best practices](https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html)
 
-### 3.7 Default Encryption 🔄
+### 3.7 Default Encryption 🆕
 
-Default encryption is now **applied automatically.**
+Default encryption is **applied automatically.**
 
 - Amazon S3 applies server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption for every bucket.
 - **Starting January 5, 2023**, all new object uploads to Amazon S3 are automatically encrypted at no additional cost and with no impact on performance.
@@ -307,12 +314,14 @@ There is **no additional charge** for conditional reads, writes, or deletes. You
 
 - An object's version ID is part of the system-defined metadata.
 - Versioning is **disabled by default** on an S3 bucket.
-- In a bucket with versioning disabled, an object's version ID is `null`.
+- An object stored before you set the bucket's versioning state has a version ID of `null`.
 - When versioning is enabled, each version of an object has a unique version ID.
 - Example version ID: `3/L4kqtJlcpXroDTDmJ+rmSpXd3dIbrHY+MTRCxf3vjVBH40Nr8X8gdRQBpUMLUo`
 - To prevent data from being changed, overwritten, or deleted, configure **Amazon S3 Object Lock**.
 
 After enabling versioning for the first time, propagation takes time, so AWS recommends waiting 15 minutes before issuing object write operations (see [Section 3.2](#32-data-consistency-model)).
+
+> — Source: [Retaining multiple versions of objects with S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html), [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
 ### 4.2 Deleting Object Versions
 
@@ -330,6 +339,10 @@ Content-Type: text/plain
 Content-Length: 0
 ```
 
+> **Note**: the `Authorization: AWS AccessKeyId:Signature` form in the example above is Signature Version 2. In most AWS Regions Amazon S3 supports only Signature Version 4, and only some of the older Regions support both Signature Version 2 and 4. Signature Version 2 is being turned off (deprecated), and the documentation does not state an end date. The AWS SDKs use Signature Version 4 by default in all Regions.
+
+> — Source: [Deleting object versions from a versioning-enabled bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html), [Specifying the Signature Version in request authentication](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html), [Signing and authenticating REST requests (AWS signature version 2)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html)
+
 ### 4.3 Access Control
 
 By default, S3 bucket settings block public access to the bucket and its objects, meaning only the resource owner can access them. **Block Public Access settings override bucket policies and object permissions.**
@@ -339,14 +352,16 @@ Amazon S3 supports both identity-based and resource-based access control.
 | Mechanism | Type | Attached to | Description |
 |---|---|---|---|
 | IAM policy | Identity-based | IAM users, groups, roles | Defines the access an identity has to buckets and objects |
-| Bucket policy | Resource-based | S3 bucket (one per bucket) | Specifies access to the bucket and its contents. Supports cross-account access and condition-based allow/deny |
-| ACL | Resource-based (legacy) | S3 bucket or object | Defines the access type granted to AWS accounts or groups. **Disabled by default on new buckets** 🔄 |
+| Bucket policy | Resource-based | S3 bucket | Specifies access to the bucket and its contents. Supports cross-account access and condition-based allow/deny |
+| ACL | Resource-based (legacy) | S3 bucket or object | Defines the access type granted to AWS accounts or groups. **Disabled by default on new buckets** 🆕 |
 
 Recommendation: manage access control with **IAM policies and S3 bucket policies**.
 
-### 4.4 S3 Object Ownership and ACLs Disabled by Default 🔄
+> — Source: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html), [Bucket policies for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html)
 
-The default setting now turns ACLs off entirely.
+### 4.4 S3 Object Ownership and ACLs Disabled by Default 🆕
+
+The default setting disables ACLs.
 
 S3 Object Ownership is a **bucket-level setting** that controls ownership of uploaded objects and enables or disables ACLs.
 
@@ -363,7 +378,7 @@ Behavior after ACLs are disabled:
 - `PUT` requests containing other ACLs (for example, custom grants to specific accounts) fail with **HTTP 400 `AccessControlListNotSupported`**.
 - For existing buckets you can re-enable ACLs at any time after disabling them, and the preexisting ACLs are restored.
 
-AWS recommendation: **keep ACLs disabled except where you must control access for each object individually.** A majority of modern S3 use cases no longer require ACLs.
+AWS recommendation: **keep ACLs disabled except where you must control access for each object individually.** The documentation states that a majority of S3 use cases no longer require ACLs.
 
 > — Source: [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
 
@@ -388,26 +403,28 @@ A bucket policy that grants read-only permission to anonymous users.
 }
 ```
 
-> **Caution**: this policy exposes the bucket contents to the internet. Before applying it, confirm how it interacts with your Block Public Access settings. For static website hosting, using CloudFront with Origin Access Control (OAC) or AWS Amplify Hosting is safer than making the bucket public (see [Section 5.3](#53-website-endpoints)).
+> **Caution**: this policy exposes the bucket contents to the internet. Before applying it, confirm how it interacts with your Block Public Access settings. A static website that needs HTTPS can use AWS Amplify Hosting or Amazon CloudFront instead of an S3 website endpoint (see [Section 5.3](#53-website-endpoints)).
 
 Key elements of a bucket policy:
 
 | Element | Description |
 |---|---|
-| `Version` | The IAM policy language version the policy conforms to. Changing it can break the policy, so keep `2012-10-17` |
+| `Version` | The IAM policy language version the policy conforms to. Always include it and set it to `2012-10-17`; otherwise features such as policy variables are unavailable |
 | `Resource` | The ARN of the resource to allow or deny permissions on |
 | `Action` | The actions allowed or denied on each resource |
 | `Effect` | `Allow` or `Deny` |
 | `Condition` | (Optional) Conditions that must be true for the policy to apply |
 | `Principal` | Who the policy applies to |
 
-You can add a policy to a bucket to grant another AWS account or IAM user access to that bucket and the objects in it. Object permissions apply only to the objects that the bucket owner creates.
+You can add a policy to a bucket to grant another AWS account or IAM user access to that bucket and the objects in it. The permissions in a bucket policy apply to objects that the bucket owner owns, and do not apply to objects owned by other AWS accounts.
+
+> — Source: [Bucket policies for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html), [IAM JSON policy elements: Version](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html)
 
 ### 4.6 Amazon S3 Access Points 🔄
 
 Amazon S3 access points are named network endpoints that are **attached to** a data source.
 
-🆕 The set of things an access point can attach to is no longer limited to buckets.
+🆕 An access point can attach to targets other than buckets.
 
 | Attachment target |
 |---|
@@ -448,7 +465,7 @@ Configuration example:
 
 A service endpoint is the URL of the entry point for an AWS service. You use it when connecting to Amazon S3 programmatically.
 
-### 5.1 Virtual-Hosted-Style URLs (Recommended)
+### 5.1 Virtual-Hosted-Style URLs
 
 ```text
 https://bucket-name.s3.region-code.amazonaws.com/key-name
@@ -460,21 +477,23 @@ The bucket name becomes part of the domain name. By naming your bucket after you
 
 > **Caution**: when using SSL, the SSL wildcard certificate matches **only bucket names that do not contain periods (.)**.
 
+> — Source: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html)
+
 ### 5.2 Path-Style URLs 🔄
 
 ```text
 https://s3.region-code.amazonaws.com/bucket-name/key-name
 ```
 
-These still work in all AWS Regions, but **path-style URLs will be discontinued in the future.** An update on September 23, 2020 delayed the deprecation.
+Path-style URLs are currently supported in all AWS Regions alongside virtual-hosted style. An update on September 23, 2020 **delayed the deprecation**, and the documentation does not state a new schedule.
 
 When hosting website content that will be accessed from a web browser, avoid path-style URLs because they might interfere with the browser same-origin security model. Use S3 website endpoints or a CloudFront distribution instead.
 
-For new code, use the SDK default (virtual-hosted style) rather than a path-style setting such as `addressing_style = path`.
+The AWS News Blog (September 23, 2020 update) explains that the AWS SDKs already use virtual-hosted-style references unless the bucket name contains a period (`.`). Do not force path-style with a setting such as `addressing_style = path`; use the SDK default.
 
-> — Source: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html)
+> — Source: [Virtual hosting of general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html), [Amazon S3 Path Deprecation Plan – The Rest of the Story](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/)
 
-### 5.3 Website Endpoints 🔄
+### 5.3 Website Endpoints 🆕
 
 When you configure a bucket as a static website, the site is served from the Region-specific website endpoint. This endpoint is **different from the endpoint you send REST API requests to.**
 
@@ -506,6 +525,8 @@ Depending on your Region, the website endpoint follows one of two formats.
 The AWS SDKs and AWS CLI automatically determine the default endpoint based on the selected service and specified Region. You can also specify an alternate endpoint, such as an endpoint inside an Amazon VPC.
 
 Some tools use a different syntax to address a bucket, for example `s3://bucket-name/key`.
+
+> — Source: [Using Amazon S3 dual-stack endpoints](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/dual-stack-endpoints.html), [Referencing access points with ARNs, access point aliases, or virtual-hosted–style URIs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-naming.html)
 
 ---
 
@@ -555,9 +576,11 @@ What this example shows:
 4. Using `s3api` to list bucket names — the output format follows the configured format (json, yaml, text)
 5. Retrieving each bucket's location
 
-If you do not specify a Region when creating a bucket, it is created in the default Region. **If you do not specify `LocationConstraint`, the bucket is created in the US East (N. Virginia) Region (`us-east-1`).** The `null` value for `notes-bucket` above means it is in `us-east-1`.
+If you do not specify a Region when creating a bucket, it is created in the default Region. **If you do not specify `LocationConstraint`, the bucket is created in the US East (N. Virginia) Region (`us-east-1`).** The `null` value for `notes-bucket` above means it is in `us-east-1`. The GetBucketLocation documentation states that buckets in `us-east-1` have a `LocationConstraint` of `null`.
 
-> — Source: [CreateBucket API – LocationConstraint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+> **Note**: this example uses `get-bucket-location` to check the Region, but the documentation says GetBucketLocation is no longer a best practice. It recommends the `HeadBucket` operation for finding a bucket's Region, and GetBucketLocation remains supported for backward compatibility.
+
+> — Source: [CreateBucket API – LocationConstraint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html), [GetBucketLocation API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html), [Using Amazon S3 in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3.html)
 
 ---
 
@@ -582,7 +605,7 @@ For the SDK and CLI to resolve endpoints and interact with the API, they need tw
 | Configuration details | API version used, default Region for requests, response format, service-specific settings |
 | Credentials | Sensitive information such as access keys and secret keys used to sign requests |
 
-#### Credential provider chain 🔄
+#### Credential provider chain 🆕
 
 The **precedence of ways to specify settings** (operation parameters → environment variables → shared credentials file → config file) and the **credential provider chain** that finds credentials are different concepts. The latter is broader.
 
@@ -608,9 +631,9 @@ Related environment variables:
 - Credentials: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
 - Region: `AWS_REGION`
 
-> Practical recommendation: instead of long-term access keys, use IAM Identity Center for local development or IAM roles for EC2, ECS, EKS, and Lambda. Keeping access keys in code or environment variables risks exposure.
+> IAM best practices recommend relying on temporary credentials instead of long-term credentials such as access keys. For human users it recommends IAM Identity Center, and applications that run on AWS compute services such as Amazon EC2 and AWS Lambda can receive the temporary credentials of an IAM role.
 
-> — Source: [AWS SDKs and Tools standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html)
+> — Source: [AWS SDKs and Tools standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html), [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 
 #### File locations
 
@@ -683,7 +706,7 @@ Boto3 provides a low-level **client** API and a high-level **resource** API.
 
 > **Important**: the AWS Python SDK team **does not intend to add new features to the resources interface.** Existing interfaces continue to operate during boto3's lifecycle, but newer service features are available through the client interface. Write new code against the **client interface.**
 >
-> — Source: [Boto3 – Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html)
+> — Source: [Boto3 – Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
 ```python
 import boto3
@@ -728,7 +751,9 @@ s3client.create_bucket(
 
 #### Example: Configuring a Client and Creating a Bucket (Java 2.x) 🔄
 
-> The following is AWS SDK for Java 2.x syntax. The request object is also created with a builder.
+> AWS SDK for Java 1.x reached end-of-support on December 31, 2025. New code uses 2.x. The following is AWS SDK for Java 2.x syntax, and the request object is also created with a builder.
+>
+> — Source: [AWS SDK for Java 1.x Developer Guide – Getting Started](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html)
 
 ```java
 import software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider;
@@ -772,7 +797,7 @@ if (sharedFile.TryGetProfile("basic_profile", out basicProfile) &&
 }
 ```
 
-> **Security note**: passing access keys and secret keys as parameters in code is a security risk and is not recommended. The example above reads credentials from a shared profile, but in production use IAM roles or IAM Identity Center.
+> **Security note**: IAM best practices recommend temporary credentials instead of long-term credentials (access keys); see [Section 7.1](#71-step-1-configure-the-service). The example above reads credentials from a shared profile, and in production you should use IAM roles or IAM Identity Center.
 
 ### 7.4 Step 4: Perform Operations
 
@@ -817,12 +842,12 @@ Server: AmazonS3
 
 | Header | Purpose |
 |---|---|
-| `ETag` | Verify that the uploaded object's checksum matches the original file. To complete a multipart upload you must include each part number and ETag in the final request, which is a separate API call from the part uploads |
-| `x-amz-request-id`, `x-amz-id-2` | Generated for every request Amazon S3 processes. Useful when troubleshooting with AWS Support |
+| `ETag` | An entity tag that represents a specific version of the object. It changes only when the object's contents change, not its metadata. It might or might not be an MD5 digest (the ETag of an object created by multipart upload, or encrypted with SSE-C or SSE-KMS, is not). To complete a multipart upload you must include each part's part number and ETag in the `CompleteMultipartUpload` request, which is a separate API call from the part uploads |
+| `x-amz-request-id`, `x-amz-id-2` | Included in most S3 responses. AWS uses the two values together to troubleshoot problems, so they are useful when working with AWS Support |
 | `x-amz-version-id` | The version ID of an object uploaded to a versioning-enabled bucket |
 | `Connection` | Whether the connection is closed |
 
-> — Source: [Common Request Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonRequestHeaders.html), [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html)
+> — Source: [Common request headers](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html), [Common response headers](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonResponseHeaders.html), [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
 
 ### 7.5 Step 5: Close the S3 Client Connection
 
@@ -840,31 +865,24 @@ Since learners may have the official courseware in front of them, this section g
 
 | Item | Courseware states | Verified content | Source |
 |---|---|---|---|
-| Allowed characters in bucket names | "must use only lowercase letters, numbers, and hyphens (-)" | Periods (`.`) are also allowed. In practice, avoid them because of SSL wildcard certificate matching and Transfer Acceleration constraints | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
+| Allowed characters in bucket names | "must use only lowercase letters, numbers, and hyphens (-)" | Periods (`.`) are also allowed. There are SSL wildcard certificate matching and Transfer Acceleration constraints, and the documentation does not recommend names with periods for uses other than static website hosting | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
 | Access point attachment | The courseware states in one place that access points are "not attached to a bucket," contradicting itself elsewhere | Access points **are attached** to a data source | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
-| Java example code | Declares `S3Client s3 = S3Client.builder()...` then calls `s3Client.createBucket(new CreateBucketRequest(bucketName))`. The variable name does not match, and v2 builder syntax is mixed with v1 request construction | Corrected to v2 syntax, with the request object also built by a builder (`CreateBucketRequest.builder().bucket(...).build()`) | [Java SDK 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html) |
-| Documentation link path | `/AmazonS3/latest/dev/BucketRestrictions.html` (older path) | The current path is `/AmazonS3/latest/userguide/` | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
-| Availability figure | Presents "99.99% availability" as a single value for all of S3 | Varies by storage class (99.5% to 99.99%). Only durability is common at 99.999999999% | [Comparing storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 
 ### 8.2 Where Behavior or Defaults Changed
 
 | Item | Courseware states | Current | Source |
 |---|---|---|---|
-| Consistency model | "read-after-write consistency" | **Strong read-after-write consistency** for object `PUT` and `DELETE` in all Regions. Bucket configuration is eventually consistent | [Consistency model](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
-| ACLs | "legacy resource-based policy" | S3 Object Ownership defaults to **Bucket owner enforced**, with **all ACLs disabled** on new buckets. Requests to set ACLs fail | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
-| Default encryption | Lists "default encryption" as a security characteristic | Since January 5, 2023, **SSE-S3 (AES-256) is applied automatically to all new objects**, at no additional cost and with no performance impact | [Default encryption FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
-| Bucket name uniqueness | "unique across all of Amazon S3" | Unique **per partition**. There are four partitions: `aws`, `aws-cn`, `aws-us-gov`, `aws-eusc` | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| Providing credentials | Presents only a four-step precedence | The credential provider chain also includes IAM Identity Center, container credentials (ECS/EKS), and IMDS (EC2 instance profile) | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
-| Website endpoints | Shows only the hyphen form | Two forms depending on Region (hyphen and dot). **HTTPS and access points are not supported** | [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
+| Documentation link path | `/AmazonS3/latest/dev/BucketRestrictions.html` (older path) | This path returns HTTP 301 and then arrives at `/AmazonS3/latest/userguide/BucketRestrictions.html` (200). The current documentation uses the `userguide` path, and the bucket naming rules are in `bucketnamingrules.html` | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
 
 ### 8.3 Discouraged or End-of-Support Items
 
 | Item | Status | Replacement | Source |
 |---|---|---|---|
-| AWS SDK for Java 1.x | **Reached end-of-support on December 31, 2025** | AWS SDK for Java 2.x (`software.amazon.awssdk`) | [Java SDK 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html) |
-| Boto3 resources interface (`boto3.resource`) | No new features planned. Existing interfaces continue to operate | Client interface (`boto3.client`) | [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html) |
-| Path-style URLs (`addressing_style = path`) | Still work but will be discontinued. Avoid for web content | Virtual-hosted style (the SDK default) | [Virtual hosting](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html) |
-| Reduced Redundancy Storage | Not recommended | S3 Standard (more cost-effective) | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| AWS SDK for Java 1.x (including the courseware Java example code) | **Reached end-of-support on December 31, 2025**. The courseware example declares `S3Client s3 = S3Client.builder()...` and then calls `s3Client.createBucket(new CreateBucketRequest(bucketName))`. The variable name does not match, and v2 builder syntax is mixed with v1 request construction, so this material uses v2 syntax throughout (`CreateBucketRequest.builder().bucket(...).build()`) | AWS SDK for Java 2.x (`software.amazon.awssdk`) | [Java SDK 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html) |
+| Boto3 resources interface (`boto3.resource`) | No new features planned. Existing interfaces continue to operate | Client interface (`boto3.client`) | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
+| Path-style URLs (`addressing_style = path`) | Currently supported in all Regions. The deprecation was delayed by the September 23, 2020 update. Avoid for web content accessed from a browser | Virtual-hosted style (the SDK default) | [Virtual hosting](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html) |
+| `get-bucket-location` (GetBucketLocation) | No longer a best practice. Still supported for backward compatibility | `HeadBucket` operation | [GetBucketLocation API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html) |
+| `Authorization` header example in Signature Version 2 form | Most Regions support only Signature Version 4, and Signature Version 2 is being turned off (deprecated). The documentation does not state an end date | Signature Version 4 (the SDK default) | [Specifying the signature version](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html) |
 
 ### 8.4 What This Material Adds
 
@@ -872,12 +890,20 @@ Each item was added because it is needed to understand S3 at a practical level.
 
 | Added item | Why it was added | Source |
 |---|---|---|
-| S3 Glacier Instant Retrieval | Added because the storage-class options grew and you need to know the new choice of millisecond archive retrieval. For archives accessed once a quarter | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| S3 Express One Zone | A new option for latency-sensitive workloads, so we added it. Single AZ, single-digit millisecond, directory buckets only | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| Account regional namespace | The current recommended way to prevent bucket-name squatting, so we added it. A reserved namespace only your account can create buckets in (`-an` suffix) | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| S3 Glacier Instant Retrieval | Added for archive data that still needs millisecond retrieval. For archives accessed once a quarter | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| S3 Express One Zone | An option for latency-sensitive workloads, so we added it. Single AZ, single-digit millisecond, directory buckets only | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| Availability by storage class | The courseware presents "99.99% availability" as a single value for all of S3. The documentation describes different designed availability per class (99.5% to 99.99%), so we added it. Only durability is common at 99.999999999% | [Comparing storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| Reduced Redundancy Storage | It remains in the storage class list, so you need to know its status. The documentation recommends not using it and says S3 Standard is more cost-effective | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| Strong read-after-write consistency | The courseware states only "read-after-write consistency". The documentation describes strong consistency for object `PUT` and `DELETE` together with eventual consistency for bucket configuration, so we added it | [Consistency model](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| ACLs disabled by default and Object Ownership | The courseware describes ACLs as legacy and recommends IAM and bucket policies. You also need to know that ACLs are disabled by default on new buckets and the three Object Ownership settings | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
+| Automatic default encryption | The courseware lists only "default encryption" as a security characteristic. Since January 5, 2023, SSE-S3 (AES-256) is applied automatically to all new objects at no additional cost and with no performance impact, so we added it | [Default encryption FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
+| Bucket name uniqueness per partition | The courseware states "unique across all of Amazon S3". The scope is a partition (`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`), so we added it | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| Credential provider chain | The courseware presents only a four-step precedence. The chain also includes IAM Identity Center, container credentials (ECS/EKS), and IMDS (EC2 instance profile), so we added it | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
+| Website endpoint formats and limits | The courseware shows only the hyphen form. There are two forms depending on the Region (hyphen and dot), and HTTPS and access points are not supported, so we added it | [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
+| Account regional namespace | The documentation recommends it as a way to avoid the problem of another account re-creating a bucket name you deleted, so we added it. A reserved namespace only your account can create buckets in (`-an` suffix) | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
 | Conditional requests | A way to handle last-writer-wins contention without application code, so we added it. Conditional reads, writes, and deletes, no additional charge | [Conditional requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
-| Expanded event notification types | Knowing only four event types misses lifecycle deletes and more, so we added them. Lifecycle, Intelligent-Tiering, tagging, annotation, and ACL events | [Event types](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
-| Expanded access point targets | Access points now attach to targets beyond buckets, so we added them. FSx for NetApp ONTAP and OpenZFS volumes, and Amazon S3 recovery points in AWS Backup | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
+| Expanded event notification types | Knowing only four event types misses lifecycle deletes and more, so we added them. Multipart upload, lifecycle, Intelligent-Tiering, tagging, annotation, ACL, and retention events | [Event types](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
+| Access point targets | Access points also attach to targets beyond buckets, so we added them. FSx for NetApp ONTAP and OpenZFS volumes, and Amazon S3 recovery points in AWS Backup | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
 | Tagging a bucket at creation | Tagging at creation and its permission and conditions are needed in practice, so we added them. Requires `s3:TagResource`, and tag conditions apply after ABAC is enabled | [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html) |
 
 ### 8.5 Items That Could Not Be Verified
@@ -886,5 +912,5 @@ Recorded honestly. Confirm these before stating them definitively in class.
 
 | Item | Status |
 |---|---|
-| Detailed file storage list | The courseware gives two different file-storage lists (one is EFS Standard, EFS Infrequent Access, FSx for Lustre, FSx for NetApp ONTAP, FSx for OpenZFS; the other is EFS, FSx for Windows File Server, FSx for Lustre). This document keeps only the service names and omits the detailed class list. Separate verification against the EFS and FSx documentation is needed |
-| `get-bucket-location` returning `null` for `us-east-1` | That a bucket is created in `us-east-1` when `LocationConstraint` is not specified was confirmed in the CreateBucket API documentation. However, the `get-bucket-location` response returning `null` was not confirmed in documentation. This needs runtime verification |
+| Detailed file storage list | The courseware gives two different file-storage lists (one is EFS Standard, EFS Infrequent Access, FSx for Lustre, FSx for NetApp ONTAP, FSx for OpenZFS; the other is EFS, FSx for Windows File Server, FSx for Lustre). This document keeps only the service names and omits the detailed class list. That EFS and the four FSx file systems (Lustre, NetApp ONTAP, OpenZFS, Windows File Server) exist as services was confirmed in the AWS overview documentation, but the detailed EFS storage class list was not confirmed. Separate verification against the EFS documentation is needed |
+| Client `close()` in Section 7.5 | The statements that `close()` releases connection pool resources and that in most cases the SDK cleans up clients automatically were not confirmed in official documentation. Separate verification against each SDK's documentation is needed |

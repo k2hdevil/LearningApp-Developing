@@ -1,16 +1,19 @@
 {
   "_note": "M05 2단계(최신화) 검증 근거. 각 항목은 실제로 조회한 공식 문서 페이지와 그 근거를 기록한다. verified_on 이후 문서가 바뀔 수 있으므로 재검증 시 이 파일을 기준으로 대조한다.",
   "module": "M05",
-  "verified_on": "2026-08-25",
-  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) / boto3 공식 문서",
+  "verified_on": "2026-12-22",
+  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) / web_fetch (aws.amazon.com 블로그)",
   "citations": [
     {
       "id": "bucket-naming",
-      "claim": "범용 버킷 이름은 3~63자, 소문자·숫자·마침표(.)·하이픈(-)만 사용 가능하고 문자 또는 숫자로 시작·종료해야 한다. 인접한 두 마침표 금지, IP 주소 형식 금지, xn-- / sthree- / amzn-s3-demo- 접두사 금지. -s3alias(액세스 포인트 별칭), --ol-s3(Object Lambda 액세스 포인트), .mrap(다중 리전 액세스 포인트), --x-s3(디렉터리 버킷), --table-s3(S3 Tables 버킷), -an(계정 리전 네임스페이스) 접미사는 예약됨. Transfer Acceleration을 사용하는 버킷은 이름에 마침표를 쓸 수 없다.",
+      "claim": "범용 버킷 이름은 3~63자, 소문자·숫자·마침표(.)·하이픈(-)만 사용 가능하고 문자 또는 숫자로 시작·종료해야 한다. 인접한 두 마침표 금지, IP 주소 형식 금지, xn-- / sthree- / amzn-s3-demo- 접두사 금지. -s3alias(액세스 포인트 별칭), --ol-s3(Object Lambda 액세스 포인트), .mrap(다중 리전 액세스 포인트), --x-s3(디렉터리 버킷), --table-s3(S3 Tables 버킷), -an(계정 리전 네임스페이스) 접미사는 예약됨. Transfer Acceleration을 사용하는 버킷은 이름에 마침표를 쓸 수 없다. 마침표(.)가 들어간 이름은 정적 웹사이트 호스팅 외 용도에는 권장되지 않는다(예시 이름 `example.com`, `www.example.com`은 '유효하지만 정적 웹사이트 호스팅 외에는 권장되지 않음'으로 소개됨).",
       "corrects_courseware": "교재는 '소문자, 숫자, 하이픈(-)만 사용해야 합니다'라고 기재. 마침표(.)도 허용되므로 부정확하다. 예약 접두사·접미사 규칙은 교재에 없음.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html",
       "fetched_with": "mcp",
-      "section": "General purpose buckets naming rules"
+      "section": "General purpose buckets naming rules",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "규칙 목록은 그대로 확인됨. 본문의 '마침표는 피하는 것이 좋다'를 문서 표현('정적 웹사이트 호스팅 외 용도에는 권장되지 않음')에 맞춰 범위를 좁혔다."
     },
     {
       "id": "bucket-namespace-partitions",
@@ -18,15 +21,20 @@
       "corrects_courseware": "교재는 '버킷 이름은 Amazon S3 전체에서 고유해야 합니다'로만 기재. 고유성 범위가 파티션 단위라는 점이 빠져 있다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html",
       "fetched_with": "mcp",
-      "section": "Namespaces for general purpose buckets"
+      "section": "Namespaces for general purpose buckets",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "account-regional-namespace",
-      "claim": "계정 리전 네임스페이스(account regional namespace)는 전역 버킷 네임스페이스의 예약된 하위 구획으로, 해당 계정만 이 네임스페이스에 범용 버킷을 만들 수 있다. AWS는 이 네임스페이스에 버킷을 만드는 것을 권장한다.",
+      "claim": "계정 리전 네임스페이스(account regional namespace)는 전역 버킷 네임스페이스의 예약된 하위 구획으로, 해당 계정만 이 네임스페이스에 범용 버킷을 만들 수 있다. AWS는 이 네임스페이스에 버킷을 만드는 것을 권장한다. 중동(바레인)·중동(UAE) 리전을 제외한 모든 AWS 리전에서 만들 수 있다.",
       "status": "new",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html",
       "fetched_with": "mcp",
-      "section": "Account regional namespace general purpose buckets"
+      "section": "Account regional namespace general purpose buckets",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "핵심은 그대로 확인됨. 문서에 '중동(바레인)·중동(UAE) 제외' 조건이 있어 claim과 본문(3.3)에 더했다."
     },
     {
       "id": "storage-classes",
@@ -34,7 +42,9 @@
       "corrects_courseware": "교재 목록에 S3 Glacier Instant Retrieval과 S3 Express One Zone이 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "fetched_with": "mcp",
-      "section": "Understanding and managing Amazon S3 storage classes"
+      "section": "Understanding and managing Amazon S3 storage classes",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "storage-class-comparison",
@@ -42,23 +52,31 @@
       "corrects_courseware": "교재는 내구성 99.999999999%, 가용성 99.99%를 S3 전체 값처럼 단일 표기. 실제로는 가용성이 클래스별로 다르다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "fetched_with": "mcp",
-      "section": "Comparing the Amazon S3 storage classes"
+      "section": "Comparing the Amazon S3 storage classes",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "consistency-model",
       "claim": "Amazon S3는 모든 AWS 리전에서 객체의 PUT 및 DELETE 요청에 대해 강력한 읽기 후 쓰기 일관성(strong read-after-write consistency)을 제공한다. 신규 객체 쓰기, 기존 객체를 덮어쓰는 PUT, DELETE 모두 해당된다. S3 Select, ACL, 객체 태그, 객체 메타데이터 읽기도 강력한 일관성을 갖는다. 단일 키에 대한 업데이트는 원자적이다. 반면 버킷 구성(bucket configuration)은 최종 일관성 모델을 따른다. S3는 동시 쓰기에 대한 객체 잠금을 지원하지 않으며, 동일 키에 동시 PUT이 발생하면 최신 타임스탬프 요청이 이긴다(last-writer-wins).",
-      "corrects_courseware": "교재는 성능 항목에 '생성 후 읽기의 일관성(read-after-write consistency)'으로만 기재. 2020년 12월 이후 강력한 일관성으로 강화된 내용이 반영되지 않았다.",
+      "corrects_courseware": "교재는 성능 항목에 '생성 후 읽기의 일관성(read-after-write consistency)'으로만 기재. 현재 문서는 객체 PUT·DELETE 전반의 강력한 읽기 후 쓰기 일관성과 버킷 구성의 최종 일관성을 함께 설명한다. 교재 서술이 틀린 것은 아니고 설명이 더 좁다(N.4에 더한 점으로 기록).",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
       "fetched_with": "mcp",
-      "section": "Amazon S3 data consistency model"
+      "section": "Amazon S3 data consistency model",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "문서 내용은 claim과 일치. 이전 기록의 '2020년 12월 이후' 문구는 이번에 읽은 문서에 날짜가 없어 corrects_courseware에서 뺐다."
     },
     {
       "id": "object-ownership-acl-default",
       "claim": "S3 Object Ownership은 버킷 수준 설정으로, 기본값은 '버킷 소유자 적용(Bucket owner enforced)'이며 모든 ACL이 비활성화되어 있다. ACL이 비활성화되면 버킷 소유자가 버킷의 모든 객체를 소유하고 액세스 관리 정책으로만 액세스를 관리한다. 설정은 3가지: Bucket owner enforced(기본, ACL 비활성화), Bucket owner preferred(ACL 활성화), Object writer(ACL 활성화). AWS는 개별 객체 단위 액세스 제어가 반드시 필요한 경우를 제외하면 ACL을 비활성화 상태로 유지하도록 권장한다. ACL 비활성화 후에는 ACL을 지정하지 않은 PUT 또는 bucket-owner-full-control ACL을 지정한 PUT만 허용되고, 그 외 ACL을 포함한 PUT은 400 AccessControlListNotSupported 오류로 실패한다.",
-      "corrects_courseware": "교재는 ACL을 '레거시 리소스 기반 정책'으로만 설명. 신규 버킷에서 ACL이 기본 비활성화라는 사실과 3가지 Object Ownership 설정이 없다.",
+      "corrects_courseware": "교재는 ACL을 '레거시 리소스 기반 정책'으로 설명하고 IAM·버킷 정책을 권장한다(현재 문서와 모순 없음). 신규 버킷에서 ACL이 기본 비활성화라는 사실과 Object Ownership 3가지 설정은 교재에 없다(N.4에 더한 점으로 기록).",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html",
       "fetched_with": "mcp",
-      "section": "Controlling ownership of objects and disabling ACLs for your bucket"
+      "section": "Controlling ownership of objects and disabling ACLs for your bucket",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "문서 내용은 claim과 일치. 교재 서술이 틀리지 않아 deprecations `changed` 항목은 뺐다."
     },
     {
       "id": "default-encryption",
@@ -66,22 +84,29 @@
       "corrects_courseware": "교재는 보안 항목에 '기본 암호화'만 나열. 자동 적용 시점과 알고리즘, 기존 객체 미적용이라는 조건이 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html",
       "fetched_with": "mcp",
-      "section": "Default encryption FAQ"
+      "section": "Default encryption FAQ",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "virtual-hosted-style",
       "claim": "가상 호스팅 스타일 URL 형식은 https://bucket-name.s3.region-code.amazonaws.com/key-name 이다. SSL과 함께 가상 호스팅 스타일을 사용할 때 SSL 와일드카드 인증서는 마침표(.)를 포함하지 않는 버킷 이름만 매칭한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html",
       "fetched_with": "mcp",
-      "section": "Virtual-hosted-style requests"
+      "section": "Virtual-hosted-style requests",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "path-style-deprecation",
-      "claim": "Amazon S3는 현재 모든 AWS 리전에서 가상 호스팅 스타일과 경로 스타일(path-style) URL 액세스를 모두 지원한다. 그러나 경로 스타일 URL은 향후 중단될 예정이다. 2020년 9월 23일 업데이트로 경로 스타일 URL 폐기 시점이 연기되었다. 웹 브라우저에서 접근하는 웹사이트 콘텐츠를 호스팅할 때는 브라우저 동일 출처 보안 모델과 충돌할 수 있으므로 경로 스타일 URL 사용을 피하고 S3 웹사이트 엔드포인트 또는 CloudFront 배포를 사용하도록 권장한다.",
-      "corrects_courseware": "교재의 ~/.aws/config 예시가 addressing_style = path 를 포함한다. 신규 코드에는 권장되지 않는 설정이다.",
+      "claim": "Amazon S3는 현재 모든 AWS 리전에서 가상 호스팅 스타일과 경로 스타일(path-style) URL 액세스를 모두 지원한다. 2020년 9월 23일 업데이트로 경로 스타일 URL의 폐기(deprecation) 시점이 연기되었다(문서는 새 일정을 밝히지 않음). 웹 브라우저에서 접근하는 웹사이트 콘텐츠를 호스팅할 때는 브라우저 동일 출처 보안 모델과 충돌할 수 있으므로 경로 스타일 URL 사용을 피하고 S3 웹사이트 엔드포인트 또는 CloudFront 배포를 사용하도록 권장한다.",
+      "corrects_courseware": "교재의 ~/.aws/config 예시가 addressing_style = path 를 포함한다. 브라우저에서 접근하는 웹사이트 콘텐츠에는 권장되지 않는 설정이다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html",
       "fetched_with": "mcp",
-      "section": "Path-style requests"
+      "section": "Path-style requests",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 claim의 '경로 스타일 URL은 향후 중단될 예정이다'는 이번에 읽은 문서에 없다(문서는 '폐기 시점을 연기했다'만 말함). claim과 본문(5.2, 8.3)을 '폐기 시점 연기, 새 일정 미공지'로 고쳤다."
     },
     {
       "id": "website-endpoints",
@@ -89,7 +114,9 @@
       "corrects_courseware": "교재는 하이픈 형식만 기재. 리전별로 마침표 형식이 있다는 점과 HTTPS 미지원이 빠져 있다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html",
       "fetched_with": "mcp",
-      "section": "Website endpoints"
+      "section": "Website endpoints",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "access-points",
@@ -97,15 +124,20 @@
       "corrects_courseware": "교재 강사 노트에 '버킷에 연결되지 않습니다'라는 서술이 있으나 같은 노트 뒷부분과 지식 확인 6번 정답(참)은 연결된다고 기재. 공식 문서 기준으로 연결(attached)이 맞으므로 앞의 서술은 오류다. 또한 연결 대상이 버킷 외 FSx 볼륨·AWS Backup 복구 지점으로 확장되었고, 객체 작업만 가능하다는 제약이 교재에 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html",
       "fetched_with": "mcp",
-      "section": "Managing access to shared datasets with access points"
+      "section": "Managing access to shared datasets with access points",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "event-notification-types",
-      "claim": "SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형: s3:TestEvent, s3:ObjectCreated:*(Put/Post/Copy/CompleteMultipartUpload), s3:ObjectRemoved:*(Delete/DeleteMarkerCreated), s3:ObjectRestore:*(Post/Completed/Delete), s3:ReducedRedundancyLostObject, s3:Replication:*(OperationFailedReplication/OperationMissedThreshold/OperationReplicatedAfterThreshold/OperationNotTracked), s3:LifecycleExpiration:*(Delete/DeleteMarkerCreated), s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectTagging:*(Put/Delete), s3:ObjectAnnotation:*(Put/Delete), s3:ObjectAcl:Put. ObjectRemoved 이벤트는 수명 주기 구성에 의한 자동 삭제나 실패한 작업에 대해서는 알림을 보내지 않는다.",
+      "claim": "SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형: s3:TestEvent, s3:ObjectCreated:*(Put/Post/Copy/CompleteMultipartUpload), s3:ObjectRemoved:*(Delete/DeleteMarkerCreated), s3:ObjectRestore:*(Post/Completed/Delete), s3:ReducedRedundancyLostObject, s3:Replication:*(OperationFailedReplication/OperationMissedThreshold/OperationReplicatedAfterThreshold/OperationNotTracked), s3:LifecycleExpiration:*(Delete/DeleteMarkerCreated), s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectTagging:*(Put/Delete), s3:ObjectAnnotation:*(Put/Delete), s3:ObjectAcl:Put, s3:MultipartUpload:*(PartUploaded/PartCopied/Aborted), s3:ObjectRetention:Put. ObjectRemoved 이벤트는 수명 주기 구성에 의한 자동 삭제나 실패한 작업에 대해서는 알림을 보내지 않는다.",
       "corrects_courseware": "교재는 객체 새로 만들기·제거·복원·복제 4종만 기재. 수명 주기, Intelligent-Tiering, 객체 태그, 주석, ACL 관련 이벤트가 빠져 있다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html",
       "fetched_with": "mcp",
-      "section": "Supported event types for SQS, SNS, and Lambda"
+      "section": "Supported event types for SQS, SNS, and Lambda",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "문서 표에 s3:MultipartUpload:*와 s3:ObjectRetention:Put이 있는데 기존 claim·본문 3.5 표에 없었다. claim과 본문(ko·en)에 두 행을 🆕로 더했다."
     },
     {
       "id": "conditional-requests",
@@ -113,7 +145,9 @@
       "status": "new",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html",
       "fetched_with": "mcp",
-      "section": "Add preconditions to S3 operations with conditional requests"
+      "section": "Add preconditions to S3 operations with conditional requests",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "credential-provider-chain",
@@ -121,15 +155,20 @@
       "corrects_courseware": "교재는 '작업별 파라미터 > 환경 변수 > 공유 자격 증명 파일 > 구성 파일' 4단계로만 제시. 이는 설정 값 지정 방법의 우선순위에 가깝고, 실제 자격 증명 공급자 체인에는 IAM Identity Center, 컨테이너(ECS/EKS), IMDS(EC2 인스턴스 프로파일) 등이 포함된다.",
       "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html",
       "fetched_with": "mcp",
-      "section": "Understand the credential provider chain"
+      "section": "Understand the credential provider chain",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "boto3-resource-interface",
       "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 최신 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다.",
       "corrects_courseware": "교재는 하위 수준(클라이언트)과 상위 수준(리소스) API를 동등한 선택지로 제시하고 예제도 리소스 API를 사용한다. 신규 코드는 클라이언트 인터페이스를 기준으로 작성해야 한다.",
-      "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html",
-      "fetched_with": "web_fetch",
-      "section": "Overview"
+      "url": "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
+      "fetched_with": "mcp",
+      "section": "Overview",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이전 주소 https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html 가 HTTP 301로 docs.aws.amazon.com(tier1)으로 이동했다. 새 주소를 MCP로 읽어 note 문구('does not intend to add new features to the resources interface')를 확인했고, 본문 출처 줄 URL을 ko·en 모두 바꿨다."
     },
     {
       "id": "create-bucket-api",
@@ -137,35 +176,225 @@
       "supports_courseware": "교재가 LocationConstraint 값 null을 us-east-1로 설명하는 근거가 된다(리전 미지정 시 us-east-1에 생성). 버킷 태그 지정과 계정 리전 네임스페이스 헤더는 교재에 없는 내용이다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html",
       "fetched_with": "mcp",
-      "section": "Request Body / Examples"
+      "section": "Request Body / Examples",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "url-replacements",
-      "claim": "교재가 인용한 두 링크를 현재 유효한 URL로 교체했다. 접두사를 사용한 객체 구성은 https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html, AWS 태깅 모범 사례는 https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html 이다. 두 URL 모두 pipeline/validate.py 링크 검사에서 HTTP 200을 확인했다.",
-      "corrects_courseware": "교재는 ListingKeysUsingAPIs.html 과 d1.awsstatic.com 의 PDF 백서를 인용한다.",
+      "claim": "교재의 링크 제목 '접두사(prefix)를 사용하여 객체 구성'은 현재 using-prefixes 페이지 제목(Organizing objects using prefixes)과 같고, 이 페이지가 접두사·구분 기호 예시를 설명한다. 교재가 단 주소 ListingKeysUsingAPIs.html은 지금도 열리지만 제목이 'Listing object keys programmatically'인 다른 페이지다. 태깅 모범 사례는 docs.aws.amazon.com 의 백서 페이지(Best Practices for Tagging AWS Resources, 2023-03-30 발행)로 읽었다.",
+      "corrects_courseware": "교재는 ListingKeysUsingAPIs.html 과 d1.awsstatic.com 의 PDF 백서를 인용한다. 두 주소 모두 지금도 열리지만, 이 자료는 허용 도메인(tier1)의 제목이 일치하는 페이지를 인용한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html",
-      "fetched_with": "link_check",
-      "section": "Organizing objects using prefixes"
+      "fetched_with": "mcp",
+      "section": "Organizing objects using prefixes / Best Practices for Tagging AWS Resources",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 기록은 link_check로 'URL이 유효하다'만 확인했다. 이번에 두 페이지를 MCP로 읽어 내용·제목을 대조했다. 교재 링크가 끊어졌다는 이전 서술은 틀렸다(두 주소 모두 HTTP 200). claim을 고쳤다."
     },
     {
       "id": "java-sdk-v1-eos",
-      "claim": "AWS SDK for Java 1.x는 2025년 12월 31일 지원이 종료(end-of-support)되었으며, AWS는 2.x로 마이그레이션할 것을 권장한다. AWS SDK for Java 2.x는 Java 8+ 기반으로 1.x 코드베이스를 전면 재작성한 버전이며 일관성, 사용 편의성, 강제된 불변성이 개선되었다.",
+      "claim": "AWS SDK for Java 1.x는 2025년 12월 31일 지원이 종료(end-of-support)되었으며, 문서는 새 기능·가용성 개선·보안 업데이트를 계속 받으려면 AWS SDK for Java 2.x로 마이그레이션할 것을 권장한다.",
       "corrects_courseware": "교재 Java 예제가 v1과 v2 문법을 혼용한다. S3Client.builder()는 v2 문법이고 createBucket(new CreateBucketRequest(...))는 v1 문법이다. 또한 변수를 s3로 선언한 뒤 s3Client를 호출하는 오류가 있다.",
       "url": "https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html",
       "fetched_with": "mcp",
-      "section": "AWS SDK for Java 1.x end-of-support"
+      "section": "AWS SDK for Java 1.x end-of-support",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "종료일과 2.x 마이그레이션 권장은 문서 상단 배너로 확인됨. 이전 claim의 '2.x는 1.x 코드베이스 전면 재작성, 일관성·사용 편의성·불변성 개선' 부분은 이번에 읽은 페이지에 없어 뺐다. 본문은 그 서술을 쓰지 않는다."
+    },
+    {
+      "id": "get-bucket-location-null",
+      "claim": "GetBucketLocation 문서: us-east-1 리전의 버킷은 LocationConstraint가 null이고, LocationConstraint EU는 eu-west-1을 뜻한다. GetBucketLocation은 더 이상 모범 사례가 아니며 버킷 리전은 HeadBucket으로 확인하도록 권장한다. 하위 호환을 위해 계속 지원한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html",
+      "fetched_with": "mcp",
+      "section": "Response Elements / Important",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "s3-versioning",
+      "claim": "S3 버전 관리는 버킷에서 기본적으로 비활성화되어 있고 명시적으로 켜야 한다. 버전 관리를 설정하기 전에 저장된 객체의 버전 ID는 null이다. 켜진 버킷에서 객체를 삭제하면 삭제 마커가 삽입되어 현재 버전이 된다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+      "fetched_with": "mcp",
+      "section": "Retaining multiple versions of objects with S3 Versioning",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "delete-object-versions",
+      "claim": "버전 관리가 켜진 버킷에서 버전 ID 없는 단순 DELETE는 객체를 영구 삭제하지 못하고 삭제 마커를 삽입한다. 버전이 지정된 객체를 영구 삭제하려면 DELETE Object versionId를 써야 한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html",
+      "fetched_with": "mcp",
+      "section": "Delete request use cases",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "block-public-access",
+      "claim": "S3 Block Public Access 설정은 퍼블릭 액세스를 허용하는 버킷 정책·액세스 포인트 정책·객체 권한을 재정의(override)한다. 새 버킷·액세스 포인트·객체는 기본적으로 퍼블릭 액세스를 허용하지 않는다. AWS는 계정과 각 버킷에서 네 설정을 모두 켜도록 권장한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "fetched_with": "mcp",
+      "section": "Blocking public access to your Amazon S3 storage",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "s3-overview-features",
+      "claim": "S3 개요 문서: 기본적으로 S3 버킷과 객체는 비공개이고 Block Public Access는 버킷 수준에서 켜져 있다. ACL 대신 리소스 기반 정책(버킷·액세스 포인트 정책)이나 IAM 사용자 정책을 쓰도록 권장한다. 객체 잠금(Object Lock)은 객체가 일정 기간 또는 무기한 삭제·덮어쓰기되지 않게 한다. 이벤트 알림은 SNS·SQS·Lambda를 트리거한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "fetched_with": "mcp",
+      "section": "Features of Amazon S3",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "bucket-policies",
+      "claim": "버킷 정책에 붙이는 권한은 버킷 소유자가 소유한 객체에 적용되고, 다른 AWS 계정이 소유한 객체에는 적용되지 않는다. 버킷에 정책을 연결할 수 있는 것은 버킷 소유자뿐이다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html",
+      "fetched_with": "mcp",
+      "section": "Bucket policies for Amazon S3",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "iam-policy-version",
+      "claim": "IAM 정책의 Version 요소는 항상 포함하고 2012-10-17로 설정해야 한다고 문서가 설명한다. 그렇지 않으면 정책 변수 같은 기능을 쓸 수 없다. 2008-10-17은 이전 버전이며 새 정책에 쓰지 말라고 한다.",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html",
+      "fetched_with": "mcp",
+      "section": "IAM JSON policy elements: Version",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "sigv2-s3-turned-off",
+      "claim": "S3는 대부분의 리전에서 서명 버전 4만 지원하고 일부 오래된 리전에서만 서명 버전 2와 4를 모두 지원한다. 서명 버전 2는 종료(deprecated) 절차 중이며 문서는 종료 날짜를 명시하지 않는다. 모든 리전에서 AWS SDK는 기본으로 서명 버전 4를 쓴다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html",
+      "fetched_with": "mcp",
+      "section": "Specifying the Signature Version in request authentication / AWS Signature Version 2 turned off (deprecated) for Amazon S3",
+      "corrects_courseware": "교재의 객체 버전 삭제 예시가 서명 버전 2 형식의 Authorization 헤더(AWS AccessKeyId:Signature)를 쓴다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "sigv2-authorization-header",
+      "claim": "서명 버전 2의 Authorization 헤더 형식은 'Authorization: AWS AWSAccessKeyId:Signature'다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html",
+      "fetched_with": "mcp",
+      "section": "The authentication header",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "common-request-headers",
+      "claim": "공통 요청 헤더 문서: Expect 헤더(100-continue)를 쓰면 응답 확인을 받기 전에는 요청 본문을 보내지 않으며, 헤더 때문에 요청이 거부되면 본문은 전송되지 않는다. 본문을 보낼 때만 쓸 수 있다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html",
+      "fetched_with": "mcp",
+      "section": "Common request headers",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이전 본문 출처 줄의 주소(.../AmazonS3/latest/API/RESTCommonRequestHeaders.html)는 HTTP 302로 API 참조 첫 페이지로 가서 해당 내용이 없다. 같은 제목의 페이지가 developerguide 경로에 있어 그 주소로 바꿨다."
+    },
+    {
+      "id": "common-response-headers",
+      "claim": "공통 응답 헤더 문서: ETag는 객체의 특정 버전을 나타내며 객체 내용 변경만 반영하고 메타데이터 변경은 반영하지 않는다. ETag가 MD5 다이제스트인지는 생성 방식과 암호화 방식에 따라 다르다(멀티파트 업로드로 만든 객체와 SSE-C·SSE-KMS 객체의 ETag는 MD5가 아님). x-amz-request-id와 x-amz-id-2는 AWS가 문제를 해결하는 데 쓰는 값이다. Connection은 연결이 열려 있는지 닫혔는지를 나타낸다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonResponseHeaders.html",
+      "fetched_with": "mcp",
+      "section": "Common response headers",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "complete-multipart-upload-etag",
+      "claim": "CompleteMultipartUpload 요청에는 파트 목록이 있어야 하며, 각 파트마다 업로드 후 반환된 PartNumber와 ETag 값을 제공해야 한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html",
+      "fetched_with": "mcp",
+      "section": "CompleteMultipartUpload",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "object-tagging",
+      "claim": "객체 태그는 키-값 쌍이며 새 객체를 업로드할 때나 기존 객체에 붙일 수 있다. 객체 하나에 최대 10개, 키는 128자·값은 256자 이하이며 대소문자를 구분한다. 태그로 세분화된 액세스 제어, 수명 주기 필터, S3 분석 필터, CloudWatch 지표를 쓸 수 있다. PUT Object tagging은 태그를 교체하고 빈 태그 집합을 보내면 기존 태그를 삭제한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html",
+      "fetched_with": "mcp",
+      "section": "Tagging your objects",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ebs-volume-types",
+      "claim": "Amazon EBS 볼륨 유형은 SSD(범용 SSD gp3·gp3a·gp2, 프로비저닝된 IOPS SSD io2a·io2·io1)와 HDD(처리량 최적화 HDD st1, 콜드 HDD sc1)로 나뉘고 이전 세대 볼륨이 별도로 있다.",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+      "fetched_with": "mcp",
+      "section": "Amazon EBS volume types",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "aws-overview-storage-services",
+      "claim": "AWS 스토리지 서비스 개요: Amazon EBS는 EC2용 영구 블록 스토리지, Amazon EFS는 파일 스토리지, Amazon FSx는 FSx for Lustre·NetApp ONTAP·OpenZFS·Windows File Server로 구성되며, Amazon S3는 객체 스토리지다.",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html",
+      "fetched_with": "mcp",
+      "section": "Storage",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "iam-best-practices-temporary-credentials",
+      "claim": "IAM 모범 사례: 액세스 키 같은 장기 자격 증명 대신 임시 자격 증명에 의존하도록 권장한다. 사람 사용자의 중앙 집중식 액세스 관리에는 IAM Identity Center를 권장하고, EC2·Lambda 같은 AWS 컴퓨팅 서비스의 워크로드는 IAM 역할의 임시 자격 증명을 받아 장기 자격 증명을 배포할 필요가 없다.",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "fetched_with": "mcp",
+      "section": "Require human users to use federation... / Require workloads to use temporary credentials with IAM roles / Update access keys when needed",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cli-s3-two-tiers",
+      "claim": "AWS CLI는 S3용 명령을 두 층으로 제공한다. s3는 객체·버킷의 생성·조작·삭제·동기화 같은 일반 작업을 단순화한 상위 수준 명령이고, s3api는 모든 S3 API 작업에 직접 접근하는 명령이다. S3는 사실상 무제한(virtually unlimited)의 저장 용량을 제공하도록 설계되었다.",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3.html",
+      "fetched_with": "mcp",
+      "section": "Using Amazon S3 in the AWS CLI",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "path-deprecation-blog",
+      "claim": "AWS 뉴스 블로그(2020년 9월 23일 업데이트): 경로 스타일 URL 폐기 시점을 연기했다. AWS SDK는 버킷 이름에 마침표(.)가 있는 경우를 제외하면 이미 가상 호스팅 스타일 참조를 사용한다고 설명한다.",
+      "url": "https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/",
+      "fetched_with": "web_fetch",
+      "section": "Update (September 23, 2020) / Programmatic Access",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "dual-stack-endpoints",
+      "claim": "S3 이중 스택 엔드포인트는 IPv6와 IPv4 요청을 지원한다. 가상 호스팅 스타일 이름은 bucketname.s3.dualstack.aws-region.amazonaws.com 이며 리전을 이름에 지정해야 한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/dual-stack-endpoints.html",
+      "fetched_with": "mcp",
+      "section": "Amazon S3 dual-stack endpoints",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "access-point-endpoint-url",
+      "claim": "액세스 포인트는 가상 호스팅 스타일 주소만 지원한다. 형식은 https://access-point-name-account-id.s3-accesspoint.region.amazonaws.com 이고 HTTP는 지원하지 않으며 HTTPS만 지원한다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-naming.html",
+      "fetched_with": "mcp",
+      "section": "Virtual-hosted–style URI",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ],
   "unverified": [
     {
       "id": "file-storage-list",
-      "reason": "M05 본문에서 비중이 낮아 이번 검증 범위에서 제외. 교재 슬라이드 5의 목록(EFS Standard/EFS Infrequent Access/FSx for Lustre/FSx for NetApp ONTAP/FSx for OpenZFS)과 다이어그램 레이블(EFS/FSx for Windows File Server/FSx for Lustre)이 서로 불일치하는 상태로 남아 있다.",
-      "action": "본문에서는 서비스명만 나열하고 스토리지 클래스 세부 목록은 제외. 향후 EFS/FSx 문서로 별도 검증."
+      "reason": "교재 슬라이드 5의 파일 스토리지 세부 목록(EFS Standard/EFS Infrequent Access/FSx for Lustre/FSx for NetApp ONTAP/FSx for OpenZFS)과 다이어그램 레이블(EFS/FSx for Windows File Server/FSx for Lustre)이 서로 다르다. 2026-12-22 재검증에서 서비스 이름(EFS, FSx for Lustre·NetApp ONTAP·OpenZFS·Windows File Server)은 AWS 개요 문서로 확인했지만, EFS 스토리지 클래스 세부 목록은 EFS 문서로 읽지 않았다.",
+      "action": "본문(2장)은 서비스 이름만 쓰고 스토리지 클래스 세부 목록은 제외한다. EFS 문서로 별도 검증이 필요하다."
     },
     {
-      "id": "location-constraint-null",
-      "reason": "us-east-1에서 get-bucket-location이 LocationConstraint를 null로 반환하는 동작을 공식 문서로 확인하지 못했다.",
-      "action": "교재 기재 내용을 유지하되 본문에 '교재 기재' 표시. 실행 검증으로 확인 후 확정 필요."
+      "id": "sdk-client-close",
+      "reason": "7.5절의 'close()가 연결 풀 리소스를 해제한다', 'SDK가 대부분 자동으로 정리한다'는 서술을 이번에 공식 문서로 확인하지 못했다.",
+      "action": "본문 서술을 유지하되 N.5에 미확인으로 남긴다. SDK별 클라이언트 종료 문서로 별도 검증이 필요하다."
     }
   ]
 }
