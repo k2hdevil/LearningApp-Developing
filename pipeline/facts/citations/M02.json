@@ -1,26 +1,32 @@
 {
   "_note": "M02 2단계(최신화) 검증 근거. 각 항목은 실제로 조회한 공식 문서 페이지와 그 근거를 기록한다. M02 는 과정 애플리케이션(Pollynotes)의 아키텍처 워크스루 모듈이라 슬라이드 4~13 이 같은 다이어그램을 두고 서비스를 개요 수준으로 소개한다. 따라서 검증 대상은 (1) 각 서비스의 현재 문서 서술과 표기, (2) 교재가 단정한 프레이밍(EC2 대 Lambda 비용·유지 관리, REST API 단독, 콘솔 기능 동등성)이 현재 지침과 맞는지, (3) 콘솔·문서 위치가 옮겨진 항목이다. 깊은 기술 상세는 M05~M14 소관이므로 여기서는 개요 수준 사실만 근거로 남긴다. 형제 모듈이 이미 검증한 사실(S3 정적 웹 사이트 호스팅=M06, DynamoDB 용량 모드=M07·M08, Lambda 컴퓨팅 프리미티브=M09, Polly 음성 엔진·X-Ray 콘솔=M01)은 같은 출처를 재조회해 같은 방식으로 서술했다.",
   "module": "M02",
-  "verified_on": "2026-08-30",
-  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) 전량",
+  "verified_on": "2026-12-22",
+  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) 전량. 2026-12-22 재검증에서 전 항목 다시 조회",
   "citations": [
     {
       "id": "apigateway-three-api-types",
-      "claim": "Amazon API Gateway 는 어떤 규모에서도 REST, HTTP, WebSocket API 를 생성·게시·유지 관리·모니터링·보호하는 AWS 서비스다. API Gateway 가 만드는 RESTful API 는 HTTP 기반이고 무상태 클라이언트-서버 통신을 가능하게 하며 GET·POST·PUT·PATCH·DELETE 같은 표준 HTTP 메서드를 구현한다. WebSocket API 는 WebSocket 프로토콜을 따라 상태 저장 양방향 통신을 가능하게 하고 메시지 내용에 따라 들어오는 메시지를 라우팅한다. API Gateway 는 애플리케이션이 백엔드 서비스(Amazon EC2 에서 실행되는 워크로드, AWS Lambda 에서 실행되는 코드, 웹 애플리케이션, 실시간 통신 애플리케이션)의 데이터·비즈니스 로직·기능에 액세스하는 '프런트 도어(front door)' 역할을 한다. 기능 목록에는 상태 저장(WebSocket)·무상태(HTTP·REST) API 지원, IAM 정책·Lambda 권한 부여자 함수·Amazon Cognito 사용자 풀을 쓰는 인증, 카나리 릴리스 배포, CloudTrail 로깅과 API 사용·변경 모니터링, 경보 설정을 포함한 CloudWatch 액세스 로깅·실행 로깅, CloudFormation 템플릿으로 API 생성, 사용자 지정 도메인 이름, AWS WAF 통합, 성능 지연 파악·분류를 위한 AWS X-Ray 통합이 있다. API Gateway 는 AWS Lambda 와 함께 AWS 서버리스 인프라의 앱 대면 부분을 이룬다.",
+      "claim": "Amazon API Gateway 는 어떤 규모에서도 REST, HTTP, WebSocket API 를 생성·게시·유지 관리·모니터링·보호하는 AWS 서비스다. API Gateway 가 만드는 RESTful API 는 HTTP 기반이고 무상태 클라이언트-서버 통신을 가능하게 하며 GET·POST·PUT·PATCH·DELETE 같은 표준 HTTP 메서드를 구현한다. WebSocket API 는 WebSocket 프로토콜을 따라 상태 저장 양방향 통신을 가능하게 하고 메시지 내용에 따라 들어오는 메시지를 라우팅한다. API Gateway 는 트래픽 관리, 권한 부여와 액세스 제어, 모니터링, API 버전 관리를 포함해 최대 수십만 건의 동시 API 호출(문서 원문 'up to hundreds of thousands of concurrent API calls', 단위 시간 없음)을 수락·처리하는 모든 작업을 맡는다. API Gateway 는 애플리케이션이 백엔드 서비스(Amazon EC2 에서 실행되는 워크로드, AWS Lambda 에서 실행되는 코드, 웹 애플리케이션, 실시간 통신 애플리케이션)의 데이터·비즈니스 로직·기능에 액세스하는 '프런트 도어(front door)' 역할을 한다. 기능 목록에는 상태 저장(WebSocket)·무상태(HTTP·REST) API 지원, IAM 정책·Lambda 권한 부여자 함수·Amazon Cognito 사용자 풀을 쓰는 인증, 카나리 릴리스 배포, CloudTrail 로깅과 API 사용·변경 모니터링, 경보 설정을 포함한 CloudWatch 액세스 로깅·실행 로깅, CloudFormation 템플릿으로 API 생성, 사용자 지정 도메인 이름, AWS WAF 통합, 성능 지연 파악·분류를 위한 AWS X-Ray 통합이 있다. API Gateway 는 AWS Lambda 와 함께 AWS 서버리스 인프라의 앱 대면 부분을 이룬다.",
       "supports_courseware": "교재 슬라이드 10 본문의 'Amazon API Gateway / 이벤트 기반 요청을 라우팅 / API 호출을 로깅' 과 강사 노트의 '모든 서비스를 함께 연결한다', 'API 를 생성·게시·유지 관리·모니터링·보호하는 프로세스를 간소화한다' 를 뒷받침한다. '프런트 도어' 서술과 다이어그램의 사용자 요청 → API Gateway → AWS 리소스 → 응답 흐름이 일치한다. '로깅'은 CloudWatch 액세스·실행 로깅과 CloudTrail 로 문서에 나타난다.",
-      "corrects_courseware": "교재 슬라이드 10 다이어그램은 API 유형을 'REST API' 하나로만 표기한다. 현재 문서는 REST·HTTP·WebSocket 세 가지를 제시한다. 또 슬라이드 4·5·13 다이어그램의 텍스트 상자는 서비스 이름을 'Amazon APIGateway' 로 공백 없이 적는데, 문서상 정확한 표기는 'Amazon API Gateway' 다.",
+      "corrects_courseware": "교재 슬라이드 10 다이어그램은 API 유형을 'REST API' 하나로만 표기한다. 현재 문서는 REST·HTTP·WebSocket 세 가지를 제시한다. 또 슬라이드 4~9·11~13 다이어그램의 텍스트 상자는 서비스 이름을 'Amazon APIGateway' 로 공백 없이 적는데, 문서상 정확한 표기는 'Amazon API Gateway' 다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
       "fetched_with": "mcp",
-      "section": "What is Amazon API Gateway? / Architecture of API Gateway / Features of API Gateway / Part of AWS serverless infrastructure"
+      "section": "What is Amazon API Gateway? / Architecture of API Gateway / Features of API Gateway / Part of AWS serverless infrastructure",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "문서 내용(세 API 유형·프런트 도어·기능 목록)은 그대로 확인됨. 본문 7.3 의 '초당 수십만 건의 동시 API 호출'은 문서의 'up to hundreds of thousands of concurrent API calls'(동시 호출 수, 초당 아님)보다 넓어 ko·en 모두 '수십만 건에 이르는 동시 API 호출'로 고치고 claim 에 문서 표현을 추가했다. 교재 다이어그램 위치 서술은 추출본 대조로 슬라이드 4~9·11~13(10 제외)으로 바로잡았다."
     },
     {
       "id": "apigateway-rest-vs-http",
-      "claim": "REST API 와 HTTP API 는 모두 RESTful API 제품이다. REST API 가 HTTP API 보다 많은 기능을 지원하고, HTTP API 는 더 낮은 가격으로 제공하기 위해 최소 기능으로 설계되었다. 문서의 선택 기준은 'API 키, 클라이언트별 스로틀링, 요청 검증, AWS WAF 통합, 프라이빗 API 엔드포인트 같은 기능이 필요하면 REST API 를 선택하고, REST API 에 포함된 기능이 필요하지 않으면 HTTP API 를 선택하라' 다. 엔드포인트 유형은 REST API 가 edge-optimized·regional·private 을, HTTP API 는 regional 만 지원한다. 권한 부여에서 REST API 는 IAM·리소스 정책·Amazon Cognito·Lambda 권한 부여자를, HTTP API 는 IAM·Lambda 권한 부여자·JWT 권한 부여자를 지원하고 Amazon Cognito 는 JWT 권한 부여자를 통해 쓴다. API 키, 클라이언트별 요청 제한·사용량 스로틀링, 개발자 포털, 테스트 호출, 캐싱, 요청 검증, 카나리 릴리스 배포는 REST API 만 지원하고 자동 배포는 HTTP API 만 지원한다.",
-      "supports_courseware": "교재가 이 과정의 API 를 REST API 로 만든다고 전제하는 것이 잘못된 선택은 아님을 확인한다. Amazon Cognito 권한 부여자를 REST API 에서 직접 쓸 수 있다는 점이 슬라이드 10·11 의 Cognito → API Gateway 연결과 맞는다.",
+      "claim": "REST API 와 HTTP API 는 모두 RESTful API 제품이다. REST API 가 HTTP API 보다 많은 기능을 지원하고, HTTP API 는 더 낮은 가격으로 제공하기 위해 최소 기능으로 설계되었다. 문서의 선택 기준은 'API 키, 클라이언트별 스로틀링, 요청 검증, AWS WAF 통합, 프라이빗 API 엔드포인트 같은 기능이 필요하면 REST API 를 선택하고, REST API 에 포함된 기능이 필요하지 않으면 HTTP API 를 선택하라' 다. 엔드포인트 유형은 REST API 가 edge-optimized·regional·private 을, HTTP API 는 regional 만 지원한다. 권한 부여에서 IAM·Lambda 권한 부여자·JWT 권한 부여자는 REST API 와 HTTP API 가 모두 지원하고 리소스 정책은 REST API 만 지원한다. Amazon Cognito 는 두 유형 모두 'Yes'이며 각주는 'Amazon Cognito 를 JWT 권한 부여자와 함께 쓸 수 있다'고 적는다. API 키, 클라이언트별 요청 제한·사용량 스로틀링, 개발자 포털, 테스트 호출, 캐싱, 요청 검증, 카나리 릴리스 배포는 REST API 만 지원하고 자동 배포는 HTTP API 만 지원한다.",
+      "supports_courseware": "교재가 이 과정의 API 를 REST API 로 만든다고 전제하는 것이 잘못된 선택은 아님을 확인한다. Amazon Cognito 사용자 풀을 API Gateway 인증에 쓸 수 있다는 점(REST·HTTP 모두 JWT 권한 부여자와 함께 사용)이 슬라이드 10·11 의 Cognito → API Gateway 연결과 맞는다.",
       "corrects_courseware": "교재는 API 유형 선택 자체를 다루지 않고 REST API 만 제시한다. 현재 문서는 REST 와 HTTP 를 기능·가격 기준으로 고르라고 안내하며, AWS 가 한쪽을 일률적으로 권장하지는 않는다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
       "fetched_with": "mcp",
-      "section": "Choose between REST APIs and HTTP APIs / Endpoint type / Security / Authorization / API management / Development"
+      "section": "Choose between REST APIs and HTTP APIs / Endpoint type / Security / Authorization / API management / Development",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "엔드포인트 유형·API 키·스로틀링·요청 검증·WAF·캐싱·카나리·자동 배포 비교는 그대로 확인됨. 권한 부여 비교가 달라졌다. 현재 표에서 JWT 권한 부여자가 REST 도 'Yes'이고(문서 이력 2026-11-17 'JWT authorizers for REST APIs') Cognito 는 두 유형 모두 'Yes¹'(JWT 권한 부여자와 함께 사용)이다. 본문 7.2 의 'REST 는 Cognito 를 직접 지원, HTTP 는 JWT 를 통해 사용'을 고쳐 ko·en 에 반영하고 JWT 도입 날짜를 🆕로 추가했다."
     },
     {
       "id": "cognito-identity-platform",
@@ -28,16 +34,21 @@
       "supports_courseware": "교재 슬라이드 11 본문('Amazon Cognito / 사용자 풀 - 가입·로그인 / 자격 증명 풀 - 액세스 권한 부여')과 강사 노트('두 가지 주요 구성 요소는 사용자 풀과 자격 증명 풀', '사용자 풀은 기본 제공 가입 및 로그인 옵션을 생성하는 사용자 디렉터리', '자격 증명 풀로 다른 AWS 서비스 액세스 권한 부여', '별도로 또는 함께 사용할 수 있다')를 그대로 뒷받침한다. 이분법과 각 역할은 현재도 같다.",
       "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
       "fetched_with": "mcp",
-      "section": "What is Amazon Cognito? / User pools / Identity pools / Features of Amazon Cognito"
+      "section": "What is Amazon Cognito? / User pools / Identity pools / Features of Amazon Cognito",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cognito-managed-login",
-      "claim": "Amazon Cognito 사용자 풀의 기본 제공 로그인 화면은 managed login 과 hosted UI (classic) 두 가지 브랜딩 버전으로 나뉘며, 문서는 classic hosted UI 를 managed login 의 '더 얇고 덜 사용자 지정 가능한 선행 버전(a slimmer, less-customizable predecessor to managed login)' 이라고 기술한다. managed login 과 classic hosted UI 는 가입, 로그인, 암호 관리를 지원하고 여기에는 다중 인증(MFA) 완료와 webAuthn 인증자 등록이 포함된다. managed login 은 속성 변경·MFA 기본 설정 같은 사용자 자기 서비스 프로필 관리를 지원하지 않으므로 프로필 관리는 애플리케이션 코드로 직접 구현해야 한다. 사용자가 로그인하면 Amazon Cognito 가 브라우저에 쿠키를 설정하고 같은 인증 방법으로 한 시간 동안 다시 로그인할 수 있다. TLS 요구가 다르며 classic hosted UI 는 사용자 지정 도메인에 TLS 1.2 를 요구하지 않는 반면 managed login 은 사용자 지정 도메인과 접두사 도메인 모두에 TLS 1.2 를 요구한다. managed login 과 hosted UI 는 사용자 지정 CORS 오리진 정책을 지원하지 않으므로 CORS 정책은 애플리케이션 프런트 엔드에 구현한다. AWS Management Console 에서 앱 클라이언트를 만들면 브랜딩 스타일이 자동 할당되지만 CreateUserPoolClient 로 프로그래밍 방식으로 만들면 스타일이 생성되지 않고 CreateManagedLoginBranding 요청을 보낼 때까지 managed login 을 쓸 수 없다.",
+      "claim": "Amazon Cognito 사용자 풀의 기본 제공 로그인 화면은 managed login 과 hosted UI (classic) 두 가지 브랜딩 버전으로 나뉘며, 이 페이지는 classic hosted UI 를 managed login 서비스의 1세대 버전(first-generation version)이라고 하고, 로그인 페이지 디자인이 더 단순하며 기능이 적다(예: classic 에서는 패스키 로그인 불가)고 기술한다. 둘 중 하나만 사용자 풀 도메인에 고르며 함께 쓰지 않고 Lite 요금제에서는 classic 만 쓸 수 있다. 'a slimmer, less customizable predecessor to managed login' 표현은 이 페이지가 아니라 기능 요금제 페이지(cognito-feature-plans)의 Lite 설명에 있다. 브랜딩은 managed login 이 비주얼 브랜딩 편집기, classic 이 파일 기반(로고 이미지와 CSS 값 파일)이다. managed login 과 classic hosted UI 는 가입, 로그인, 암호 관리를 지원하고 여기에는 다중 인증(MFA) 완료와 webAuthn 인증자 등록이 포함된다. managed login 은 속성 변경·MFA 기본 설정 같은 사용자 자기 서비스 프로필 관리를 지원하지 않으므로 프로필 관리는 애플리케이션 코드로 직접 구현해야 한다. 사용자가 로그인하면 Amazon Cognito 가 브라우저에 쿠키를 설정하고 같은 인증 방법으로 한 시간 동안 다시 로그인할 수 있다. TLS 요구가 다르며 classic hosted UI 는 사용자 지정 도메인에 TLS 1.2 를 요구하지 않는 반면 managed login 은 사용자 지정 도메인과 접두사 도메인 모두에 TLS 1.2 를 요구한다. managed login 과 hosted UI 는 사용자 지정 CORS 오리진 정책을 지원하지 않으므로 CORS 정책은 애플리케이션 프런트 엔드에 구현한다. AWS Management Console 에서 앱 클라이언트를 만들면 브랜딩 스타일이 자동 할당되지만 CreateUserPoolClient 로 프로그래밍 방식으로 만들면 스타일이 생성되지 않고 CreateManagedLoginBranding 요청을 보낼 때까지 managed login 을 쓸 수 없다.",
       "supports_courseware": "교재 슬라이드 11 의 '기본 제공 가입 및 로그인 옵션' 이 현재도 사용자 풀이 제공하는 기능임을 확인한다.",
-      "corrects_courseware": "교재는 사용자 풀의 로그인 화면을 '기본 제공 가입 및 로그인 옵션' 이라고만 적는다. 현재 문서에는 managed login 과 hosted UI (classic) 두 브랜딩 버전이 있고 hosted UI 는 선행 버전으로 기술된다. 화면 이름과 콘솔 경로, 사용자 지정 방식(브랜딩 편집기)이 교재 이후 달라졌다.",
+      "corrects_courseware": "교재는 사용자 풀의 로그인 화면을 '기본 제공 가입 및 로그인 옵션' 이라고만 적는다. 현재 문서에는 managed login 과 hosted UI (classic) 두 브랜딩 버전이 있고 hosted UI 는 1세대 버전으로 기술된다. 화면 이름과 콘솔 경로, 사용자 지정 방식(브랜딩 편집기)이 교재 이후 달라졌다.",
       "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html",
       "fetched_with": "mcp",
-      "section": "Things to know about managed login and the hosted UI"
+      "section": "Managed login / Customizing your authentication pages / Things to know about managed login and the hosted UI",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "세션 쿠키 1시간·TLS 1.2·CORS·프로필 관리 미지원·CreateManagedLoginBranding 서술은 그대로 확인됨. 다만 '더 얇고 덜 사용자 지정 가능한 선행 버전' 인용은 이 페이지에서 사라졌고(기능 요금제 페이지에 있음) 이 페이지는 'first-generation version'이라고 쓴다. 본문 7.5·9.1 의 인용을 '1세대 버전, 더 단순한 디자인과 적은 기능'으로 고치고 '최신 버전' 표현을 '나중에 도입된 업데이트 버전'으로 바꿨다. Lite 행에는 기능 요금제 페이지의 인용을 옮겼다."
     },
     {
       "id": "cognito-feature-plans",
@@ -45,16 +56,21 @@
       "corrects_courseware": "교재는 Amazon Cognito 를 사용자 풀·자격 증명 풀 두 구성 요소로만 소개하고 요금제 개념을 다루지 않는다. 현재는 사용자 풀을 만들 때 기능 요금제(Lite·Essentials·Plus)를 고르며 기본값이 Essentials 다. 실습에서 사용자 풀을 만들 때 교재에 없는 선택 화면을 만나게 된다.",
       "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html",
       "fetched_with": "mcp",
-      "section": "User pool feature plans / Select a feature plan"
+      "section": "User pool feature plans / Select a feature plan",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "polly-voice-engines",
       "claim": "Amazon Polly 는 입력 텍스트를 사람 같은 음성으로 바꾸는 음성 엔진 네 가지를 제공한다. Generative, Long-form, Neural, Standard 이다. Amazon Polly 음성을 사용하려면 엔진과 음성 합성 API 작업을 선택하고, 엔진이 합성할 입력 텍스트를 제공하고, 오디오 출력 형식을 선택한다. 그러면 Amazon Polly 가 제공된 텍스트를 고품질 음성 오디오 스트림으로 합성한다.",
       "supports_courseware": "교재 슬라이드 4 강사 노트의 'Amazon Polly 를 사용하여 음성으로 변환된 사용자 지정 노트를 추가할 수 있습니다' 와 다이어그램의 Dictate·MP3 호스팅 경로를 뒷받침한다.",
-      "corrects_courseware": "교재는 음성 엔진을 언급하지 않고 Polly 를 문자 음성 변환 서비스로만 제시한다. 현재 문서는 네 가지 엔진을 명시하며 Generative 와 Long-form 은 교재 이후 추가된 엔진이다. M01 이 같은 출처로 확인한 내용과 같다.",
+      "corrects_courseware": "교재는 음성 엔진을 언급하지 않고 Polly 를 문자 음성 변환 서비스로만 제시한다. 현재 문서는 네 가지 엔진을 명시한다. 문서 이력상 Long-form 은 2023-11-16, Generative 는 2024-03-28 에 추가되었고(polly-doc-history) 교재 작성 시점과의 선후는 확인하지 못했다. M01 이 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html",
       "fetched_with": "mcp",
-      "section": "Amazon Polly voice engines"
+      "section": "Amazon Polly voice engines",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "엔진 네 가지 구성은 그대로 확인됨. '교재 이후 추가'라는 도입 시점 단정과 본문 5.3 의 날짜 없는 '최근 추가'는 이 페이지로 확인할 수 없다. 문서 이력(polly-doc-history)의 날짜로 바꿔 ko·en 5.3 에 반영했다."
     },
     {
       "id": "polly-what-is",
@@ -62,7 +78,9 @@
       "supports_courseware": "교재 슬라이드 4 강사 노트의 '문자 음성 변환(TTS) 애플리케이션을 구축하려면' 이라는 서술과 Pollynotes 가 노트를 음성으로 읽어 주는 시나리오를 뒷받침한다. '캐시·재생에 추가 비용이 없다' 는 서술은 MP3 를 Amazon S3 에 저장해 재생하는 이 아키텍처와 방향이 같다.",
       "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
       "fetched_with": "mcp",
-      "section": "What Is Amazon Polly?"
+      "section": "What Is Amazon Polly?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "s3-what-is",
@@ -70,7 +88,9 @@
       "supports_courseware": "교재 슬라이드 7 본문의 'Amazon S3 / 프런트엔드 호스팅 / 사용자 파일 스토리지' 와 강사 노트의 '호스팅과 파일 스토리지라는 두 가지 주요 요구 사항을 충족한다' 를 뒷받침한다. 문서의 사용 사례 목록에 '웹 사이트' 와 '모바일 애플리케이션' 이 모두 들어 있어 두 용도가 여전히 S3 의 공식 사용 사례임을 확인한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
       "fetched_with": "mcp",
-      "section": "What is Amazon S3? / Features of Amazon S3 / Access management and security"
+      "section": "What is Amazon S3? / Features of Amazon S3 / Access management and security",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "s3-static-website-amplify-first",
@@ -79,7 +99,9 @@
       "corrects_courseware": "교재는 프런트엔드를 S3 버킷에 직접 호스팅하는 방식만 제시한다. 현재 문서의 1순위 권장은 AWS Amplify Hosting 이고, 버킷이 SSE-KMS 로 암호화된 경우에는 CloudFront + OAC 가 필수다. M06 6.1절이 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
       "fetched_with": "mcp",
-      "section": "Hosting a static website using Amazon S3 (Note / Important)"
+      "section": "Hosting a static website using Amazon S3 (Note / Important)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "dynamodb-what-is",
@@ -88,7 +110,9 @@
       "corrects_courseware": "교재 강사 노트는 DynamoDB 를 '완전관리형 NoSQL 데이터베이스 서비스로서 원활한 확장성과 함께 빠르고 예측 가능한 성능을 제공' 한다고 서술한다. 현재 문서의 첫 문장은 '서버리스, 완전 관리형, 분산 NoSQL 데이터베이스로 어떤 규모에서도 한 자릿수 밀리초 성능' 이다. 성능 서술이 '빠르고 예측 가능한' 에서 '한 자릿수 밀리초' 로 구체화되었고 '분산' 이 명시적으로 들어갔다. M01·M07·M08 이 같은 출처로 확인한 서술과 같다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
       "fetched_with": "mcp",
-      "section": "What is Amazon DynamoDB? / Characteristics of DynamoDB (Serverless / NoSQL / Fully managed / Single-digit millisecond performance at any scale)"
+      "section": "What is Amazon DynamoDB? / Characteristics of DynamoDB (Serverless / NoSQL / Fully managed / Single-digit millisecond performance at any scale)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "dynamodb-on-demand-default",
@@ -97,25 +121,33 @@
       "corrects_courseware": "교재는 '용량 크기 조정' 이라고만 적고 용량 모드를 구분하지 않는다. 현재 온디맨드가 기본이자 권장 옵션이므로 기본 설정으로 만든 테이블은 온디맨드 모드가 되고, 예전 화면 캡처와 실습 화면이 다를 수 있다. M07 3.13.5·M08 2.5절이 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html",
       "fetched_with": "mcp",
-      "section": "DynamoDB on-demand capacity mode"
+      "section": "DynamoDB on-demand capacity mode",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-two-primitives",
-      "claim": "AWS Lambda 는 서버리스 컴퓨팅 서비스다. Lambda 로 서버를 프로비저닝하거나 관리하지 않고 코드를 실행할 수 있고, Lambda 가 서버 유지 관리·용량 프로비저닝·조정·패치를 포함한 기반 인프라를 자동으로 관리하므로 애플리케이션 로직에 집중할 수 있다. 문서는 Lambda 가 워크로드 패턴에 따라 설계된 두 가지 컴퓨팅 프리미티브를 제공한다고 기술한다. Lambda Functions 는 서버 관리 없이 이벤트나 API 호출에 응답해 코드를 실행하며, 핸들러 함수를 작성해 트리거(API Gateway, Amazon S3, Amazon SQS, EventBridge 등 200개 이상의 AWS 서비스)에 연결하면 Lambda 가 실행한다. 각 호출은 공유 상태 없이 독립적으로 실행되고 수요에 맞춰 수평 확장되며 Lambda 가 실행 환경·확장·라우팅·내결함성을 관리한다. Lambda MicroVMs 는 시작이 거의 즉시이고 최대 8시간까지 상태를 유지하는 격리된 컴퓨팅 환경으로, 개별 사용자나 작업마다 전용 컴퓨팅 환경이 필요한 워크로드용이다. 두 프리미티브는 서버 관리 불필요, 사용량 기반 과금, 관리형 네트워킹, Firecracker 가상화라는 공통 기반을 공유한다. Lambda Functions 는 호출당 최대 15분이고 Lambda Durable Functions 로 최대 1년까지 걸치는 다단계 워크플로를 만들 수 있으며, 확장은 Lambda 가 자동으로 실행 환경을 만들고 없애는 방식이다.",
+      "claim": "AWS Lambda 는 서버리스 컴퓨팅 서비스다. Lambda 로 서버를 프로비저닝하거나 관리하지 않고 코드를 실행할 수 있고, Lambda 가 서버 유지 관리·용량 프로비저닝·조정·패치를 포함한 기반 인프라를 자동으로 관리한다. 문서는 Lambda 가 워크로드 패턴에 따라 설계된 세 가지 컴퓨팅 프리미티브를 제공한다고 기술한다. Lambda Event Functions 는 서버 관리 없이 이벤트나 API 호출에 응답해 코드를 실행하며, 핸들러 함수를 작성해 트리거(API Gateway, Amazon S3, Amazon SQS, EventBridge 등 200개 이상의 AWS 서비스)에 연결하면 Lambda 가 실행한다. 각 호출은 공유 상태 없이 독립적으로 실행되고 수요에 맞춰 수평 확장된다. Lambda Web Functions 는 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행하며 Node.js 코드가 포트를 수신하고 Lambda 가 HTTPS 엔드포인트를 제공한다. 실행 환경 하나가 여러 동시 요청을 처리하고 트래픽에 따라 0 까지 확장한다. Lambda MicroVMs 는 시작이 거의 즉시이고 실행 시간과 일시 중지 시간을 합쳐 최대 8시간 동안 유지되는 격리된 컴퓨팅 환경으로, 개별 사용자나 작업마다 전용 컴퓨팅 환경이 필요한 워크로드용이다. 문서의 Note 는 Event Functions 가 원래 Lambda 함수 유형의 이름이고 콘솔에는 'Event function'으로 표시되며, API 작업(CreateFunction·Invoke 등)·AWS SDK·AWS CLI·AWS::Lambda::Function 리소스 타입·ARN 은 계속 function 을 쓴다고 알린다. 세 프리미티브는 서버 관리 불필요, 사용량 기반 과금, 관리형 네트워킹, Firecracker 가상화라는 공통 기반을 공유한다. 비교 표에서 실행 시간은 Event Functions 가 호출당 최대 30분이고 Lambda Durable Functions 로 최대 1년까지 걸치는 다단계 워크플로를 만들 수 있으며, Web Functions 는 HTTP 요청당 최대 15분(기본 30초), MicroVMs 는 세션당 최대 8시간이다. 과금은 Event Functions 가 요청당 + 실행 시간 GB-초, Web Functions 가 요청당 + 활성 CPU 시간(1ms 단위) + 실행 환경 수명 동안의 메모리, MicroVMs 가 실행 중 컴퓨팅 초당 + 일시 중지 중 스냅샷 스토리지다.",
       "supports_courseware": "교재 슬라이드 9 본문('AWS Lambda / 서버리스 / 용량 크기 조정')과 강사 노트의 '애플리케이션의 CRUD 작업을 구동할 여러 AWS Lambda 함수를 생성합니다', '워크로드 인식 크기 조정 솔루션' 을 뒷받침한다. 문서의 '수요에 맞춰 수평 확장' 이 교재의 '워크로드 인식 크기 조정' 에 대응한다.",
-      "corrects_courseware": "교재는 Lambda 를 함수 하나의 개념으로만 다룬다. 현재 문서는 Lambda Functions 와 Lambda MicroVMs 두 컴퓨팅 프리미티브를 제시한다. 이 과정의 실습은 Lambda Functions 경로다. M01·M09 가 같은 출처로 확인한 내용과 같다.",
+      "corrects_courseware": "교재는 Lambda 를 함수 하나의 개념으로만 다룬다. 현재 문서는 Lambda Event Functions(이전 이름 Lambda functions), Lambda Web Functions, Lambda MicroVMs 세 컴퓨팅 프리미티브를 제시한다. 이 과정의 실습은 Event Functions 경로다. M01·M09 가 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
       "fetched_with": "mcp",
-      "section": "What is AWS Lambda? / How Lambda Functions and Lambda MicroVMs compare"
+      "section": "What is AWS Lambda? / How Lambda compute primitives compare",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "문서가 두 가지에서 세 가지(Event Functions·Web Functions·MicroVMs)로 바뀌었고 기존 Lambda Functions 는 Event Functions 로 이름이 바뀌었다. MicroVMs 의 8시간은 '실행·일시 중지 시간을 합쳐'이다. Event Functions 의 호출당 시간이 15분에서 30분(lambda-event-function-timeout 로 교차 확인)으로 바뀌었다. 본문 6.3·9.1·9.2·9.3 을 ko·en 모두 고쳤다. id 는 M01 과 같게 유지했다."
     },
     {
       "id": "compute-decision-guide-management-and-cost",
-      "claim": "AWS 컴퓨팅 서비스 선택 결정 안내서(최종 업데이트 2025년 2월 17일)는 컴퓨팅 서비스 선택을 워크로드 유형·성능·확장성·관리 오버헤드·비용 최적화·지연 시간과 처리량·컴플라이언스와 보안·통합·안정성과 가용성·개발과 배포 경험 열 가지 요소의 균형 문제로 제시한다. 관리 오버헤드 항목은 'EC2 인스턴스를 관리하는 것은 서버 설정, 확장, 패치, 보안에 대한 책임을 포함한다. 이는 리소스 집약적일 수 있고 전담 운영 팀을 요구할 수 있다' 고 서술하는 한편 '컴퓨팅 환경에 대한 세밀한 제어가 필요한 사용 사례에서는 그 오버헤드가 정당화되는 경우가 많다(the overhead is often justified)' 고 덧붙인다. AWS Lambda 같은 서버리스 컴퓨팅 옵션은 서버를 관리할 필요 없이 이벤트에 응답해 코드를 실행해 운영 부담을 줄이고, 관리형 컨테이너 서비스가 제어와 편의 사이의 중간 지점을 제공한다고 기술한다. 관리 오버헤드의 균형은 조직의 운영 역량과 전문성, 제어 대 편의의 필요, 운영 인력의 숨은 비용을 포함한 총소유비용을 평가하는 문제라고 서술한다. 비용 최적화 항목에서 EC2 쪽 절감 수단으로는 올바른 인스턴스 선택(750종 이상, AWS Graviton 기반 인스턴스가 비교 대상 대비 최대 40% 더 나은 가격 대비 성능), 구매 플랜(온디맨드, 최대 72% 절감하는 Savings Plans, 최대 90% 할인되는 Spot Instances), 적정 크기 조정(EC2 Auto Scaling, 최대 25% 비용 절감을 돕는 Compute Optimizer, AWS Trusted Advisor)을 제시한다. 안내서는 '단일 워크로드에서 여러 유형의 컴퓨팅 솔루션을 함께 사용할 수 있으며 각각 고유한 장점이 있다' 고 기술한다.",
+      "claim": "AWS 컴퓨팅 서비스 선택 결정 안내서(최종 업데이트 2026년 11월 13일)는 컴퓨팅 서비스 선택을 워크로드 유형·성능·프로세서 아키텍처·프로그래밍 모델과 격리·확장성·관리 오버헤드·비용 최적화·지연 시간과 처리량·컴플라이언스와 보안·통합·안정성과 가용성·개발과 배포 경험 열두 가지 요소의 균형 문제로 제시한다. 관리 오버헤드 항목은 'EC2 인스턴스를 관리하는 것은 서버 설정, 확장, 패치, 보안에 대한 책임을 포함한다. 이는 리소스 집약적일 수 있고 전담 운영 팀을 요구할 수 있다' 고 서술하는 한편 '컴퓨팅 환경에 대한 세밀한 제어가 필요한 사용 사례에서는 그 오버헤드가 정당화되는 경우가 많다(the overhead is often justified)' 고 덧붙인다. Lambda Event Functions·Web Functions·MicroVMs 같은 서버리스 컴퓨팅 옵션은 서버 관리를 완전히 없애고(Event Functions 는 이벤트에 응답해 코드를 실행), 관리형 컨테이너 서비스(Amazon ECS Managed Instances 등)가 제어와 편의 사이의 중간 지점을 제공하며, Elastic Beanstalk 가 자신이 관리하는 EC2 인스턴스의 OS 패치·런타임·프레임워크 관리형 업데이트를 제공한다고 기술한다. 관리 오버헤드의 균형은 조직의 운영 역량과 전문성, 제어 대 편의의 필요, 운영 인력의 숨은 비용을 포함한 총소유비용을 평가하는 문제라고 서술한다. 비용 최적화 항목에서 EC2 쪽 절감 수단으로는 올바른 인스턴스 선택(750종 이상, AWS Graviton 기반 인스턴스가 비교 대상 대비 최대 40% 더 나은 가격 대비 성능), 구매 플랜(온디맨드, 최대 72% 절감하는 Savings Plans, 최대 90% 할인되는 Spot Instances), 적정 크기 조정(EC2 Auto Scaling, 최대 25% 비용 절감을 돕는 Compute Optimizer, AWS Trusted Advisor)을 제시한다. 안내서는 '단일 워크로드에서 여러 유형의 컴퓨팅 솔루션을 함께 사용할 수 있으며 각각 고유한 장점이 있다' 고 기술한다.",
       "supports_courseware": "교재 슬라이드 9 강사 노트의 'Amazon EC2 인스턴스는 애플리케이션의 컴퓨팅 요구 사항을 해결하지만 지속적인 모니터링과 유지 관리가 필요합니다' 중 유지 관리 책임 부분은 결정 안내서의 관리 오버헤드 서술과 방향이 같다.",
-      "corrects_courseware": "교재는 EC2 를 '지속적인 모니터링과 유지 관리가 필요' 한 선택지로, Lambda 를 '비용을 절감하면서 애플리케이션 개발을 간소화' 하는 대안으로 단정적으로 대비시킨다. 현재 결정 안내서는 이를 열 가지 요소의 균형 문제로 제시하고, 세밀한 제어가 필요하면 EC2 의 오버헤드가 '정당화되는 경우가 많다' 고 서술하며, 비용 최적화도 인스턴스 선택·구매 플랜·적정 크기 조정으로 접근한다. 즉 'Lambda 가 언제나 더 저렴하고 간단하다' 는 결론은 문서가 지지하지 않는다. 이 과정의 CRUD 워크로드에 Lambda 가 맞는다는 판단 자체는 유효하지만 근거는 워크로드 특성 대응이다.",
+      "corrects_courseware": "교재는 EC2 를 '지속적인 모니터링과 유지 관리가 필요' 한 선택지로, Lambda 를 '비용을 절감하면서 애플리케이션 개발을 간소화' 하는 대안으로 단정적으로 대비시킨다. 현재 결정 안내서는 이를 열두 가지 요소의 균형 문제로 제시하고, 세밀한 제어가 필요하면 EC2 의 오버헤드가 '정당화되는 경우가 많다' 고 서술하며, 비용 최적화도 인스턴스 선택·구매 플랜·적정 크기 조정으로 접근한다. 즉 'Lambda 가 언제나 더 저렴하고 간단하다' 는 결론은 문서가 지지하지 않는다. 이 과정의 CRUD 워크로드에 Lambda 가 맞는다는 판단 자체는 유효하지만 근거는 워크로드 특성 대응이다.",
       "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
       "fetched_with": "mcp",
-      "section": "Choosing an AWS compute service / Understand / Consider (Management overhead, Cost optimization)"
+      "section": "Choosing an AWS compute service / Understand / Consider (Management overhead, Cost optimization)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "관리 오버헤드('오버헤드가 정당화되는 경우가 많다')·인스턴스 750종·Graviton 최대 40%·Savings Plans 최대 72%·Spot 최대 90%·Compute Optimizer 최대 25%·'단일 워크로드에서 여러 유형 혼용' 서술은 그대로 확인됨. 안내서가 2026-11-13 에 갱신되어 고려 요소가 열 가지에서 열두 가지(프로세서 아키텍처, 프로그래밍 모델과 격리 추가)로 늘었고 Lambda 가 세 가지 폼 팩터로 서술된다. 본문 6.4·9.1 의 '열 가지'를 '열두 가지'로 고치고 날짜를 넣었다."
     },
     {
       "id": "serverless-devguide-core-services",
@@ -123,7 +155,10 @@
       "supports_courseware": "교재 슬라이드 5 강사 노트의 '이 애플리케이션은 Amazon API Gateway, AWS Lambda, Amazon DynamoDB 같은 서버리스 애플리케이션을 사용합니다' 와 슬라이드 5 본문의 '마이크로서비스중심' 을 뒷받침한다. 안내서의 핵심 서비스 집합(IAM·Lambda·API Gateway·DynamoDB)과 워크숍 아키텍처가 Pollynotes 의 사용자 → API Gateway → Lambda → DynamoDB 경로와 같다. 교재 슬라이드 9 의 EC2 대비 서술도 안내서의 '장기 실행 서버를 관리하지 않고' 라는 표현으로 뒷받침된다.",
       "url": "https://docs.aws.amazon.com/serverless/latest/devguide/welcome.html",
       "fetched_with": "mcp",
-      "section": "What is serverless development?"
+      "section": "What is serverless development?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "not_found",
+      "recheck_note": "이 주소(serverless/latest/devguide/welcome.html)와 같은 가이드의 하위 주소를 요청하면 HTTP 301 로 서버리스 서비스 선택 안내서(decision-guides/choosing-aws-serverless-service.html)로 이동하고, 그 페이지에는 'IAM·Lambda·API Gateway·DynamoDB 가 핵심 서비스'라는 서술, '장기 실행 서버를 관리하지 않고' 정의, Serverless Patterns Workshop 인용이 없다. 같은 사실을 담은 다른 공식 페이지를 찾지 못했으므로 본문 3.3 에서 해당 단정을 거두고 serverless-decision-guide-categories 로 대체했으며 9.3 에 남겼다."
     },
     {
       "id": "xray-console-status",
@@ -131,7 +166,9 @@
       "corrects_courseware": "교재 슬라이드 12 는 Amazon CloudWatch(관찰 기능)와 AWS X-Ray(추적)를 나란히 놓인 별개 서비스로 제시하고, 슬라이드 4~13 다이어그램도 두 레이블을 따로 둔다. 현재 문서는 X-Ray 콘솔이 더 이상 개발되지 않으며 추적 화면이 CloudWatch 콘솔로 통합되었다고 기술한다. X-Ray 서비스 자체가 종료된 것은 아니고 화면 경로가 달라진 것이다. M01 3.4절이 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html",
       "fetched_with": "mcp",
-      "section": "Use a console / Use the Amazon CloudWatch console / Use the X-Ray console / Explore the X-Ray console"
+      "section": "Use a console / Use the Amazon CloudWatch console / Use the X-Ray console / Explore the X-Ray console",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cloudwatch-observability-includes-traces",
@@ -140,7 +177,9 @@
       "corrects_courseware": "교재는 관찰 기능(CloudWatch)과 추적(X-Ray)을 서비스 단위로 나눠 제시한다. 현재 CloudWatch 문서는 추적을 CloudWatch 관찰 가능성 이야기의 일부로 다룬다(에이전트가 추적을 수집하고, 교차 계정 관찰에서 추적을 보고, OTLP 엔드포인트로 추적을 수집한다). 교재에 없는 Application Signals·Synthetics·RUM·SLO·Lambda Insights 도 APM 항목에 들어 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
       "fetched_with": "mcp",
-      "section": "What is Amazon CloudWatch? / Application performance monitoring (APM) / Infrastructure monitoring / Use the CloudWatch agent / Cross-account monitoring / OpenTelemetry support"
+      "section": "What is Amazon CloudWatch? / Application performance monitoring (APM) / Infrastructure monitoring / Use the CloudWatch agent / Cross-account monitoring / OpenTelemetry support",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "sam-what-is-and-iac-comparison",
@@ -149,7 +188,9 @@
       "corrects_courseware": "교재는 다이어그램에 AWS SAM 레이블만 두고 강사 노트에서 설명하지 않는다. 현재 문서에는 SAM 을 CloudFormation·AWS CDK 와 비교해 언제 무엇을 쓰라고 안내하는 절이 있고, 교재에 없는 커넥터·sam sync·Terraform 지원이 주요 기능으로 제시된다. M01 이 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
       "fetched_with": "mcp",
-      "section": "What is the AWS Serverless Application Model (AWS SAM)? / When to use AWS SAM / Comparing AWS SAM with other IaC tools / Key features"
+      "section": "What is the AWS Serverless Application Model (AWS SAM)? / When to use AWS SAM / Comparing AWS SAM with other IaC tools / Key features",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "iam-what-is",
@@ -158,7 +199,9 @@
       "corrects_courseware": "문서 제목과 본문의 약어는 'IAM' 이다. 교재는 슬라이드 6 강사 노트와 슬라이드 4~13 다이어그램에서 'AWS Identity and Access Management(IAM)'·'IAM' 으로 올바르게 적으면서 슬라이드 2 다이어그램에서만 'AWS Identity and Access Management(AWS IAM)' 로 적어 교재 안에서 표기가 엇갈린다. M01 도 같은 사안을 iam-abbreviation-aws-iam 으로 기록했다.",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
       "fetched_with": "mcp",
-      "section": "What is IAM? / Identities / Access management / Service cost information"
+      "section": "What is IAM? / Identities / Access management / Service cost information",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "aws-cli-console-parity",
@@ -167,7 +210,9 @@
       "corrects_courseware": "교재 슬라이드 6 강사 노트는 'AWS Management Console 은 액세스 권한을 획득하고 애플리케이션을 관리하는 데 필요한 모든 기능을 지원합니다' 라고 콘솔을 기준점으로 서술한다. 문서의 동등성 서술은 범위가 IaaS 관리·운영·액세스 기능으로 한정되고 방향도 반대다. 즉 '콘솔의 IaaS 기능이 API·CLI 에서도 모두 제공된다' 이고, 새 IaaS 기능은 출시 시점 또는 180일 안에 API·CLI 에 도달한다. 콘솔이 모든 기능의 상위 집합이라고 문서가 서술하지는 않는다.",
       "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
       "fetched_with": "mcp",
-      "section": "What is the AWS Command Line Interface? / About AWS CLI version 2"
+      "section": "What is the AWS Command Line Interface? / About AWS CLI version 2",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "sdkref-sdks-and-toolkits",
@@ -175,7 +220,59 @@
       "supports_courseware": "교재 슬라이드 6 본문의 'AWS SDK 및 도구 키트와 함께 IDE 를 사용하여 AWS 리소스와 상호 작용' 과 다이어그램의 '통합 개발 환경(IDE)'·'AWS 소프트웨어 개발 키트(AWS SDK)'·'도구 키트' 레이블을 뒷받침한다. 교재가 '도구 키트' 라고만 적은 것이 문서에서는 IDE 별 AWS Toolkit(JetBrains·Visual Studio·Visual Studio Code·Azure DevOps)으로 나타난다.",
       "url": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html",
       "fetched_with": "mcp",
-      "section": "What is covered in the AWS SDKs and Tools Reference Guide"
+      "section": "What is covered in the AWS SDKs and Tools Reference Guide",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "polly-doc-history",
+      "claim": "Amazon Polly 문서 이력은 Long-form 음성 엔진 추가를 2023-11-16('New long-form voice engine added', en-US 음성 Danielle·Gregory·Ruth), Generative 음성 엔진 추가를 2024-03-28('New generative voice engine added', 영어 음성 Amy·Matthew·Ruth)로 기록한다.",
+      "corrects_courseware": "교재는 음성 엔진 선택지를 다루지 않는다. 교재 작성 시점은 확인하지 못했으므로 '교재 이후'라고 쓰지 않고 문서 이력의 날짜만 본문에 적는다.",
+      "url": "https://docs.aws.amazon.com/polly/latest/dg/doc-history.html",
+      "fetched_with": "mcp",
+      "section": "Document History for Amazon Polly (search_table: long-form, generative engine)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "s3-website-endpoint-no-https",
+      "claim": "Amazon S3 웹 사이트 엔드포인트는 HTTPS 와 액세스 포인트를 지원하지 않는다. HTTPS 를 쓰려면 AWS Amplify Hosting(문서 표기 '(Recommended)')을 쓰거나 CloudFront 로 S3 에 호스팅된 정적 웹 사이트를 제공한다. 요청자 부담(Requester Pays) 버킷은 웹 사이트 엔드포인트로 접근할 수 없고 그런 요청은 403 Access Denied 를 받는다.",
+      "supports_courseware": "교재 슬라이드 7 의 S3 정적 웹 사이트 호스팅이 웹 사이트 엔드포인트 방식일 때의 제약을 보여 준다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html",
+      "fetched_with": "mcp",
+      "section": "Website endpoints (Important)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "lambda-event-function-timeout",
+      "claim": "Lambda Event Function 의 시간 제한(Timeout) 기본값은 3초이고 1초 단위로 최대 1,800초(30분)까지 조정할 수 있다. Lambda Managed Instances 를 쓰는 함수의 비동기 호출과 이벤트 소스 매핑 호출(Amazon MQ·Amazon DocumentDB 제외)은 최대 5,400초(90분)를 지원한다. 콘솔 단계도 1~1,800초를 안내한다.",
+      "corrects_courseware": "교재 M02 는 시간 제한을 서술하지 않는다. 이 모듈의 이전 본문이 적은 '호출당 최대 15분'은 현재 Lambda 구성 문서와 개요 비교 표(최대 30분)와 다르다. 서버리스 서비스 선택 안내서·문제 해결 문서에는 15분 표기가 남아 있어 문서 사이에 차이가 있다.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "fetched_with": "mcp",
+      "section": "Configure Lambda Event Function timeout",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "apigateway-doc-history-jwt-rest",
+      "claim": "API Gateway 문서 이력은 2026-11-17 항목 'JWT authorizers for REST APIs'(API Gateway 가 이제 REST API 의 JWT 권한 부여자를 지원하고 OpenID Connect(OIDC) 자격 증명 공급자의 JSON Web Token 을 검증한다)를 기록한다.",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html",
+      "fetched_with": "mcp",
+      "section": "Document history (search_table: 2026)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "serverless-decision-guide-categories",
+      "claim": "서버리스 서비스 선택 안내서(최종 업데이트 2026-09-04)는 AWS 서버리스 서비스를 서버를 프로비저닝하거나 관리하지 않고 애플리케이션을 만들고 실행하는 서비스로, 사용한 리소스에만 요금을 내고 수요에 따라 자동 확장되는 것으로 소개한다. 서버리스 범주를 컴퓨팅(Lambda Event Functions·MicroVMs·Fargate), API 계층(API Gateway HTTP·REST·WebSocket API, AppSync, Lambda 함수 URL), 애플리케이션 통합(SQS·SNS·EventBridge), 오케스트레이션(Step Functions), 데이터 스토리지(DynamoDB·Amazon S3·Aurora Serverless), 배포와 IaC(AWS SAM·AWS CDK·Terraform), 관측(CloudWatch·AWS X-Ray)으로 나눈다. 'Synchronous API backend' 시나리오는 API Gateway 가 HTTP 요청을 Lambda 함수로 라우팅하고 DynamoDB 가 낮은 지연 시간의 데이터 접근을 맡으며 Amazon Cognito 로 인증하고 AWS SAM 으로 리소스를 정의할 수 있다고 적는다. 같은 안내서는 Lambda Event Functions 를 최대 15분으로 적는다(lambda-event-function-timeout 와 차이).",
+      "supports_courseware": "교재 슬라이드 5 강사 노트의 '이 애플리케이션은 Amazon API Gateway, AWS Lambda, Amazon DynamoDB 같은 서버리스 애플리케이션을 사용합니다'를 뒷받침하고, Pollynotes 구성(Lambda·API Gateway·DynamoDB·S3·SAM·CloudWatch·X-Ray)이 서버리스 범주 어디에 놓이는지 보여 준다.",
+      "corrects_courseware": "이전 판이 인용한 서버리스 개발자 안내서(serverless/latest/devguide/welcome.html)는 이 안내서로 301 리다이렉트된다. 이전 판의 'IAM 을 포함한 핵심 서비스 네 가지' 서술은 이 안내서에 없다.",
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html",
+      "fetched_with": "mcp",
+      "section": "Introduction / Understand / Choose (Serverless category table, Synchronous API backend)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ]
 }

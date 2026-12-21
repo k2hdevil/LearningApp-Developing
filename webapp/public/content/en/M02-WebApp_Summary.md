@@ -20,7 +20,7 @@
 >
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 9](#9-changes-from-the-courseware) for what changed and how.
-> - Verified on: August 30, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
+> - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 
 ---
 
@@ -115,20 +115,21 @@ You build a fully working web application. A user authenticated through Amazon C
 - You build it around **serverless** services such as Amazon API Gateway, AWS Lambda, and Amazon DynamoDB.
 - You develop with the **AWS SDKs and developer tools**, not only the AWS Management Console, and add more tools as you build the application.
 
-### 3.3 The Serverless Core Service Combination 🆕
+### 3.3 Serverless Service Categories and Pollynotes 🆕
 
-The AWS serverless developer guide presents four services as the core of a serverless solution. They overlap exactly with the combination Pollynotes uses.
+The AWS serverless service decision guide (last updated September 4, 2026) groups serverless services into categories such as compute, API layer, data storage, deployment and IaC, and observability. The services Pollynotes uses fall into those categories as follows.
 
-| Service | Role the guide assigns |
-|---|---|
-| AWS Identity and Access Management | Access resources securely on AWS |
-| AWS Lambda | Serverless compute capability |
-| Amazon API Gateway | Handle requests by integrating `HTTP` and `HTTPS` requests with services |
-| Amazon DynamoDB | Store and retrieve data |
+| Category | Purpose the guide describes | Service Pollynotes uses |
+|---|---|---|
+| Compute | Run code in response to events with minimal operational overhead, scaling per request | AWS Lambda |
+| API layer | Route HTTP and WebSocket requests to backend services and manage authentication, throttling, and caching | Amazon API Gateway |
+| Data storage | Store and retrieve data with automatic scaling, no server management, and pay-per-use pricing | Amazon DynamoDB, Amazon S3 |
+| Deployment and IaC | Define, deploy, and manage serverless infrastructure and application code as code | AWS SAM |
+| Observability | Monitor performance, trace requests across services, and diagnose issues | Amazon CloudWatch, AWS X-Ray |
 
-The guide defines serverless development as "building applications **without managing long-running servers such as provisioned Amazon EC2 instances**." AWS serverless technologies are pay-as-you-go, scale up and down with application demand, and are built to scale across multiple AWS Regions for resilience. The first architecture in the Serverless Patterns Workshop that the guide cites is a client → REST API (API Gateway) → Lambda function → DynamoDB table flow, which is the same path as Pollynotes.
+The guide introduces AWS serverless services as services that let you build and run applications without provisioning or managing servers. You pay only for the resources you use, and they scale automatically with demand. For synchronous request-response workloads such as web APIs and mobile backends, it presents a setup in which API Gateway routes HTTP requests to Lambda functions and DynamoDB handles low-latency data access, and it adds that you can handle authentication with Amazon Cognito and define the resources with AWS SAM. This setup is the same as the Pollynotes path.
 
-> — Source: [What is serverless development?](https://docs.aws.amazon.com/serverless/latest/devguide/welcome.html)
+> — Source: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 
 ### 3.4 You Keep Following This Architecture
 
@@ -208,11 +209,13 @@ There are several ways to host a static website, and the current first recommend
 |---|---|
 | **AWS Amplify Hosting** | The **first recommendation** for hosting static website content. A fully managed service that deploys to a global CDN built on Amazon CloudFront: you select an object location in a general purpose bucket, deploy to the managed CDN, and it **generates a public HTTPS URL** |
 | CloudFront + OAC | **Required when the bucket is encrypted with SSE-KMS** (SSE-KMS does not support anonymous users). Use **OAC (origin access control)**, not OAI, to protect the origin |
-| S3 website endpoint | The simplest method, but with constraints such as no HTTPS support |
+| S3 website endpoint | **Does not support HTTPS or access points.** A Requester Pays bucket cannot be accessed through this endpoint |
 
-Module 6 covers these three paths and the constraints of the website endpoint in detail. Here it is enough to know that the recommended path has moved to Amplify Hosting.
+Module 6 covers these three paths and the constraints of the website endpoint in detail. Here it is enough to know that the path the documentation recommends is Amplify Hosting.
 
 > — Source: [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
+
+> — Source: [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)
 
 ### 5.3 The Side That Creates the MP3: Amazon Polly 🔄
 
@@ -220,8 +223,8 @@ Amazon Polly turns text into lifelike speech. There are four voice engines.
 
 | Voice engine | Note |
 |---|---|
-| Generative | Added recently |
-| Long-form | Added recently |
+| Generative | Added on March 28, 2024, per the document history |
+| Long-form | Added on November 16, 2023, per the document history |
 | Neural | Supports the Newscaster speaking style for news narration |
 | Standard | |
 
@@ -230,6 +233,8 @@ To use a voice you choose an engine and a speech synthesis API operation, provid
 > — Source: [Amazon Polly voice engines](https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html)
 
 > — Source: [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html)
+
+> — Source: [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html)
 
 ---
 
@@ -269,29 +274,31 @@ You feel this directly in the labs. **Creating a table with default settings giv
 
 ### 6.3 AWS Lambda
 
-Several Lambda functions drive the application's CRUD operations. Lambda offers **two compute primitives** designed for different workload patterns.
+Several Lambda functions drive the application's CRUD operations. Lambda offers **three compute primitives** designed for different workload patterns. Lambda Event Functions is the name for the original Lambda function type, and the Lambda console labels it **Event function**. The underlying resource is unchanged, so the API operations (such as `CreateFunction` and `Invoke`), the AWS SDKs, the AWS CLI, the `AWS::Lambda::Function` resource type, and ARNs continue to use *function*. You do not need to change any code, infrastructure templates, or IAM permissions.
 
-| Item | Lambda Functions | Lambda MicroVMs |
-|---|---|---|
-| Use | Request-response or event-driven workloads (APIs, data processing, automation) | A persistent environment for running untrusted code created by users or AI |
-| Programming model | A handler function invoked on a supported runtime | Arbitrary applications. Run your own binaries, listen on ports, use Linux OS capabilities |
-| Execution time | Up to 15 minutes per invocation. With Lambda Durable Functions, multi-step workflows spanning up to a year | Up to 8 hours per session. Suspend and resume between sessions |
-| Scaling | **Automatic.** Lambda creates and removes execution environments with traffic | Developer-controlled. Create, suspend, resume, and terminate via API |
-| Billing | Per request + GB-seconds of execution time | Per second of compute while running + snapshot storage while suspended |
+| Item | Lambda Event Functions | Lambda Web Functions | Lambda MicroVMs |
+|---|---|---|---|
+| Use | Request-response or event-driven workloads (APIs, data processing, automation) | Web applications and API backends that serve HTTP traffic directly | A persistent environment for running untrusted code created by users or AI |
+| Programming model | A handler function invoked on a supported runtime | An HTTP server that listens on a port, using standard web frameworks | Arbitrary applications. Run your own binaries, listen on ports, use Linux OS capabilities |
+| Execution time | Up to 30 minutes per invocation. With Lambda Durable Functions, multi-step workflows spanning up to a year | Up to 15 minutes per HTTP request (default 30 seconds) | Up to 8 hours per session (running and suspended time combined). Suspend and resume between sessions |
+| Scaling | **Automatic.** Lambda creates and removes execution environments with traffic | **Automatic.** Creates and removes execution environments with traffic and scales to zero when idle | Developer-controlled. Create, suspend, resume, and terminate via API |
+| Billing | Per request + GB-seconds of execution time | Per request + active CPU time (1 ms increments) + memory for the lifetime of each execution environment | Per second of compute while running + snapshot storage while suspended |
 
-The two primitives share a common foundation: no server management, usage-based billing, managed networking, and Firecracker virtualization. **The labs in this course use the Lambda Functions path.** Triggers can connect over 200 AWS services such as API Gateway, Amazon S3, Amazon SQS, and EventBridge.
+The three primitives share a common foundation: no server management, usage-based billing, managed networking, and Firecracker virtualization. **The labs in this course use the Event Functions path (formerly called Lambda functions).** Triggers can connect over 200 AWS services such as API Gateway, Amazon S3, Amazon SQS, and EventBridge. The timeout of an Event Function defaults to 3 seconds and can be set in 1-second increments up to 1,800 seconds (30 minutes).
 
 > — Source: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
 
+> — Source: [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
+
 ### 6.4 Compute Choice Is Decided by the Workload 🔄
 
-The basis for this course using Lambda for the CRUD workload is the **request-driven, event-driven nature of the workload**, not that "Lambda is always cheaper and simpler." The compute service decision guide presents choosing compute as a balance of ten factors (workload type, performance, scalability, management overhead, cost optimization, latency and throughput, compliance and security, integration, reliability and availability, and development and deployment experience).
+The basis for this course using Lambda for the CRUD workload is the **request-driven, event-driven nature of the workload**, not that "Lambda is always cheaper and simpler." The compute service decision guide (last updated November 13, 2026) presents choosing compute as a balance of twelve factors (workload type, performance, processor architecture, programming model and isolation, scalability, management overhead, cost optimization, latency and throughput, compliance and security, integration, reliability and availability, and development and deployment experience).
 
 | Perspective | What the decision guide says |
 |---|---|
 | EC2 management burden | Includes responsibility for server **setup, scaling, patching, and security**, and can require a dedicated operations team |
 | Assessing that burden | For use cases that **need fine-grained control** of the compute environment, that overhead is often justified |
-| Lambda's benefit | Runs code in response to events without managing servers, which **reduces the operational burden** |
+| Benefit of serverless | Serverless compute options such as Lambda Event Functions, Web Functions, and MicroVMs **remove server management.** Event Functions run code in response to events |
 | Cost optimization path | **Instance selection** (over 750 types; AWS Graviton-based offers up to 40% better price performance than comparable options), **purchase plans** (Savings Plans up to 72%, Spot Instances up to 90% off), and **right-sizing** (EC2 Auto Scaling, Compute Optimizer up to 25% savings, AWS Trusted Advisor) |
 | Nature of the choice | **You can use several types of compute together in a single workload** |
 
@@ -330,13 +337,17 @@ Neither is recommended across the board; you choose **by feature and price**.
 | API keys, per-client throttling, request validation, AWS WAF integration, private API endpoints | **REST API** |
 | None of the above | **HTTP API** (cheaper) |
 
-A few more differences: for endpoint type, REST supports edge-optimized, regional, and private, while HTTP supports regional only. For authorization, REST supports Amazon Cognito directly, while HTTP uses Cognito through a JWT authorizer. Test invocations, caching, request validation, canary release deployments, and a developer portal are REST only, while automatic deployment is HTTP only. **This course using a REST API is an appropriate choice.** Module 10 covers API types and integration methods in detail.
+A few more differences: for endpoint type, REST supports edge-optimized, regional, and private, while HTTP supports regional only. For authorization, both types support IAM, Lambda authorizers, and JWT authorizers, Amazon Cognito can be used with a JWT authorizer, and resource policies are REST only. Test invocations, caching, request validation, canary release deployments, and a developer portal are REST only, while automatic deployment is HTTP only. **This course using a REST API is an appropriate choice.** Module 10 covers API types and integration methods in detail.
+
+🆕 Support for JWT authorizers on REST APIs appears in the API Gateway document history as an entry dated November 17, 2026. We confirmed that date only from the document history.
 
 > — Source: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
+> — Source: [Document history (Amazon API Gateway)](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html)
+
 ### 7.3 API Gateway's Role and Logging 🆕
 
-API Gateway acts as the **"front door"** through which an application accesses the data, business logic, and functionality of back-end services (workloads running on Amazon EC2, code running on AWS Lambda, web applications, and real-time communication applications). It handles accepting and processing hundreds of thousands of concurrent API calls, including traffic management, authorization and access control, monitoring, and API version management.
+API Gateway acts as the **"front door"** through which an application accesses the data, business logic, and functionality of back-end services (workloads running on Amazon EC2, code running on AWS Lambda, web applications, and real-time communication applications). It handles all the tasks involved in accepting and processing up to hundreds of thousands of concurrent API calls (traffic management, authorization and access control, monitoring, and API version management).
 
 Logging is done through **CloudWatch access logging and execution logging** (including alarm setup) and **CloudTrail logging**. Other features include authentication using IAM policies, a Lambda authorizer function, and Amazon Cognito user pools; canary release deployments; creating APIs from CloudFormation templates; custom domain names; **AWS WAF integration**; and **AWS X-Ray integration** for identifying and triaging performance latency. Together with AWS Lambda, API Gateway forms the **app-facing part of the AWS serverless infrastructure**.
 
@@ -371,10 +382,10 @@ The fact that a user pool provides sign-up and sign-in screens is unchanged, and
 
 | Version | Description |
 |---|---|
-| **managed login** | The latest version. Customized with the branding designer |
-| hosted UI (classic) | The **"thinner, less customizable predecessor"** of managed login |
+| **managed login** | The updated version introduced after the classic hosted UI. Customized with the branding editor, a no-code visual editor |
+| hosted UI (classic) | The **first-generation version** of managed login. The login pages have a simpler design and fewer features (for example, no passkey sign-in). File-based branding |
 
-Both support sign-up, sign-in, and password management, including completing multi-factor authentication (MFA) and registering a webAuthn authenticator. There are a few constraints to know.
+You choose one or the other for a user pool domain, and the two are not used together. Both support sign-up, sign-in, and password management, including completing multi-factor authentication (MFA) and registering a webAuthn authenticator. There are a few constraints to know.
 
 | Item | Detail |
 |---|---|
@@ -390,7 +401,7 @@ Both support sign-up, sign-in, and password management, including completing mul
 
 | Plan | Includes |
 |---|---|
-| Lite | A low-cost plan for user pools with few monthly active users. Includes login functionality and the **classic hosted UI**. Does not include the latest features such as access token customization and passkey authentication |
+| Lite | A low-cost plan for user pools with few monthly active users. Includes login functionality and the **classic hosted UI** (a "slimmer, less customizable predecessor to managed login"). The classic hosted UI is the only option for domain services in Lite. Does not include features such as access token customization and passkey authentication |
 | **Essentials** | **The default for new user pools.** All of the latest user pool authentication features. Advanced authentication features such as choice-based sign-in and email MFA |
 | Plus | Everything in Essentials plus threat protection. Monitors for compromise indicators on sign-in, sign-up, and password-management requests (sign-ins from unexpected locations, detection of publicly leaked passwords) |
 
@@ -410,7 +421,7 @@ An application needs monitoring and troubleshooting to find and fix problems. **
 
 ### 8.1 Tracing Has Moved into CloudWatch 🔄
 
-Tracing is now treated as part of CloudWatch observability.
+The CloudWatch documentation treats tracing as part of observability.
 
 | CloudWatch item | Where tracing appears |
 |---|---|
@@ -463,12 +474,15 @@ M02 is an overview module, so it has more **framing corrections and console/docu
 | Scope of console functionality | The console supports **all** the functionality you need | Equivalence is limited to **IaaS** management, operational, and access functionality, and the direction is reversed: "all of the console's IaaS functionality is available in the AWS API and AWS CLI, and new IaaS features arrive at launch or within **180 days**." The console is not a superset of all functionality | [What is the AWS Command Line Interface?](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html) |
 | DynamoDB definition | `A fully managed NoSQL database service that delivers fast and predictable performance with seamless scalability` | The current definition is **"a serverless, fully managed, distributed NoSQL database that delivers single-digit-millisecond performance at any scale."** The performance wording is more specific, and `serverless` and `distributed` have entered the definition | [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
 | DynamoDB capacity mode | Presents only `capacity sizing` with no mode distinction | **On-demand is the default and recommended throughput option.** Creating a table with default settings gives you on-demand, so the lab screen may differ from older captures | [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
-| Scope of AWS Lambda | Presents Lambda as the concept of a single function | There are two compute primitives, **Lambda Functions** and **Lambda MicroVMs**. The labs in this course use the Lambda Functions path | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
-| Contrasting EC2 and Lambda | EC2 needs maintenance, and moving to Lambda cuts cost | The maintenance point holds in direction, but compute choice is a **balance of ten factors**, and for use cases that need fine-grained control "that overhead is **often justified**." Cost, too, is approached through instance selection, purchase plans, and right-sizing rather than moving to Lambda, and **you can use several kinds of compute together in a single workload.** The basis for choosing Lambda is the request-driven, event-driven nature of the workload, not cost | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
+| Scope of AWS Lambda | Presents Lambda as the concept of a single function | There are three compute primitives, **Lambda Event Functions** (formerly Lambda functions), **Lambda Web Functions**, and **Lambda MicroVMs**. The labs in this course use the Event Functions path, whose per-invocation time limit is up to 30 minutes (1,800 seconds) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| Contrasting EC2 and Lambda | EC2 needs maintenance, and moving to Lambda cuts cost | The maintenance point holds in direction, but compute choice is a **balance of twelve factors**, and for use cases that need fine-grained control "that overhead is **often justified**." Cost, too, is approached through instance selection, purchase plans, and right-sizing rather than moving to Lambda, and **you can use several kinds of compute together in a single workload.** The basis for choosing Lambda is the request-driven, event-driven nature of the workload, not cost | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
 | Front-end hosting method | Host a static website directly from an S3 bucket | The first recommendation is **AWS Amplify Hosting** (global CDN on CloudFront, generates a public HTTPS URL). **CloudFront + OAC is required when the bucket is encrypted with SSE-KMS** | [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) |
-| Cognito login screen | `Built-in sign-up and sign-in options` | There are two branding versions, **managed login** and **hosted UI (classic)**, where classic is managed login's "thinner, less customizable predecessor." managed login does not support self-service profile management, so that part is implemented in app code | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
+| Cognito login screen | `Built-in sign-up and sign-in options` | There are two branding versions, **managed login** and **hosted UI (classic)**, where classic is the first-generation version of managed login, with a simpler design and fewer features. managed login does not support self-service profile management, so that part is implemented in app code | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
 | Separation of observability and tracing | Assigns observability to CloudWatch and tracing to X-Ray, per service | CloudWatch treats tracing as part of observability (the agent collects metrics, logs, and traces together; cross-account observability views traces; the OTLP endpoint collects traces) | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | The AWS X-Ray console | Presents X-Ray as a standalone console | The X-Ray console is **discouraged** ("AWS is no longer developing the X-Ray console"). The X-Ray service itself is not discontinued, and the screen has moved to the **CloudWatch console** under `X-Ray traces` → `Trace Map` | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| Cognito plans | Introduces only the two components, user pool and identity pool, and does not cover plans | User pools have **feature plans** (Lite, Essentials, Plus), and the default for new user pools is **Essentials**. You may meet a selection screen when you create a user pool in the labs | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
+| API Gateway service name spelling | Diagram text boxes use `Amazon APIGateway` (no space) | The service name is `Amazon API Gateway`. The body and instructor notes of slide 10 in the same courseware use the spelling with a space | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| IAM abbreviation | The slide 2 diagram uses `AWS Identity and Access Management(AWS IAM)` | The abbreviation in the documentation is `IAM`. Other slides in the same courseware use `IAM` | [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
 
 ### 9.2 What This Material Adds
 
@@ -476,7 +490,7 @@ Each item was added because it is needed to understand the overview. The detail 
 
 | Added item | Why it was added | Source |
 |---|---|---|
-| The serverless core service combination | Because the courseware only groups three services as "serverless," we added the guide's view that those plus IAM are the core of a serverless solution, showing the basis for the Pollynotes composition | [What is serverless development?](https://docs.aws.amazon.com/serverless/latest/devguide/welcome.html) |
+| Serverless service categories and Pollynotes | Because the courseware only groups three services as "serverless," we mapped the Pollynotes composition onto the categories in the serverless decision guide (compute, API layer, data storage, deployment and IaC, observability) to show the basis for the composition | [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html) |
 | API Gateway HTTP and WebSocket APIs | Knowing only REST misses that there is a choice of API type, so we laid out the stateless HTTP (minimal features, lower price) and the stateful WebSocket alongside it | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
 | API Gateway's AWS WAF and X-Ray integration | These integrations are used directly in practice for front-line API defense and latency analysis, so we added them along with canary deployments and CloudFormation creation | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
 | Cognito feature plans (Lite, Essentials, Plus) | This is a choice you always meet when creating a user pool, and the default is Essentials, so we added it to help you understand the lab screen and pricing | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
@@ -484,8 +498,9 @@ Each item was added because it is needed to understand the overview. The detail 
 | CloudWatch Application Signals, Synthetics, RUM, SLO | Understanding observability as only metrics, logs, and traces misses the current APM tools, so we added the observability tools that need no manual instrumentation. Lambda Insights provides cold-start analysis | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | CloudWatch OpenTelemetry support | It matters for real-world observability design because you can send to CloudWatch and third parties with the same instrumentation, so we added it | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | The IaC tool comparison for AWS SAM | A deployment label alone does not tell you when to use SAM, so we added the choice criteria against CloudFormation and the CDK, plus connectors, `sam sync`, and Terraform support | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
-| Lambda MicroVMs and Durable Functions | Added to show that Lambda's scope is now broader than a single function. MicroVMs keep state for up to 8 hours, and Durable Functions run workflows up to a year | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| Lambda Web Functions, MicroVMs, and Durable Functions | Added to show that Lambda's scope is broader than a single function. Web Functions run as an HTTP server, MicroVMs last up to 8 hours counting running and suspended time together, and Durable Functions run workflows up to a year | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | The AWS Toolkit per IDE | Added the per-IDE Toolkit and shared reference documentation so you can see what the `toolkits` label actually is | [What is covered in the AWS SDKs and Tools Reference Guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) |
+| JWT authorizers on REST APIs and the dates Polly engines were added | Added so the API type comparison shows that REST also supports JWT authorizers, and so the voice engine choices come with the dates they were added according to the document history. Both dates were confirmed only from document histories (API Gateway November 17, 2026; Polly long-form November 16, 2023 and generative March 28, 2024) | [Document history (Amazon API Gateway)](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html), [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html) |
 
 ### 9.3 Items We Could Not Verify
 
@@ -495,7 +510,9 @@ We leave these here honestly. Confirm them before stating anything definitive in
 |---|---|
 | The exact arrow directions in the architecture diagram | The element-to-service mapping in [Section 2](#2-the-pollynotes-architecture) is organized only to the extent each service's role makes explicit. Confirm exactly which arrow goes where against the actual lab architecture |
 | Managed options that reduce the EC2 management burden | What we confirmed in the decision guide is the scope of EC2 management responsibility (setup, scaling, patching, security), the statement that the overhead can be justified, and the mention that Elastic Beanstalk provides managed updates. **We did not verify how much patch automation such as AWS Systems Manager Patch Manager eases the maintenance burden** |
-| The detailed behavior of Lambda MicroVMs and Durable Functions | We confirmed the existence and top-level characteristics of both (up to 8-hour sessions, up to one-year workflows, billing units) from the Lambda overview documentation. **We did not consult each feature's dedicated guide.** It is beyond this overview module, so we left only their existence and location. M09 leaves the same item for the same reason |
+| The detailed behavior of Lambda Web Functions, MicroVMs, and Durable Functions | We confirmed the existence and top-level characteristics of all three (up to 15 minutes per HTTP request for Web Functions, up to 8-hour sessions for MicroVMs, up to one-year workflows, billing units) from the Lambda overview documentation. **We did not consult each feature's dedicated guide.** It is beyond this overview module, so we left only their existence and location. M09 leaves the same item for the same reason |
+| The definition in the serverless developer guide | The address of the Serverless Developer Guide (`serverless/latest/devguide`) that the previous version cited now redirects (HTTP 301) to the serverless service decision guide, and the page it moved to does not contain the earlier statements (the four core serverless services and the definition "without managing long-running servers"). We could not confirm those statements, so we removed them from the text |
+| The per-invocation time limit of Event Functions | The Lambda configuration and overview documentation give a maximum of 30 minutes (1,800 seconds), but the serverless service decision guide gives a maximum of 15 minutes for Event Functions. **This module follows the Lambda configuration documentation, and we could not determine which page's update accounts for the difference** |
 | API Gateway integration types and what Pollynotes actually uses | What we confirmed is the three API types and their feature differences. **What integration type (Lambda proxy, non-proxy, etc.) and stage configuration this course's API actually uses is beyond this module.** That is the subject of module 10 and lab 5 |
 | How the Cognito plan choice affects this course's labs | We confirmed that the default for new user pools is Essentials and the feature differences between plans. **Which plan lab 6 (the capstone) assumes needs to be checked in the lab guide** |
 | Per-service quotas and pricing figures | This is an overview module, so it does not cover per-service quotas and pricing. See the relevant sections of modules 5 and 6 for storage, modules 7 and 8 for databases, and module 9 for compute |
