@@ -1,8 +1,8 @@
 {
   "_note": "M06 2단계(최신화) 검증 근거. 각 항목은 실제로 조회한 공식 문서 페이지와 그 근거를 기록한다. verified_on 이후 문서가 바뀔 수 있으므로 재검증 시 이 파일을 기준으로 대조한다. fetched_with=link_check 는 'URL 이 살아 있다/리다이렉트된다' 자체가 주장인 항목에만 사용했다.",
   "module": "M06",
-  "verified_on": "2026-08-30",
-  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) / AWS CLI·Boto3·Java SDK 공식 문서 web_fetch / URL 리다이렉트 확인",
+  "verified_on": "2026-12-22",
+  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) / AWS CLI·Boto3·Java SDK 공식 문서 web_fetch / URL 리다이렉트 확인 / 2026-12-22 재검증: MCP(docs.aws.amazon.com) + web_fetch(docs.aws.amazon.com/java·boto3 이동 주소), curl -L(리다이렉트 확인)",
   "citations": [
     {
       "id": "bucket-quota",
@@ -10,15 +10,21 @@
       "corrects_courseware": "교재 슬라이드 6 강사 노트는 '기본값으로 최대 100개의 버킷을 생성할 수 있지만 최대 1,000개 버킷으로 서비스 한도 증가를 요청할 수 있습니다'라고 기재. 현재 기본 한도는 10,000개다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html",
       "fetched_with": "mcp",
-      "section": "Bucket quotas / Objects and bucket limitations"
+      "section": "Bucket quotas / Objects and bucket limitations",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "페이지 제목이 'General purpose bucket quotas, limitations, and restrictions'로 바뀌었다. 10,000개 기본 한도, Service Quotas 요청, 조회·관리 리전, 크기·객체 수 상한 없음, 이름·리전 변경 불가 서술은 그대로다."
     },
     {
       "id": "headbucket",
-      "claim": "HeadBucket은 버킷 존재 여부와 액세스 권한을 확인한다. 버킷이 존재하고 권한이 있으면 200 OK를 반환한다. 버킷이 없거나 권한이 없으면 HEAD 요청이 일반적인 400 Bad Request, 403 Forbidden 또는 404 Not Found를 반환하며, 메시지 본문이 없으므로 이 HTTP 응답 코드 외의 예외는 판별할 수 없다. 파티션 내 어떤 리전의 어떤 버킷 이름으로도 HeadBucket을 호출할 수 있고, 버킷 정책과 무관하게 올바른 버킷 위치를 담은 응답 헤더를 받는다. 범용 버킷에서는 s3:ListBucket 권한이 필요하다. 응답 헤더에는 x-amz-bucket-region, x-amz-bucket-arn, x-amz-access-point-alias 등이 포함된다.",
+      "claim": "HeadBucket은 버킷 존재 여부와 액세스 권한을 확인한다. 버킷이 존재하고 권한이 있으면 200 OK를 반환한다. 버킷이 없거나 권한이 없으면 HEAD 요청이 일반적인 400 Bad Request, 403 Forbidden 또는 404 Not Found를 반환하며, 메시지 본문이 없으므로 이 HTTP 응답 코드 외의 예외는 판별할 수 없다. 파티션 내 어떤 리전의 어떤 버킷 이름으로도 HeadBucket을 호출할 수 있고, 버킷 정책과 무관하게 올바른 버킷 위치를 담은 응답 헤더를 받는다. 범용 버킷에서는 s3:ListBucket 권한이 필요하다. 범용 버킷의 응답 헤더에는 x-amz-bucket-region과 x-amz-access-point-alias가 포함된다. x-amz-bucket-arn, x-amz-bucket-location-type, x-amz-bucket-location-name은 디렉터리 버킷에서만 지원된다.",
       "corrects_courseware": "교재 슬라이드 8 Java 예제는 상태 코드 400을 '버킷이 존재하는 리전이 아닌 다른 리전에서 버킷에 액세스하려고 했음'으로 처리한다. 문서는 400을 버킷 부재·권한 부족 시 반환되는 일반 코드 중 하나로 설명하고, 오히려 리전이 달라도 올바른 위치 헤더를 받는다고 기술한다. 또한 슬라이드 7 강사 노트는 404·403만 언급하고 400을 빠뜨렸다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html",
       "fetched_with": "mcp",
-      "section": "HeadBucket / Response Syntax"
+      "section": "HeadBucket / Response Syntax",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "x-amz-bucket-arn, x-amz-bucket-location-type, x-amz-bucket-location-name은 디렉터리 버킷 전용이다. 범용 버킷 응답 헤더는 x-amz-bucket-region, x-amz-access-point-alias다. 본문 2.3과 N.4 행의 헤더 나열을 이에 맞게 고쳤다(ko·en). 나머지(200 OK, 400·403·404 일반 코드, 본문 없음, 리전 무관 호출, s3:ListBucket 권한)는 일치한다."
     },
     {
       "id": "create-bucket-location-constraint",
@@ -26,15 +32,21 @@
       "supports_courseware": "교재 슬라이드 11 강사 노트의 'us-east-1에서 버킷을 생성하려면 위치 제약 속성을 포함하지 마십시오. 위치 제약을 포함하지 않으면 버킷이 us-east-1에서 생성됩니다'를 뒷받침한다. us-east-1이 유효값에 없다는 점이 근거다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html",
       "fetched_with": "mcp",
-      "section": "Request Body – LocationConstraint / Tags"
+      "section": "Request Body – LocationConstraint / Tags",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "LocationConstraint 유효값 목록에 us-east-1이 없고 미지정 시 us-east-1, EU는 eu-west-1, Tags와 s3:TagResource 권한이 모두 현재 페이지와 일치한다. 요청 구문에 x-amz-bucket-namespace 헤더가 추가되어 있다(본문 2.2 계정 리전 네임스페이스 행의 근거는 bucket-naming-underscore 항목)."
     },
     {
       "id": "bucket-naming-underscore",
-      "claim": "범용 버킷 이름은 3~63자이며 소문자, 숫자, 마침표(.), 하이픈(-)만 사용할 수 있다. 밑줄(_)은 허용되지 않는다. 문자 또는 숫자로 시작·종료해야 한다. 2018년 3월 1일 이전에는 US East(N. Virginia)에서 최대 255자·대문자·밑줄을 포함한 이름이 허용되었으나, 2018년 3월 1일부터 신규 버킷은 다른 모든 리전과 동일한 규칙을 따라야 한다. 최적 호환성을 위해 정적 웹 사이트 호스팅 전용 버킷을 제외하면 마침표를 피하도록 권장한다(마침표가 있으면 HTTPS 가상 호스팅 스타일 주소 지정을 쓸 수 없다).",
+      "claim": "범용 버킷 이름은 3~63자이며 소문자, 숫자, 마침표(.), 하이픈(-)만 사용할 수 있다. 밑줄(_)은 허용되지 않는다. 문자 또는 숫자로 시작·종료해야 한다. 2018년 3월 1일 이전에는 US East(N. Virginia)에서 최대 255자·대문자·밑줄을 포함한 이름이 허용되었으나, 2018년 3월 1일부터 신규 버킷은 다른 모든 리전과 동일한 규칙을 따라야 한다. 최적 호환성을 위해 정적 웹 사이트 호스팅 전용 버킷을 제외하면 마침표를 피하도록 권장한다(마침표가 있으면 HTTPS 가상 호스팅 스타일 주소 지정을 쓸 수 없다). 선택 사항으로 계정 리전 네임스페이스에 버킷을 만들 수 있다. 이 네임스페이스는 전역 버킷 네임스페이스 안에서 해당 계정만 범용 버킷을 만들 수 있는 예약된 하위 영역이며, 이름은 '이름 접두사-12자리 계정 ID-리전 코드-an' 형식이고 CreateBucket 요청에 x-amz-bucket-namespace 헤더를 account-regional로 지정해 만든다. 문서는 이 네임스페이스에 버킷을 만들도록 권장한다.",
       "corrects_courseware": "교재 슬라이드 11 .NET 예제의 버킷 이름 \"notes_bucket\"에 밑줄이 포함되어 있어 현재 명명 규칙 위반이다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html",
       "fetched_with": "mcp",
-      "section": "General purpose buckets naming rules / Best practices"
+      "section": "General purpose buckets naming rules / Best practices",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "기존 서술(3~63자, 허용 문자, 밑줄 불가, 2018-03-01 예외, 마침표 회피 권장)은 그대로다. 페이지에 계정 리전 네임스페이스 절이 생겨 claim에 추가하고 본문 2.2 표에 행을 더했다. 도입 시점은 문서 이력에서 찾지 못해 날짜는 쓰지 않았다."
     },
     {
       "id": "versioning-status",
@@ -42,7 +54,9 @@
       "corrects_courseware": "교재 슬라이드 13의 스켈레톤 출력이 \"Status\": \"Disabled\", \"MFADelete\": \"Disabled\"로 표기되어 있다. Disabled는 유효한 버전 관리 상태 값이 아니고, 미설정 상태는 값 자체가 반환되지 않는다. 또한 필드 이름은 MFADelete가 아니라 MfaDelete다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html",
       "fetched_with": "mcp",
-      "section": "PutBucketVersioning / Request Syntax"
+      "section": "PutBucketVersioning / Request Syntax",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "generate-cli-skeleton",
@@ -50,7 +64,9 @@
       "supports_courseware": "교재 슬라이드 13의 aws s3api get-bucket-versioning --generate-cli-skeleton output 은 s3api 명령이므로 유효하다. 다만 output 스켈레톤은 값이 채워진 결과가 아니라 빈 템플릿이므로, 교재가 보여 준 Disabled 값은 스켈레톤 출력이 아니다.",
       "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html",
       "fetched_with": "mcp",
-      "section": "About AWS CLI skeletons and input files"
+      "section": "About AWS CLI skeletons and input files",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "object-ownership-acl",
@@ -58,15 +74,20 @@
       "corrects_courseware": "교재 슬라이드 5 강사 노트는 권한 구성을 'ACL에서 버킷 정책, Amazon S3 액세스 포인트까지'로 서술해 ACL을 첫 수단으로 제시한다. 슬라이드 11 .NET 예제는 CannedACL = S3CannedACL.PublicRead 를 사용하는데, 기본 설정 버킷에서는 이 요청이 실패한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html",
       "fetched_with": "mcp",
-      "section": "Controlling ownership of objects and disabling ACLs for your bucket / Object Ownership settings"
+      "section": "Controlling ownership of objects and disabling ACLs for your bucket / Object Ownership settings",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "block-public-access",
-      "claim": "기본적으로 신규 버킷, 액세스 포인트, 객체는 퍼블릭 액세스를 허용하지 않는다. S3 Block Public Access는 네 가지 설정(BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets)을 제공하며 조직·계정·버킷·액세스 포인트 수준에 적용할 수 있다. 수준별 설정이 다르면 가장 제한적인 조합이 적용된다. AWS는 계정과 각 버킷에 네 설정을 모두 켜도록 권장한다(AWS Security Hub 기본 보안 모범 사례 S3.8). BlockPublicAcls를 TRUE로 하면 퍼블릭 ACL을 지정한 PutBucketAcl·PutObjectAcl·PutObject가 실패하고, 계정 수준에 적용된 경우 퍼블릭 ACL을 포함한 PUT Bucket 요청도 실패한다. 정적 웹 사이트 호스팅처럼 퍼블릭 액세스가 필요하면 개별 설정을 조정한다.",
+      "claim": "기본적으로 신규 버킷, 액세스 포인트, 객체는 퍼블릭 액세스를 허용하지 않는다. S3 Block Public Access는 네 가지 설정(BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets)을 제공하며 조직·계정·버킷·액세스 포인트 수준에 적용할 수 있다. 수준별 설정이 다르면 가장 제한적인 조합이 적용된다. AWS는 계정과 각 버킷에 네 설정을 모두 켜도록 권장한다(AWS Security Hub 기본 보안 모범 사례 S3.8). BlockPublicAcls를 TRUE로 하면 퍼블릭 ACL을 지정한 PutBucketAcl·PutObjectAcl·PutObject가 실패하고, 계정 수준에 적용된 경우 퍼블릭 ACL을 포함한 PUT Bucket 요청도 실패한다. 정적 웹 사이트 호스팅처럼 퍼블릭 액세스가 필요하면 개별 설정을 조정한다. 조직(AWS Organizations) 수준에서는 네 설정을 한 정책으로 함께 적용하며 개별 설정을 고를 수 없다.",
       "corrects_courseware": "교재 슬라이드 38은 '웹 사이트에 공개적으로 액세스할 수 있으려면 버킷에 퍼블릭 읽기 액세스가 허용되어야 합니다'라고만 기재하고, 신규 버킷의 퍼블릭 액세스 차단 기본값과 그 상호작용을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
       "fetched_with": "mcp",
-      "section": "Blocking public access to your Amazon S3 storage / Block public access settings"
+      "section": "Blocking public access to your Amazon S3 storage / Block public access settings",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "네 설정, 수준별 가장 제한적인 조합, 네 설정 모두 켜기 권장(Security Hub S3.8)은 그대로다. 문서에 조직(AWS Organizations) 수준 정책이 추가되어 있어 claim에 반영했다."
     },
     {
       "id": "single-put-and-object-size",
@@ -74,7 +95,9 @@
       "corrects_courseware": "교재 슬라이드 16은 멀티파트 업로드 상한을 '< 5 TB'로 표기하고 강사 노트도 '최대 5TB까지 대용량 객체'라고 기재한다. 단일 PUT 5GB는 현재도 맞다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html",
       "fetched_with": "mcp",
-      "section": "Uploading objects"
+      "section": "Uploading objects",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "multipart-limits",
@@ -82,7 +105,9 @@
       "corrects_courseware": "교재는 파트 크기·파트 개수 한도를 다루지 않고 최대 객체 크기를 5TB로 기재한다. 또한 슬라이드 17의 1단계 '파일을 5GB 이하로 분할'은 파트 크기 상한 5GiB와는 맞지만 최소 5MiB 조건이 빠져 있다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html",
       "fetched_with": "mcp",
-      "section": "Amazon S3 multipart upload limits"
+      "section": "Amazon S3 multipart upload limits",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "multipart-best-practice",
@@ -90,7 +115,9 @@
       "supports_courseware": "교재 슬라이드 17의 멀티파트 업로드 절차와 이점 목록을 뒷받침한다. 단, 문서는 list-parts 결과를 완료 요청에 쓰지 말라고 명시하는데 교재 4~5단계는 list-parts로 확인한 뒤 ETag를 컴파일하는 흐름으로 제시한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
       "fetched_with": "mcp",
-      "section": "Uploading and copying objects using multipart upload in Amazon S3 / Multipart upload process"
+      "section": "Uploading and copying objects using multipart upload in Amazon S3 / Multipart upload process",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "abort-incomplete-mpu",
@@ -98,23 +125,31 @@
       "supports_courseware": "교재 슬라이드 16·17의 'AbortIncompleteMultipartUpload 수명 주기 규칙을 활성화하는 것이 좋습니다' 서술을 뒷받침하고, 기존 업로드에도 적용된다는 점과 조기 삭제 요금이 없다는 점을 추가한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
       "fetched_with": "mcp",
-      "section": "Configuring a bucket lifecycle configuration to delete incomplete multipart uploads"
+      "section": "Configuring a bucket lifecycle configuration to delete incomplete multipart uploads",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "get-object-response-overrides",
-      "claim": "GetObject는 response-cache-control, response-content-disposition, response-content-encoding, response-content-language, response-content-type, response-expires 쿼리 파라미터로 응답 헤더를 재정의할 수 있다. Range 헤더로 지정한 바이트 범위를 다운로드할 수 있고, 한 GET 요청에서 여러 범위를 동시에 가져오는 것은 지원되지 않는다. partNumber는 1~10,000의 양의 정수로, 해당 파트에 대한 범위 GET을 수행한다. 기본적으로 GetObject는 객체의 현재 버전을 반환하며 다른 버전을 반환하려면 versionId 하위 리소스를 사용한다. versionId를 헤더에 포함하면 s3:GetObjectVersion 권한이 필요하다. If-Match·If-None-Match·If-Modified-Since·If-Unmodified-Since로 조건부 읽기를 할 수 있고 각각 412 Precondition Failed 또는 304 Not Modified를 반환한다.",
+      "claim": "GetObject는 response-cache-control, response-content-disposition, response-content-encoding, response-content-language, response-content-type, response-expires 쿼리 파라미터로 응답 헤더를 재정의할 수 있다. Range 헤더로 지정한 바이트 범위를 다운로드할 수 있고, 한 GET 요청에서 여러 범위를 동시에 가져오는 것은 지원되지 않는다. partNumber는 1~10,000의 양의 정수로, 해당 파트에 대한 범위 GET을 수행한다. 기본적으로 GetObject는 객체의 현재 버전을 반환하며 다른 버전을 반환하려면 versionId 하위 리소스를 사용한다. versionId를 헤더에 포함하면 s3:GetObjectVersion 권한이 필요하다. If-Match·If-None-Match·If-Modified-Since·If-Unmodified-Since로 조건부 읽기를 할 수 있고 각각 412 Precondition Failed 또는 304 Not Modified를 반환한다. Object Lambda 액세스 포인트는 디렉터리 버킷에서 지원되지 않는다(Bucket 파라미터 설명).",
       "supports_courseware": "교재 슬라이드 18의 'GetObject는 바이트 범위를 반환하는 데에도 사용할 수 있음', 'versionId 하위 리소스', 슬라이드 21의 응답 헤더 재정의를 뒷받침한다. 버전별 권한(s3:GetObjectVersion)과 partNumber는 교재에 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html",
       "fetched_with": "mcp",
-      "section": "URI Request Parameters"
+      "section": "URI Request Parameters",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "claim에 Object Lambda 액세스 포인트가 디렉터리 버킷에서 지원되지 않는다는 서술을 더했다(GetObject API 문서 Bucket 파라미터). 이전에는 object-lambda-scope 항목에 있었으나 그 페이지에는 없는 서술이었다."
     },
     {
       "id": "java-v2-get-object-builder",
       "claim": "AWS SDK for Java 2.x의 GetObjectRequest.Builder는 responseCacheControl(String), responseContentDisposition(String), responseContentEncoding(String), responseContentLanguage(String), responseContentType(String), responseExpires, range, versionId, ifMatch, ifNoneMatch, ifModifiedSince, ifUnmodifiedSince, partNumber, checksumMode 메서드를 제공한다. 즉 응답 헤더 재정의는 별도 클래스가 아니라 요청 빌더의 메서드로 지정한다.",
       "corrects_courseware": "교재 슬라이드 21은 ResponseHeaderOverrides 클래스와 new GetObjectRequest(bucketName, key).withResponseHeaders(...)를 사용하는 AWS SDK for Java 1.x 문법이다. 2.x에서는 GetObjectRequest.builder().responseCacheControl(...).responseContentDisposition(...) 형태로 작성한다.",
-      "url": "https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/s3/model/GetObjectRequest.Builder.html",
-      "fetched_with": "web_fetch",
-      "section": "Method Summary"
+      "url": "https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/model/GetObjectRequest.Builder.html",
+      "fetched_with": "mcp",
+      "section": "Method Summary",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/s3/model/GetObjectRequest.Builder.html 은 301로 docs.aws.amazon.com/java/api/latest/... 로 이동한다. 새 주소를 MCP로 읽고 메서드 목록(responseCacheControl 등, range, versionId, ifMatch 계열, partNumber, checksumMode)을 다시 확인했다."
     },
     {
       "id": "java-sdk-v1-eos",
@@ -122,15 +157,21 @@
       "corrects_courseware": "교재 슬라이드 11(doesBucketExistV2, new CreateBucketRequest(...), new GetBucketLocationRequest(...)), 슬라이드 21(ResponseHeaderOverrides), 슬라이드 33(List<Bucket>, b.getName())의 Java 예제가 1.x 문법이다. 슬라이드 8·12·27·35는 2.x 문법이므로 교재 안에서 두 버전이 섞여 있다.",
       "url": "https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html",
       "fetched_with": "mcp",
-      "section": "AWS SDK for Java 1.x end-of-support notice"
+      "section": "AWS SDK for Java 1.x end-of-support notice",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "페이지 첫 문단이 'The AWS SDK for Java 1.x reached end-of-support on December 31, 2025'라고 밝히고 Java 2.x로 마이그레이션하도록 권장한다."
     },
     {
       "id": "java-v2-s3client-listing",
       "claim": "AWS SDK for Java 2.x의 S3Client는 listBuckets, listBucketsPaginator, listObjectsV2, listObjectsV2Paginator, listObjectVersions, listObjectVersionsPaginator, listMultipartUploads, listMultipartUploadsPaginator, listParts, listPartsPaginator, headBucket, headObject 등의 메서드를 제공한다. 즉 버킷 나열과 객체 나열 모두에 paginator 변형이 있다.",
       "supports_courseware": "교재 슬라이드 35의 listObjectsV2Paginator 사용을 뒷받침한다. 슬라이드 33의 List<Bucket> buckets = s3.listBuckets(); 는 1.x 문법이며, 2.x에서는 listBuckets() 응답의 buckets()를 사용하거나 listBucketsPaginator()를 사용한다.",
-      "url": "https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html",
-      "fetched_with": "web_fetch",
-      "section": "Method Summary"
+      "url": "https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html",
+      "fetched_with": "mcp",
+      "section": "Method Summary",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html 은 301로 docs.aws.amazon.com/java/api/latest/... 로 이동한다. 새 주소를 MCP로 읽고 listBucketsPaginator·listObjectsV2Paginator 등 목록을 다시 확인했다."
     },
     {
       "id": "s3-transfer-manager",
@@ -138,31 +179,42 @@
       "corrects_courseware": "교재는 상위 수준 전송 수단으로 aws s3 cp 만 제시하고 SDK 쪽 상위 수준 전송 API를 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/transfer-manager.html",
       "fetched_with": "mcp",
-      "section": "Transfer files and directories with the Amazon S3 Transfer Manager"
+      "section": "Transfer files and directories with the Amazon S3 Transfer Manager",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "boto3-resource-interface",
-      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3 수명 주기 동안 계속 동작하며, 최신 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다. 리소스 인스턴스는 스레드 안전하지 않으므로 스레드·프로세스 간에 공유하면 안 되고 각 스레드마다 새로 만들어야 한다. 리소스에는 waiter가 있어 bucket.wait_until_exists() 같은 형태로 상태를 폴링할 수 있다.",
+      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3 수명 주기 동안 계속 동작하며, 더 새로운 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다. 리소스 인스턴스는 스레드 안전하지 않으므로 스레드·프로세스 간에 공유하면 안 되고 각 스레드마다 새로 만들어야 한다. 리소스에는 waiter가 있어 bucket.wait_until_exists() 같은 형태로 상태를 폴링할 수 있다.",
       "corrects_courseware": "교재 슬라이드 20의 객체 가져오기 예제가 s3.Object(...) 리소스 API를 사용한다. 신규 코드는 클라이언트 인터페이스(boto3.client('s3'))를 기준으로 작성해야 한다.",
-      "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html",
-      "fetched_with": "web_fetch",
-      "section": "Overview / Waiters / Multithreading or multiprocessing with resources"
+      "url": "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
+      "fetched_with": "mcp",
+      "section": "Overview / Waiters / Multithreading or multiprocessing with resources",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "옛 주소 https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html 은 301로 docs.aws.amazon.com/boto3/latest/guide/resources.html 로 이동한다. 문서 표현은 'newer service features'이고 '최신'이 아니다. 본문 3.8의 '최신 서비스 기능'을 '더 새로운 서비스 기능'으로, 문서에 없는 '신규 코드는 client 기준으로 작성합니다'를 '이 자료의 예제는 client 기준으로 작성합니다'로 고쳤다(ko·en)."
     },
     {
       "id": "boto3-bucket-exists-waiter",
       "claim": "boto3의 S3.Waiter.BucketExists는 client.get_waiter('bucket_exists')로 얻는다. 이 waiter는 성공 상태에 도달할 때까지 S3.Client.head_bucket()을 5초마다 폴링하고, 20번 실패하면 오류를 발생시킨다. WaiterConfig의 Delay 기본값은 5초, MaxAttempts 기본값은 20이다.",
       "corrects_courseware": "교재 슬라이드 12 강사 노트는 '버킷이 종료될 때까지 기다리는 waiter를 사용할 수 있습니다'라고 기재한다. bucket_exists / waitUntilBucketExists 는 버킷이 존재할 때까지(생성 완료까지) 기다리는 waiter이므로 번역 오류다.",
-      "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/waiter/BucketExists.html",
-      "fetched_with": "web_fetch",
-      "section": "S3 / Waiter / BucketExists"
+      "url": "https://docs.aws.amazon.com/boto3/latest/reference/services/s3/waiter/BucketExists.html",
+      "fetched_with": "mcp",
+      "section": "S3 / Waiter / BucketExists",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/waiter/BucketExists.html 은 301로 docs.aws.amazon.com/boto3/latest/reference/... 로 이동한다. 5초 간격 폴링, 20번 실패 시 오류, Delay 5·MaxAttempts 20 기본값을 새 주소에서 확인했다."
     },
     {
       "id": "boto3-paginator-v2",
       "claim": "boto3에는 S3.Paginator.ListObjectsV2가 있고 client.get_paginator('list_objects_v2')로 얻는다. paginate()는 Bucket, Delimiter, Prefix, FetchOwner, StartAfter, PaginationConfig(MaxItems, PageSize, StartingToken) 등을 받는다. 응답의 MaxKeys는 기본적으로 최대 1,000개 키를 반환하며 그보다 많이 반환하는 일은 없다. CommonPrefixes는 delimiter를 지정한 경우에만 응답에 포함되고, 공통 접두사로 묶인 키 그룹은 반환 수 계산에서 하나로 계산된다.",
       "corrects_courseware": "교재 슬라이드 35 Python 예제는 client.get_paginator('list_objects')로 v1 작업의 paginator를 사용한다. list_objects_v2 paginator가 존재하며 ListObjectsV2가 권장 API다.",
-      "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/paginator/ListObjectsV2.html",
-      "fetched_with": "web_fetch",
-      "section": "S3 / Paginator / ListObjectsV2"
+      "url": "https://docs.aws.amazon.com/boto3/latest/reference/services/s3/paginator/ListObjectsV2.html",
+      "fetched_with": "mcp",
+      "section": "S3 / Paginator / ListObjectsV2",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/paginator/ListObjectsV2.html 은 301로 docs.aws.amazon.com/boto3/latest/reference/... 로 이동한다. paginate() 파라미터, MaxKeys 1,000개 상한, CommonPrefixes가 delimiter 지정 시에만 포함되고 하나로 계산된다는 서술을 새 주소에서 확인했다."
     },
     {
       "id": "dotnet-v4-s3-changes",
@@ -170,31 +222,42 @@
       "supports_courseware": "교재 슬라이드 10·12의 AmazonS3Util.DoesS3BucketExistV2Async 는 현재도 유효한(권장) 메서드임을 확인했다.",
       "url": "https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html",
       "fetched_with": "mcp",
-      "section": "Changes specific to S3"
+      "section": "Changes specific to S3",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "dotnet-s3region-fields",
-      "claim": "AWS SDK for .NET 버전 4의 Amazon.S3.S3Region 클래스 필드 목록(47개 행)에는 EUCentral1, EUCentral2, EUIsoeWest1, EUNorth1, EUSouth1, EUSouth2, EUWest1, EUWest2, EUWest3 처럼 리전 코드에 대응하는 필드가 있고, 문자열 EU 하나만으로 된 필드는 없다.",
+      "claim": "AWS SDK for .NET 버전 4의 Amazon.S3.S3Region 클래스 필드 목록(49개 행)에는 EUCentral1, EUCentral2, EUIsoeWest1, EUNorth1, EUSouth1, EUSouth2, EUWest1, EUWest2, EUWest3 처럼 리전 코드에 대응하는 필드가 있고, 문자열 EU 하나만으로 된 필드는 없다.",
       "corrects_courseware": "교재 슬라이드 11 .NET 예제의 BucketRegion = S3Region.EU 는 현재 S3Region 필드 목록에서 찾을 수 없다. S3 API 수준에서 LocationConstraint 값 EU는 여전히 유효하지만(eu-west-1), .NET SDK V4에서는 EUWest1 같은 명시적 리전 필드를 사용해야 한다.",
       "url": "https://docs.aws.amazon.com/sdkfornet/v4/apidocs/items/S3/TS3Region.html",
       "fetched_with": "mcp",
-      "section": "Fields"
+      "section": "Fields",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "표 행 수가 47개에서 49개로 늘었다. EU 하나만으로 된 필드는 여전히 없다(EU를 포함하는 필드 9개는 모두 EUCentral1·EUWest1처럼 리전 코드 대응)."
     },
     {
       "id": "dotnet-async-only",
-      "claim": ".NET Core(.NET Core 3.1, .NET 5, .NET 6 등)에서 AWS 서비스 클라이언트는 비동기 호출 패턴만 지원한다. Amazon S3 TransferUtility 같은 상위 수준 추상화도 .NET Core 환경에서는 비동기 호출만 지원한다. .NET Standard 를 대상으로 하는 애플리케이션에는 AWS SDK for .NET이 비동기 메서드만 제공한다. .NET Framework 4.7.2 대상 빌드에서는 동기·비동기 호출 패턴을 모두 지원한다. Portable Class Library와 Xamarin에서도 비동기 호출만 지원한다.",
+      "claim": "AWS SDK for .NET 4.1은 .NET 11, .NET 10, .NET 8과 .NET Standard 2.0, .NET Framework 4.7.2 빌드를 포함한다. .NET 8 이상 빌드에서 AWS 서비스 클라이언트는 비동기 호출 패턴만 지원하고, Amazon S3 TransferUtility 같은 상위 수준 추상화도 비동기 호출만 지원한다. .NET 8보다 낮은 .NET(.NET Core 3.1, .NET 5, 6, 7)을 대상으로 하는 프로젝트는 .NET Standard 2.0 빌드로 대체되고 컴파일 시간 경고가 나타난다. .NET Standard 2.0 빌드는 비동기 메서드만 제공한다. .NET Framework 4.7.2 대상 빌드에서는 동기·비동기 호출 패턴을 모두 지원한다. Xamarin과 .NET MAUI 애플리케이션도 .NET Standard 2.0 또는 .NET 8 이상 빌드를 쓰며 비동기 호출만 지원한다.",
       "corrects_courseware": "교재 슬라이드 11(client.PutBucket), 19(client.GetObject), 33(client.ListBuckets)의 .NET 예제가 동기 메서드를 사용한다. .NET Core·.NET Standard 대상에서는 PutBucketAsync, GetObjectAsync, ListBucketsAsync 같은 비동기 메서드를 써야 한다.",
       "url": "https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html",
       "fetched_with": "mcp",
-      "section": ".NET Core / .NET Standard 2.0 / .NET Framework 4.5"
+      "section": "Platforms supported by the AWS SDK for .NET",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "페이지가 재구성되었다. 지금은 .NET 8 이상 빌드와 .NET Standard 2.0 빌드가 비동기만 지원하고, .NET 8보다 낮은 대상(.NET Core 3.1, .NET 5~7 등)은 .NET Standard 2.0 빌드로 대체되며 컴파일 경고가 난다. 동기·비동기 모두 지원은 .NET Framework 4.7.2 빌드다. Xamarin·.NET MAUI는 비동기만 지원하고 Portable Class Library 언급은 없다. 본문 3.7, 2.7 표, 코드 주석, N.2 행을 고쳤다(ko·en)."
     },
     {
       "id": "object-lambda-scope",
-      "claim": "S3 Object Lambda로 Amazon S3 GET, LIST, HEAD 요청에 자체 코드를 추가해 애플리케이션에 반환되는 데이터를 수정·처리할 수 있다. GET 응답으로 행 필터링, 동적 이미지 크기 조정·워터마킹, 대외비 데이터 교정 등을 할 수 있고, LIST 출력을 수정해 버킷 객체의 커스텀 뷰를 만들거나 HEAD 요청으로 객체 이름·크기 같은 메타데이터를 수정할 수 있다. Lambda 함수를 구성한 뒤 Object Lambda Access Point에 연결하며, 이 액세스 포인트는 지원 액세스 포인트(supporting access point)를 통해 데이터에 접근한다. Object Lambda Access Point는 디렉터리 버킷에서 지원되지 않는다.",
+      "claim": "S3 Object Lambda로 Amazon S3 GET, LIST, HEAD 요청에 자체 코드를 추가해 애플리케이션에 반환되는 데이터를 수정·처리할 수 있다. GET 응답으로 행 필터링, 동적 이미지 크기 조정·워터마킹, 대외비 데이터 교정 등을 할 수 있고, LIST 출력을 수정해 버킷 객체의 커스텀 뷰를 만들거나 HEAD 요청으로 객체 이름·크기 같은 메타데이터를 수정할 수 있다. Lambda 함수를 구성한 뒤 Object Lambda Access Point에 연결하며, 이 액세스 포인트는 지원 액세스 포인트(supporting access point)를 통해 데이터에 접근한다.",
       "supports_courseware": "교재 슬라이드 23 강사 노트의 'GET, HEAD 및 LIST 요청'을 뒷받침한다. 슬라이드 본문은 'S3 GET 요청'만 언급한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html",
       "fetched_with": "mcp",
-      "section": "Transforming objects with S3 Object Lambda"
+      "section": "Transforming objects with S3 Object Lambda",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "GET·LIST·HEAD 변환, 행 필터링·이미지 크기 조정·교정, 지원 액세스 포인트 서술은 일치한다. 이 페이지 상단에 2025-11-07 가용성 변경 안내가 붙어 있다. 'Object Lambda Access Point는 디렉터리 버킷에서 지원되지 않는다'는 서술은 이 페이지에 없고 GetObject API 문서에 있어 claim에서 빼고 get-object-response-overrides 항목으로 옮겼다. 본문 3.11 출처 줄에 GetObject API를 추가했다(ko·en)."
     },
     {
       "id": "object-lambda-availability",
@@ -202,23 +265,31 @@
       "corrects_courseware": "교재 슬라이드 23·24는 S3 Object Lambda를 누구나 쓸 수 있는 일반 기능으로 소개한다. 현재는 신규 고객이 시작할 수 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html",
       "fetched_with": "mcp",
-      "section": "Amazon S3 Object Lambda availability change"
+      "section": "Amazon S3 Object Lambda availability change",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "presigned-url-basics",
-      "claim": "미리 서명된 URL은 버킷 정책을 변경하지 않고 객체에 시간 제한 액세스를 부여한다. 미리 서명된 URL이 사용하는 보안 인증은 그 URL을 생성한 IAM 주체의 것이다. 유효한 보안 인증을 가진 누구나 미리 서명된 URL을 만들 수 있지만, 실제로 액세스가 성공하려면 그 URL이 기반한 작업을 수행할 권한이 있는 사람이 만들어야 한다. 즉 미리 서명된 URL의 기능은 그것을 만든 사용자의 권한으로 제한된다. 생성 시 버킷, 객체 키, HTTP 메서드(다운로드는 GET, 업로드는 PUT, 메타데이터 읽기는 HEAD 등), 만료 시간 간격을 지정한다. 만료 기간은 Amazon S3 콘솔에서 1분~12시간, AWS CLI·SDK에서는 최대 7일까지 설정할 수 있다. IAM 사용자 자격 증명은 SigV4 사용 시 최대 7일까지 유효하고, 임시 보안 인증으로 만든 URL은 그 자격 증명이 만료될 때 함께 만료된다(예: STS AssumeRole 세션 기본 1시간, EC2 인스턴스 프로파일 메타데이터 자격 증명 최대 약 6시간). 미리 서명된 URL은 만료 전까지 여러 번 사용할 수 있고, S3는 HTTP 요청 시점에 만료 시각을 확인한다. s3:signatureAge 조건 키로 서명 사용을 제한할 수 있다.",
+      "claim": "미리 서명된 URL은 버킷 정책을 변경하지 않고 객체에 시간 제한 액세스를 부여한다. 미리 서명된 URL이 사용하는 보안 인증은 그 URL을 생성한 IAM 주체의 것이다. 유효한 보안 인증을 가진 누구나 미리 서명된 URL을 만들 수 있지만, 실제로 액세스가 성공하려면 그 URL이 기반한 작업을 수행할 권한이 있는 사람이 만들어야 한다. 즉 미리 서명된 URL의 기능은 그것을 만든 사용자의 권한으로 제한된다. 생성 시 버킷, 객체 키, HTTP 메서드(다운로드는 GET, 업로드는 PUT, 메타데이터 읽기는 HEAD 등), 만료 시간 간격을 지정한다. 만료 기간은 Amazon S3 콘솔에서 1분~12시간, AWS CLI·SDK에서는 최대 7일까지 설정할 수 있다. IAM 사용자 자격 증명은 SigV4 사용 시 최대 7일까지 유효하고, 임시 보안 인증으로 만든 URL은 그 자격 증명이 만료될 때 함께 만료된다(예: STS AssumeRole 세션 기본 1시간, EC2 인스턴스 프로파일 메타데이터 자격 증명 최대 약 6시간). 미리 서명된 URL은 만료 전까지 여러 번 사용할 수 있고, S3는 HTTP 요청 시점에 만료 시각을 확인한다. SigV4로 인증된 미리 서명된 URL 요청에는 버킷 정책의 s3:signatureAge 같은 조건 키로 서명 후 경과 시간을 제한할 수 있다. 미리 서명된 URL은 가진 사람에게 액세스를 주는 bearer 토큰이며 문서는 적절히 보호하도록 권장한다.",
       "corrects_courseware": "교재 슬라이드 26은 '만료 날짜 및 시간'만 언급하고 만료 상한, 자격 증명 유형에 따른 조기 만료, 서명자 권한 상속을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
       "fetched_with": "mcp",
-      "section": "Who can create a presigned URL / Expiration time for presigned URLs / Limiting presigned URL capabilities"
+      "section": "Who can create a presigned URL / Expiration time for presigned URLs / Limiting presigned URL capabilities / Frequently asked questions for presigned URLs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "페이지 제목이 'Download and upload objects with presigned URLs'로 바뀌었다. 만료 상한(콘솔 1분~12시간, CLI·SDK 7일), IAM 사용자 7일, 임시 자격 증명, AssumeRole 기본 1시간(FAQ), EC2 인스턴스 프로파일 약 6시간(FAQ)은 일치한다. 본문 4.1의 '다른 사용자와 AWS 보안 인증정보를 공유하지 마십시오'는 이 페이지에 없어 문서의 'bearer 토큰이므로 적절히 보호하도록 권장' 서술로 바꿨고, s3:signatureAge는 SigV4 요청 대상이라는 범위를 붙였다. 출처 줄 제목도 새 제목으로 고쳤다(ko·en)."
     },
     {
       "id": "cli-presign",
       "claim": "aws s3 presign은 Amazon S3 객체에 대한 미리 서명된 URL을 생성하며, 이 URL을 받은 누구나 HTTP GET 요청으로 해당 S3 객체를 가져올 수 있다. 모든 미리 서명된 URL이 이제 sigv4를 사용하므로 리전을 명시적으로 구성해야 한다. --expires-in은 미리 서명된 URL이 만료되기까지의 초 수로 기본값은 3600초, 최대는 604800초다. 생성되는 URL의 쿼리 파라미터는 X-Amz-Algorithm=AWS4-HMAC-SHA256, X-Amz-Credential, X-Amz-Date, X-Amz-Expires, X-Amz-SignedHeaders, X-Amz-Signature 형태다.",
       "corrects_courseware": "교재 슬라이드 26의 반환 URL 예시는 AWSAccessKeyId, Signature, Expires 쿼리 파라미터를 사용하는 서명 버전 2 형태다. 현재 CLI가 만드는 URL은 SigV4 파라미터를 사용한다. 또한 aws s3 presign 은 GET 용 URL만 생성하므로, PUT 업로드 URL은 SDK(예: boto3 generate_presigned_url(ClientMethod='put_object'))로 만들어야 한다.",
-      "url": "https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html",
-      "fetched_with": "web_fetch",
-      "section": "Description / Options / Examples"
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html",
+      "fetched_with": "mcp",
+      "section": "Description / Options / Examples",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html 은 301로 docs.aws.amazon.com/cli/latest/reference/s3/presign.html 로 이동한다. 새 주소를 MCP로 읽고 SigV4·리전 명시, --expires-in 기본 3600초·최대 604800초를 다시 확인했다. --upload-id·--part-number가 추가되어 멀티파트의 한 파트를 GET하는 URL도 만들 수 있다(여전히 GET용 URL)."
     },
     {
       "id": "list-objects-v2",
@@ -226,7 +297,9 @@
       "supports_courseware": "교재 슬라이드 34의 최대 1,000개, MaxKeys, IsTruncated, ContinuationToken, NextContinuationToken, start-after 설명을 뒷받침한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html",
       "fetched_with": "mcp",
-      "section": "ListObjectsV2 / URI Request Parameters"
+      "section": "ListObjectsV2 / URI Request Parameters",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "list-objects-v1-legacy",
@@ -234,7 +307,9 @@
       "corrects_courseware": "교재 슬라이드 35 Python 예제가 list_objects(v1) paginator를 사용한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html",
       "fetched_with": "mcp",
-      "section": "ListObjects"
+      "section": "ListObjects",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "list-buckets-pagination",
@@ -242,7 +317,9 @@
       "corrects_courseware": "교재 슬라이드 33은 ListBuckets가 소유한 모든 버킷 목록을 한 번에 반환하는 것처럼 서술하고 반복자로 순회하는 예제만 제시한다. 현재는 페이지 매김이 있고 그 사용이 권장된다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html",
       "fetched_with": "mcp",
-      "section": "ListBuckets / URI Request Parameters / Examples"
+      "section": "ListBuckets / URI Request Parameters / Examples",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "delete-objects-limit",
@@ -250,7 +327,9 @@
       "corrects_courseware": "교재는 다중 객체 삭제와 그 한도를 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html",
       "fetched_with": "mcp",
-      "section": "DeleteObjects"
+      "section": "DeleteObjects",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "batch-ops-operations",
@@ -258,7 +337,9 @@
       "corrects_courseware": "교재 슬라이드 36은 7가지(PUT 객체 복사, 객체 복원 시작, PUT 객체 ACL, PUT 객체 태깅, 객체 잠금 보존 날짜 관리, 객체 잠금 법적 보존 관리, 사용자 지정 Lambda 작업 실행)만 기재한다. 체크섬 계산, 모든 객체 태그 삭제, 객체 암호화 업데이트, Batch Replication이 빠져 있다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-operations.html",
       "fetched_with": "mcp",
-      "section": "Operations supported by S3 Batch Operations"
+      "section": "Operations supported by S3 Batch Operations",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "batch-ops-manifest",
@@ -266,7 +347,10 @@
       "corrects_courseware": "교재 슬라이드 36은 'Amazon S3 인벤토리 보고서 또는 사용자 지정 CSV 파일' 두 가지만 제시한다. 현재는 메타데이터 기반 자동 생성과 복제 구성 기반 자동 생성이 추가되었다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.html",
       "fetched_with": "mcp",
-      "section": "Batch Operations job request elements"
+      "section": "Batch Operations job request elements",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "매니페스트 지정 4가지, 범용 버킷 저장 제약, 버전 ID 필드 규칙, 완료 보고서의 SSE-S3 암호화를 같은 페이지에서 다시 확인했다. 'Creating a manifest file' 절이 CSV 형식(버킷 이름, 객체 키, 선택 사항인 버전 ID, 내용은 URL 인코딩)을 설명한다."
     },
     {
       "id": "website-endpoints",
@@ -274,7 +358,9 @@
       "corrects_courseware": "교재 슬라이드 38 표는 엔드포인트를 https://[bucketname].s3-website-[Region].amazonaws.com 로 표기하지만 같은 슬라이드 강사 노트는 HTTPS 미지원이라고 서술하고 슬라이드 39는 http:// 로 표기해 자체 모순이다. 공식 문서 기준 스킴은 http 다. 또한 교재는 하이픈 형식만 다루고 마침표 형식, Requester Pays 제약, GET·HEAD 한정을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html",
       "fetched_with": "mcp",
-      "section": "Website endpoints / Key differences between a website endpoint and a REST API endpoint"
+      "section": "Website endpoints / Key differences between a website endpoint and a REST API endpoint",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "website-hosting-amplify",
@@ -282,15 +368,21 @@
       "corrects_courseware": "교재 슬라이드 38 강사 노트는 HTTPS 대안으로 CloudFront만 제시한다. 현재 문서의 1순위 권장은 AWS Amplify Hosting이며, SSE-KMS 버킷은 CloudFront + OAC가 필수라는 조건도 교재에 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
       "fetched_with": "mcp",
-      "section": "Hosting a static website using Amazon S3"
+      "section": "Hosting a static website using Amazon S3",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "페이지가 Amplify Hosting 권장, SSE-KMS 버킷의 CloudFront + OAC 필수를 말하는 것은 그대로다. 같은 페이지는 정적 웹 사이트가 클라이언트 측 스크립트를 포함할 수 있다고 말하지만 본문 6.1은 '서버 측 처리 또는 스크립팅은 포함되지 않습니다'라고 써서 문서 범위를 벗어났다. 문서가 권장하는 것은 Amplify Hosting 한 가지뿐인데 본문이 '1순위'·'권장 순서'로 서열을 만들었다. 본문 6.1·N장을 문서 표현으로 고치고 6.1 제목 표시를 🔄에서 🆕로 바꿨다(앵커 불변, ko·en)."
     },
     {
       "id": "cli-s3-website",
       "claim": "website는 AWS CLI의 aws s3 명령 집합(상위 수준)에 속하며 버킷의 웹 사이트 구성을 설정한다. 구문은 aws s3 website <S3Uri> [--index-document <value>] [--error-document <value>] 다. --index-document는 웹 사이트 엔드포인트에서 디렉터리 요청에 덧붙여지는 접미사로 비어 있으면 안 되고 슬래시를 포함할 수 없다. --error-document는 4XX 계열 오류 발생 시 사용할 객체 키 이름이다. 문서의 예제는 us-west-2 버킷의 결과 주소를 http://amzn-s3-demo-bucket.s3-website-us-west-2.amazonaws.com 으로 제시하고, 정적 사이트에 노출되는 모든 파일은 방문자가 열 수 있도록 별도로 구성해야 한다고 명시한다.",
       "corrects_courseware": "교재 슬라이드 39 강사 노트는 'API 수준 s3api 명령 website'라고 서술하지만, website는 aws s3api가 아니라 aws s3 명령이다. 예제 명령 자체(aws s3 website ...)는 맞다.",
-      "url": "https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/website.html",
-      "fetched_with": "web_fetch",
-      "section": "Description / Options / Examples"
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/s3/website.html",
+      "fetched_with": "mcp",
+      "section": "Description / Options / Examples",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/website.html 은 301로 docs.aws.amazon.com/cli/latest/reference/s3/website.html 로 이동한다. 새 주소를 MCP로 읽고 설명·옵션·예제(us-west-2 결과 주소, 파일 권한은 별도 구성)를 다시 확인했다."
     },
     {
       "id": "cors-overview",
@@ -298,54 +390,119 @@
       "supports_courseware": "교재 슬라이드 40의 CORS 정의와 웹 글꼴·대체 도메인 예시를 뒷받침한다. 첫 번째 일치 규칙만 적용된다는 점과 ACL·정책이 그대로 적용된다는 점은 교재에 없다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html",
       "fetched_with": "mcp",
-      "section": "Using cross-origin resource sharing (CORS)"
+      "section": "Using cross-origin resource sharing (CORS)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cors-elements",
-      "claim": "CORS 구성 하나에 최대 100개의 규칙을 추가할 수 있고 버킷의 cors 하위 리소스로 추가한다. S3 콘솔에서 CORS를 구성하려면 JSON을 사용해야 하며, 새 S3 콘솔은 JSON CORS 구성만 지원한다. REST API·SDK용으로는 JSON과 XML 예제가 모두 제공된다. AllowedMethods에 지정할 수 있는 값은 GET, PUT, POST, DELETE, HEAD 다. AllowedOrigins의 오리진 문자열에는 와일드카드 * 를 하나만 넣을 수 있고(예: http://*.example.com), * 하나로 모든 오리진을 허용할 수 있다. AllowedHeaders 문자열도 와일드카드를 최대 하나 포함할 수 있다(예: x-amz-*). 선택 요소로 ExposeHeaders(애플리케이션에서 접근 가능하게 노출할 응답 헤더)와 MaxAgeSeconds(브라우저가 사전 요청 응답을 캐시하는 초)가 있다.",
+      "claim": "CORS 구성 하나에 최대 100개의 규칙을 추가할 수 있고 버킷의 cors 하위 리소스로 추가한다. S3 콘솔에서 CORS를 구성하려면 JSON을 사용해야 하며, 새 S3 콘솔은 JSON CORS 구성만 지원한다. 이 페이지는 구성 예제를 JSON과 XML 두 형식으로 모두 제공한다. AllowedMethods에 지정할 수 있는 값은 GET, PUT, POST, DELETE, HEAD 다. AllowedOrigins의 오리진 문자열에는 와일드카드 * 를 하나만 넣을 수 있고(예: http://*.example.com), * 하나로 모든 오리진을 허용할 수 있다. AllowedHeaders 문자열도 와일드카드를 최대 하나 포함할 수 있다(예: x-amz-*). 선택 요소로 ExposeHeaders(애플리케이션에서 접근 가능하게 노출할 응답 헤더)와 MaxAgeSeconds(브라우저가 사전 요청 응답을 캐시하는 초)가 있다.",
       "corrects_courseware": "교재 슬라이드 40은 XML 구성만 제시하고 'CORS 구성 XML 파일을 생성하십시오'라고 지시한다. 현재 콘솔은 JSON만 지원한다. 규칙 100개 상한은 교재 기재와 일치한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html",
       "fetched_with": "mcp",
-      "section": "Elements of a CORS configuration"
+      "section": "Elements of a CORS configuration",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "'REST API·SDK용으로는 JSON과 XML 예제가 모두 제공된다'는 서술은 이 페이지에 없다. 이 페이지는 구성 예제를 JSON과 XML로 모두 보여 주고, 콘솔에서는 JSON이 필수라고 말한다. claim과 본문 6.5, N.2 행을 이 범위로 고쳤다(ko·en). 규칙 100개 상한, 메서드 5가지, 와일드카드 규칙은 일치한다."
     },
     {
       "id": "rrs-not-recommended",
-      "claim": "Reduced Redundancy Storage(REDUCED_REDUNDANCY)는 S3 Standard보다 낮은 중복성으로 저장할 수 있는 비중요·재생성 가능 데이터용 클래스다. AWS는 이 스토리지 클래스를 사용하지 않도록 권장하며 S3 Standard가 더 비용 효율적이라고 명시한다. RRS 객체의 내구성은 연간 평균 객체 0.01% 손실 예상이며, RRS 객체가 손실된 뒤 그 객체를 요청하면 Amazon S3가 405 오류를 반환한다. 스토리지 클래스를 지정하지 않고 객체를 업로드하면 S3 Standard가 적용된다.",
+      "claim": "Reduced Redundancy Storage(REDUCED_REDUNDANCY)는 S3 Standard보다 낮은 중복성으로 저장할 수 있는 비중요·재생성 가능 데이터용 클래스다. AWS는 이 스토리지 클래스를 사용하지 않도록 권장하며 S3 Standard가 더 비용 효율적이라고 명시한다. RRS 객체의 내구성은 연간 평균 객체 0.01% 손실 예상이며, RRS 객체가 손실된 뒤 그 객체를 요청하면 Amazon S3가 405 오류를 반환한다. 스토리지 클래스를 지정하지 않고 객체를 업로드하면 버킷에 다른 기본 스토리지 클래스를 설정하지 않은 경우 S3 Standard가 적용된다.",
       "corrects_courseware": "교재 슬라이드 32 강사 노트는 '복사 작업을 통해 객체의 스토리지 클래스를 Standard에서 Reduced Redundancy로 변경하거나 그 반대로 변경할 수 있습니다'를 대표 예시로 제시한다. RRS로의 전환은 현재 권장되지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "fetched_with": "mcp",
-      "section": "Storage classes for frequently accessed objects"
+      "section": "Storage classes for frequently accessed objects",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "RRS 비권장, 연간 0.01% 손실, 405 오류는 일치한다. 스토리지 클래스 미지정 시 S3 Standard가 적용되는 것은 버킷 기본 스토리지 클래스를 따로 설정하지 않은 경우다(페이지: 'you haven't set a different default storage class for the bucket'). 본문 5.1 표 행에 이 조건을 붙였다(ko·en)."
     },
     {
       "id": "cli-sync",
       "claim": "aws s3 sync는 디렉터리와 S3 접두사를 동기화하며, 소스 디렉터리에서 새 파일과 갱신된 파일을 대상으로 재귀적으로 복사한다. 대상에는 하나 이상의 파일이 포함된 경우에만 폴더를 만든다. 다운로드 시 S3 객체 크기가 로컬 파일과 다르거나, S3 객체의 마지막 수정 시각이 로컬 파일보다 최신이거나, 로컬 디렉터리에 객체가 없으면 다운로드 대상이 된다. --exclude는 지정한 패턴과 일치하는 모든 파일·객체를 제외하고, --include는 일치하는 항목을 제외 대상에서 되돌린다. --delete를 주면 대상에만 있고 소스에 없는 파일이 삭제된다. --storage-class의 유효값은 STANDARD | REDUCED_REDUNDANCY | STANDARD_IA | ONEZONE_IA | INTELLIGENT_TIERING | GLACIER | DEEP_ARCHIVE | GLACIER_IR 이며 기본값은 STANDARD 다.",
       "supports_courseware": "교재 슬라이드 32의 'aws s3 sync 명령을 사용하면 기본적으로 전체 디렉터리가 복사되고 이후로는 새 파일 또는 수정된 파일이 복사된다'와 --exclude \"*another/*\" 예제를 뒷받침한다.",
-      "url": "https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/sync.html",
-      "fetched_with": "web_fetch",
-      "section": "Description / Options / Examples"
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html",
+      "fetched_with": "mcp",
+      "section": "Description / Options / Examples",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "옛 주소 https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/sync.html 은 301로 docs.aws.amazon.com/cli/latest/reference/s3/sync.html 로 이동한다. 새 주소를 MCP·web_fetch로 읽고 설명, --exclude/--include/--delete/--storage-class 옵션, 업로드·다운로드·복사 대상 판단 기준(예제 1~3)을 다시 확인했다."
     },
     {
       "id": "event-notification-types",
-      "claim": "Amazon S3 이벤트 알림을 게시할 수 있는 대상은 Amazon SNS 주제, Amazon SQS 대기열, AWS Lambda, Amazon EventBridge 이며 이벤트 알림 하나에는 대상 유형 하나만 지정할 수 있다. SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형은 s3:TestEvent, s3:ObjectCreated:*(Put/Post/Copy/CompleteMultipartUpload), s3:ObjectRemoved:*(Delete/DeleteMarkerCreated), s3:ObjectRestore:*(Post/Completed/Delete), s3:ReducedRedundancyLostObject, s3:Replication:*(OperationFailedReplication/OperationMissedThreshold/OperationReplicatedAfterThreshold/OperationNotTracked), s3:LifecycleExpiration:*(Delete/DeleteMarkerCreated), s3:LifecycleTransition, s3:IntelligentTiering 등이다. ObjectRemoved 이벤트 알림은 수명 주기 구성에 의한 자동 삭제나 실패한 작업에 대해서는 알리지 않는다. SNS FIFO와 SQS FIFO 대기열은 S3 이벤트 알림 대상으로 지원되지 않으며, SQS FIFO로 보내려면 EventBridge를 사용한다. 이벤트 알림 메시지는 최대 64KB이므로 SQS 대기열의 MaximumMessageSize를 최소 64KB로 설정하도록 권장한다. EventBridge는 버킷 단위로 활성화·비활성화만 가능하고 활성화하면 모든 이벤트가 전송된다.",
+      "claim": "Amazon S3 이벤트 알림을 게시할 수 있는 대상은 Amazon SNS 주제, Amazon SQS 대기열, AWS Lambda, Amazon EventBridge 이며 이벤트 알림 하나에는 대상 유형 하나만 지정할 수 있다. SQS·SNS·Lambda 대상으로 게시할 수 있는 이벤트 유형은 s3:TestEvent, s3:ObjectCreated:*(Put/Post/Copy/CompleteMultipartUpload), s3:ObjectRemoved:*(Delete/DeleteMarkerCreated), s3:ObjectRestore:*(Post/Completed/Delete), s3:ReducedRedundancyLostObject, s3:Replication:*(OperationFailedReplication/OperationMissedThreshold/OperationReplicatedAfterThreshold/OperationNotTracked), s3:LifecycleExpiration:*(Delete/DeleteMarkerCreated), s3:LifecycleTransition, s3:IntelligentTiering 등이다. ObjectRemoved 이벤트 알림은 수명 주기 구성에 의한 자동 삭제나 실패한 작업에 대해서는 알리지 않는다. SNS FIFO와 SQS FIFO 대기열은 S3 이벤트 알림 대상으로 지원되지 않으며, SQS FIFO로 보내려면 EventBridge를 사용한다. 이벤트 알림 메시지는 최대 64KB이므로 SQS 대기열의 MaximumMessageSize를 최소 64KB로 설정하도록 권장한다. EventBridge는 버킷 단위로 활성화·비활성화만 가능하고 활성화하면 모든 이벤트가 전송된다. 표에는 이 밖에 s3:MultipartUpload:*(PartUploaded·PartCopied·Aborted), s3:ObjectTagging:*(Put·Delete), s3:ObjectAnnotation:*(Put·Delete), s3:ObjectAcl:Put, s3:ObjectRetention:Put도 나열되어 있다.",
       "corrects_courseware": "교재 슬라이드 42 지식 확인 5번 해설은 'PUT, POST, COPY 또는 DELETE와 같은 Amazon S3 작업에 대한 응답으로 이벤트 알림을 보내도록 버킷을 구성할 수 있습니다'로만 서술한다. 수명 주기, Intelligent-Tiering, 복제, 복원 등 API 호출이 아닌 트리거도 있고, 반대로 수명 주기 삭제는 ObjectRemoved로 알림이 오지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html",
       "fetched_with": "mcp",
-      "section": "Supported event destinations / Supported event types for SQS, SNS, and Lambda"
+      "section": "Supported event destinations / Supported event types for SQS, SNS, and Lambda",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "표에 s3:MultipartUpload:*, s3:ObjectTagging:*, s3:ObjectAnnotation:*, s3:ObjectAcl:Put, s3:ObjectRetention:Put 유형이 더 있다. 본문 6.6 표를 '일부'로 표시하고 이 유형들을 한 줄로 더했다(🆕, ko·en). 기존 서술(대상 4가지·대상 유형 하나, FIFO 미지원, 64KB, EventBridge 전부 전송, 수명 주기 삭제는 ObjectRemoved 알림 없음)은 일치한다."
     },
     {
       "id": "docs-dev-path-redirects",
-      "claim": "교재가 인용한 구버전 개발자 안내서(dev) 경로 세 개가 현재 사용자 안내서(userguide) 경로로 리다이렉트된다. /AmazonS3/latest/dev/ChgStoClsOfObj.html -> /AmazonS3/latest/userguide/storage-class-intro.html, /AmazonS3/latest/dev/cors.html -> /AmazonS3/latest/userguide/cors.html, /AmazonS3/latest/dev/ManageCorsUsing.html -> /AmazonS3/latest/userguide/ManageCorsUsing.html. 세 요청 모두 최종 HTTP 200을 반환했다.",
+      "claim": "교재가 인용한 구버전 개발자 안내서(dev) 경로 세 개가 현재 사용자 안내서(userguide) 경로로 리다이렉트된다. /AmazonS3/latest/dev/ChgStoClsOfObj.html -> /AmazonS3/latest/userguide/storage-class-intro.html, /AmazonS3/latest/dev/cors.html -> /AmazonS3/latest/userguide/cors.html, /AmazonS3/latest/dev/ManageCorsUsing.html -> /AmazonS3/latest/userguide/ManageCorsUsing.html. 세 요청 모두 301 뒤 200으로 도착했다.",
       "corrects_courseware": "교재 슬라이드 32·40이 /AmazonS3/latest/dev/ 경로를 인용한다. 본문에서는 리다이렉트 후의 userguide 경로를 직접 인용한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "fetched_with": "link_check",
-      "section": "리다이렉트 대상 확인 (curl -L, url_effective)"
+      "section": "리다이렉트 대상 확인 (curl -L, url_effective)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "curl -L로 세 경로가 모두 301 뒤 200으로 userguide 경로에 도착함을 다시 확인했다. claim의 '최종 HTTP 200'을 '301 뒤 200'으로 고쳤다."
     },
     {
       "id": "courseware-links-reachable",
-      "claim": "교재 강사 노트가 인용한 다음 URL 네 개가 현재도 HTTP 200으로 응답한다. 멀티파트 업로드 지식 센터 문서 https://aws.amazon.com/premiumsupport/knowledge-center/s3-multipart-upload-cli/ , S3 Object Lambda 발표 블로그 https://aws.amazon.com/blogs/aws/introducing-amazon-s3-object-lambda-use-your-code-to-process-data-as-it-is-being-retrieved-from-s3/ , CloudFront 정적 웹 사이트 제공 지식 센터 문서 https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/ , AWS SDK for Java 미리 서명된 URL 예제 https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3-presign.html .",
+      "claim": "교재 강사 노트가 인용한 다음 URL 네 개가 현재도 응답한다. 멀티파트 업로드 지식 센터 문서 https://aws.amazon.com/premiumsupport/knowledge-center/s3-multipart-upload-cli/ 는 301 뒤 repost.aws 지식 센터 문서로 200, S3 Object Lambda 발표 블로그 https://aws.amazon.com/blogs/aws/introducing-amazon-s3-object-lambda-use-your-code-to-process-data-as-it-is-being-retrieved-from-s3/ 는 200, CloudFront 정적 웹 사이트 제공 지식 센터 문서 https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/ 는 301 뒤 repost.aws 지식 센터 문서로 200, AWS SDK for Java 미리 서명된 URL 예제 https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3-presign.html 는 200이다.",
       "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3-presign.html",
       "fetched_with": "link_check",
-      "section": "URL 생존 확인만 수행 (내용은 읽지 않음)"
+      "section": "URL 생존 확인만 수행 (내용은 읽지 않음)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "다시 확인했다(curl -L). 지식 센터 두 링크(aws.amazon.com/premiumsupport/knowledge-center/...)는 301로 repost.aws/knowledge-center/... 로 이동한 뒤 200이다. Object Lambda 발표 블로그와 Java 미리 서명된 URL 예제 문서는 리다이렉트 없이 200이다. 본문 3.4·6.1의 지식 센터 링크 문장에 이동 사실을 덧붙였다(ko·en). 내용은 읽지 않았고 URL 생존만 주장한다."
+    },
+    {
+      "id": "cli-s3-large-uploads",
+      "claim": "aws s3 명령으로 큰 객체를 업로드하면 AWS CLI가 자동으로 멀티파트 업로드를 수행한다. 이 명령으로는 실패한 업로드를 재개할 수 없다. 타임아웃으로 멀티파트 업로드가 실패하거나 AWS CLI에서 직접 취소하면 AWS CLI가 업로드를 중지하고 만들어진 파일을 정리하며 이 과정은 몇 분 걸릴 수 있다. kill 명령이나 시스템 장애로 업로드 또는 정리가 중단되면 만들어진 파일이 버킷에 남고, 이를 정리하려면 s3api abort-multipart-upload 명령을 쓴다.",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html",
+      "fetched_with": "mcp",
+      "section": "Large object uploads",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "get-bucket-location",
+      "claim": "GetBucketLocation 작업을 쓰는 것은 더 이상 모범 사례가 아니다. 버킷이 있는 리전을 얻으려면 HeadBucket 작업을 쓰도록 권장한다. 하위 호환을 위해 Amazon S3는 GetBucketLocation을 계속 지원한다. 버킷의 홈 리전에서는 GetBucketLocation 호출이 버킷 정책의 적용을 받고 다른 리전에서는 버킷 정책이 적용되지 않는다. us-east-1 리전의 버킷은 LocationConstraint가 null이고 LocationConstraint가 EU인 버킷은 eu-west-1에 있다. 디렉터리 버킷에서는 지원되지 않는다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html",
+      "fetched_with": "mcp",
+      "section": "GetBucketLocation / Response Elements",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "mfa-delete-scope",
+      "claim": "MFA delete는 버킷의 버전 관리 상태를 바꾸는 요청과 객체 버전을 영구 삭제하는 요청에 추가 인증을 요구한다. 추가 인증은 보안 인증 정보와, 유효한 일련번호·공백·승인된 인증 장치에 표시된 6자리 코드를 이어 붙인 값이다. 버전 관리는 버킷 소유자, 버킷을 만든 AWS 계정(루트 계정), 권한을 받은 모든 사용자가 켤 수 있지만 MFA delete는 버킷 소유자(루트 계정)만 켤 수 있다. AWS Management Console로는 MFA Delete를 켤 수 없고 AWS CLI 또는 API를 써야 한다. MFA delete는 수명 주기 구성과 함께 쓸 수 없다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html",
+      "fetched_with": "mcp",
+      "section": "Configuring MFA delete",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "s3-doc-history-2025-2026",
+      "claim": "S3 사용자 안내서 문서 이력은 2025년 12월 2일 항목 'Large object support'에서 S3 버킷에 저장할 수 있는 객체의 최대 크기가 5TB에서 50TB로 늘었다고 기록하고, 이 큰 객체를 업로드하려면 멀티파트 업로드 REST API를 구현해야 하며 내려받을 때는 동시 GetObject 요청을 쓰고 단일 GET 요청은 5TB로 제한된다고 설명한다. 2026년 11월 29일 항목 'Default storage class for general purpose buckets'는 범용 버킷의 기본 스토리지 클래스로 S3 Intelligent-Tiering을 설정할 수 있다고 기록한다. 2026-08-25 이후 항목 중 이 모듈 범위(버킷·객체 작업, 멀티파트, 미리 서명된 URL, 배치 작업, 정적 웹 사이트, CORS, 이벤트 알림)에 드는 것은 이 기본 스토리지 클래스 항목뿐이다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html",
+      "fetched_with": "mcp",
+      "section": "Document history",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "bucket-default-storage-class",
+      "claim": "범용 버킷의 기본 스토리지 클래스는 기본적으로 S3 Standard이고, 언제든 S3 Intelligent-Tiering 또는 S3 Standard로 바꿀 수 있다. Amazon S3는 x-amz-storage-class 요청 헤더 없이 쓰는 모든 새 객체에 버킷 기본값을 쓴다. 기본값은 변경 후에 쓰는 객체에만 적용되고 이미 있는 객체의 스토리지 클래스는 바뀌지 않는다. 헤더 없는 CopyObject는 원본 객체가 아니라 대상 버킷의 기본값을 쓴다. 진행 중인 멀티파트 업로드는 시작할 때의 스토리지 클래스를 유지한다. 설정에는 s3:PutBucketDefaultStorageClass 권한이 필요하다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html",
+      "fetched_with": "mcp",
+      "section": "Setting the default storage class for a bucket",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ],
   "unverified": [
@@ -365,19 +522,9 @@
       "action": "본문 예제에서 변수 이름을 일치시킨다. 7장에 교정 사실을 남긴다."
     },
     {
-      "id": "get-bucket-location-null",
-      "reason": "M05에서와 마찬가지로, us-east-1 버킷에 대해 get-bucket-location 이 LocationConstraint 를 null 로 반환하는 동작 자체는 공식 문서로 확인하지 못했다. 확인한 것은 LocationConstraint 유효값에 us-east-1 이 없고, 미지정 시 us-east-1 에 생성된다는 점이다.",
-      "action": "본문에서는 확인한 범위(유효값·기본 리전)만 서술하고 null 반환 동작은 단정하지 않는다."
-    },
-    {
       "id": "max-object-size-two-figures",
-      "reason": "최대 객체 크기가 두 공식 페이지에서 서로 다른 단위·값으로 기재된다. 멀티파트 업로드 한도 페이지(qfacts.html)는 48.8TiB, 객체 업로드 페이지(upload-objects.html)는 최대 50TB 및 '5MB~50TB 범위'로 기재한다. 어느 쪽이 정본인지는 문서로 판별하지 못했다.",
+      "reason": "최대 객체 크기가 두 공식 페이지에서 서로 다른 단위·값으로 기재된다. 멀티파트 업로드 한도 페이지(qfacts.html)는 48.8TiB, 객체 업로드 페이지(upload-objects.html)는 최대 50TB 및 '5MB~50TB 범위'로 기재한다. 문서 이력은 2025년 12월 2일 최대 객체 크기가 5TB에서 50TB로 늘었다고 기록하지만 두 값의 관계(단위 표기 차이인지)는 어느 문서도 설명하지 않는다. 2026-12-22 재검증에서도 판별하지 못했다.",
       "action": "본문에 두 값을 각각의 출처와 함께 그대로 제시하고, 교재의 5TB 가 현재와 다르다는 점만 단정한다."
-    },
-    {
-      "id": "mfa-delete-object-protection",
-      "reason": "슬라이드 13 강사 노트의 'MFA로 버킷을 보호해 객체가 실수로 또는 의도적으로 삭제되는 것을 방지한다'는 서술 중, MFA Delete 의 정확한 보호 범위(버전 관리 상태 변경과 버전 영구 삭제)를 MultiFactorAuthenticationDelete 전용 페이지로 따로 확인하지는 않았다. PutBucketVersioning 문서에서 확인한 것은 MFA Delete 활성화에 버킷 소유자 권한과 x-amz-mfa 헤더가 필요하다는 점, DeleteObjects 문서에서 확인한 것은 MFA Delete 버킷에서 버전 객체를 삭제할 때 MFA 토큰이 필요하다는 점이다.",
-      "action": "확인한 두 가지만 본문에 쓰고 보호 범위 전체는 단정하지 않는다."
     }
   ]
 }

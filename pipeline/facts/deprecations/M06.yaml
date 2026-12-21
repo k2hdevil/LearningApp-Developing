@@ -13,7 +13,7 @@
 #
 # verified_on 은 아래 항목을 공식 문서로 확인한 날짜입니다.
 
-verified_on: 2026-08-30
+verified_on: 2026-12-22
 
 items:
   - id: bucket-quota-100-1000
@@ -37,7 +37,8 @@ items:
     detail: >-
       교재는 멀티파트 업로드 상한을 5TB로 기재합니다. 현재 공식 문서의 값은 이보다
       큽니다. 멀티파트 업로드 한도 페이지는 최대 객체 크기를 48.8TiB로, 객체 업로드
-      페이지는 '최대 50TB'와 '5MB~50TB 범위'로 기재합니다. 단일 PUT 상한 5GB는 그대로
+      페이지는 '최대 50TB'와 '5MB~50TB 범위'로 기재합니다. 문서 이력은 2025년 12월 2일 최대
+      객체 크기가 5TB에서 50TB로 늘었다고 기록합니다. 단일 PUT 상한 5GB는 그대로
       유효하고, 5TB보다 큰 파일에는 S3 Transfer Manager를 사용하도록 안내합니다.
     replacement: '단일 PUT 5GB / 멀티파트: 48.8TiB(멀티파트 한도 페이지) · 최대 50TB(객체 업로드 페이지)'
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
@@ -95,7 +96,7 @@ items:
       제공됩니다. 교재 예제는 리소스 API(s3.Object)를 사용하며, 같은 예제에 정의되지 않은
       bucketname 을 참조하는 오류도 있습니다.
     replacement: boto3.client('s3').get_object(Bucket=..., Key=...)
-    evidence: https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html
+    evidence: https://docs.aws.amazon.com/boto3/latest/guide/resources.html
 
   - id: boto3-list-objects-paginator-v1
     module: M06
@@ -154,10 +155,11 @@ items:
     title: .NET 동기 메서드 (client.PutBucket / GetObject / ListBuckets)
     courseware_location: 슬라이드 11, 19, 33 .NET 예제
     detail: >-
-      .NET Core와 .NET Standard 를 대상으로 하면 AWS 서비스 클라이언트가 비동기 호출
-      패턴만 지원합니다. TransferUtility 같은 상위 수준 추상화도 마찬가지입니다.
-      동기·비동기를 모두 지원하는 것은 .NET Framework 4.7.2 대상 빌드뿐입니다.
-      교재 예제는 동기 메서드를 사용합니다.
+      .NET 8 이상 빌드와 .NET Standard 2.0 빌드에서는 AWS 서비스 클라이언트가 비동기 호출
+      패턴만 지원합니다. TransferUtility 같은 상위 수준 추상화도 .NET 8 이상 빌드에서는
+      마찬가지입니다. .NET 8보다 낮은 대상(.NET Core 3.1, .NET 5~7 등)은 .NET Standard
+      2.0 빌드로 대체되고 컴파일 경고가 납니다. 동기·비동기를 모두 지원하는 빌드는
+      .NET Framework 4.7.2뿐입니다. 교재 예제는 동기 메서드를 사용합니다.
     replacement: PutBucketAsync / GetObjectAsync / ListBucketsAsync 등 비동기 메서드
     evidence: https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html
 
@@ -188,20 +190,6 @@ items:
     replacement: 'http://bucket-name.s3-website-Region.amazonaws.com 또는 http://bucket-name.s3-website.Region.amazonaws.com'
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html
 
-  - id: website-public-read-bucket
-    module: M06
-    state: changed
-    title: 퍼블릭 읽기 버킷으로 정적 웹 사이트 호스팅
-    courseware_location: 슬라이드 38 "버킷 구성 - 웹 사이트 호스팅 / 퍼블릭 읽기 액세스"
-    detail: >-
-      신규 버킷·액세스 포인트·객체는 기본적으로 퍼블릭 액세스를 허용하지 않으며 AWS는
-      계정과 버킷에 퍼블릭 액세스 차단 네 설정을 모두 켜도록 권장합니다. S3에 저장한 정적
-      콘텐츠 호스팅의 1순위 권장 경로는 AWS Amplify Hosting 이고, 버킷이 SSE-KMS로 암호화된
-      경우 CloudFront + OAC 가 필수입니다. 교재는 퍼블릭 읽기 버킷 + 웹 사이트 엔드포인트만
-      제시합니다.
-    replacement: AWS Amplify Hosting(권장) 또는 CloudFront + OAC. 웹 사이트 엔드포인트는 HTTPS·액세스 포인트 미지원
-    evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html
-
   - id: aws-s3-website-command-tier
     module: M06
     state: incorrect
@@ -213,7 +201,7 @@ items:
       맞습니다. 참고로 aws s3 같은 사용자 지정 명령은 --generate-cli-skeleton 을 지원하지
       않는데, 이는 두 명령 집합의 성격 차이를 보여 줍니다.
     replacement: 'aws s3 website (상위 수준 명령)'
-    evidence: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/website.html
+    evidence: https://docs.aws.amazon.com/cli/latest/reference/s3/website.html
 
   - id: cors-xml-only
     module: M06
@@ -223,9 +211,9 @@ items:
     detail: >-
       교재는 "CORS 구성 XML 파일을 생성하십시오"라고 지시하고 XML 예제만 제시합니다.
       현재 S3 콘솔에서 CORS를 구성하려면 JSON을 사용해야 하며 새 콘솔은 JSON 구성만
-      지원합니다. REST API·SDK 경로에서는 XML도 유효하고 공식 문서가 JSON·XML 예제를
-      모두 제공합니다. 구성당 최대 100개 규칙이라는 교재 기재는 현재도 맞습니다.
-    replacement: '콘솔은 JSON 필수. REST API·SDK는 JSON·XML 모두 가능'
+      지원합니다. 공식 문서는 구성 예제를 JSON과 XML 두 형식으로 모두 제공합니다.
+      구성당 최대 100개 규칙이라는 교재 기재는 현재도 맞습니다.
+    replacement: '콘솔은 JSON 필수. 문서는 JSON·XML 예제를 모두 제공'
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html
 
   - id: rrs-transition-example
@@ -241,19 +229,19 @@ items:
     replacement: S3 Standard 유지, 또는 Standard-IA·Glacier 계열로 전환
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
 
-  - id: listbuckets-unpaginated
+  - id: get-bucket-location-best-practice
     module: M06
-    state: changed
-    title: ListBuckets 전체 목록을 한 번에 반환
-    courseware_location: '슬라이드 33 "예: 버킷 반복(Iteration)" 강사 노트 및 예제'
+    state: discouraged
+    title: GetBucketLocation으로 버킷 리전 확인
+    courseware_location: '슬라이드 11 "예: 버킷 생성" Java 예제의 new GetBucketLocationRequest(...)'
     detail: >-
-      교재는 ListBuckets 가 소유한 모든 버킷 목록을 한 번에 반환하는 것처럼 서술합니다.
-      현재 ListBuckets 에는 continuation-token, max-buckets(1~10000), bucket-region,
-      prefix 파라미터가 있고 AWS는 페이지 매김된 요청만 사용하도록 강력히 권장합니다.
-      페이지 매김되지 않은 요청은 기본 할당량 10,000 계정에서만 지원되며, 승인된 할당량이
-      10,000을 넘는 계정에서는 모두 거부됩니다.
-    replacement: 'listBucketsPaginator (Java 2.x) / max-buckets + continuation-token'
-    evidence: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html
+      교재의 버킷 생성 예제는 GetBucketLocation 으로 버킷 위치를 확인합니다. 문서는
+      GetBucketLocation 사용이 더 이상 모범 사례가 아니라고 설명하고, 리전을 확인할 때는
+      HeadBucket 을 쓰도록 권장합니다. 하위 호환을 위해 GetBucketLocation 은 계속
+      지원됩니다. 다른 리전에서는 버킷 정책이 적용되지 않아 교차 계정 액세스가 승인되지
+      않지만, HeadBucket 호출은 액세스 권한과 관계없이 항상 위치를 응답 헤더로 돌려줍니다.
+    replacement: HeadBucket 응답의 x-amz-bucket-region 헤더
+    evidence: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html
 
   - id: batch-ops-seven-operations
     module: M06
@@ -280,7 +268,7 @@ items:
       X-Amz-SignedHeaders, X-Amz-Signature 입니다. 만료 기간은 --expires-in 기본 3600초,
       최대 604800초(7일)입니다.
     replacement: 'SigV4 쿼리 파라미터 (X-Amz-*). --expires-in 최대 604800초'
-    evidence: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html
+    evidence: https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html
 
   - id: docs-dev-path-links
     module: M06
@@ -293,20 +281,6 @@ items:
       아니라 storage-class-intro.html 로 합쳐졌습니다.
     replacement: /AmazonS3/latest/userguide/storage-class-intro.html · /userguide/cors.html · /userguide/ManageCorsUsing.html
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
-
-  - id: kc5-event-notification-scope
-    module: M06
-    state: changed
-    title: 지식 확인 5번 해설의 이벤트 알림 트리거 범위
-    courseware_location: 슬라이드 42 지식 확인 5번 정답 해설
-    detail: >-
-      해설은 "PUT, POST, COPY 또는 DELETE와 같은 Amazon S3 작업에 대한 응답으로 이벤트
-      알림을 보내도록 버킷을 구성할 수 있습니다"로만 서술합니다. 현재 지원 트리거에는 API
-      호출이 아닌 것도 있습니다(수명 주기 만료·전환, Intelligent-Tiering 계층 이동, 복제
-      메트릭, 복원 시작·완료). 반대로 수명 주기에 의한 자동 삭제는 ObjectRemoved 로
-      알림이 오지 않으므로 s3:LifecycleExpiration:* 을 써야 합니다.
-    replacement: API 호출 기반 이벤트 + 수명 주기·Intelligent-Tiering·복제·복원 이벤트
-    evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html
 
   - id: java-switch-fallthrough
     module: M06
@@ -330,7 +304,7 @@ items:
       넘기고, 로깅에서는 bucket.name 을 사용합니다. 문자열 인자를 받는지 리소스 객체를
       받는지도 일관되지 않습니다. 교재 코드 자체의 오류입니다.
     replacement: 클라이언트 인터페이스로 재작성하고 인자 이름을 일치시킴
-    evidence: https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html
+    evidence: https://docs.aws.amazon.com/boto3/latest/guide/resources.html
 
   - id: object-lambda-var-mismatch
     module: M06
@@ -355,4 +329,4 @@ items:
       BucketExists waiter 는 head_bucket 을 5초마다 폴링하고 20회 실패 시 오류를 냅니다.
       슬라이드 제목("버킷이 생성될 때까지 대기")과도 어긋나는 번역 오류입니다.
     replacement: 버킷이 존재할 때까지 기다리는 waiter (기본 5초 간격, 최대 20회)
-    evidence: https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/waiter/BucketExists.html
+    evidence: https://docs.aws.amazon.com/boto3/latest/reference/services/s3/waiter/BucketExists.html
