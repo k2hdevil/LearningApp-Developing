@@ -164,7 +164,7 @@ Amazon S3는 강력한 일관성을 보장합니다.
 
 > — 출처: [Namespaces for general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html), [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
 
-#### 버킷 명명 규칙
+#### 버킷 명명 규칙 🔄
 
 범용 버킷 이름 규칙은 다음과 같습니다. 소문자·숫자·하이픈뿐 아니라 **마침표(.)도 허용됩니다.**
 
