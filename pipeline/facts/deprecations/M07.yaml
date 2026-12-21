@@ -40,7 +40,7 @@ items:
     courseware_location: '슬라이드 33 Python 열 · 슬라이드 36 "Python 예제: DynamoDB 서비스 클라이언트 생성"'
     detail: >-
       AWS Python SDK 팀은 boto3 리소스 인터페이스에 새 기능을 추가할 계획이 없습니다.
-      기존 인터페이스는 boto3 수명 주기 동안 계속 동작하지만 최신 서비스 기능은
+      기존 인터페이스는 boto3 수명 주기 동안 계속 동작하며 문서 표현으로 newer service features 는
       클라이언트 인터페이스를 통해 제공됩니다. boto3 의 DynamoDB 상위 수준 인터페이스가
       바로 이 리소스 인터페이스(boto3.resource('dynamodb') 와 dynamodb.Table)이므로,
       교재 슬라이드 33 의 Python 상위 수준 칸이 비어 있는 이유를 설명할 때 이 점을
@@ -85,17 +85,20 @@ items:
     courseware_location: 슬라이드 6 "AWS 데이터베이스 서비스 비교"
     detail: >-
       교재 표는 관계형 행에 Amazon RDS 와 Amazon Redshift 를 함께 넣고, 강사 노트에서
-      Amazon Aurora 를 RDS 가 지원하는 엔진 중 하나로 기재합니다. 현재 AWS 결정 안내서는
-      OLTP 관계형 계열을 Aurora 계열(Aurora PostgreSQL 호환, Aurora MySQL 호환,
-      Aurora DSQL)과 RDS 엔진 6종(PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, Db2)의
-      합계 9개 엔진으로 설명합니다. Amazon RDS 사용자 안내서도 Aurora 를 제외한 엔진
-      (Db2, MariaDB, SQL Server, MySQL, Oracle, PostgreSQL)을 다룬다고 밝힙니다.
+      Amazon Aurora 를 RDS 가 지원하는 엔진 중 하나로 기재합니다. 강사 노트의 RDS 엔진 목록은
+      Aurora, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server 이고 Db2 는 없습니다.
+      현재 AWS 결정 안내서는 OLTP 관계형 계열을 Aurora 계열(Aurora PostgreSQL 호환,
+      Aurora MySQL 호환, Aurora DSQL)과 RDS 엔진 6종(PostgreSQL, MySQL, MariaDB, SQL Server,
+      Oracle, Db2)의 합계 9개 엔진으로 설명하며 Aurora 계열과 Amazon RDS 를 별도 항목으로
+      소개합니다. Amazon RDS 사용자 안내서의 엔진 목록(Db2, MariaDB, SQL Server, MySQL,
+      Oracle, PostgreSQL)에는 Db2 가 있습니다. Aurora 문서는 Aurora 를 Amazon RDS 의 일부로
+      설명하므로 Aurora 를 RDS 엔진으로 적은 교재 서술 자체는 틀리지 않습니다.
       결정 안내서는 OLTP 데이터베이스를 다루며 Amazon Redshift 는 OLAP 서비스로 따로 안내합니다.
       Amazon MemoryDB, Aurora PostgreSQL Limitless Database, 벡터 데이터 모델은 교재에 없습니다.
       교재 표에도 "이 표는 AWS 데이터베이스 서비스의 전체 목록이 아닙니다"라는 각주가 붙어 있습니다.
     replacement: >-
-      관계형(Aurora 계열 + RDS 6종) / 키 값(DynamoDB) / 문서(DocumentDB) /
-      인 메모리(ElastiCache, MemoryDB) / 그래프(Neptune) / 시계열(Timestream) /
+      관계형(Aurora 계열 + RDS 6종, RDS 엔진 목록에 Db2 포함) / 키 값(DynamoDB) / 문서(DocumentDB) /
+      인 메모리(ElastiCache, MemoryDB) / 그래프(Neptune) / 시계열(Timestream for InfluxDB) /
       와이드 컬럼(Keyspaces). Redshift 는 OLAP
     evidence: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html
 
@@ -157,6 +160,19 @@ items:
     replacement: https://aws.amazon.com/dynamodb/pricing/
     evidence: https://aws.amazon.com/dynamodb/pricing/
 
+  - id: dynamodb-document-interface-javascript-sdk-name
+    module: M07
+    state: changed
+    title: 문서 인터페이스 지원 SDK 표기 (JavaScript SDK)
+    courseware_location: '슬라이드 31 "프로그래밍 인터페이스 비교" 문서 인터페이스 칸'
+    detail: >-
+      교재는 문서 인터페이스를 지원하는 SDK를 "Java, .NET, Node.js, AWS SDK for JavaScript in the
+      Browser"로 기재합니다. 현재 DynamoDB 문서는 "Document interfaces are available in the AWS SDKs
+      for Java, .NET, Node.js, and JavaScript SDK"로 표기하고 JavaScript SDK 를 AWS SDK for
+      JavaScript v3 문서로 링크합니다. "in the Browser" 를 JavaScript SDK v2 와 같은 것으로
+      보는 문서 근거는 찾지 못했으므로 지원 종료(ended)로는 분류하지 않습니다.
+    replacement: 'JavaScript SDK (AWS SDK for JavaScript v3 문서로 링크)'
+    evidence: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html
   - id: rcu-wcu-on-demand-mislabel
     module: M07
     state: incorrect

@@ -7,7 +7,7 @@
     {
       "id": "aws-database-lineup",
       "claim": "AWS는 15개 이상의 데이터베이스 옵션을 제공하며 데이터 모델은 관계형, 키 값, 문서, 인 메모리, 그래프, 시계열, 벡터, 와이드 컬럼을 포함한다. OLTP 관계형 계열은 Amazon Aurora와 Amazon RDS의 9개 엔진으로 구성된다. Aurora 엔진은 Aurora PostgreSQL 호환 에디션, Aurora MySQL 호환 에디션, Aurora DSQL이고 RDS 엔진은 PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, Db2다. 비관계형 옵션의 데이터 모델은 키 값(DynamoDB), 문서(DocumentDB), 캐싱·인 메모리(ElastiCache, MemoryDB), 그래프(Neptune), 시계열(Timestream for InfluxDB), 와이드 컬럼(Keyspaces)이다. Amazon Redshift는 OLAP(데이터 웨어하우징) 서비스로 이 OLTP 표에 포함되지 않는다. 이 결정 안내서는 2026년 12월 17일에 갱신되었다.",
-      "corrects_courseware": "교재 슬라이드 6은 Amazon Aurora를 RDS가 지원하는 엔진 중 하나로 기재하고 Db2를 누락한다. 또한 Amazon Redshift를 '관계형' 행에 DynamoDB와 동급으로 넣어 OLAP 성격을 드러내지 않는다. Amazon MemoryDB, Aurora DSQL, Aurora PostgreSQL Limitless Database, 벡터 데이터 모델은 교재에 없다.",
+      "corrects_courseware": "교재 슬라이드 6 강사 노트의 RDS 엔진 목록(Aurora, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server)에는 Db2가 없다. 또한 Amazon Redshift를 '관계형' 행에 DynamoDB와 동급으로 넣어 OLAP 성격을 드러내지 않는다. Amazon MemoryDB, Aurora DSQL, Aurora PostgreSQL Limitless Database, 벡터 데이터 모델은 교재에 없다.",
       "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
       "fetched_with": "mcp",
       "section": "Introduction / Understand / Choose",
@@ -86,32 +86,35 @@
     },
     {
       "id": "attribute-data-types",
-      "claim": "DynamoDB 데이터 형식은 세 범주로 분류된다. 스칼라 형식은 숫자, 문자열, 이진, 부울, Null이다. 문서 형식은 목록(list)과 맵(map)이며 중첩 속성을 가진 복잡한 구조를 32단계까지 표현할 수 있다. 세트 형식은 문자열 세트, 숫자 세트, 이진 세트이며 한 세트의 모든 요소는 같은 형식이어야 하고 값은 고유해야 하며 순서는 보존되지 않는다. 하위 수준 API 프로토콜은 데이터 형식 설명자를 요구하며 전체 목록은 S(문자열), N(숫자), B(이진), BOOL(부울), NULL(Null), M(맵), L(목록), SS(문자열 세트), NS(숫자 세트), BS(이진 세트)다. 숫자는 정밀도 보존을 위해 네트워크 전송 시 문자열로 표현된다. 빈 세트는 허용되지 않지만 빈 목록과 빈 맵은 허용된다.",
+      "claim": "DynamoDB 데이터 형식은 세 범주로 분류된다. 스칼라 형식은 숫자, 문자열, 이진, 부울, Null이다. 문서 형식은 목록(list)과 맵(map)이며 중첩 속성을 가진 복잡한 구조를 32단계까지 표현할 수 있다. 세트 형식은 문자열 세트, 숫자 세트, 이진 세트이며 한 세트의 모든 요소는 같은 형식이어야 하고 값은 고유해야 하며 순서는 보존되지 않는다. 하위 수준 API 프로토콜은 데이터 형식 설명자를 요구하며 전체 목록은 S(문자열), N(숫자), B(이진), BOOL(부울), NULL(Null), M(맵), L(목록), SS(문자열 세트), NS(숫자 세트), BS(이진 세트)다. 모든 숫자는 언어와 라이브러리 간 호환성을 극대화하기 위해 네트워크 전송 시 문자열로 DynamoDB에 보내지고, DynamoDB는 이를 수학 연산에서 숫자 형식 속성으로 취급한다. 빈 세트는 허용되지 않지만 빈 목록과 빈 맵은 허용된다.",
       "corrects_courseware": "교재는 '다중 값 형식 - 문자열 세트, 숫자 세트, 이진 세트'라고 표기한다. 공식 문서의 범주 이름은 '세트 형식(Set Types)'이다. 데이터 형식 설명자 전체 목록과 숫자를 문자열로 전송하는 이유는 교재에 없다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html",
       "fetched_with": "mcp",
       "section": "Data types / Data type descriptors",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1(2026-12-22): 이 페이지가 숫자를 문자열로 보내는 이유로 적은 것은 '언어와 라이브러리 간 호환성'이다. '정밀도 보존'은 Programming.LowLevelAPI.html에 있어 numbers-as-strings-low-level로 분리했다."
     },
     {
       "id": "item-size-limit",
-      "claim": "DynamoDB의 최대 항목 크기는 400KB이며 여기에는 속성 이름의 이진 길이(UTF-8 길이)와 속성 값의 이진 길이가 모두 포함된다. 속성 이름도 크기 한도에 포함된다. 예를 들어 이름이 shirt-color 값이 R인 속성과 이름이 shirt-size 값이 M인 속성 두 개를 가진 항목의 총 크기는 23바이트다. 목록·맵·세트의 값 개수에는 제한이 없고 항목이 400KB 한도에 들어가기만 하면 된다. DynamoDB의 모든 크기 측정은 이진 단위를 사용하며 1KB = 1024바이트다. 테이블 크기에는 실질적인 제한이 없다.",
+      "claim": "DynamoDB의 최대 항목 크기는 400KB이며 여기에는 속성 이름의 이진 길이(UTF-8 길이)와 속성 값의 이진 길이가 모두 포함된다. 속성 이름도 크기 한도에 포함된다. 예를 들어 이름이 shirt-color 값이 R인 속성과 이름이 shirt-size 값이 M인 속성 두 개를 가진 항목의 총 크기는 23바이트다. 목록·맵·세트의 값 개수에는 제한이 없고 항목이 400KB 한도에 들어가기만 하면 된다. DynamoDB의 모든 크기 측정은 이진 단위를 사용하며 1KB = 1024바이트다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
       "fetched_with": "mcp",
       "section": "Items / Attributes",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1(2026-12-22): '테이블 크기에는 실질적인 제한이 없다'는 Constraints.html이 아니라 ServiceQuotas.html에 있어 table-size-no-limit으로 옮겼다."
     },
     {
       "id": "attribute-name-limits",
-      "claim": "속성 이름은 일반적으로 최소 1자 이상이며 64KB를 넘을 수 없다. 예외로 보조 인덱스의 파티션 키 이름, 보조 인덱스의 정렬 키 이름, 사용자가 지정한 프로젝션 속성 이름(로컬 보조 인덱스에만 해당)은 255자를 넘을 수 없고 UTF-8로 인코딩한 각 이름의 총 크기가 255바이트를 넘을 수 없다. 테이블 이름과 보조 인덱스 이름은 3자 이상 255자 이하이며 A-Z, a-z, 0-9, 밑줄(_), 하이픈(-), 마침표(.)만 사용할 수 있다. 모든 이름은 UTF-8로 인코딩되고 대소문자를 구분한다. 속성 이름은 읽기 요청 단위 소비와 스토리지·처리량 사용량 측정에 포함되므로 가능한 짧게 유지하는 것이 모범 사례다.",
+      "claim": "속성 이름은 일반적으로 최소 1자 이상이며 64KB를 넘을 수 없다. 예외로 보조 인덱스의 파티션 키 이름, 보조 인덱스의 정렬 키 이름, 사용자가 지정한 프로젝션 속성 이름(로컬 보조 인덱스에만 해당)은 255자를 넘을 수 없고 UTF-8로 인코딩한 각 이름의 총 크기가 255바이트를 넘을 수 없다. 테이블 이름과 보조 인덱스 이름은 3자 이상 255자 이하이며 A-Z, a-z, 0-9, 밑줄(_), 하이픈(-), 마침표(.)만 사용할 수 있다.",
       "corrects_courseware": "교재는 '항목 크기는 속성 이름 길이와 값의 길이를 더하여 결정됩니다'라고만 기재하고 속성 이름 자체의 길이 제한과 명명 규칙은 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
       "fetched_with": "mcp",
       "section": "Naming rules",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1(2026-12-22): '모든 이름은 UTF-8로 인코딩되고 대소문자를 구분한다'와 '속성 이름을 가능한 짧게 유지하는 것이 모범 사례'는 Constraints.html이 아니라 HowItWorks.NamingRulesDataTypes.html에 있어 naming-rules-utf8-case-brevity로 옮겼다."
     },
     {
       "id": "key-length-limits",
@@ -352,13 +355,14 @@
     },
     {
       "id": "dotnet-object-persistence",
-      "claim": ".NET용 AWS SDK는 클라이언트 측 클래스를 DynamoDB 테이블에 매핑하는 객체 지속성 모델을 제공하며 각 객체 인스턴스가 해당 테이블의 항목에 매핑된다. 클라이언트 측 객체를 테이블에 저장하기 위해 객체 지속성 모델은 DynamoDBContext 클래스를 DynamoDB에 대한 진입점으로 제공하고, 이 클래스가 DynamoDB에 대한 연결을 제공해 테이블에 액세스하고 다양한 CRUD 작업을 수행하고 쿼리를 실행할 수 있게 한다. 객체 지속성 모델은 테이블을 생성·업데이트·삭제하는 API를 제공하지 않고 데이터 작업만 제공하므로 테이블 생성·업데이트·삭제는 .NET 하위 수준 API를 써야 한다. 필수 속성(attribute)은 DynamoDBTable과 DynamoDBHashKey뿐이다. 객체 지속성 모델은 낙관적 잠금(optimistic locking)을 지원한다.",
+      "claim": ".NET용 AWS SDK는 클라이언트 측 클래스를 DynamoDB 테이블에 매핑하는 객체 지속성 모델을 제공하며 각 객체 인스턴스가 해당 테이블의 항목에 매핑된다. 클라이언트 측 객체를 테이블에 저장하기 위해 객체 지속성 모델은 DynamoDBContext 클래스를 DynamoDB에 대한 진입점으로 제공하고, 이 클래스가 DynamoDB에 대한 연결을 제공해 테이블에 액세스하고 다양한 CRUD 작업을 수행하고 쿼리를 실행할 수 있게 한다. 객체 지속성 모델은 테이블을 생성·업데이트·삭제하는 API를 제공하지 않고 데이터 작업만 제공하므로 테이블 생성·업데이트·삭제는 .NET 하위 수준 API를 써야 한다. 객체 지속성 모델은 낙관적 잠금(optimistic locking)을 지원한다.",
       "corrects_courseware": "교재는 DynamoDBContext가 진입점이라고 맞게 기재했다. 다만 객체 지속성 모델로 테이블을 생성·업데이트·삭제할 수 없다는 제약은 교재에 없다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html",
       "fetched_with": "mcp",
       "section": "Working with the .NET object persistence model and DynamoDB",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1(2026-12-22): '필수 속성은 DynamoDBTable과 DynamoDBHashKey뿐'은 DeclarativeTagsList.html에 있어 dotnet-required-attributes로 분리했다."
     },
     {
       "id": "java-sdk-v1-eos",
@@ -382,14 +386,14 @@
     },
     {
       "id": "boto3-resource-interface",
-      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 최신 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다. 리소스는 서비스 클라이언트의 원시 하위 수준 호출보다 높은 수준의 추상화를 제공하는 객체 지향 인터페이스이며 Session 의 resource() 메서드에 서비스 이름을 넘겨 사용한다. 리소스 인스턴스는 스레드 안전하지 않으므로 스레드나 프로세스 간에 공유해서는 안 되고 스레드·프로세스마다 새로 만들어야 한다.",
+      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 더 새로운 서비스 기능(문서 표현: newer service features)은 클라이언트(client) 인터페이스를 통해 사용할 수 있다. 리소스는 서비스 클라이언트의 원시 하위 수준 호출보다 높은 수준의 추상화를 제공하는 객체 지향 인터페이스이며 Session 의 resource() 메서드에 서비스 이름을 넘겨 사용한다. 리소스 인스턴스는 스레드 안전하지 않으므로 스레드나 프로세스 간에 공유해서는 안 되고 스레드·프로세스마다 새로 만들어야 한다.",
       "corrects_courseware": "교재 슬라이드 36의 Python 예제는 boto3.client('dynamodb') 를 만들면서 바로 위 주석에 '서비스 리소스 가져오기'라고 적어 클라이언트와 리소스를 혼동시킨다. 또 슬라이드 33의 Python 상위 수준 칸이 비어 있는데, boto3에서 상위 수준에 해당하는 것은 리소스 인터페이스이며 신규 기능이 추가되지 않는다.",
       "url": "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
       "fetched_with": "mcp",
       "section": "Overview / Multithreading or multiprocessing with resources",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "문서 주소가 boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html 에서 docs.aws.amazon.com/boto3/latest/guide/resources.html 로 옮겨졌다(301). 내용은 그대로이고 tier1 도메인으로 바뀌어 fetched_with 를 mcp 로 바꿨다."
+      "recheck_note": "문서 주소가 boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html 에서 docs.aws.amazon.com/boto3/latest/guide/resources.html 로 옮겨졌다(301). 내용은 그대로이고 tier1 도메인으로 바뀌어 fetched_with 를 mcp 로 바꿨다. 수정 라운드 1(2026-12-22): 문서 표현이 'newer service features'이므로 claim을 문서 표현에 맞췄다."
     },
     {
       "id": "boto3-dynamodb-customizations",
@@ -554,12 +558,13 @@
     },
     {
       "id": "rds-engines-excluding-aurora",
-      "claim": "Amazon RDS 사용자 안내서는 이 안내서가 Amazon Aurora 가 아닌 Amazon RDS 데이터베이스 엔진을 다룬다고 밝히고 Aurora 는 Amazon Aurora 사용자 안내서를 보라고 안내한다. RDS 에서 쓸 수 있는 엔진은 IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, PostgreSQL 이다.",
+      "claim": "Amazon RDS 사용자 안내서는 이 안내서가 Amazon Aurora가 아닌 Amazon RDS 데이터베이스 엔진을 다루고 Aurora는 Amazon Aurora 사용자 안내서를 보라고 안내한다고 밝힌다. RDS에서 쓸 수 있는 엔진은 IBM Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, PostgreSQL이다. 이 항목은 RDS 엔진 목록(Db2 포함)의 근거이며 Aurora를 RDS와 별도 계열로 분류한다는 근거로 쓰지 않는다.",
       "status": "new",
-      "corrects_courseware": "교재 슬라이드 6 강사 노트는 Amazon Aurora 를 Amazon RDS 가 지원하는 엔진 중 하나로 기재한다. RDS 사용자 안내서는 Aurora 를 제외한 엔진을 다룬다고 밝힌다.",
+      "corrects_courseware": "교재 슬라이드 6 강사 노트의 RDS 엔진 목록(Aurora, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server)에는 Db2가 없다. RDS 사용자 안내서의 엔진 목록에는 IBM Db2가 있다.",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
       "fetched_with": "mcp",
-      "section": "What is Amazon Relational Database Service (Amazon RDS)? / Advantages of Amazon RDS"
+      "section": "What is Amazon Relational Database Service (Amazon RDS)? / Advantages of Amazon RDS",
+      "recheck_note": "수정 라운드 1(2026-12-22): 검증 보고서가 지적한 대로 이 문장을 'Aurora는 별도 계열'의 근거로 읽은 것을 바로잡았다. 같은 날 Aurora 사용자 안내서(aurora-part-of-rds)는 Aurora를 Amazon RDS의 일부로 설명한다. 본문 2.1·9.2에서 'Aurora는 별도 계열' 주장을 뺐다."
     },
     {
       "id": "boto3-dynamodb-guide",
@@ -568,6 +573,62 @@
       "url": "https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html",
       "fetched_with": "mcp",
       "section": "Querying and scanning"
+    },
+    {
+      "id": "aurora-part-of-rds",
+      "claim": "Amazon Aurora 사용자 안내서는 Aurora가 관리형 데이터베이스 서비스 Amazon Relational Database Service(Amazon RDS)의 일부라고 설명한다. Aurora는 MySQL 및 PostgreSQL과 호환되는 완전관리형 관계형 데이터베이스 엔진이다.",
+      "status": "new",
+      "corrects_courseware": "교재는 Aurora를 RDS가 지원하는 엔진 중 하나로 기재한다. Aurora 문서가 Aurora를 RDS의 일부로 설명하므로 이 서술 자체는 틀리지 않는다. 결정 안내서는 Aurora 계열과 RDS를 별도 항목으로 소개한다.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "fetched_with": "mcp",
+      "section": "What is Amazon Aurora?",
+      "rechecked_on": "2026-12-22"
+    },
+    {
+      "id": "table-size-no-limit",
+      "claim": "DynamoDB 테이블 크기에는 실질적인 제한이 없다. 테이블은 항목 수와 바이트 수 모두에 제약이 없다.",
+      "status": "new",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html",
+      "fetched_with": "mcp",
+      "section": "Tables / Table size",
+      "rechecked_on": "2026-12-22"
+    },
+    {
+      "id": "naming-rules-utf8-case-brevity",
+      "claim": "DynamoDB의 모든 이름은 UTF-8로 인코딩되고 대소문자를 구분한다. 속성 이름을 가능한 짧게 유지하는 것이 모범 사례로 간주된다. 속성 이름이 스토리지·처리량 사용량 측정에 포함되어 소비되는 읽기 요청 단위를 줄이는 데 도움이 되기 때문이다.",
+      "status": "new",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html",
+      "fetched_with": "mcp",
+      "section": "Naming rules",
+      "rechecked_on": "2026-12-22"
+    },
+    {
+      "id": "numbers-as-strings-low-level",
+      "claim": "하위 수준 API에서 숫자는 정밀도를 보존하기 위해 문자열로 표현된다. N 설명자의 값은 JSON 숫자가 아니라 문자열이며(예: {\"N\": \"123.45\"}), 이는 언어 간 정밀도를 보존한다. DynamoDB는 double 값으로의 암묵적 변환을 피하려고 숫자 값을 문자열로 전송한다.",
+      "status": "new",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html",
+      "fetched_with": "mcp",
+      "section": "Data type descriptors / Numeric data",
+      "rechecked_on": "2026-12-22"
+    },
+    {
+      "id": "dotnet-required-attributes",
+      "claim": ".NET 객체 지속성 모델의 속성 가운데 필수인 것은 DynamoDBTable과 DynamoDBHashKey뿐이다.",
+      "status": "new",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DeclarativeTagsList.html",
+      "fetched_with": "mcp",
+      "section": "DynamoDB attributes from the .NET object persistence model",
+      "rechecked_on": "2026-12-22"
+    },
+    {
+      "id": "secondary-index-auto-maintenance",
+      "claim": "모든 보조 인덱스는 DynamoDB가 자동으로 유지한다. 기본 테이블의 항목을 추가·수정·삭제하면 그 테이블의 인덱스도 같은 변경을 반영하도록 갱신된다.",
+      "status": "new",
+      "corrects_courseware": "교재 슬라이드 14 강사 노트의 '기본 키 속성을 기반으로 정렬되지 않은/정렬된 인덱스를 생성한다'와 슬라이드 17 강사 노트의 '기본 키에 근거하여 인덱스를 자동으로 생성한다'는 서술은 어느 공식 문서에서도 확인하지 못했다(N.5). 자동 유지·갱신은 이 페이지에서 확인했다.",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html",
+      "fetched_with": "mcp",
+      "section": "Improving data access with secondary indexes in DynamoDB",
+      "rechecked_on": "2026-12-22"
     }
   ],
   "unverified": [
@@ -590,6 +651,11 @@
       "id": "cli-put-item-example",
       "reason": "교재 슬라이드 25의 `aws dynamodb put-item --table-name Notes --item '{...}'` 명령 자체를 AWS CLI 문서로 직접 조회해 확인하지 않았다. DynamoDB local 문서에서 `aws dynamodb list-tables --endpoint-url http://localhost:8000` 형태는 확인했다.",
       "action": "본문에서 put-item 예제는 '교재 기재' 표시와 함께 남기고, 확인한 list-tables 예제로 CLI 사용 패턴을 설명한다."
+    },
+    {
+      "id": "courseware-index-auto-creation",
+      "reason": "교재 슬라이드 14 강사 노트의 '기본 키 속성을 기반으로 정렬되지 않은 인덱스를, 정렬 키 속성을 기반으로 정렬된 인덱스를 생성한다'와 슬라이드 17 강사 노트의 '테이블의 기본 키에 근거하여 인덱스를 자동으로 생성한다'를 뒷받침하는 공식 문서 서술을 찾지 못했다. 보조 인덱스를 DynamoDB가 자동으로 유지·갱신한다는 것은 확인했다.",
+      "action": "3.5 표에서 '생성되는 인덱스' 열을 빼고, 3.10에는 자동 유지·갱신만 쓴다. N.5(9.5)에 기록한다."
     }
   ]
 }

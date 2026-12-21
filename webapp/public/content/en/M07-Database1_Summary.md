@@ -84,7 +84,7 @@ The current AWS database decision guide presents **more than 15 database options
 | Non-relational | Time series | Amazon Timestream for InfluxDB |
 | Non-relational | Wide column | Amazon Keyspaces (for Apache Cassandra) |
 
-- **Amazon Aurora is classified as its own family, not as one of the engines RDS supports.**
+- The decision guide lists the **Aurora family and Amazon RDS as separate entries** and counts them together as 9 relational engines. The Aurora documentation describes Aurora as part of Amazon RDS.
 - **Db2** is included in the RDS engine list.
 - **Amazon Redshift is an OLAP (data warehousing) service** and is not included in this OLTP table.
 - Amazon MemoryDB, Aurora DSQL, Aurora PostgreSQL Limitless Database, and the vector data model also appear in this classification.
@@ -101,9 +101,9 @@ The decision guide's last-updated date is December 17, 2026.
 | Durability | With durability enabled on a node-based cluster, it can also serve as a durable primary store. Durability requires a node-based cluster on Valkey 9.0 or later |
 | Versus MemoryDB | Choose **Amazon MemoryDB** when you need an in-memory primary database that accepts active-active writes in more than one Region. For single-Region workloads, a node-based ElastiCache for Valkey cluster with durability enabled also provides durable writes and microsecond reads |
 
-> — Source: [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html), [Amazon Timestream for LiveAnalytics availability change](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html)
+> — Source: [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html), [Amazon Timestream for LiveAnalytics availability change](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html), [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
 
-### 2.2 Relational and Non-Relational Databases 🔄
+### 2.2 Relational and Non-Relational Databases
 
 Comparing relational and NoSQL across several aspects:
 
@@ -134,18 +134,9 @@ DynamoDB **does not support the JOIN operator.** For that reason, the official d
 
 #### ACID Support in DynamoDB 🆕
 
-DynamoDB supports ACID through DynamoDB transactions. The verified details are as follows.
+DynamoDB supports ACID through DynamoDB transactions. Transactions make coordinated, all-or-nothing changes to multiple items within and across tables, and they cannot be performed against indexes. For operation and size limits and capacity consumption, see Module 8.
 
-| Item | Content |
-|---|---|
-| Scope of the guarantee | Coordinated, all-or-nothing changes to multiple items within and across tables. ACID guaranteed |
-| `TransactWriteItems` | Groups up to **100** write operations into a single all-or-nothing operation. The total size of the request cannot exceed **4 MB** |
-| `TransactGetItems` | Groups up to **100** get operations. The aggregate size of the items cannot exceed **4 MB** |
-| Limits per transaction | A single transaction cannot contain more than **100** unique items or more than **4 MB** of data |
-| Cost | No additional cost to enable transactions. You pay only for reads and writes, but DynamoDB performs **two** underlying reads or writes per item — one to prepare and one to commit |
-| Constraint | Transactions **cannot be performed against indexes** |
-
-> — Source: [Managing complex workflows with DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html), [Amazon DynamoDB Transactions: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html), [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html)
+> — Source: [Managing complex workflows with DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html), [Amazon DynamoDB Transactions: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)
 
 ### 2.3 Representing the Same Data in SQL and NoSQL
 
@@ -191,10 +182,6 @@ The benefits of choosing DynamoDB for application development are as follows.
 | Low-latency queries | **Single-digit millisecond** performance at any scale |
 | Fine-grained access control | Integrates with IAM for fine-grained control over access by users in your organization. Assigns unique security credentials per user |
 | Flexibility | Supports storing, querying, and updating documents. With the AWS SDKs you can store JSON documents directly in a table, which reduces the amount of code you write |
-
-#### Latency Wording
-
-The documentation describes **single-digit millisecond** performance at any scale. This material follows that wording. Whether the documentation uses the phrase "under 10 milliseconds" could not be verified (see [Section 9.5](#95-items-that-could-not-be-verified)).
 
 > — Source: [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
 
@@ -252,8 +239,6 @@ DynamoDB stores data in **partitions** and divides a table's items across multip
 | When more partitions are allocated | When you increase provisioned throughput beyond what the existing partitions can support, or when an existing partition fills up |
 | Global secondary indexes | GSIs are also composed of partitions, and **index data is stored separately from the base table** |
 
-The conditions the documentation describes for allocating additional partitions are the two in the table above.
-
 > — Source: [Partitions and data distribution in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
 
 #### Hash Attributes and Range Attributes 🆕
@@ -291,7 +276,7 @@ Here is a JSON example of an item holding several data types.
 
 The types in that example: string (`Note`, `Favorite`) / Boolean (`Active`) / list (`Tags`) / map (`Meta`).
 
-#### The Three Data Type Categories 🔄
+#### The Three Data Type Categories
 
 | Category | Types | Notes |
 |---|---|---|
@@ -299,7 +284,7 @@ The types in that example: string (`Note`, `Favorite`) / Boolean (`Active`) / li
 | Document types | List, map | Represent complex structures with nested attributes up to **32 levels** deep. Maps are well suited to storing JSON-formatted documents |
 | **Set types** | String set, number set, binary set | All elements of a set must be **the same type**, values must be **unique**, and **order is not preserved** |
 
-🔄 The official documentation name for the third category is **Set Types** (not "multi-valued types").
+The official documentation name for the third category is **Set Types**.
 
 #### Data Type Descriptors 🆕
 
@@ -316,7 +301,7 @@ The low-level API protocol requires data type descriptors. Here is the full list
 - **Numbers are sent across the network as strings to preserve precision.** That is why the request example in [Section 8.2](#82-request-format-getitem) shows a numeric value inside quotation marks, as `"NoteId": {"N": "1"}`.
 - **Empty sets are not allowed, but empty lists and empty maps are.**
 
-> — Source: [Supported data types and naming rules in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html)
+> — Source: [Supported data types and naming rules in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html), [DynamoDB low-level API](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html)
 
 ### 3.4 Size and Naming Constraints 🆕
 
@@ -340,7 +325,7 @@ A size calculation example: an item with two attributes, one named `shirt-color`
 
 Attribute names count toward read request unit consumption and toward storage and throughput measurement, so **keeping them short is a best practice**.
 
-> — Source: [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html)
+> — Source: [Constraints in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html), [Quotas in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [Supported data types and naming rules in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html)
 
 ### 3.5 Primary Keys
 
@@ -446,7 +431,7 @@ Comparing the two capacity modes:
 
 #### What Each Unit Represents 🔄
 
-It is easy to get confused about which mode each of the four units belongs to and what it represents. RCUs and WCUs are the units of **provisioned capacity mode**, not on-demand.
+It is easy to get confused about which mode each of the four units belongs to and what it represents. RCUs and WCUs are the units of **provisioned capacity mode**.
 
 | Item | What it represents |
 |---|---|
@@ -503,16 +488,13 @@ A structure that lets you query data based on non-primary key attributes.
 
 Why secondary indexes exist: handling an access pattern that queries on a non-key attribute would otherwise require scanning the entire table. Defining a secondary index on a non-key attribute keeps that query from consuming a large amount of provisioned read throughput.
 
-DynamoDB automatically creates an index based on the table's primary key and automatically updates all indexes whenever the table changes.
+DynamoDB maintains secondary indexes automatically. When you add, modify, or delete items in the base table, the same changes are applied to the table's indexes.
+
+> — Source: [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)
 
 #### Index Quotas 🆕
 
-| Item | Value |
-|---|---|
-| Local secondary indexes per table | Up to **5** |
-| Global secondary indexes per table | Default quota of **20** |
-| Total projected attributes | Up to **100** user-specified projected attributes across all of a table's LSIs and GSIs combined. This quota applies only when `ProjectionType` is `INCLUDE`, not for `KEYS_ONLY` or `ALL`. Projecting the same attribute name into two indexes counts as two |
-| Maximum base table size for global secondary index creation without allowlisting | **50 TB**. Adjustable by contacting AWS Support. Added by the November 11, 2026 document history entry |
+A table can have up to **5** local secondary indexes, and the default quota for global secondary indexes is **20** per table. For detailed quotas such as the combined projected attribute limit, see Module 8. The maximum base table size for creating a global secondary index without allowlisting is **50 TB**, adjustable by contacting AWS Support (added by the November 11, 2026 document history entry).
 
 🔄 The quota documentation is split into two pages. Adjustable service quotas are in **ServiceQuotas.html**, while fixed constraints such as item sizes, key lengths, and data types are in **Constraints.html**.
 
@@ -543,13 +525,13 @@ A local secondary index is "local" because **the index sits in the same table pa
 
 | Item | Content |
 |---|---|
-| Sort key type | The sort key of an LSI must be a **non-key base table attribute of type String, Number, or Binary** (not simply a "scalar attribute") |
+| Sort key type | The sort key of an LSI must be a **non-key base table attribute of type String, Number, or Binary** |
 | Primary key composition | The primary key of an LSI **must be composite** (partition key plus sort key) |
 | Attribute position | Every attribute in an index key schema must be a **top-level attribute**, and **document and set types are not allowed** |
 
 #### The 10 GB Item Collection Limit 🔄
 
-An item collection is the set of items that share the same partition key attribute value. The "total size of an item collection cannot exceed 10 GB" constraint does not apply unconditionally; it applies **only to tables that have one or more local secondary indexes.**
+An item collection is the set of items that share the same partition key attribute value. The 10 GB item collection constraint applies **only to tables that have one or more local secondary indexes.**
 
 | Condition | Behavior |
 |---|---|
@@ -586,25 +568,7 @@ A global secondary index is "global" because queries on the index **can span all
 
 ### 3.13 Comparing LSIs and GSIs 🆕
 
-Organized by the comparison categories in the official documentation:
-
-| Comparison | Global secondary index (GSI) | Local secondary index (LSI) |
-|---|---|---|
-| Key schema | Either simple (partition key) or composite (partition key plus sort key) | **Must be composite** |
-| Key attributes | The index partition key and sort key can be **any** base table attribute of type String, Number, or Binary | The partition key is **the same attribute** as the base table's partition key. The sort key must be a **non-key** base table attribute of type String, Number, or Binary |
-| Size restriction per partition key value | None | The total size of all indexed items per partition key value must be **10 GB or less** |
-| Online index operations | Created with the table, **can be added to an existing table**, and **can be deleted** | **Created only at table creation.** Cannot be added or deleted |
-| Query scope | The **entire table**, across all partitions | The **single partition** specified by the partition key value in the query |
-| Read consistency | **Eventual consistency only** | Choice of eventual or strong consistency |
-| Provisioned throughput | Has **its own** read and write throughput settings. Queries and scans consume the index's capacity units | Queries and scans consume the **base table's** read capacity units. Writes to the table that update the LSI also consume the base table's write capacity units |
-| Projected attributes | Can request **only attributes projected** into the index. DynamoDB does not fetch attributes from the table | Can request attributes that are not projected. DynamoDB **fetches them from the table automatically** |
-
-Points that apply to both:
-
-- Every attribute in an index key schema must be a **top-level attribute of type String, Number, or Binary**. Document and set types are not allowed.
-- Each secondary index uses the **same table class and capacity mode** as its base table.
-- Deleting a table deletes **all of its indexes** as well.
-- When creating multiple tables with secondary indexes, create them **sequentially**. Creating them concurrently returns a `LimitExceededException`.
+A GSI can be added to or deleted from an existing table, but an LSI can be created only when the table is created and cannot be added or deleted. For a side-by-side comparison of key schema, size restrictions, query scope, throughput, and projected attributes, see Module 8.
 
 > — Source: [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)
 
@@ -682,7 +646,7 @@ The Amazon Keyspaces documentation still has a visualizer entry. For Keyspaces y
 | 3.13.5 | February 24, 2025 | The capacity mode in the default table settings **changed to on-demand**. Creating a table with the default settings now produces an on-demand capacity mode table rather than a provisioned capacity mode table |
 | 3.13.0 | April 24, 2024 | Native dark mode support and operation builder improvements |
 
-The default change in 3.13.5 is immediately visible in the lab: unlike older screenshots, a table created with the default settings ends up in on-demand mode.
+Since 3.13.5, a table created with the default settings is in on-demand mode.
 
 > — Source: [Release history for NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkbenchDocumentHistory.html)
 
@@ -750,7 +714,7 @@ DynamoDB local behaves differently from the web service in a few places.
 
 > — Source: [Setting up DynamoDB local (downloadable version)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html), [Usage notes for DynamoDB local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html)
 
-### 4.4 PartiQL 🔄
+### 4.4 PartiQL
 
 PartiQL is a **SQL-compatible query language** used to select, insert, update, and delete data in DynamoDB. You can run ad hoc queries with it.
 
@@ -804,7 +768,7 @@ The `put-item` command itself was not verified against the AWS CLI documentation
 
 ### 4.6 Try It in NoSQL Workbench
 
-Working through the two tools from [Section 4.2](#42-nosql-workbench) — the data modeler and the operation builder — on screen helps the material stick. Since the default capacity mode became on-demand in 3.13.5, a table created with the default settings is now an on-demand table, unlike older screenshots.
+Working through the two tools from [Section 4.2](#42-nosql-workbench) — the data modeler and the operation builder — on screen helps the material stick.
 
 ---
 
@@ -893,7 +857,7 @@ AWS is rolling out SDK support for **AWS account-based endpoints** for DynamoDB,
 
 ### 6.1 SDK Dependency Overview 🔄
 
-The low-level and higher-level API namespaces per language are commonly summarized as follows.
+The table below lists the low-level and higher-level API namespaces per language.
 
 | API | Python | .NET | Java |
 |---|---|---|---|
@@ -968,14 +932,7 @@ The mapping between Python types and DynamoDB types:
 
 #### boto3's Higher-Level Interface 🔄
 
-In boto3 the higher-level equivalent is the **resources interface** (`boto3.resource('dynamodb')` and `dynamodb.Table`). The AWS Python SDK team, however, has **no plans to add new features to it.**
-
-| Item | Content |
-|---|---|
-| Status | No new features planned. Existing interfaces **continue to operate for the lifecycle of boto3** |
-| Path to newer features | The **client** interface |
-| What resources are | An **object-oriented interface** that provides a higher-level abstraction than the raw, low-level calls of a service client. Used by passing a service name to a `Session`'s `resource()` method |
-| Thread safety | Resource instances are **not thread safe**. Do not share them between threads or processes; create a new one per thread or process |
+In boto3 the higher-level equivalent is the **resources interface** (`boto3.resource('dynamodb')` and `dynamodb.Table`). The AWS Python SDK team, however, has **no plans to add new features to it.** Existing interfaces continue to operate for the lifecycle of boto3, and newer service features are provided through the **client** interface. For details such as thread safety, see Module 8.
 
 > — Source: [Boto3 DynamoDB customizations](https://docs.aws.amazon.com/boto3/latest/reference/customizations/dynamodb.html), [Boto3 Amazon DynamoDB guide](https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html), [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
@@ -1009,7 +966,7 @@ using Amazon.DynamoDBv2.DataModel;      // Object persistence model
 | Required attributes | Only two: `DynamoDBTable` and `DynamoDBHashKey` |
 | Concurrency | Supports **optimistic locking** |
 
-> — Source: [Working with the .NET document model in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html), [Working with the .NET object persistence model and DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html)
+> — Source: [Working with the .NET document model in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html), [Working with the .NET object persistence model and DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html), [DynamoDB attributes from the .NET object persistence model](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DeclarativeTagsList.html)
 
 ---
 
@@ -1126,7 +1083,7 @@ The `BillingMode='PAY_PER_REQUEST'` used in the example above is still valid and
 | Asynchronous behavior | `CreateTable` is asynchronous. It immediately returns a `TableStatus` of **`CREATING`** and becomes **`ACTIVE`** once creation completes. Reads and writes are possible only on an `ACTIVE` table |
 | Name uniqueness | Within an AWS account, table names must be **unique per Region**. You can have two tables with the same name in different Regions |
 | Indexes | Up to 20 GSIs and up to 5 LSIs can be defined at creation. Each global secondary index supports up to 4 partition keys and up to 4 sort keys |
-| Other optional parameters | `DeletionProtectionEnabled`, `OnDemandThroughput` (`MaxReadRequestUnits` and `MaxWriteRequestUnits`), `WarmThroughput`, `ResourcePolicy`, `SSESpecification`, `StreamSpecification`, `TableClass`, `Tags`, `VectorIndexes` |
+| Other main optional parameters | `DeletionProtectionEnabled`, `OnDemandThroughput` (`MaxReadRequestUnits` and `MaxWriteRequestUnits`), `WarmThroughput`, `ResourcePolicy`, `SSESpecification`, `StreamSpecification`, `TableClass`, `Tags`, `VectorIndexes`, and others. See the CreateTable API documentation for the full list |
 
 `OnDemandThroughput` is the maximum throughput setting from [Section 3.8](#38-maximum-throughput-for-on-demand-tables), and `VectorIndexes` is the vector index feature from [Section 3.14](#314-vector-indexes).
 
@@ -1243,7 +1200,7 @@ X-Amz-Target: DynamoDB_20120810.DescribeTable
 | Return value | Information about **the table's current status, when it was created, its primary key schema, and any indexes on it** |
 | Required parameter | `TableName` only |
 | Response structure | `HTTP/1.1 200 OK` with the `x-amzn-RequestId`, `x-amz-crc32`, and `Content-Type: application/x-amz-json-1.0` headers, plus a `Table` element containing a `TableDescription` object |
-| Response fields | `AttributeDefinitions`, `BillingModeSummary`, `CreationDateTime`, `DeletionProtectionEnabled`, `GlobalSecondaryIndexes`, `ItemCount`, `KeySchema`, `LocalSecondaryIndexes`, `OnDemandThroughput`, `ProvisionedThroughput`, `Replicas`, `SSEDescription`, `StreamSpecification`, `TableArn`, `TableClassSummary`, `TableId`, `TableName`, `TableSizeBytes`, `TableStatus`, `VectorIndexes`, `WarmThroughput`, and others |
+| Response fields | `TableStatus`, `KeySchema`, `ItemCount`, `TableSizeBytes`, `BillingModeSummary`, and others. See the DescribeTable API documentation for the full list |
 | Errors | `InternalServerError` (HTTP 500) and `ResourceNotFoundException` (HTTP 400) |
 
 There are two traps here.
@@ -1253,7 +1210,7 @@ There are two traps here.
 
 > — Source: [DescribeTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html), [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)
 
-### 8.5 Response Error Codes 🔄
+### 8.5 Response Error Codes
 
 When a request fails, DynamoDB responds with three components.
 
@@ -1277,8 +1234,6 @@ Date: Thu, 15 Mar 2012 23:56:23 GMT
   "message": "Requested resource not found: Table: UserNote not found"
 }
 ```
-
-🔄 In the official documentation example this message appears as `Table: tablename not found`. It is the same error, with a different table name.
 
 The AWS SDK propagates errors to your application, so you can **handle them with try-catch logic.**
 
@@ -1347,11 +1302,12 @@ Since learners may have the official courseware in front of them, this section g
 | Item | Courseware states | Current | Source |
 |---|---|---|---|
 | ElastiCache supported engines | "fully managed Redis or Memcached engines" | Three engines: **Valkey, Memcached, and Redis OSS**, with serverless and node-based deployment options | [AWS database decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html) |
-| The AWS database service comparison table | Puts RDS and Redshift together in the relational row and lists Aurora as one of the engines RDS supports | Relational OLTP is the **Aurora family plus 6 RDS engines = 9 engines**, with Aurora as its own family. The Amazon RDS User Guide also covers only the engines other than Aurora. **Db2** is among the RDS engines. The decision guide covers OLTP databases and presents **Redshift as an OLAP** service separately. MemoryDB, Aurora DSQL, Aurora PostgreSQL Limitless Database, and the vector data model are not in the courseware | [AWS database decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html), [Amazon RDS User Guide](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) |
+| The AWS database service comparison table | Puts RDS and Redshift together in the relational row and lists Aurora as one of the engines RDS supports | The decision guide presents relational OLTP as the **Aurora family plus 6 RDS engines = 9 engines** and lists the Aurora family and Amazon RDS as separate entries. The current RDS engine list includes **Db2**. The decision guide covers OLTP databases and presents **Redshift as an OLAP** service separately. MemoryDB, Aurora DSQL, Aurora PostgreSQL Limitless Database, and the vector data model are not in the courseware | [AWS database decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html), [Amazon RDS User Guide](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) |
 | NoSQL Workbench tool composition | Data modeler / visualizer / operation builder — **three** | The DynamoDB documentation lists only **two: the data modeler and the operation builder**, with no separate visualizer. The data modeler handles sample data composition and access pattern validation, and NoSQL Workbench now **includes DynamoDB local**. The Amazon Keyspaces documentation still has a visualizer entry | [NoSQL Workbench](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html) |
 | Quota documentation path | `developerguide/Limits.html` | It redirects to `ServiceQuotas.html`, and the documentation has been split in two. Adjustable quotas are in **ServiceQuotas.html**; fixed constraints such as item sizes, key lengths, and data types are in **Constraints.html** | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | Java SDK documentation path | `sdk-for-java/latest/developer-guide/using.html` cited directly for "Create a service client" | That URL is the **chapter table of contents page**. The content is in the "Create a service client" section of the child page `work-witih-clients.html` | [Making AWS service requests with the Java SDK](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/work-witih-clients.html) |
 | On-demand pricing page path | `aws.amazon.com/dynamodb/pricing/on-demand/` | It redirects to the consolidated pricing page `aws.amazon.com/dynamodb/pricing/` | [Amazon DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/) |
+| Document interface SDK naming | "Java, .NET, Node.js, AWS SDK for JavaScript in the Browser" | The documentation writes "Java, .NET, Node.js, **JavaScript SDK**" and links the JavaScript SDK to the v3 API reference | [Programmatic interfaces](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html) |
 
 ### 9.3 Discouraged or End-of-Support Items
 
@@ -1373,10 +1329,8 @@ The resources interface is exactly what corresponds to the higher level in boto3
 | AWS account-based endpoints | Updated SDKs use the new endpoint automatically, so the behavior change matters | `https://(account-id).ddb.(region).amazonaws.com`. Rollout began with Java V1 on September 4, 2024. Updated SDKs use it automatically | [SDK support overview](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKOverview.html) |
 | Java 2.x DynamoDB Enhanced Client | Shows the higher-level interface that replaces the courseware's 1.x `DynamoDBMapper` in 2.x | The higher-level interface in 2.x, replacing `DynamoDBMapper` from 1.x | [Higher-level programming interfaces](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HigherLevelInterfaces.html) |
 | The .NET document model namespace | The courseware's .NET dependency table omits the document model layer | `Amazon.DynamoDBv2.DocumentModel` (`Table`, `Document`) | [.NET document model](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html) |
-| New `CreateTable` parameters | Deletion protection, tags, maximum throughput, and other frequently used parameters are absent from the courseware example | `DeletionProtectionEnabled`, `OnDemandThroughput`, `WarmThroughput`, `ResourcePolicy`, `TableClass`, `Tags`, `VectorIndexes`. GSIs support multiple partition keys and sort keys | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
-| Transaction limits in detail | ACID is only mentioned, without the limits needed for real design | Up to 100 operations each for `TransactWriteItems` and `TransactGetItems`, 4 MB of data per transaction, two reads or writes consumed per item for prepare and commit, and no transactions against indexes | [DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html), [How transactions work](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) |
+| `CreateTable` parameters not in the courseware example | Deletion protection, tags, maximum throughput, and other frequently used parameters are absent from the courseware example | `DeletionProtectionEnabled`, `OnDemandThroughput`, `WarmThroughput`, `ResourcePolicy`, `TableClass`, `Tags`, `VectorIndexes`. GSIs support multiple partition keys and sort keys | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
 | PITR retention window | "Provides point-in-time recovery" alone does not convey the actual restore range or availability | Restore to any point in time (to the second) within the last 35 days, with a configurable 1-to-35-day recovery window. Three-AZ replication and a 99.99% availability SLA (99.999% for global tables) | [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
-| Total projected attribute quota | A combined limit you hit when designing several indexes, absent from the courseware | 100 user-specified projected attributes across all of a table's LSIs and GSIs combined, applying only when `ProjectionType` is `INCLUDE` | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | The list of DynamoDB local limitations | Without knowing how local differs from the web service, local debugging goes wrong | No PITR, `billingModeSummary` always `null`, provisioned throughput settings ignored, no parallel scans, and item collection metrics and sizes not tracked | [DynamoDB local usage notes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.UsageNotes.html) |
 | NoSQL Workbench default capacity mode change | It is the reason live screens differ from older screenshots, felt directly in the lab | Since 3.13.5 (February 24, 2025) the capacity mode in default table settings is on-demand, so the default settings produce an on-demand table | [NoSQL Workbench release history](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkbenchDocumentHistory.html) |
 | The eventual consistency trap in `DescribeTable` | A common trap where a query right after creation can fail, absent from the courseware | Calling it right after `CreateTable` can return `ResourceNotFoundException`. Index sizes and item counts refresh roughly every six hours | [DescribeTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html) |
@@ -1394,3 +1348,4 @@ Recorded honestly. Confirm these before stating them definitively in class.
 | When the visualizer was merged in | That the current DynamoDB NoSQL Workbench documentation presents only two tools was confirmed. The release history entries that mention the visualizer are 3.2.0 (October 11, 2021) and 3.9.0 (November 3, 2023), but **which release** settled on the two-tool composition could not be identified from the history |
 | The causal claim that "automatic partitioning meets throughput needs as data volumes and performance requirements grow" | That partitions are SSD-backed and that DynamoDB manages and allocates them automatically was confirmed. However, no documentation wording was found that supports the courseware's causal phrasing as stated, so the body includes only the allocation conditions the documentation actually describes ([Section 3.2](#32-partitions-and-data-distribution)) |
 | The `put-item` command example | This command itself was not verified against the AWS CLI documentation. The CLI usage pattern that was verified is the `list-tables` example in the DynamoDB local documentation ([Section 4.5](#45-aws-cli)) |
+| The courseware statements "creates an unordered index based on the partition key attribute and an ordered index based on the sort key attribute" and "automatically creates an index based on the primary key" | Neither could be verified in any official documentation. The "indexes created" column was removed from the Section 3.5 table, and Section 3.10 keeps only what the documentation describes: DynamoDB automatically maintains and updates secondary indexes ([Section 3.5](#35-primary-keys), [Section 3.10](#310-secondary-indexes)) |
