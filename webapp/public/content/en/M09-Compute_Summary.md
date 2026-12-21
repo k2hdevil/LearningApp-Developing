@@ -21,7 +21,7 @@
 >
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 10](#10-changes-from-the-courseware) for what changed and how.
-> - Verified on: August 30, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
+> - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 > - This is the module with the largest gap between then and now in this course. Lambda's quotas, runtime list, SnapStart coverage, and asynchronous payload limit have all changed considerably since.
 
 ---
@@ -89,15 +89,15 @@ The three-way split (instances / containers / serverless) matches the current de
 
 | Category | Services in current documentation |
 |---|---|
-| Amazon EC2 family | Amazon EC2 (including Graviton4, Trn2, and P5eN instances), EC2 Auto Scaling, EC2 Image Builder, AWS Elastic Beanstalk, Amazon Lightsail |
-| Containers | Amazon ECS, Amazon ECS Anywhere, Amazon EKS, Amazon EKS Anywhere, Amazon ECR, AWS Batch |
-| Serverless | **AWS Fargate**, **AWS Lambda** |
+| Amazon EC2 family | Amazon EC2 (including Graviton5 and Graviton4 families, Trn3, Trn2, P6-B200, and G6f instances), EC2 Auto Scaling, EC2 Image Builder, AWS Elastic Beanstalk, Amazon Lightsail |
+| Containers | Amazon ECS, Amazon ECS Anywhere, Amazon ECS Express Mode, Amazon ECS Managed Instances, Amazon EKS, EKS Auto Mode, EKS Hybrid Nodes, Amazon EKS Anywhere, Amazon ECR, AWS Batch |
+| Serverless | **AWS Fargate**, **AWS Lambda** (three form factors: Event Functions, Web Functions, MicroVMs) |
 
-🆕 Current documentation **classifies Fargate as serverless compute alongside Lambda**. You can run containers on EC2 instances you manage, or on Fargate, which is AWS managed compute.
+🆕 Current documentation **classifies Fargate as serverless compute alongside Lambda**. You can run containers on EC2 instances you manage, or on Fargate, which is AWS managed compute. Fargate is a serverless compute engine for containers that you use with Amazon ECS, Amazon EKS, and AWS Batch.
 
-> — Source: [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/choosing-aws-compute-service.html)
+> — Source: [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html)
 
-AWS Fargate is supported on ECS and EKS, which run containers in a serverless compute model. The Amazon EKS User Guide also has a topic on running Kubernetes pods on Fargate, and Fargate profiles control which pods start on Fargate. Each pod that runs on Fargate has its own compute boundary and does not share the kernel, CPU, memory, or elastic network interface with another pod.
+The Amazon EKS User Guide has a topic on running Kubernetes pods on Fargate, and Fargate profiles control which pods start on Fargate. Each pod that runs on Fargate has its own compute boundary and does not share the kernel, CPU, memory, or elastic network interface with another pod.
 
 > — Source: [Simplify compute management with AWS Fargate (Amazon EKS)](https://docs.aws.amazon.com/eks/latest/userguide/fargate.html)
 
@@ -126,7 +126,7 @@ Beyond comparing containers with serverless, it helps to compare the two **serve
 |---|---|---|
 | Execution model | Container-based serverless compute | Event-driven serverless functions (with optional durable orchestration) |
 | Supported languages | Any language that can run in a container | Node.js, Python, Java, C#, Go, Ruby, **PowerShell** + custom runtimes |
-| Execution time limit | No hard limit | **15 minutes per invocation** (durable functions orchestrate workflows up to 1 year) |
+| Execution time limit | No hard limit | **Up to 30 minutes (1,800 seconds) per invocation.** This guide says 15 minutes (see the note below). Durable functions run workflows up to 1 year |
 | Memory | Up to 244 GiB | Up to 10 GiB |
 | CPU | Up to 32 vCPU | Proportional to memory, up to 6 vCPU |
 | State management | Can maintain in-memory state while running | Stateless by design (state must be managed externally) |
@@ -137,9 +137,13 @@ Beyond comparing containers with serverless, it helps to compare the two **serve
 
 Benefits both services share: reduced operational overhead, pay-per-use pricing, faster deployment, built-in high availability, simplified compliance, and focus on code.
 
+**The documents disagree.** The serverless service decision guide that this comparison comes from (updated August 21, 2026) states Lambda's execution time limit as 15 minutes per invocation. The Lambda configuration, quotas, and overview documents state the maximum timeout for Event Functions as 1,800 seconds (30 minutes). For Lambda Managed Instances functions, asynchronous and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) allow up to 90 minutes. This material follows the Lambda documents' 30 minutes, and we could not determine which document's update accounts for the difference ([Section 10.5](#105-items-we-could-not-verify)). The PowerShell entry in the supported languages row is also this guide's wording, and the Lambda supported runtimes table ([Section 3.4](#34-supported-runtimes)) has no PowerShell managed runtime.
+
 Selection guidance from current documentation: consider Lambda functions for event-driven tasks, unpredictable workloads, or wait-heavy orchestration workflows; consider Lambda Managed Instances for steady-state or predictable workloads that benefit from EC2 pricing and specialized compute; consider Fargate for containerized applications with specific resource needs or persistent processes.
 
 > — Source: [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html)
+
+> — Source: [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
 
 ### 2.5 Lambda Pricing Structure 🔄
 
@@ -149,11 +153,11 @@ Beyond "per invocation, execution time, and memory usage," here is the structure
 |---|---|
 | Billing basis | **Number of requests** served + the **duration** your code runs, measured in **GB-seconds**. You choose the memory allocated and get proportional CPU and resources |
 | Free tier | 1 million requests + 400,000 GB-seconds per month |
-| Per-architecture pricing 🆕 | **x86 and Arm have separate price tables.** Each applies tiered pricing by monthly GB-second usage (x86: first 6 billion / next 9 billion / over 15 billion GB-seconds; Arm: first 7.5 billion / next 11.25 billion / over 18.75 billion) |
+| Per-architecture pricing 🆕 | **x86 and Arm have separate price tables.** Each architecture applies tiered pricing based on its aggregate monthly usage, and the first tier runs up to 6 billion GB-seconds per month (US East (Ohio) example). For the later tier boundaries, see [Section 10.5](#105-items-we-could-not-verify) |
 | Ephemeral storage 🆕 | No additional cost up to 512 MB. Beyond that, billed per GB-second |
 | Provisioned concurrency 🆕 | Billed separately for the amount of concurrency you configure and the period you configure it. When enabled and executed, request and duration charges also apply |
 | SnapStart 🆕 | Snapshot caching is billed over the period the function version is active, for a **minimum of 3 hours** |
-| Lambda MicroVMs 🆕 | Priced per instance-second |
+| Lambda MicroVMs and Web Functions 🆕 | MicroVMs are priced per instance-second, and Web Functions per request plus active CPU time (the pricing page has three tabs: Event Functions, MicroVMs, and Web Functions) |
 
 > — Source: [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
 
@@ -183,7 +187,19 @@ The overall flow: an event source invokes Lambda, the function code runs, and th
 
 The code that AWS Lambda runs is a **Lambda function**. Lambda functions are **stateless**, which is what lets them scale quickly with the rate of incoming events. The programming model is stateless, but your code can access stateful data by calling other web services such as Amazon S3 or Amazon DynamoDB.
 
-### 3.2 Event Sources That Invoke Lambda 🔄
+Lambda provides **three compute primitives**, each designed for different workload patterns. **Lambda Event Functions** is the name for the type that used to be called simply a Lambda function, and the Lambda console labels it **Event function**. The underlying resource is unchanged, so the API operations (such as `CreateFunction` and `Invoke`), the AWS SDKs, the AWS CLI, the `AWS::Lambda::Function` resource type, and ARNs continue to use `function`. You don't need to change code, infrastructure templates, or IAM permissions. **In this module, "Lambda function" means an Event Function**, and this course's lab uses that path.
+
+| Primitive | How it runs | Time limit |
+|---|---|---|
+| Lambda Event Functions 🆕 | Runs a handler function in response to events or API calls. By default one execution environment handles one request at a time (with Lambda Managed Instances, one execution environment handles several requests concurrently) | Up to 30 minutes per invocation. Up to 90 minutes for asynchronous and event source mapping invocations on Managed Instances. Multi-step workflows lasting up to 1 year with Durable Functions |
+| Lambda Web Functions 🆕 | Runs web applications and API backends as HTTP servers. Your Node.js code listens on a port, and you use web frameworks such as Express without adapters. One execution environment serves several concurrent requests | Up to 15 minutes per HTTP request (default 30 seconds) |
+| Lambda MicroVMs 🆕 | Provides an isolated compute environment for each user or job. Runs from a customer-provided MicroVM image, and you create, suspend, resume, and terminate it through the API | Up to 8 hours per session (running and suspended time combined) |
+
+The three primitives share a common foundation: no server management, pay-per-use billing, managed networking, and Firecracker virtualization. The detailed behavior of Web Functions and MicroVMs is outside this module's scope, so only their existence and characteristics are covered ([Section 10.5](#105-items-we-could-not-verify)).
+
+> — Source: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+
+### 3.2 Event Sources That Invoke Lambda 🆕
 
 Event sources can be grouped as follows (this is not an exhaustive list).
 
@@ -202,12 +218,13 @@ The current "Services that can invoke Lambda functions" table has **28 entries**
 | Event-driven, **synchronous** | Amazon API Gateway, Amazon Cognito, Connect Customer, Application Load Balancer, Amazon Data Firehose, Amazon Lex, Amazon S3 Batch, Amazon VPC Lattice |
 | Event-driven, **asynchronous** | AWS CloudFormation, Amazon CloudWatch Logs, AWS CodeCommit, AWS CodePipeline, AWS Config, AWS IoT, Amazon SES, Amazon SNS, Amazon S3, Amazon EventBridge Scheduler (time based) |
 | Synchronous or asynchronous | Amazon EventBridge (asynchronous for event buses and rules, synchronous or asynchronous for pipes), AWS Step Functions |
+| Secret rotation | AWS Secrets Manager |
 
 How the grouping above differs from the current table:
 
-- 🔄 **Amazon Alexa** and **AWS CloudTrail** are not in the current table. Absence from the table does not mean invocation is impossible, so we do not assert that (the `AddPermission` API still has an `EventSourceToken` parameter documented "for Alexa Smart Home functions").
-- 🔄 "Amazon CloudWatch" became **Amazon CloudWatch Logs** in the table.
-- 🆕 Added to the table more recently: Amazon DocumentDB, Amazon MQ, Amazon MSK, self-managed Apache Kafka, Application Load Balancer, Amazon EventBridge Scheduler, Amazon Data Firehose, Amazon Lex, Amazon S3 Batch, Amazon VPC Lattice, Connect Customer, AWS Config, AWS CodeCommit.
+- 🆕 **Amazon Alexa** and **AWS CloudTrail** are not in the current table. Absence from the table does not mean invocation is impossible, so we do not assert that (the `AddPermission` API still has an `EventSourceToken` parameter documented "for Alexa Smart Home functions").
+- 🆕 "Amazon CloudWatch" became **Amazon CloudWatch Logs** in the table.
+- 🆕 Table entries that are not among the category examples above: Amazon DocumentDB, Amazon MQ, Amazon MSK, self-managed Apache Kafka, Application Load Balancer, Amazon EventBridge Scheduler, Amazon Data Firehose, Amazon Lex, Amazon S3 Batch, Amazon VPC Lattice, Connect Customer, AWS Config, AWS CodeCommit.
 - 🆕 Beyond event-driven invocation, you can also use Lambda with Amazon EC2, self-managed Apache Kafka, and Kubernetes.
 - 🆕 A function can have **multiple triggers**. Each trigger acts as an independent client, and each event Lambda passes to your function has data from **only one trigger**. Triggers are stored and managed by **the service that generates the events**, not by Lambda.
 
@@ -238,23 +255,22 @@ Current documentation also defines the runtime as "a language-specific environme
 
 ### 3.4 Supported Runtimes 🔄
 
-The runtimes are sometimes listed as **"Node.js, Java, Python, .NET Core, Go, Ruby,"** but **this list differs from current reality.** The `.NET Core` family and `go1.x` reached end of support.
+The runtimes are sometimes listed as **"Node.js, Java, Python, .NET Core, Go, Ruby,"** but **this list differs from current reality.** The `.NET Core` family (`dotnetcore1.0`, `2.0`, `2.1`, `3.1`) reached end of support between May 2019 and April 2023, and `go1.x` on January 8, 2024. For new code, use `.NET 10`, and run Go on an OS-only runtime (`provided.al2023`).
 
 Each major language release has a unique **runtime identifier** such as `nodejs24.x` or `python3.14`, and changing the major version means changing the identifier yourself (AWS cannot guarantee backward compatibility between major versions, so this is a customer-driven operation).
 
-Here is the current supported runtimes table (25 rows). **The projected deprecation dates are for planning purposes and are subject to change.**
+Here is the current supported runtimes table (21 rows, as of December 22, 2026). **The projected deprecation dates are for planning purposes and are subject to change.**
 
 | Name | Identifier | Operating system | Projected deprecation |
 |---|---|---|---|
-| Node.js 26 (public preview) | `nodejs26.x` | Amazon Linux 2023 | Not scheduled |
+| Node.js 26 | `nodejs26.x` | Amazon Linux 2023 | 2029-04-30 |
 | Node.js 24 | `nodejs24.x` | Amazon Linux 2023 | 2028-04-30 |
-| Node.js 22 | `nodejs22.x` | Amazon Linux 2023 | 2027-04-30 |
-| Python 3.15 (public preview) | `python3.15` | Amazon Linux 2023 | Not scheduled |
+| Node.js 22 | `nodejs22.x` | Amazon Linux 2023 | 2027-05-30 |
+| Python 3.15 | `python3.15` | Amazon Linux 2023 | 2029-06-30 |
 | Python 3.14 | `python3.14` | Amazon Linux 2023 | 2029-06-30 |
 | Python 3.13 | `python3.13` | Amazon Linux 2023 | 2029-06-30 |
 | Python 3.12 | `python3.12` | Amazon Linux 2023 | 2028-10-31 |
 | Python 3.11 | `python3.11` | Amazon Linux 2 | 2027-06-30 |
-| Python 3.10 | `python3.10` | Amazon Linux 2 | 2026-10-31 |
 | Java 25 | `java25` | Amazon Linux 2023 | 2029-06-30 |
 | Java 21 | `java21` | Amazon Linux 2023 | 2029-06-30 |
 | Java 17 | `java17.al2023` | Amazon Linux 2023 | 2029-06-30 |
@@ -264,8 +280,6 @@ Here is the current supported runtimes table (25 rows). **The projected deprecat
 | Java 11 | `java11` | Amazon Linux 2 | 2027-06-30 |
 | Java 8 | `java8.al2` | Amazon Linux 2 | 2027-06-30 |
 | .NET 10 | `dotnet10` | Amazon Linux 2023 | 2028-11-14 |
-| .NET 9 (container only) | `dotnet9` | Amazon Linux 2023 | 2026-11-10 |
-| .NET 8 | `dotnet8` | Amazon Linux 2023 | 2026-11-10 |
 | Ruby 4.0 | `ruby4.0` | Amazon Linux 2023 | 2029-03-31 |
 | Ruby 3.4 | `ruby3.4` | Amazon Linux 2023 | 2028-03-31 |
 | Ruby 3.3 | `ruby3.3` | Amazon Linux 2023 | 2027-03-31 |
@@ -273,12 +287,32 @@ Here is the current supported runtimes table (25 rows). **The projected deprecat
 
 A few things to note:
 
-- 🆕 **Amazon Linux 2 is scheduled for end of life on June 30, 2026.** AL2-based runtimes (`java8.al2`, `java11`, `java17`, `python3.10`, `python3.11`, `provided.al2`) are patched only until the deprecation dates in the table. AWS recommends upgrading to an AL2023-based runtime as soon as possible, and provides AL2023-based Java 8, 11, and 17 runtimes for customers who cannot change their Java version.
-- 🆕 **All supported runtimes support both x86_64 and arm64** (see [Section 6.13](#613-arm64-graviton2-architecture)).
-- 🆕 Go and Rust run on an **OS-only runtime** (`provided.al2023`). Other languages can deploy a custom runtime alongside function code or in a layer.
-- 🆕 Lambda provides managed runtimes for a new language version only when the release reaches the **long-term support (LTS)** phase, and does not provide managed runtimes for versions that are not scheduled for LTS.
+- 🆕 **Amazon Linux 2 reached its end of life on June 30, 2026.** AL2-based runtimes (`java8.al2`, `java11`, `java17`, `python3.11`) receive patches for critical and selected important AL2 security issues, in addition to language runtime patches, until the deprecation dates in the table. AWS recommends upgrading to an AL2023-based runtime as soon as possible, and provides AL2023-based Java 8, 11, and 17 runtimes for customers who cannot change their Java version.
+- 🆕 **All supported runtimes support both x86_64 and arm64** (see [Section 6.13](#613-arm64-aws-graviton-architecture)).
+- 🆕 Go and Rust run on an **OS-only runtime** (`provided.al2023`). For other languages or language versions, you can create a **customer-managed runtime**, which the documentation recommends, or put the language runtime in the function package or a layer and run it on an OS-only runtime (BYOL).
+- 🆕 Lambda provides managed runtimes for a new language version only when the release reaches the **long-term support (LTS)** phase, and does not provide managed runtimes for versions that are not scheduled for LTS. The target launch months for upcoming runtimes are Ruby 4.1 (March 2027), Java 29 (October 2027), Node.js 27 (November 2027), Python 3.16 (November 2027), and .NET 12 (December 2027), and they can change.
 
-> — Source: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+**Runtimes that have already been deprecated (excerpt, as of December 22, 2026)** 🆕
+
+The runtimes below are past their deprecation dates. `python3.10`, `dotnet8`, `dotnet9`, `provided.al2`, and `nodejs20.x` were deprecated in 2026 and moved from the supported runtimes table to the deprecated table, while `python3.8` (used in the Lab 4 example command), `go1.x`, and the `.NET Core` family (names from older runtime lists) were deprecated much earlier. After deprecation you can still invoke functions, but security patches and technical support stop. Do not use these for new functions, and upgrade to a supported runtime.
+
+| Name | Identifier | Deprecation date | Block function create | Block function update |
+|---|---|---|---|---|
+| .NET 8 | `dotnet8` | 2026-11-10 | 2027-07-29 | 2027-08-31 |
+| .NET 9 (container only) | `dotnet9` | 2026-11-10 | N/A | N/A |
+| Python 3.10 | `python3.10` | 2026-10-31 | 2027-07-29 | 2027-08-31 |
+| OS-only runtime (Amazon Linux 2) | `provided.al2` | 2026-07-31 | 2027-07-29 | 2027-08-31 |
+| Node.js 20 | `nodejs20.x` | 2026-04-30 | 2027-07-29 | 2027-08-31 |
+| Python 3.9 | `python3.9` | 2025-12-15 | 2027-07-29 | 2027-08-31 |
+| Python 3.8 | `python3.8` | 2024-10-14 | 2027-07-29 | 2027-08-31 |
+| Go 1.x | `go1.x` | 2024-01-08 | 2024-02-08 | 2027-08-31 |
+| .NET Core 3.1 | `dotnetcore3.1` | 2023-04-03 | 2023-04-03 | 2023-05-03 |
+
+`dotnetcore1.0` (2019-06-27), `dotnetcore2.0` (2019-05-30), `dotnetcore2.1` (2022-01-05), and other deprecated runtimes are in the same deprecated table. Some block dates in the table are set later than the usual 30 and 60 days ([Section 3.5](#35-runtime-deprecation-policy-and-timeline)).
+
+> — Source: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+
+> — Source: [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html)
 
 ### 3.5 Runtime Deprecation Policy and Timeline 🆕
 
@@ -295,9 +329,13 @@ The standard deprecation policy is to deprecate a runtime when any major compone
 
 Shared responsibility: Lambda curates and publishes security updates for supported managed runtimes and container base images, and applies them automatically by default. For functions deployed as container images, **you are responsible for rebuilding from the latest base image and redeploying**, and **deprecation notifications are not available** for container image functions. In all cases, updating your function code and its dependencies is your responsibility.
 
+🆕 For some runtimes, Lambda delays the block-function-create and block-function-update dates beyond the minimum 30 and 60 days above, and it does not start blocking before the dates in the Section 3.4 tables. For a customer-managed runtime, the runtime publisher sets the deprecation schedule, and Lambda doesn't send deprecation notifications.
+
 🆕 For new Regions, Lambda does not support runtimes that are set to be deprecated within the next 6 months.
 
-> — Source: [Lambda runtimes — Runtime deprecation policy](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — Source: [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html)
+
+> — Source: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
 
 ### 3.6 The AWS SDK Included in the Runtime 🔄
 
@@ -312,7 +350,7 @@ The statement "the runtimes for Python and Node.js include the SDK, so you don't
 
 🆕 A concrete case where this matters in practice: **recursive loop detection** (see [Section 6.7](#67-recursive-loop-detection)) requires a minimum SDK version (Python `boto3` 1.24.46 and `botocore` 1.27.46 or higher), so detection does not work if the version included in the runtime is lower.
 
-> — Source: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — Source: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
 
 ---
 
@@ -536,7 +574,13 @@ Here is how execution environments handle requests.
 
 - New invocation requests are handled by an available execution environment. If none is available or environments are busy, a new one is created to handle the request, and **this new environment does not share resources with other execution environments.**
 - A runtime may be unavailable if it was terminated after a period without events.
-- Execution time for all requests is limited to **15 minutes (900 seconds)**. The **default timeout is 3 seconds** and you can set any value between 1 and 900 seconds. Duration is counted from when the code starts running until it returns or otherwise ends, rounded up to the nearest millisecond.
+- A function's **default timeout is 3 seconds**, and you can set it in 1-second increments up to **1,800 seconds (30 minutes)**. For Lambda Managed Instances functions, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) allow up to 5,400 seconds (90 minutes). Duration is counted from when the code starts running until it returns or otherwise ends, rounded up to the nearest millisecond.
+- The serverless service decision guide states this maximum as 15 minutes, so the documents disagree ([Section 2.4](#24-fargate-compared-with-lambda)).
+- A service that invokes your function synchronously might stop waiting before the function finishes. The function keeps running until it returns or reaches its timeout, and you are charged for that duration. How long callers wait: API Gateway REST APIs 29 seconds by default, API Gateway HTTP APIs 30 seconds at most, and Amazon Cognito user pool triggers 5 seconds.
+
+> — Source: [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
+
+> — Source: [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html)
 
 🆕 The current concurrency definition and formula:
 
@@ -593,16 +637,18 @@ There are two ways to reduce cold starts.
 
 | Approach | Description |
 |---|---|
-| Schedule a Lambda function | Create a rule to run the function at a specific interval. An EventBridge time-based trigger keeps the function warm in advance |
+| Schedule a Lambda function | Create a schedule to run the function at a specific interval. A time-based invocation from EventBridge Scheduler keeps the function warm in advance |
 | Provisioned concurrency | Pre-initialize a specified number of Lambda execution environments so they wait for events in a warm-start state |
 
-Running a function on a schedule with EventBridge is covered here.
+EventBridge scheduled rules are a legacy feature. The documentation recommends using **EventBridge Scheduler** to invoke targets on a schedule, and Scheduler invokes Lambda functions asynchronously. Running a function on a schedule is covered here.
 
-> — Source: [Tutorial: Schedule AWS Lambda functions using EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html)
+> — Source: [Tutorial: Schedule a AWS Lambda function](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html)
+
+> — Source: [Invoke a Lambda Event Function on a schedule](https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html)
 
 The current definition and constraints of provisioned concurrency are in [Section 4.7](#47-concurrency). The constraint that **it cannot be applied to `$LATEST`** trips people up most often in labs. If your function has an event source, make sure that event source points to the alias or version that has provisioned concurrency configured; otherwise your function won't use the provisioned environments.
 
-### 4.9 Minimizing Cold Starts 2/2 — Lambda SnapStart 🔄
+### 4.9 Minimizing Cold Starts 2/2 — Lambda SnapStart 🆕
 
 The second way to reduce cold starts is Lambda SnapStart. The essentials:
 
@@ -612,17 +658,17 @@ The second way to reduce cold starts is Lambda SnapStart. The essentials:
 
 Here is how it works. When you publish a function version, Lambda initializes the function, takes a **Firecracker MicroVM snapshot** of the memory and disk state of the initialized execution environment, encrypts it, and caches it for low-latency access. On the first invocation of the version and as invocations scale up, Lambda resumes new execution environments from the cached snapshot instead of initializing from scratch. Lambda maintains several copies of each snapshot for resiliency and automatically patches them with the latest runtime and security updates.
 
-SnapStart first shipped for the Java managed runtime only, and its coverage and pricing have since widened. Here is the current baseline.
+Here is the current baseline for SnapStart's coverage and pricing.
 
 | Item | Current |
 |---|---|
-| Supported runtimes 🔄 | **Java 11 and later, Python 3.12 and later, .NET 8 and later** |
-| Performance wording 🔄 | **"As low as sub-second startup performance"** |
-| Pricing 🔄 | **No additional cost for Java managed runtimes only.** Otherwise, snapshot caching charges (minimum 3 hours) and restoration charges apply |
+| Supported runtimes 🆕 | **Java 11 and later, Python 3.12 and later, .NET 8 and later.** Supported with the Lambda base images for those runtimes in both ZIP and container image deployment formats |
+| Performance wording 🆕 | **"As low as sub-second startup performance"** |
+| Pricing 🆕 | **No additional cost for Java managed runtimes only.** Otherwise, snapshot caching charges (minimum 3 hours) and restoration charges apply |
 
 🆕 Constraints to keep in mind:
 
-- Other managed runtimes (for example `nodejs24.x`, `ruby4.0`), **OS-only runtimes, and container images are not supported.**
+- Other managed runtimes (for example `nodejs24.x`, `ruby4.0`) and **OS-only runtimes are not supported.** The SnapStart documentation states the .NET support range as ".NET 8 and later." `.NET 8` was deprecated on November 10, 2026 ([Section 3.4](#34-supported-runtimes)).
 - **Provisioned concurrency, Amazon EFS, Amazon S3 Files, and ephemeral storage greater than 512 MB are not supported.**
 - You can use SnapStart **only on published function versions and aliases that point to versions**, not on `$LATEST`.
 - It works best with function invocations at scale; **functions that are invoked infrequently might not experience the same improvements.**
@@ -707,7 +753,7 @@ Using an Amazon S3 trigger as the example: to invoke your function, Amazon S3 ne
 
 > — Source: [Process Amazon S3 event notifications with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 
-### 5.4 Ways to Configure a Resource-Based Policy 🔄
+### 5.4 Ways to Configure a Resource-Based Policy 🆕
 
 There are **two methods** for granting invocation permission, and the full JSON policy is currently recommended.
 
@@ -966,6 +1012,8 @@ Here is the JSON structure of the event Amazon S3 sends to your function. In the
 
 > — Source: [Process Amazon S3 event notifications with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 
+> — Source: [Troubleshoot execution issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html)
+
 ### 6.7 Recursive Loop Detection 🆕
 
 The traditional response to recursive code was "immediately set the function's concurrent execution limit to 0 to throttle all invocations while you fix the code." **Lambda now detects certain types of recursive loops and stops them automatically.**
@@ -975,7 +1023,7 @@ The traditional response to recursive code was "immediately set the function's c
 | Default behavior | When Lambda detects a recursive loop, it **stops your function being invoked and notifies you.** If your design intentionally uses recursive patterns, you can change the function configuration to allow recursive invocation |
 | Detection method | Uses **AWS X-Ray tracing headers** to track events. It works without turning on X-Ray active tracing, is on by default for all AWS customers, and is **free** |
 | Threshold | A sequence of invocations caused by the same triggering event is a **chain of requests**. If your function is invoked approximately **16 times** in the same chain, Lambda stops the next invocation in that chain. Invocations from other triggers are unaffected |
-| Detection scope | Loops between your functions and **Amazon SQS, Amazon S3, and Amazon SNS**, plus **loops comprised only of Lambda functions** (invoking each other synchronously or asynchronously). When another service such as Amazon DynamoDB forms part of the loop, Lambda **can't currently detect and stop it** |
+| Detection scope | Loops between your functions and **Amazon SQS, Amazon S3, Amazon SNS, and Amazon EventBridge custom event buses**, plus **loops comprised only of Lambda functions** (invoking each other synchronously or asynchronously). When another service such as Amazon DynamoDB forms part of the loop, Lambda **can't currently detect and stop it** |
 | SDK requirement | Detection requires a minimum SDK version: Python `boto3` 1.24.46 and `botocore` 1.27.46, Node.js SDK v2 2.1147.0 and v3 3.105.0, Java 8 and 11 2.17.135, Java 17 2.20.81, Java 21 2.21.24, .NET 3.7.293.0, Ruby 3.134.0, PHP 3.232.0, Go V2 SDK 1.57.0, or higher |
 | Notifications | Health Dashboard (it can take up to 3.5 hours to appear) and email. CloudWatch metrics let you monitor the number of recursive invocations Lambda stopped |
 | Stopped events | If you have an on-failure destination or DLQ configured, Lambda also sends the event from the stopped invocation there. Using **the same resource that invokes your function** as the destination creates another loop |
@@ -986,7 +1034,7 @@ The traditional response to recursive code was "immediately set the function's c
 
 ### 6.8 The Context Object 🔄
 
-The context object provides an item that returns the "time remaining" in all three languages. All three context documents describe it only as returning **"the number of milliseconds left before the execution times out"** and **do not set a fixed default.** The value is calculated against the timeout configured for the function, so there is no per-language default. The function timeout itself defaults to 3 seconds with a maximum of 900 seconds (15 minutes).
+The context object provides an item that returns the "time remaining" in all three languages. All three context documents describe it only as returning **"the number of milliseconds left before the execution times out"** and **do not set a fixed default.** The value is calculated against the timeout configured for the function, so there is no per-language default. The function timeout itself defaults to 3 seconds with a maximum of 1,800 seconds (30 minutes).
 
 Here are the context members for the three languages.
 
@@ -1000,11 +1048,11 @@ Here are the context members for the three languages.
 | `aws_request_id` | `getAwsRequestId()` | `AwsRequestId` |
 | `log_group_name` | `getLogGroupName()` | `LogGroupName` |
 | `log_stream_name` | `getLogStreamName()` | `LogStreamName` |
-| `identity` (mobile apps) 🔄 | `getIdentity()` (mobile apps) | `Identity` (mobile apps) |
-| `client_context` (mobile apps) 🔄 | `getClientContext()` (mobile apps) | `ClientContext` (mobile apps) |
+| `identity` (mobile apps) 🆕 | `getIdentity()` (mobile apps) | `Identity` (mobile apps) |
+| `client_context` (mobile apps) 🆕 | `getClientContext()` (mobile apps) | `ClientContext` (mobile apps) |
 | — | `getLogger()` | `Logger` |
 
-🔄 The Python context **also has `identity` and `client_context`.** `identity` contains `cognito_identity_id` and `cognito_identity_pool_id`, and `client_context` contains `client.installation_id`, `client.app_title`, `client.app_version_name`, `client.app_version_code`, `client.app_package_name`, `custom`, and `env`.
+🆕 The Python context **also has `identity` and `client_context`.** `identity` contains `cognito_identity_id` and `cognito_identity_pool_id`, and `client_context` contains `client.installation_id`, `client.app_title`, `client.app_version_name`, `client.app_version_code`, `client.app_package_name`, `custom`, and `env`.
 
 🆕 The Java context object interface is in the **`aws-lambda-java-core`** library, and you can implement it to create a context class for testing. The Python context object is a class defined in the **Lambda runtime interface client**, and Powertools for AWS Lambda (Python) provides an interface definition for type hints.
 
@@ -1154,7 +1202,7 @@ This code shows three patterns: it pulls information from the event, reads confi
 
 Existing code keeps working, so **this is not a problem for the lab.** For new code, `boto3.client('dynamodb')` is the safer choice. Also, resource instances are **not thread safe** and should not be shared across threads or processes; create a new one per thread.
 
-> — Source: [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html)
+> — Source: [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
 ### 6.11 Layers
 
@@ -1219,14 +1267,14 @@ Details on encryption at rest 🆕:
 
 > — Source: [Securing Lambda environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html)
 
-### 6.13 arm64 (Graviton2) Architecture 🆕
+### 6.13 arm64 (AWS Graviton) Architecture 🆕
 
 You can select an instruction set architecture when you create a function. **All supported runtimes now support both x86_64 and arm64.**
 
 | Item | Content |
 |---|---|
-| Choices | **arm64** (64-bit ARM for the AWS Graviton2 processor), **x86_64** |
-| Benefits | arm64 functions can achieve **significantly better price and performance** than the equivalent x86_64 function. Consider it for compute-intensive workloads such as high-performance computing, video encoding, and simulation. Graviton2 provides a larger L2 cache per vCPU, which improves latency for web and mobile backends, microservices, and data processing systems, and also improves encryption performance |
+| Choices | **arm64** (64-bit ARM for AWS Graviton processors), **x86_64** |
+| Benefits | arm64 functions can achieve **significantly better price and performance** than the equivalent x86_64 function. Consider it for compute-intensive workloads such as high-performance computing, video encoding, and simulation. Lambda manages the underlying hardware and does not guarantee a specific processor generation, so your function might run on different Graviton generations depending on regional hardware availability, and your code only needs to be compatible with arm64 (AArch64), not a specific chipset. All Graviton generations provide a larger L2 cache per vCPU, which improves latency for web and mobile backends, microservices, and data processing systems, and improved encryption performance through Arm cryptographic extensions |
 | Migration requirements | The deployment package must contain only open-source components and source code you control, and each third-party library or package must provide an **arm64 version** |
 | Code compatibility | Code added through the embedded code editor probably runs on either architecture without modification. Uploaded code must be replaced with code compatible with the target architecture, and you must **check each layer and extension** for compatibility. Container image functions require a new image |
 | Deployment approach | Documentation recommends using alias routing configuration (weighted aliases) to split traffic between the x86 and arm64 versions and compare performance and latency |
@@ -1257,7 +1305,7 @@ aws lambda create-function-url-config \
 
 Setting the auth type to `NONE` bypasses IAM authentication and creates a **public endpoint that anyone can invoke**. Unless this is a lab or demo, use `AWS_IAM`, and when you do use `NONE`, be sure you know what you are exposing.
 
-> — Source: [Creating and managing Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)
+> — Source: [Creating and managing Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html)
 
 ### 6.15 Response Streaming 🆕
 
@@ -1315,7 +1363,7 @@ aws lambda create-function --function-name dictate-function --handler app.lambda
 | Pitfall | Content |
 |---|---|
 | 🔄 `-–role` | Easily typeset with a **single hyphen plus an en dash (`–`)** instead of two hyphens, so the shell won't recognize it if you copy it verbatim. Every flag must use two hyphens |
-| 🔄 `python3.8` | **Reached end of support on October 14, 2024.** Function creation is blocked from February 1, 2027, and function updates from March 3, 2027 |
+| 🔄 `python3.8` | **Reached end of support on October 14, 2024.** Function creation is blocked from July 29, 2027, and function updates from August 31, 2027. Use a supported runtime for new code |
 
 The account ID in the role ARN above is written as the documentation example `111122223333`. This is unrelated to the `--role` and `--runtime` pitfalls and does not affect how the command behaves.
 
@@ -1602,7 +1650,7 @@ You can make it the default with `aws configure set cli-binary-format raw-in-bas
 
 > — Source: [Invoking a Lambda function asynchronously](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html)
 
-### 7.6 Error Handling 🔄
+### 7.6 Error Handling 🆕
 
 Lambda errors fall into two categories.
 
@@ -1620,7 +1668,7 @@ Where to find errors:
 | Direct invocation | In the response from Lambda |
 | Asynchronous, ESM, or through another service | **Logs, a dead-letter queue, or an on-failure destination** |
 
-🔄 The concurrent execution limit of 1,000 is still the **default quota**, but two things changed.
+🆕 The concurrent execution limit of 1,000 is still the **default quota**, and there are two more things to know.
 
 - You can **request an increase** to tens of thousands.
 - **New AWS accounts start with reduced concurrency and memory quotas** that AWS raises automatically based on your usage.
@@ -1634,7 +1682,7 @@ If your system relies on retries, your **code must be idempotent.** The ESM docu
 | `Sandbox.Timedout` (Init phase timeout) | When the `Init` phase times out, Lambda re-runs `Init` on the next invocation request (a suppressed init). With a short timeout such as 3 seconds, `Init` can time out again or leave too little time for `Invoke`. Extend the timeout, increase memory (which increases CPU proportionally), or optimize initialization code |
 | `lambda:InvokeFunction not authorized` | The caller lacks the `lambda:InvokeFunction` permission (see [Section 5.2](#52-invocation-permission-is-required-even-in-the-same-account)) |
 
-> — Source: [Troubleshoot execution issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/python-exceptions.html)
+> — Source: [Troubleshoot execution issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html)
 
 ---
 
@@ -1670,7 +1718,7 @@ Details for each principle:
 | How | Install libraries using npm, pip, or other build/packaging tools | Use Maven, the Eclipse IDE plugin, or other build/packaging tools | Use Nuget, the Visual Studio plugin, or other build/packaging tools |
 | Location | All dependencies must be at the **root level** | Compiled classes and resource files at the root level, required jars in the **`/lib` directory** | **All assemblies (`.dll`) at the root level** |
 
-🔄 The **".NET Core"** label in the table above is no longer a current runtime name (see [Section 3.4](#34-supported-runtimes)). It is now `.NET 8` and `.NET 10`.
+🔄 The **".NET Core"** label in the table above is no longer a current runtime name (see [Section 3.4](#34-supported-runtimes)). The currently supported managed runtime is `.NET 10` (`dotnet10`), and `.NET 8` and `.NET 9` were deprecated on November 10, 2026.
 
 Language-specific notes:
 
@@ -1729,12 +1777,12 @@ Several Lambda quotas have changed since 2021. The table below shows current val
 | Resource | Earlier value (around September 2021) | Current | Verdict |
 |---|---|---|---|
 | Memory allocation | 128–10,240 MB | 128 MB to 10,240 MB, in **1-MB increments**. 1 vCPU at 1,769 MB | Unchanged |
-| Maximum runtime (timeout) | 15 minutes | 900 seconds (15 minutes) | Unchanged |
+| Maximum runtime (timeout) | 15 minutes | **1,800 seconds (30 minutes).** Up to 5,400 seconds (90 minutes) for asynchronous and ESM invocations on Lambda Managed Instances. The serverless service decision guide states 15 minutes, so the documents disagree | 🔄 **Maximum changed** |
 | Burst concurrency | Up to 1,000 concurrent executions per 10 seconds per function | **1,000 execution environments every 10 seconds** per function per Region. Now called the **concurrency scaling limit** | 🔄 Name changed |
 | Invocation payload | Synchronous 6 MB / **asynchronous 256 KB** | Synchronous 6 MB each for request and response / **asynchronous 1 MB** / streamed response 200 MB / 1 MB for the total combined size of request line and header values | 🔄 **Asynchronous limit changed** |
 | Deployment package | Zip 50 MB, unzipped 250 MB, **console inline editing 3 MB**, container image 10 GB | 50 MB zipped through the Lambda API or SDKs, **50 MB through the console**, 250 MB unzipped including layers and custom runtimes, container image 10 GB | 🔄 **Console item changed** |
-| `/tmp` storage | 10 GB | **Between 512 MB and 10,240 MB, in 1-MB increments** | 🔄 **Now a range** |
-| Concurrent executions | 1,000 | Default quota 1,000, **increasable to tens of thousands**. New accounts start with reduced values | 🔄 |
+| `/tmp` storage | 10 GB | Configured **between 512 MB and 10,240 MB, in 1-MB increments**. 10 GB (10,240 MB) is the maximum | Configured as a range |
+| Concurrent executions | 1,000 | Default quota 1,000, **increasable to tens of thousands**. New accounts start with reduced values | 🆕 Increasable |
 
 🆕 Current quotas not in the table above.
 
@@ -1750,7 +1798,7 @@ Several Lambda quotas have changed since 2021. The table below shows current val
 | File descriptors | **1,024** |
 | Execution processes/threads | **1,024** |
 | Storage for uploaded functions (.zip) and layers | **300 GB (unzipped)** in Lambda-managed storage. Not increasable; use **self-managed S3 code storage** beyond that |
-| Elastic network interfaces per VPC | **500** (increasable to thousands) |
+| Elastic network interfaces per VPC | **3,000** (increasable to thousands) |
 
 🆕 API request quotas:
 
@@ -1763,7 +1811,7 @@ Several Lambda quotas have changed since 2021. The table below shows current val
 | `GetPolicy` | 15 requests per second (cannot be increased) |
 | Remainder of control plane API requests | 15 requests per second **across all APIs** (cannot be increased) |
 
-A function's concurrency is the number of instances serving requests at a given time, and a sudden increase in the number of instances needed is called a **burst**.
+The values in this section are for Event Functions. Durable functions, Lambda MicroVMs (for example a maximum execution duration of 8 hours per MicroVM), Lambda Web Functions (for example a request timeout of 30 seconds by default, with a range of 3 to 900), and customer-managed runtimes have separate quota tables in the quotas document.
 
 🆕 A practical pitfall the documentation raises: **quota mismatches between services.** API Gateway has a default throttle limit of 10,000 requests per second whereas Lambda has a default concurrency of 1,000, so API Gateway can send more requests than Lambda can handle. Resolve it by requesting a Lambda concurrency increase that matches your expected traffic.
 
@@ -1800,7 +1848,7 @@ Here are the points where following the lab code and commands as written can tri
 
 | Point | Content | Reference |
 |---|---|---|
-| `python3.8` runtime | End of support October 14, 2024. New function creation is blocked from February 1, 2027 | [Section 3.4](#34-supported-runtimes) · [Section 6.17](#617-creating-a-lambda-function-aws-cli) |
+| `python3.8` runtime | End of support October 14, 2024. New function creation is blocked from July 29, 2027 | [Section 3.4](#34-supported-runtimes) · [Section 6.17](#617-creating-a-lambda-function-aws-cli) |
 | `-–role` notation | Contains an en dash, so the shell won't recognize it if you copy it verbatim | [Section 6.17](#617-creating-a-lambda-function-aws-cli) |
 | `--payload` | AWS CLI v2 requires `--cli-binary-format raw-in-base64-out` | [Section 7.5](#75-example-invoking-a-function) |
 | Environment variable overwrite | `update-function-configuration` **replaces the entire** `Variables` structure | [Section 6.12](#612-environment-variables) |
@@ -1809,7 +1857,7 @@ Here are the points where following the lab code and commands as written can tri
 | Provisioned concurrency | Cannot be applied to `$LATEST` | [Section 4.7](#47-concurrency) |
 | Timeout | The default is 3 seconds. Heavy initialization combined with the 10-second `Init` limit can cause consecutive timeouts | [Section 4.5](#45-execution-environment-lifecycle) · [Section 7.6](#76-error-handling) |
 
-> — Source: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — Source: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
 
 ---
 
@@ -1817,84 +1865,83 @@ Here are the points where following the lab code and commands as written can tri
 
 Learners may have the official courseware in hand, so this section gathers in one place where this material diverges from it. The evidence for the items flagged as new or corrected in earlier sections lives here.
 
-This module has the largest delta in the course. The courseware quota table was based on **"as of September 2021"**, the runtime list has changed substantially since then, and many features added afterward — SnapStart, function URLs, response streaming, recursive loop detection — did not exist yet.
+This module has the largest delta in the course. The courseware quota table was based on **"as of September 2021"**, and this module records the changes to that table and the runtime list and adds items such as SnapStart, function URLs, response streaming, and recursive loop detection.
 
 ### 10.1 Differences from the Courseware
 
 | Item | Courseware statement | Verified content | Source |
 |---|---|---|---|
 | Invoke permission in the same account | "If your custom application and the Lambda function it invokes belong to the same AWS account, you don't need to grant explicit permissions" | The caller needs the **`lambda:InvokeFunction` permission** regardless of the account relationship. When a user accesses a Lambda resource, Lambda evaluates **both** identity-based and resource-based policies; when an AWS service invokes, it evaluates only the resource-based policy. Without the permission you get an "is not authorized to perform: lambda:InvokeFunction" error, and this requirement also applies to Lambda functions and other compute resources that invoke functions | [Managing permissions in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html) |
-| Context "time remaining" default | Python `(default = 3 seconds)`, Java and .NET `(default = 15 minutes)` | All three context documents say only that it **"returns the number of milliseconds left before the execution times out"** and do not state a default. The value is calculated against the function's configured timeout, so there is no per-language default. Since the function timeout defaults to 3 seconds with a maximum of 900 seconds, the Python figure appears to be the default and the Java and .NET figure the maximum — an **internal inconsistency** | [Python context object](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
-| Python context list | Only the 7 properties from `function_name` to `log_stream_name` | Current documentation includes **`identity` (mobile apps) and `client_context` (mobile apps)** for Python as well. `identity` contains `cognito_identity_id` and `cognito_identity_pool_id`; `client_context` contains `client.installation_id`, `app_title`, `app_version_name`, `app_version_code`, `app_package_name`, `custom`, and `env` | [Python context object](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
+| Context "time remaining" default | Python `(default = 3 seconds)`, Java and .NET `(default = 15 minutes)` | All three context documents say only that it **"returns the number of milliseconds left before the execution times out"** and do not state a default. The value is calculated against the function's configured timeout, so there is no per-language default. The function timeout defaults to 3 seconds and its maximum at the time of the courseware was 900 seconds (15 minutes), so the Python figure matches the default and the Java and .NET figure matches the maximum — an **internal inconsistency**. The current maximum is 1,800 seconds (30 minutes) | [Python context object](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
 | The `-–role` CLI flag | A single hyphen plus an en dash (`–`) | The shell won't recognize it. Every other flag uses two hyphens. The output JSON in the same code block also contains a truncated fragment, `"State": "Active", -n:dictate-function",`. This is a typesetting error, so we corrected only the notation without citing AWS documentation | — (see [Section 10.5](#105-items-we-could-not-verify)) |
 | Duplicate "minimizing cold starts" titles | Both sections read "Minimizing cold starts 1/2" | The first section covers scheduled triggers and provisioned concurrency while the second covers Lambda SnapStart, so the second should be **"2/2."** This material splits the two sections as 1/2 and 2/2 | — (see [Section 10.5](#105-items-we-could-not-verify)) |
+| Notation for the unpublished version | `$Latest` | The Qualifier value in the Lambda API is uppercase **`$LATEST`** (pattern `\$(LATEST(\.PUBLISHED)?)`), and the documentation uses the same notation throughout | [Invoke (Lambda API Reference)](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html) |
+| Retry configuration for asynchronous invocation | "The number of retries and the retry interval are configurable" | What is configurable is the **number of retries (`MaximumRetryAttempts`, 0–2) and the maximum event age (`MaximumEventAgeInSeconds`, up to 6 hours)**. The `PutFunctionEventInvokeConfig` request body has no parameter for the retry interval, and the interval is described as one minute between the first two attempts and two minutes between the second and third | [PutFunctionEventInvokeConfig (Lambda API Reference)](https://docs.aws.amazon.com/lambda/latest/api/API_PutFunctionEventInvokeConfig.html) |
 
 ### 10.2 Changed Behavior or Defaults
 
 | Item | Courseware statement | Current | Source |
 |---|---|---|---|
-| Supported runtime list | "Node.js, Java, Python, .NET Core, Go, Ruby" | The supported runtimes table lists Node.js (22, 24, 26 preview), Python (3.10–3.15 preview), Java (8, 11, 17, 21, 25), **.NET (8, 9, 10)**, Ruby (3.3, 3.4, 4.0), and the OS-only runtime (`provided.al2023`). The `.NET Core` family and `go1.x` reached end of support, and Go and Rust run on the OS-only runtime. The Fargate vs. Lambda decision guide also includes **PowerShell** among natively supported languages | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
+| Supported runtime list | "Node.js, Java, Python, .NET Core, Go, Ruby" | The supported runtimes table has 21 rows: Node.js (22, 24, 26), Python (3.11–3.15), Java (8, 11, 17, 21, 25), **.NET 10**, Ruby (3.3, 3.4, 4.0), and the OS-only runtime (`provided.al2023`). The `.NET Core` family and `go1.x` reached end of support, and Go and Rust run on the OS-only runtime. `python3.10`, `.NET 8`, and `.NET 9` (container only) were deprecated in 2026 and moved to the deprecated table. The serverless service decision guide also includes **PowerShell** among natively supported languages, but the Lambda supported runtimes table has no PowerShell managed runtime | [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
+| Maximum function timeout | "Execution time for all requests is limited to 15 minutes (900 seconds). The default timeout is 3 seconds, but you can set any value between 1 and 900 seconds." The quota table's "maximum runtime (timeout) 15 minutes" | The default of 3 seconds is the same and the **maximum is now 1,800 seconds (30 minutes).** For Lambda Managed Instances functions, asynchronous and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) allow up to 5,400 seconds (90 minutes). The serverless service decision guide still states 15 minutes, so the **documents disagree.** This material follows the Lambda documents and could not determine the cause of the difference ([Section 10.5](#105-items-we-could-not-verify)) | [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html) |
 | Asynchronous invocation payload | 256 KB | **1 MB.** Synchronous 6 MB matches the courseware, and streamed response 200 MB plus 1 MB for combined request line and header values were added | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| `/tmp` storage | 10 GB (presented as a fixed value) | A setting you configure **between 512 MB and 10,240 MB in 1-MB increments.** No additional cost up to 512 MB; beyond that billed per GB-second. SnapStart does not support more than 512 MB | [Configure ephemeral storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html) |
 | Deployment package "console inline editing 3 MB" | 3 MB | **This item is not in the current quota table.** The table lists 50 MB zipped through the Lambda API or SDKs, **50 MB through the console**, and 250 MB unzipped. The code editor conditions are **an interpreted language runtime (Python, Node.js, Ruby) plus a package smaller than 50 MB unzipped**, and container image functions can't be edited in the console | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | "Burst concurrency" | The item name | The number (1,000 execution environments every 10 seconds per function per Region) is the same and **the name changed.** It is now the **concurrency scaling rate**, and the concurrency scaling limit in the quota table. Unused portions do not accrue | [Lambda scaling behavior](https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html) |
-| Concurrent execution limit of 1,000 | Presented as a fixed limit | An **increasable default quota** (to tens of thousands). **New AWS accounts start with reduced concurrency and memory quotas** that AWS raises automatically based on usage | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| SnapStart supported runtimes | "The Java 11 and Java 17 managed runtimes" | **Java 11 and later, Python 3.12 and later, .NET 8 and later.** Other managed runtimes, OS-only runtimes, and container images are not supported | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
-| SnapStart "at no additional cost" | Free without qualification | **No additional cost for Java managed runtimes only.** Otherwise, snapshot caching charges (**minimum 3 hours**) and restoration charges apply, both depending on the memory you allocate | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
-| SnapStart "up to 10x" | A multiplier | Current documentation uses **"as low as sub-second startup performance"** rather than a multiplier. It also notes that SnapStart works best at scale and that infrequently invoked functions might not see the same improvement. We found no basis to declare 10x wrong; we only confirmed that **the current documentation does not use that phrasing** | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
 | Asynchronous invocation record destinations | AWS Lambda, SNS, SQS, EventBridge — four | Those four **plus an Amazon S3 bucket (on failure only)**, five total. Each requires `sqs:SendMessage`, `sns:Publish`, `s3:PutObject` + `s3:ListBucket`, `lambda:InvokeFunction`, or `events:PutEvents` in the execution role | [Capturing records of asynchronous invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) |
-| Asynchronous retry configuration | "The number of retries and the retry interval are configurable" | What is configurable is the **number of retries (`MaximumRetryAttempts`, 0–2) and the maximum event age (`MaximumEventAgeInSeconds`, up to 6 hours)**; there is no parameter for the retry interval itself. The default intervals are one minute between the first two attempts and two minutes between the second and third | [Configuring error handling settings](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html) |
-| Runtime-included SDK | "The runtimes for Python and Node.js include the SDK, so you don't need to bundle them" | The inclusion is correct and **Ruby is included too**, but the conclusion is reversed. Current documentation recommends **always including SDK modules in your deployment package or a layer** for dependency control and backward compatibility during automatic runtime updates, and using the included SDK only when you can't add packages, such as the console code editor or CloudFormation inline code | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
 | Code storage location | "AWS Lambda stores your code in Amazon S3 and encrypts the data at rest" | Encryption at rest is correct. The storage location defaults to **Lambda-managed storage** (300 GB unzipped per account per Region) with **self-managed S3 code storage** using your own bucket as an option. With self-managed storage, Lambda does not store a copy of your source code | [Data encryption at rest](https://docs.aws.amazon.com/lambda/latest/dg/security-encryption-at-rest.html) |
-| Recursive code response | "Immediately set the function concurrent execution limit to 0" | Lambda now **detects recursive loops and stops them automatically** (approximately 16 invocations in the same chain of requests, on by default and free). However, detection covers only loops between your functions and SQS, S3, and SNS, plus loops of Lambda functions alone, so **loops involving DynamoDB are not detected** and the courseware's manual measure is still valid | [Recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html) |
+| Old documentation paths | `limits.html`, `intro-permission-model.html`, `dg/API_AddPermission.html`, `dg/API_CreateEventSourceMapping.html`, `csharp-package-toolkit.html` | The first four **reach their new addresses through a 301 followed by a 200.** `limits.html`→`gettingstarted-limits.html`, `intro-permission-model.html`→`lambda-permissions.html`, and `dg/API_*.html`→`api/API_*.html`. Since the API Reference was separated from the Developer Guide, citing the new paths directly is more accurate. `csharp-package-toolkit.html` returns a 302 and then a 200 at the Lambda Developer Guide root instead of its own page, so it does not land on the original topic. We did not find an end-of-support announcement | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | `invoke --payload` | Passes a JSON string directly | AWS CLI **version 2 requires `--cli-binary-format raw-in-base64-out`.** You can make it the default with `aws configure set cli-binary-format raw-in-base64-out` | [Invoking a function asynchronously](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html) |
-| Event source list | Includes Amazon Alexa, AWS CloudTrail, Amazon CloudWatch | **Amazon Alexa and AWS CloudTrail are not in** the current "Services that can invoke Lambda functions" table (28 entries). Absence from the table does not mean invocation is impossible, so we do not assert that. "Amazon CloudWatch" became **Amazon CloudWatch Logs**. The courseware qualified its list with "including but not limited to," so the list itself is not wrong | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
-| The `.NET Core` column name | ".NET Core" | Current runtime names are `.NET 8`, `.NET 9` (container only), and `.NET 10`. All `.NET Core` family runtimes reached end of support | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| `$Latest` notation | `$Latest` | Documentation writes **`$LATEST`** | [Manage Lambda function versions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) |
-| Old documentation paths | `limits.html`, `intro-permission-model.html`, `dg/API_AddPermission.html`, `dg/API_CreateEventSourceMapping.html` | All are **alive via redirects.** `limits.html`→`gettingstarted-limits.html`, `intro-permission-model.html`→`lambda-permissions.html`, and `dg/API_*.html`→`api/API_*.html`. Since the API Reference was separated from the Developer Guide, citing the new paths directly is more accurate | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| How to grant invocation permission | Only the `AddPermission` API | Current documentation presents the **full JSON policy (`PutResourcePolicy`) as the recommended path** and positions `AddPermission` for adding individual `Allow` statements. A full JSON policy can use the complete range of IAM global condition keys and explicit `Deny`, up to 20 KB. `put-resource-policy` **overwrites** the entire existing policy | [Working with resource-based policies](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) |
-| DLQ as the asynchronous best practice | "The best practice for asynchronous invocation is to create and use a DLQ" | Current documentation presents the DLQ as an **alternative to an on-failure destination.** On-failure destinations support more target types, include details about the function's response, and can be configured on a function, version, or alias. A DLQ is function-level only and sends only the event content. The DLQ itself is still supported | [Capturing records of asynchronous invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) |
-| Serverless compute classification | Only Lambda in the serverless column; Fargate only in the instructor notes | The current decision guide **classifies Fargate as serverless compute alongside Lambda.** It also presents other compute options such as AWS Batch, Elastic Beanstalk, ECS/EKS Anywhere, and Lightsail | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/choosing-aws-compute-service.html) |
-| Development tools | Third-party plugins (Eclipse, PyCharm, Visual Studio) | The current development tools document presents **AWS Toolkit for VS Code** as the local development tool and does not mention the Eclipse toolkit. The PyCharm toolkit is part of the **AWS Toolkit for JetBrains**. It also presents IaC (SAM, CDK, CloudFormation), GitHub Actions, and Powertools for AWS Lambda | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
+| AWS Toolkit for Eclipse User Guide link | The AWS Toolkit for Eclipse User Guide URL in slide 23's instructor notes (`http://docs.aws.amazon.com/AWSToolkitEclipse/latest/GettingStartedGuide/lambda.html`) | The cited URL returns **HTTP 404**. `/toolkit-for-eclipse/v1/user-guide/` and its `lambda.html` reach the AWS Toolkit for JetBrains User Guide through a 301 followed by a 200, and the current Lambda development tools document presents **AWS Toolkit for VS Code** as the local development tool without mentioning the Eclipse toolkit. We found no document declaring end of support, so we do not assert it ([Section 10.5](#105-items-we-could-not-verify)). For JetBrains IDEs use the AWS Toolkit for JetBrains, and for Visual Studio use the AWS Toolkit for Visual Studio | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
 
 ### 10.3 Discouraged or End-of-Support Items
 
 | Item | Status | Replacement | Source |
 |---|---|---|---|
-| `python3.8` runtime | **End of support October 14, 2024.** Function create blocked February 1, 2027; function update blocked March 3, 2027 | A Python runtime from the current supported table (`python3.12`, `python3.13`, `python3.14`, and so on). The projected deprecation dates are for planning, so check the table again before adopting | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| `.NET Core` runtimes | Entire family end of support: `dotnetcore3.1` 2023-04-03, `dotnetcore2.1` 2022-01-05, `dotnetcore1.0` 2019-06-27, `dotnetcore2.0` 2019-05-30 | `.NET 8` (`dotnet8`), `.NET 10` (`dotnet10`). For containers only, `dotnet9` | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| Go 1.x runtime (the "Go" entry) | **End of support January 8, 2024**, function create blocked February 8, 2024. Lambda continues to support the Go language itself | Deploy a Go executable on the OS-only runtime (`provided.al2023`). For containers, use an AWS OS-only base image | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| AWS Toolkit for Eclipse User Guide link | The cited URL returns **HTTP 404**. `/toolkit-for-eclipse/v1/user-guide/` redirects to the AWS Toolkit for JetBrains User Guide, and the current development tools document does not include the Eclipse toolkit. Relatedly, AWS SDK for Java 1.x reached end of support on December 31, 2025 | AWS Toolkit for VS Code. For JetBrains IDEs, the AWS Toolkit for JetBrains; for Visual Studio, the AWS Toolkit for Visual Studio | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
-| `csharp-package-toolkit.html` | No longer exists as its own page; redirects to the Developer Guide root (status 200 but the destination is not the original topic) | The Lambda development tools document or the AWS Toolkit for Visual Studio User Guide | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
-| boto3 resources interface | Discouraged. The AWS Python SDK team **does not intend to add new features**, and newer service features are available only through the client interface. Existing interfaces continue to operate during boto3's lifecycle | `boto3.client('dynamodb')`. Resource instances are not thread safe, so create a new one per thread | [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html) |
+| `python3.8` runtime | **End of support October 14, 2024.** Function create blocked July 29, 2027; function update blocked August 31, 2027 | A Python runtime from the current supported table (`python3.12`, `python3.13`, `python3.14`, and so on). The projected deprecation dates are for planning, so check the table again before adopting | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| `.NET Core` runtimes | Entire family end of support: `dotnetcore3.1` 2023-04-03, `dotnetcore2.1` 2022-01-05, `dotnetcore1.0` 2019-06-27, `dotnetcore2.0` 2019-05-30. `.NET 8` and `.NET 9` (container only) were deprecated afterward, on 2026-11-10 | `.NET 10` (`dotnet10`) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| Go 1.x runtime (the "Go" entry) | **End of support January 8, 2024**, function create blocked February 8, 2024. Lambda continues to support the Go language itself | Deploy a Go executable on the OS-only runtime (`provided.al2023`). For containers, use an AWS OS-only base image | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| boto3 resources interface | Discouraged. The AWS Python SDK team **does not intend to add new features**, and newer service features are available only through the client interface. Existing interfaces continue to operate during boto3's lifecycle | `boto3.client('dynamodb')`. Resource instances are not thread safe, so create a new one per thread | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
+| DLQ as the asynchronous best practice | Discouraged. Current documentation presents the DLQ as an **alternative to an on-failure destination.** On-failure destinations support more target types, include details about the function's response, and can be configured on a function, version, or alias. A DLQ is function-level only and sends only the event content. The DLQ itself is still supported | On-failure destinations (SQS standard queue, SNS standard topic, S3 bucket (on failure only), Lambda function, EventBridge event bus) | [Capturing records of asynchronous invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) |
+| Relying on the runtime-included SDK | Discouraged. The courseware says "the runtimes for Python and Node.js include the SDK, so you don't need to bundle them." The inclusion is correct and **Ruby is included too**, but current documentation recommends **always including SDK modules in your deployment package or a layer** for dependency control and backward compatibility during automatic runtime updates | Include the SDK modules you need explicitly in the deployment package or a layer. Use the included SDK only when you can't add packages, such as the console code editor or CloudFormation inline code | [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
 
 ### 10.4 What This Material Adds
 
 | Item | Summary | Why it was added | Source |
 |---|---|---|---|
-| Runtime deprecation policy and timeline | At least 180 days' notice → deprecation date (console create and update blocked, CLI/SAM/CFN still work) → at least 30 days later, create blocked → at least 60 days later, update blocked. Invocation remains possible indefinitely after deprecation. **Deprecation notifications are not available** for container image functions | Runtime end-of-support is this module's biggest change, so you need to know when each block takes effect to plan your response | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| Function URLs | A dedicated HTTP(S) endpoint at `https://<url-id>.lambda-url.<region>.on.aws`. Resource-based policies and CORS, auth type `AWS_IAM` or `NONE`. Applies only to aliases or `$LATEST`. Public internet only (no PrivateLink) | It corrects the assumption that API Gateway is the only HTTP path, and it postdates the course | [Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html) |
+| Three Lambda compute primitives | Event Functions (the original Lambda function, up to 30 minutes per invocation), Web Functions (HTTP servers, up to 15 minutes per request), and MicroVMs (up to 8 hours per session, running and suspended time combined). The API operations (`CreateFunction`, `Invoke`), `AWS::Lambda::Function`, and ARNs continue to use `function` | To show that Lambda is wider than a single function, and to make clear that "Lambda function" in this module means an Event Function | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| Runtimes that have already been deprecated | In 2026, `python3.10` (10-31), `dotnet8` and `dotnet9` (11-10), `provided.al2` (07-31), and `nodejs20.x` (04-30) were deprecated and moved from the supported table to the deprecated table. Most create blocks fall on 2027-07-29 and update blocks on 2027-08-31 | Items that were listed in the supported runtimes table have since passed their deprecation dates, so you need to know which runtimes not to use for new functions | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| Runtime deprecation policy and timeline | At least 180 days' notice → deprecation date (console create and update blocked, CLI/SAM/CFN still work) → at least 30 days later, create blocked → at least 60 days later, update blocked. Some runtimes have later block dates. Invocation remains possible indefinitely after deprecation. **Deprecation notifications are not available** for container image functions | Runtime end-of-support is this module's biggest change, so you need to know when each block takes effect to plan your response | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| Function URLs | A dedicated HTTP(S) endpoint at `https://<url-id>.lambda-url.<region>.on.aws`. Resource-based policies and CORS, auth type `AWS_IAM` or `NONE`. Applies only to aliases or `$LATEST`. Public internet only (no PrivateLink) | To correct the assumption that API Gateway is the only HTTP path | [Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html) |
 | Response streaming | Up to 200 MB through function URLs, `InvokeWithResponseStream`, or the API Gateway proxy integration. Uncapped for the first 6 MB, then 2 MBps. Node.js only among managed runtimes. Always shows as buffered in console tests | It is the answer people reach for when a response exceeds the 6 MB limit | [Response streaming](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html) |
-| Recursive loop detection | Tracks chains of requests using X-Ray tracing headers. Stops the next invocation at approximately 16 in the same chain. On by default and free. Detection covers your functions, SQS, S3, and SNS. Requires a minimum SDK version | The old "set concurrency to 0" guidance is now only half the picture | [Recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html) |
-| arm64 (Graviton2) | All supported runtimes support both x86_64 and arm64. Price and performance benefits. Requires checking arm64 compatibility of dependencies, layers, and extensions. Default is `x86_64` when `Architectures` is omitted | Architecture is a basic decision at function creation but was missing from the original material | [Instruction set architecture](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html) |
+| Recursive loop detection | Tracks chains of requests using X-Ray tracing headers. Stops the next invocation at approximately 16 in the same chain. On by default and free. Detection covers your functions, SQS, S3, SNS, EventBridge custom event buses, and loops made only of Lambda functions. Loops that involve DynamoDB and similar services are not detected, so setting the concurrent execution limit to 0 by hand is still valid. Requires a minimum SDK version | The old "set concurrency to 0" guidance is now only half the picture | [Recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html) |
+| arm64 (AWS Graviton) | All supported runtimes support both x86_64 and arm64. Price and performance benefits. Lambda does not guarantee a specific Graviton generation. Requires checking arm64 compatibility of dependencies, layers, and extensions. Default is `x86_64` when `Architectures` is omitted | Architecture is a basic decision at function creation but was missing from the original material | [Instruction set architecture](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html) |
 | Weighted alias canary deployments | One alias splits traffic across up to two versions. Both versions must share the execution role and DLQ configuration and both must be published. Confirm with the `x-amz-executed-version` header and the `START` log. Rolling deployments with CodeDeploy and SAM (`AutoPublishAlias`, `DeploymentPreference`) | It goes beyond "an alias points to one version" to the safety mechanism used in real deployments | [Weighted alias canary deployments](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html) |
 | The precise meaning of reserved concurrency | A control that sets **both the maximum and the minimum.** Also used to prevent overwhelming downstream resources. **No additional charge.** Provisioned concurrency is billed, can't be used on `$LATEST`, and is capped at unreserved concurrency minus 100 | Reserved and provisioned concurrency are easily confused, so their purpose, price, and constraints are separated | [Understanding Lambda function scaling](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
+| What the concurrent execution limit of 1,000 means | An **increasable default quota** per account per Region (to tens of thousands). **New AWS accounts start with reduced concurrency and memory quotas** that AWS raises automatically based on usage | So that "a concurrent execution limit of 1,000" is not read as a fixed limit | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | The 10-second `Init` limit | The `Init` phase is limited to 10 seconds. If exceeded, Lambda retries at the first invocation using the configured timeout (suppressed init). Provisioned concurrency, SnapStart, and Managed Instances get 130 seconds or the configured timeout, whichever is higher (up to 900 seconds) | You meet the cause of timeouts in heavy-initialization functions directly in the lab | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
 | Cold start statistics | Under **1% of invocations**, from under 100 ms to over 1 second. More common in infrequently invoked development and test functions | Knowing the frequency and duration, not just the definition, lets you gauge the real impact | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
+| SnapStart coverage and pricing | Java 11 and later, Python 3.12 and later, .NET 8 and later (with the Lambda base images for those runtimes, in both ZIP and container image formats). **Only Java managed runtimes have no additional cost**; otherwise snapshot caching charges (minimum 3 hours) and restoration charges apply. Other managed runtimes such as nodejs24.x and ruby4.0, and OS-only runtimes, are not supported | To correct the impression that SnapStart is Java-only and to show the pricing difference by runtime | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
 | ESM batching and provisioned mode | Invocation on whichever comes first: batching window (0–300 seconds; default 0 for Kinesis, DynamoDB, and SQS, 500 ms for Kafka, MQ, and DocumentDB), batch size, or a 6 MB payload. At-least-once processing makes idempotency essential. Provisioned mode sets minimum and maximum pollers for MSK, Kafka, and SQS | These are the values you actually tune the polling model with | [Event source mappings](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html) |
 | DynamoDB ESM details | The 4-times-per-second polling is a **base rate**. `ParallelizationFactor` 1–10 (default 1) for concurrency per shard, with item-level ordering preserved. `TRIM_HORIZON` is recommended as the starting position. Up to 2 functions per shard for single-Region tables, 1 recommended for global tables | These are the first settings to reach for when increasing stream throughput | [Using Lambda with DynamoDB](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
-| Shareable test events | Private (10 per function) and shareable. Shareable events are stored in the `lambda-testevent-schemas` EventBridge schema registry and require all the relevant API permissions. Also invokable with `sam remote test-event` | Teams often get blocked on permissions when trying to share test events | [Testing Lambda functions in the console](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html) |
-| `sam local` subcommands | `generate-event`, `invoke`, `start-api`, `start-lambda` | Actually running local tests requires distinguishing the subcommands | [Testing with sam local](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html) |
+| The current event source table | A 28-entry table states the invocation method (event source mapping, synchronous, asynchronous, secret rotation). Amazon Alexa and AWS CloudTrail, which the courseware lists, are not in the table (that does not mean invocation is impossible), "Amazon CloudWatch" became CloudWatch Logs, and entries such as Amazon MQ, MSK, DocumentDB, Application Load Balancer, and EventBridge Scheduler appear. How long a synchronous caller waits differs by service | The courseware list was an example of "including but not limited to," so it is not wrong, but this lets you compare it with the current table | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| How to grant invocation permission | The full JSON policy (`PutResourcePolicy`) is the recommended path, and `AddPermission` is for adding individual `Allow` statements. A full JSON policy can use the complete range of IAM global condition keys and explicit `Deny`, up to 20 KB, and `put-resource-policy` **overwrites** the entire existing policy | Knowing only `AddPermission` misses the overwrite pitfall and the condition key constraints | [Working with resource-based policies](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) |
+| Compute service classification | The current decision guide **classifies Fargate as serverless compute alongside Lambda** and introduces Lambda as three form factors: Event Functions, Web Functions, and MicroVMs. It also presents ECS Express Mode, ECS Managed Instances, EKS Auto Mode, EKS Hybrid Nodes, AWS Batch, Elastic Beanstalk, ECS/EKS Anywhere, and Lightsail | The choices have widened, which changes the frame for comparison | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
+| Development tools | **AWS Toolkit for VS Code** for local development, SAM, CDK, and CloudFormation for IaC, GitHub Actions for deployment automation, and Powertools for AWS Lambda for libraries. The PyCharm toolkit is part of the **AWS Toolkit for JetBrains** | To show the current set of development tools, which the courseware introduced mainly as third-party plugins | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
+| Mobile app members of the Python context object | Current documentation says the Python context also has **`identity` (mobile apps) and `client_context` (mobile apps)**. `identity` contains `cognito_identity_id` and `cognito_identity_pool_id`; `client_context` contains `client.installation_id`, `app_title`, `app_version_name`, `app_version_code`, `app_package_name`, `custom`, and `env` | To match the Java and .NET lists | [Python context object](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
+| `/tmp` storage configuration | A setting you configure **between 512 MB and 10,240 MB in 1-MB increments.** No additional cost up to 512 MB; beyond that billed per GB-second. SnapStart does not support more than 512 MB. 10 GB (10,240 MB) is the maximum | To show the range and billing so that it is not read as a fixed value | [Configure ephemeral storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html) |
+| How long synchronous callers wait | A function can run for up to 30 minutes, but the caller may stop waiting first: API Gateway REST APIs 29 seconds by default, HTTP APIs 30 seconds at most, and Cognito user pool triggers 5 seconds | It is a common reason a caller times out even after you raise the function timeout | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| EventBridge Scheduler recommended | EventBridge scheduled rules are a legacy feature, and the documentation recommends EventBridge Scheduler for schedule-based invocation. Scheduler invokes the function asynchronously | To name the currently recommended tool for the "schedule a function" cold start approach | [Tutorial: Schedule a AWS Lambda function](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html) |
+| Two common invocation errors | The causes and responses for `Sandbox.Timedout` and `lambda:InvokeFunction not authorized` | These are errors you actually meet in the lab | [Troubleshoot invocation issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html) |
 | Environment variable limits and cautions | 4 KB total, version-specific configuration, keys must start with a letter and be at least 2 characters using only letters, numbers, and `_`. **`update-function-configuration` replaces the entire structure.** Secrets Manager recommended for sensitive data. Default AWS managed key (free) or a customer managed key, plus helpers for encryption in transit | Not knowing the full-replace behavior loses existing variables in the lab | [Environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html) |
 | Layer details | Extracted into the `/opt` directory. **Available only for .zip functions.** Useful for locking an embedded SDK version. Not recommended for Go and Rust | Knowing the constraints and uses of layers is what tells you when to use them | [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html) |
-| Three kinds of container base image | AWS base images (including the runtime interface emulator), AWS OS-only base images, and non-AWS base images. **The package type (.zip ↔ image) can't be changed for an existing function.** Multi-architecture images are not supported. AL2023 transition | These are the choices and the irreversible constraint when picking container deployment | [Container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html)  |
+| Three kinds of container base image | AWS base images (including the runtime interface emulator), AWS OS-only base images, and non-AWS base images. **The package type (.zip ↔ image) can't be changed for an existing function.** Multi-architecture images are not supported. AL2023 transition | These are the choices and the irreversible constraint when picking container deployment | [Container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) |
 | The list of changes that qualify for version publication | Code, environment variables, runtime, handler, layers, memory, timeout, VPC, DLQ, IAM role, description, architecture, ephemeral storage, package type, code storage mode, logging, file system, SnapStart, tracing. **Reserved concurrency does not qualify.** Version numbers are never reused | Knowing what creates a new version makes version management predictable | [Manage function versions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) |
 | X-Ray details | `Active` and `PassThrough` modes. Sampling of 1 request per second plus 5 percent (not configurable). Two segments per trace (`AWS::Lambda`, `AWS::Lambda::Function`). Not supported for MSK, Kafka, MQ, or DocumentDB ESMs | The X-Ray integration, previously just a name, is filled in so it can actually be read | [Visualize invocations using AWS X-Ray](https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html) |
 | Lambda API request quotas | Synchronous invocation is 10 requests per second per instance (total limit = concurrency × 10). `GetFunction` 100 per second, `GetPolicy` 15 per second, and the remainder of control plane APIs 15 per second across all APIs (none increasable) | This is the basis for judging which limit you hit when you see throttling | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| Other new quotas | Environment variables 4 KB, resource-based policy 20 KB, streaming bandwidth 2 MBps, network bandwidth per execution environment 625 Mbps, container image settings 16 KB, test events 10, file descriptors and threads 1,024, Lambda-managed code storage 300 GB, ENIs per VPC 500 | These items were absent from the old quota table, so they are filled in with current values | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| More granular pricing structure | Separate x86 and Arm price tables with GB-second tiers, a free tier of 1 million requests and 400,000 GB-seconds per month, ephemeral storage billed above 512 MB, provisioned concurrency and SnapStart billed separately, and Lambda MicroVMs billed per instance-second | Understanding the cost impact of cold starts and provisioned concurrency needs the billing structure | [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/) |
-| Lambda durable functions | Workflows that run for **up to 1 year** using checkpoint-and-replay execution. No compute charges during wait periods. SDKs for JavaScript, TypeScript, Python, Java, and C# (.NET) | It is the newer execution model that goes beyond the 15-minute limit assumption | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
-| Lambda Managed Instances and MicroVMs | Managed Instances run functions on a wide range of EC2 instance types while retaining Lambda's operational simplicity. MicroVMs are session-based isolated sandboxes for running untrusted code, a distinct compute primitive | They are recent changes that broaden the compute choices, so their existence and place are noted | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
+| Other new quotas | Environment variables 4 KB, resource-based policy 20 KB, streaming bandwidth 2 MBps, network bandwidth per execution environment 625 Mbps, container image settings 16 KB, test events 10, file descriptors and threads 1,024, Lambda-managed code storage 300 GB, ENIs per VPC 3,000 | These items were absent from the old quota table, so they are filled in with current values | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
+| More granular pricing structure | Separate x86 and Arm price tables with per-architecture GB-second tiers, a free tier of 1 million requests and 400,000 GB-seconds per month, ephemeral storage billed above 512 MB, provisioned concurrency and SnapStart billed separately, Lambda MicroVMs billed per instance-second, and Web Functions billed per request and active CPU time | Understanding the cost impact of cold starts and provisioned concurrency needs the billing structure | [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/) |
+| Lambda durable functions | Workflows that run for **up to 1 year** using checkpoint-and-replay execution. No compute charges during wait periods. SDKs for JavaScript, TypeScript, Python, Java, and C# (.NET) | It is an execution model that goes beyond the per-invocation timeout, so its existence is noted | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
+| Lambda Managed Instances | Run Event Functions on a wide range of EC2 instance types while retaining Lambda's operational simplicity. One execution environment handles several requests concurrently, and asynchronous and ESM invocations run up to 90 minutes | It widens the compute choices, so its existence and place are noted | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
 | ABAC for function access control | Attach tags to a function and specify the same tags on API requests or IAM principals, then use them in the condition element of an IAM policy to control function access | It is the third access control current documentation presents, beyond identity- and resource-based policies | [Managing permissions in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html) |
 
 ### 10.5 Items We Could Not Verify
@@ -1903,13 +1950,15 @@ Recorded honestly. Check these before stating them definitively in class.
 
 | Item | Status |
 |---|---|
-| The SnapStart "up to 10x" figure | We confirmed only that **the current SnapStart documentation does not contain that phrasing**; it says "as low as sub-second." **Whether 10x was accurate in the past or holds under specific conditions today could not be determined from documentation.** If you cite a multiplier in class, make clear that the source is the courseware |
+| The per-invocation time limit for Event Functions | The Lambda configuration, quotas, overview, and Invoke API documents state a maximum of 30 minutes (1,800 seconds), but the serverless service decision guide (updated August 21, 2026) states a maximum of 15 minutes per invocation. **This material follows the Lambda documents' 30 minutes, and we could not determine which document's update accounts for the difference.** The same guide's mention of PowerShell among supported languages also differs from the Lambda supported runtimes table, which has no PowerShell managed runtime |
+| The SnapStart "up to 10x" figure | We confirmed only that **the current SnapStart documentation does not contain that phrasing**; it says "as low as sub-second." **Whether 10x was accurate in the past or holds under specific conditions today could not be determined from documentation.** For that reason we did not list the courseware's statement as a difference. If you cite a multiplier in class, make clear that the source is the courseware |
+| Lambda pricing tier boundaries | From the pricing page we confirmed only that the first x86 tier runs up to 6 billion GB-seconds per month (US East (Ohio) basis). **We could not confirm** the later tiers (x86 next 9 billion and over 15 billion) or the Arm tier boundaries, because they are not in the page text we fetched, so we left them out of the text |
 | The specific names of AWS managed layers | Layers come in "AWS managed layers" and "partner or third-party layers," but we could not find a source that names them. We verified the layer documentation's overview, versioning, and packaging topics, but **did not fetch a page that names or exemplifies the managed layers AWS provides.** We did not guess names |
 | Whether Amazon Alexa can still invoke Lambda | We confirmed only that **Amazon Alexa and AWS CloudTrail are absent** from the "Services that can invoke Lambda functions" table (28 entries). Absence from the table does not mean invocation is impossible. The `AddPermission` API documentation still has an `EventSourceToken` parameter "for Alexa Smart Home functions," which suggests support remains, but **we did not fetch the Alexa Skills Kit documentation** |
 | The official support status of the AWS Toolkit for Eclipse | We confirmed three things: the URL the courseware cites returns 404, `/toolkit-for-eclipse/v1/user-guide/` redirects to the JetBrains toolkit guide, and the current Lambda development tools document does not include the Eclipse toolkit. **We did not find a statement declaring that the AWS Toolkit for Eclipse has reached end of support.** Documentation disappearing and an end-of-support declaration are different things, so we did not assert it |
 | The `-–role` typesetting error | A notation error the shell can't parse. This is not the kind of fact you verify against AWS documentation but a typesetting problem, so we corrected only the notation without citing a source. The same applies to the `"State": "Active", -n:dictate-function",` fragment in the same code block |
 | Duplicate "minimizing cold starts" titles | Not a documentation matter for the same reason. We split the two sections as 1/2 and 2/2 |
 | The remaining fields in the function creation response JSON | Whether fields such as `LastUpdateStatus`, `RevisionId`, `State`, and `PackageType` still appear in the current `CreateFunction` **response** was checked only as far as the `CreateFunction` **request** documentation; **we did not fetch the full list of response elements.** We did confirm that `State`, `StateReason`, and `StateReasonCode` appear in the `GetFunctionConfiguration` response |
-| Detailed behavior of Lambda MicroVMs and durable functions | We confirmed that both features exist and that they are billed per instance-second and run for up to 1 year respectively, from the quota documentation and the decision guide. **We did not fetch their dedicated guides (`lambda-microvms-guide.html`, `durable-functions.html`).** They are outside this module's scope, so we recorded only their existence and location |
-| Actual Lambda unit prices | We confirmed the **billing structure** on the pricing page (requests + GB-seconds, separate x86 and Arm tables, tier boundaries, and a free tier of 1 million requests and 400,000 GB-seconds). **The specific dollar amounts could not be retrieved because the page renders them dynamically through a Region selector and the values are not in the source HTML.** If you need unit prices, select your Region on the pricing page and read them directly |
+| Detailed behavior of Lambda Web Functions, MicroVMs, durable functions, and customer-managed runtimes | From the overview and quota documents we confirmed that the three primitives exist and their top-level characteristics (up to 15 minutes per HTTP request for Web Functions, up to 8 hours for MicroVMs, and up to 1 year for durable functions). **We did not fetch their dedicated guides (`web-functions.html`, `lambda-microvms-guide.html`, `durable-functions.html`, `runtimes-customer-managed.html`).** They are outside this module's scope, so we recorded only their existence and location |
+| Actual Lambda unit prices | We confirmed the **billing structure** on the pricing page (requests + GB-seconds, separate x86 and Arm tables, and a free tier of 1 million requests and 400,000 GB-seconds). **The specific dollar amounts could not be retrieved because the page renders them dynamically through a Region selector and the values are not in the source HTML.** If you need unit prices, select your Region on the pricing page and read them directly |
 | The detailed procedure for Lab 4 | The original lab material contains only an architecture diagram and the objectives, with no step-by-step procedural text. With no source text to summarize, this material covers only the objectives and the cautions in [Section 9.3](#93-where-the-lab-can-trip-you-up) |

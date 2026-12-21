@@ -21,7 +21,7 @@
 >
 > - 🆕 강의에서 다루지 않은 내용. AWS 공식 문서로 확인해 더한 항목입니다.
 > - 🔄 강의 당시와 달라져 교정한 항목입니다. 무엇이 어떻게 달라졌는지는 [10장](#10-교재-대비-변경-사항)에 모아 두었습니다.
-> - 검증일: 2026년 8월 30일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
+> - 검증일: 2026년 12월 22일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
 > - 이 모듈은 이 과정에서 강의 당시와 현재의 차이가 가장 큰 모듈입니다. Lambda의 할당량, 런타임 목록, SnapStart 지원 범위, 비동기 페이로드 한도가 그동안 많이 바뀌었습니다.
 
 ---
@@ -89,15 +89,15 @@ AWS는 세 가지 유형의 컴퓨팅을 제공합니다. 인스턴스에서 컨
 
 | 범주 | 현재 문서가 제시하는 서비스 |
 |---|---|
-| Amazon EC2 계열 | Amazon EC2(Graviton4·Trn2·P5eN 인스턴스 포함), EC2 Auto Scaling, EC2 Image Builder, AWS Elastic Beanstalk, Amazon Lightsail |
-| 컨테이너 | Amazon ECS, Amazon ECS Anywhere, Amazon EKS, Amazon EKS Anywhere, Amazon ECR, AWS Batch |
-| 서버리스 | **AWS Fargate**, **AWS Lambda** |
+| Amazon EC2 계열 | Amazon EC2(Graviton5·Graviton4 기반 계열, Trn3·Trn2, P6-B200, G6f 인스턴스 포함), EC2 Auto Scaling, EC2 Image Builder, AWS Elastic Beanstalk, Amazon Lightsail |
+| 컨테이너 | Amazon ECS, Amazon ECS Anywhere, Amazon ECS Express Mode, Amazon ECS Managed Instances, Amazon EKS, EKS Auto Mode, EKS Hybrid Nodes, Amazon EKS Anywhere, Amazon ECR, AWS Batch |
+| 서버리스 | **AWS Fargate**, **AWS Lambda**(Event Functions·Web Functions·MicroVMs 세 폼 팩터) |
 
-🆕 현재 문서는 **Fargate를 Lambda와 나란히 서버리스 컴퓨팅으로 분류**합니다. 컨테이너는 직접 관리하는 EC2 인스턴스에서 실행하거나 AWS 관리형 컴퓨팅인 Fargate에서 실행할 수 있습니다.
+🆕 현재 문서는 **Fargate를 Lambda와 나란히 서버리스 컴퓨팅으로 분류**합니다. 컨테이너는 직접 관리하는 EC2 인스턴스에서 실행하거나 AWS 관리형 컴퓨팅인 Fargate에서 실행할 수 있습니다. Fargate는 Amazon ECS, Amazon EKS, AWS Batch와 함께 쓰는 컨테이너용 서버리스 컴퓨팅 엔진입니다.
 
-> — 출처: [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/choosing-aws-compute-service.html)
+> — 출처: [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html)
 
-AWS Fargate는 컨테이너를 서버리스 컴퓨팅 모델로 실행하는 ECS 및 EKS에서 지원됩니다. Amazon EKS 사용 설명서에도 Fargate로 Kubernetes 파드를 실행하는 항목이 있고, Fargate 프로필로 어떤 파드를 Fargate에서 시작할지 제어합니다. Fargate에서 실행되는 각 파드는 자체 컴퓨팅 경계를 가지며 커널·CPU·메모리·ENI를 다른 파드와 공유하지 않습니다.
+Amazon EKS 사용 설명서에는 Fargate로 Kubernetes 파드를 실행하는 항목이 있고, Fargate 프로필로 어떤 파드를 Fargate에서 시작할지 제어합니다. Fargate에서 실행되는 각 파드는 자체 컴퓨팅 경계를 가지며 커널·CPU·메모리·ENI를 다른 파드와 공유하지 않습니다.
 
 > — 출처: [Simplify compute management with AWS Fargate (Amazon EKS)](https://docs.aws.amazon.com/eks/latest/userguide/fargate.html)
 
@@ -126,7 +126,7 @@ AWS Fargate는 컨테이너를 서버리스 컴퓨팅 모델로 실행하는 ECS
 |---|---|---|
 | 실행 모델 | 컨테이너 기반 서버리스 컴퓨팅 | 이벤트 기반 서버리스 함수(선택적 durable 오케스트레이션) |
 | 지원 언어 | 컨테이너에서 실행할 수 있는 모든 언어 | Node.js, Python, Java, C#, Go, Ruby, **PowerShell** + 사용자 지정 런타임 |
-| 실행 시간 제한 | 하드 제한 없음 | **호출당 15분** (durable functions는 최대 1년 워크플로) |
+| 실행 시간 제한 | 하드 제한 없음 | **호출당 최대 30분(1,800초)**. 이 안내서는 15분이라고 적습니다(아래 참고). durable functions는 최대 1년 워크플로 |
 | 메모리 | 최대 244GiB | 최대 10GiB |
 | CPU | 최대 32 vCPU | 메모리에 비례해 최대 6 vCPU |
 | 상태 관리 | 실행 중 메모리 상태 유지 가능 | 설계상 스테이트리스(외부 저장소 필요) |
@@ -137,9 +137,13 @@ AWS Fargate는 컨테이너를 서버리스 컴퓨팅 모델로 실행하는 ECS
 
 두 서비스가 공유하는 이점: 운영 부담 감소, 사용량 기반 과금, 빠른 배포, 내장 고가용성, 단순화된 컴플라이언스, 코드 집중.
 
+**문서마다 수치가 다릅니다.** 이 비교표의 출처인 서버리스 서비스 선택 안내서(2026년 8월 21일 갱신)는 Lambda의 실행 시간 제한을 호출당 15분이라고 적습니다. 반면 Lambda 구성 문서, 할당량 문서, 개요 문서는 Event Functions의 시간 제한 최댓값을 1,800초(30분)라고 적습니다. Lambda Managed Instances 함수의 비동기 호출과 이벤트 소스 매핑 호출(Amazon MQ·DocumentDB 제외)은 최대 90분입니다. 이 자료는 Lambda 문서의 30분을 따랐고 두 문서의 차이가 어느 쪽 갱신 때문인지는 확인하지 못했습니다([10.5절](#105-검증하지-못한-항목)). 지원 언어 행의 PowerShell도 이 안내서의 서술이며 Lambda 지원 런타임 표([3.4절](#34-지원-런타임))에는 PowerShell 관리형 런타임이 없습니다.
+
 선택 기준(현재 문서): 이벤트 중심 작업·예측 불가능한 워크로드·대기가 많은 오케스트레이션이면 Lambda 함수, 안정적·예측 가능하고 EC2 요금과 특수 컴퓨팅이 유리하면 Lambda Managed Instances, 특정 리소스 요구가 있는 컨테이너 애플리케이션이나 지속 프로세스면 Fargate입니다.
 
 > — 출처: [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html)
+
+> — 출처: [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
 
 ### 2.5 Lambda 요금 구조 🔄
 
@@ -149,11 +153,11 @@ Lambda 요금은 "호출당, 실행 시간 및 메모리 사용량"으로 요약
 |---|---|
 | 과금 기준 | 처리한 **요청 수** + 코드가 실행된 **기간(GB-초)**. 메모리를 선택하면 CPU와 리소스가 비례해 주어집니다 |
 | 프리 티어 | 월 100만 요청 + 400,000 GB-초 |
-| 아키텍처별 요금 🆕 | **x86 가격과 Arm 가격이 따로** 있습니다. 각각 월 GB-초 사용량 구간별 계층 요금(x86은 첫 60억 / 다음 90억 / 150억 초과 GB-초, Arm은 첫 75억 / 다음 112.5억 / 187.5억 초과) |
+| 아키텍처별 요금 🆕 | **x86 가격과 Arm 가격이 따로** 있습니다. 각 아키텍처의 월 집계 사용량에 따라 계층 요금을 적용하며, 첫 구간은 월 60억 GB-초까지입니다(미국 동부(오하이오) 기준). 이후 구간의 경계값은 [10.5절](#105-검증하지-못한-항목)을 보세요 |
 | 임시 스토리지 🆕 | 512MB까지 추가 비용 없음. 그 이상은 GB-초로 과금 |
 | 프로비저닝된 동시성 🆕 | 구성한 동시성 양과 구성 기간에 대해 별도 과금. 활성 상태에서 실행되면 요청·기간 요금도 부과 |
 | SnapStart 🆕 | 스냅샷 캐싱을 함수 버전이 활성인 기간(**최소 3시간**) 동안 과금 |
-| Lambda MicroVMs 🆕 | 인스턴스-초 단위 과금 |
+| Lambda MicroVMs·Web Functions 🆕 | MicroVMs는 인스턴스-초 단위 과금, Web Functions는 요청 수와 활성 CPU 시간 기준 과금(요금 페이지는 Event Functions·MicroVMs·Web Functions 세 탭으로 나뉩니다) |
 
 > — 출처: [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
 
@@ -183,7 +187,19 @@ Lambda 요금은 "호출당, 실행 시간 및 메모리 사용량"으로 요약
 
 AWS Lambda가 실행하는 코드가 **Lambda 함수**입니다. Lambda 함수는 **스테이트리스(stateless)** 방식이고, 이 덕분에 수신 이벤트의 속도에 따라 빠르게 확장할 수 있습니다. 프로그래밍 모델은 스테이트리스이지만 코드에서 Amazon S3나 Amazon DynamoDB 같은 다른 웹 서비스를 호출하면 상태 기반 데이터에 액세스할 수 있습니다.
 
-### 3.2 Lambda를 호출하는 이벤트 소스 🔄
+Lambda는 워크로드 패턴에 따라 **세 가지 컴퓨팅 프리미티브**를 제공합니다. **Lambda Event Functions**는 원래 Lambda 함수라고 부르던 유형의 이름이고 Lambda 콘솔에는 **Event function**으로 표시됩니다. 기반 리소스는 그대로여서 API 작업(`CreateFunction`, `Invoke` 등), AWS SDK, AWS CLI, `AWS::Lambda::Function` 리소스 타입, ARN은 계속 `function`을 씁니다. 코드·인프라 템플릿·IAM 권한을 바꿀 필요가 없습니다. **이 모듈에서 "Lambda 함수"는 Event Functions를 가리키며** 이 과정의 실습도 이 경로입니다.
+
+| 프리미티브 | 실행 방식 | 시간 제한 |
+|---|---|---|
+| Lambda Event Functions 🆕 | 이벤트나 API 호출에 응답해 핸들러 함수를 실행합니다. 기본적으로 실행 환경 하나가 한 번에 요청 하나를 처리합니다(Lambda Managed Instances는 실행 환경 하나가 여러 요청을 동시에 처리) | 호출당 최대 30분. Managed Instances의 비동기·이벤트 소스 매핑 호출은 최대 90분. Durable Functions로 최대 1년에 걸치는 다단계 워크플로 |
+| Lambda Web Functions 🆕 | 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행합니다. Node.js 코드가 포트에서 요청을 받고 Express 같은 웹 프레임워크를 어댑터 없이 씁니다. 실행 환경 하나가 여러 요청을 동시에 처리합니다 | HTTP 요청당 최대 15분(기본 30초) |
+| Lambda MicroVMs 🆕 | 사용자나 작업마다 격리된 컴퓨팅 환경을 제공합니다. 고객이 제공한 MicroVM 이미지로 실행하고 API로 만들고 일시 중지·재개·종료합니다 | 세션당 최대 8시간(실행·일시 중지 시간을 합산) |
+
+세 프리미티브는 서버 관리 불필요, 사용량 기반 과금, 관리형 네트워킹, Firecracker 가상화라는 공통 기반을 공유합니다. Web Functions와 MicroVMs의 세부 동작은 이 모듈의 범위를 넘어서므로 존재와 특성만 다룹니다([10.5절](#105-검증하지-못한-항목)).
+
+> — 출처: [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+
+### 3.2 Lambda를 호출하는 이벤트 소스 🆕
 
 이벤트 소스는 다음과 같이 분류할 수 있습니다(전체 목록은 아닙니다).
 
@@ -202,12 +218,13 @@ AWS Lambda가 실행하는 코드가 **Lambda 함수**입니다. Lambda 함수�
 | 이벤트 기반 **동기** 호출 | Amazon API Gateway, Amazon Cognito, Amazon Connect Customer, Application Load Balancer, Amazon Data Firehose, Amazon Lex, Amazon S3 Batch, Amazon VPC Lattice |
 | 이벤트 기반 **비동기** 호출 | AWS CloudFormation, Amazon CloudWatch Logs, AWS CodeCommit, AWS CodePipeline, AWS Config, AWS IoT, Amazon SES, Amazon SNS, Amazon S3, Amazon EventBridge Scheduler(시간 기반) |
 | 동기 또는 비동기 | Amazon EventBridge(버스·규칙은 비동기, 파이프는 동기 또는 비동기), AWS Step Functions |
+| 시크릿 교체 | AWS Secrets Manager |
 
 위 분류와 현재 표의 차이:
 
-- 🔄 **Amazon Alexa**와 **AWS CloudTrail**은 현재 표에 없습니다. 표에 없다는 것이 호출이 불가능하다는 뜻은 아니므로 단정하지 않습니다(`AddPermission` API에는 여전히 "Alexa Smart Home 함수용" `EventSourceToken` 파라미터가 있습니다).
-- 🔄 "Amazon CloudWatch"는 표에서 **Amazon CloudWatch Logs**로 구체화되었습니다.
-- 🆕 표에 추가된 항목: Amazon DocumentDB, Amazon MQ, Amazon MSK, 셀프 매니지드 Apache Kafka, Application Load Balancer, Amazon EventBridge Scheduler, Amazon Data Firehose, Amazon Lex, Amazon S3 Batch, Amazon VPC Lattice, Amazon Connect Customer, AWS Config, AWS CodeCommit.
+- 🆕 **Amazon Alexa**와 **AWS CloudTrail**은 현재 표에 없습니다. 표에 없다는 것이 호출이 불가능하다는 뜻은 아니므로 단정하지 않습니다(`AddPermission` API에는 여전히 "Alexa Smart Home 함수용" `EventSourceToken` 파라미터가 있습니다).
+- 🆕 "Amazon CloudWatch"는 표에서 **Amazon CloudWatch Logs**로 구체화되었습니다.
+- 🆕 앞의 범주 예시에 없던 표의 항목: Amazon DocumentDB, Amazon MQ, Amazon MSK, 셀프 매니지드 Apache Kafka, Application Load Balancer, Amazon EventBridge Scheduler, Amazon Data Firehose, Amazon Lex, Amazon S3 Batch, Amazon VPC Lattice, Amazon Connect Customer, AWS Config, AWS CodeCommit.
 - 🆕 이벤트 기반 호출 외에 Amazon EC2, 셀프 매니지드 Apache Kafka, Kubernetes와도 Lambda를 함께 쓸 수 있습니다.
 - 🆕 한 함수에 **여러 트리거**를 둘 수 있고 각 트리거는 독립적인 클라이언트처럼 동작하며, Lambda가 함수에 전달하는 각 이벤트에는 **하나의 트리거 데이터만** 담깁니다. 트리거는 Lambda가 아니라 **이벤트를 생성하는 서비스가 저장·관리**합니다.
 
@@ -238,23 +255,22 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 
 ### 3.4 지원 런타임 🔄
 
-런타임을 "Node.js, Java, Python, .NET Core, Go, Ruby"로 나열하기도 하지만 **이 목록은 현재와 다릅니다.** `.NET Core` 계열과 `go1.x`는 지원이 종료되었습니다.
+런타임을 "Node.js, Java, Python, .NET Core, Go, Ruby"로 나열하기도 하지만 **이 목록은 현재와 다릅니다.** `.NET Core` 계열(`dotnetcore1.0`·`2.0`·`2.1`·`3.1`)은 2019년 5월부터 2023년 4월 사이에, `go1.x`는 2024년 1월 8일에 지원이 종료되었습니다. 새 코드는 `.NET 10`을 쓰고, Go는 OS 전용 런타임(`provided.al2023`)에서 실행합니다.
 
 각 주요 언어 릴리스마다 `nodejs24.x`, `python3.14` 같은 고유한 **런타임 식별자**가 있고, 주요 버전을 바꾸려면 식별자를 직접 변경해야 합니다(AWS는 주요 버전 간 하위 호환성을 보장할 수 없으므로 고객이 수행하는 작업입니다).
 
-현재 지원 런타임 표(25행)입니다. **예상 폐기일은 계획 목적이며 변경될 수 있습니다.**
+현재 지원 런타임 표(21행, 2026년 12월 22일 기준)입니다. **예상 폐기일은 계획 목적이며 변경될 수 있습니다.**
 
 | 이름 | 식별자 | 운영 체제 | 예상 폐기일 |
 |---|---|---|---|
-| Node.js 26 (퍼블릭 프리뷰) | `nodejs26.x` | Amazon Linux 2023 | 미정 |
+| Node.js 26 | `nodejs26.x` | Amazon Linux 2023 | 2029-04-30 |
 | Node.js 24 | `nodejs24.x` | Amazon Linux 2023 | 2028-04-30 |
-| Node.js 22 | `nodejs22.x` | Amazon Linux 2023 | 2027-04-30 |
-| Python 3.15 (퍼블릭 프리뷰) | `python3.15` | Amazon Linux 2023 | 미정 |
+| Node.js 22 | `nodejs22.x` | Amazon Linux 2023 | 2027-05-30 |
+| Python 3.15 | `python3.15` | Amazon Linux 2023 | 2029-06-30 |
 | Python 3.14 | `python3.14` | Amazon Linux 2023 | 2029-06-30 |
 | Python 3.13 | `python3.13` | Amazon Linux 2023 | 2029-06-30 |
 | Python 3.12 | `python3.12` | Amazon Linux 2023 | 2028-10-31 |
 | Python 3.11 | `python3.11` | Amazon Linux 2 | 2027-06-30 |
-| Python 3.10 | `python3.10` | Amazon Linux 2 | 2026-10-31 |
 | Java 25 | `java25` | Amazon Linux 2023 | 2029-06-30 |
 | Java 21 | `java21` | Amazon Linux 2023 | 2029-06-30 |
 | Java 17 | `java17.al2023` | Amazon Linux 2023 | 2029-06-30 |
@@ -264,8 +280,6 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 | Java 11 | `java11` | Amazon Linux 2 | 2027-06-30 |
 | Java 8 | `java8.al2` | Amazon Linux 2 | 2027-06-30 |
 | .NET 10 | `dotnet10` | Amazon Linux 2023 | 2028-11-14 |
-| .NET 9 (컨테이너 전용) | `dotnet9` | Amazon Linux 2023 | 2026-11-10 |
-| .NET 8 | `dotnet8` | Amazon Linux 2023 | 2026-11-10 |
 | Ruby 4.0 | `ruby4.0` | Amazon Linux 2023 | 2029-03-31 |
 | Ruby 3.4 | `ruby3.4` | Amazon Linux 2023 | 2028-03-31 |
 | Ruby 3.3 | `ruby3.3` | Amazon Linux 2023 | 2027-03-31 |
@@ -273,12 +287,32 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 
 몇 가지 유의점:
 
-- 🆕 **Amazon Linux 2는 2026년 6월 30일 EOL 예정**입니다. AL2 기반 런타임(`java8.al2`·`java11`·`java17`·`python3.10`·`python3.11`·`provided.al2`)은 표의 폐기일까지만 패치됩니다. AWS는 AL2023 기반 런타임으로 가능한 빨리 업그레이드할 것을 권장하고, Java 버전을 올릴 수 없는 경우를 위해 AL2023 기반 Java 8·11·17 런타임을 제공합니다.
-- 🆕 **모든 지원 런타임이 x86_64와 arm64를 함께 지원**합니다([6.13절](#613-arm64graviton2-아키텍처)).
-- 🆕 Go와 Rust는 **OS 전용 런타임**(`provided.al2023`)으로 실행합니다. 다른 언어는 함수 코드와 함께 또는 레이어에 사용자 지정 런타임을 배포할 수 있습니다.
-- 🆕 Lambda는 언어가 **LTS 단계**에 도달한 뒤에만 관리형 런타임을 제공하고, LTS 릴리스가 예정되지 않은 버전에는 관리형 런타임을 제공하지 않습니다.
+- 🆕 **Amazon Linux 2는 2026년 6월 30일에 EOL에 도달했습니다.** AL2 기반 런타임(`java8.al2`·`java11`·`java17`·`python3.11`)은 critical·selected important AL2 보안 이슈 패치와 언어 런타임 패치를 표의 폐기일까지 받습니다. AWS는 AL2023 기반 런타임으로 가능한 빨리 업그레이드할 것을 권장하고, Java 버전을 올릴 수 없는 경우를 위해 AL2023 기반 Java 8·11·17 런타임을 제공합니다.
+- 🆕 **모든 지원 런타임이 x86_64와 arm64를 함께 지원**합니다([6.13절](#613-arm64aws-graviton-아키텍처)).
+- 🆕 Go와 Rust는 **OS 전용 런타임**(`provided.al2023`)으로 실행합니다. 다른 언어나 언어 버전은 문서가 권장하는 **customer-managed runtime**을 만들거나, 함수 패키지나 레이어에 언어 런타임을 담아 OS 전용 런타임으로 실행하는 방식(BYOL)을 쓸 수 있습니다.
+- 🆕 Lambda는 언어가 **LTS 단계**에 도달한 뒤에만 관리형 런타임을 제공하고, LTS 릴리스가 예정되지 않은 버전에는 관리형 런타임을 제공하지 않습니다. 앞으로 나올 런타임의 목표 출시 시점은 Ruby 4.1(2027년 3월), Java 29(2027년 10월), Node.js 27(2027년 11월), Python 3.16(2027년 11월), .NET 12(2027년 12월)이며 변경될 수 있습니다.
 
-> — 출처: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+**이미 폐기된 런타임(2026년 12월 22일 기준 발췌)** 🆕
+
+아래 런타임은 폐기일이 지났습니다. `python3.10`·`dotnet8`·`dotnet9`·`provided.al2`·`nodejs20.x`는 2026년에 폐기되어 지원 런타임 표에서 폐기 표로 옮겨졌고, `python3.8`(실습 4의 예제 명령에 쓰이는 런타임)·`go1.x`·`.NET Core` 계열(옛 런타임 목록에 나오던 이름)은 훨씬 전에 폐기되었습니다. 폐기 이후에도 함수는 호출할 수 있지만 보안 패치와 기술 지원이 중단됩니다. 새 함수에는 쓰지 말고 지원 런타임으로 올립니다.
+
+| 이름 | 식별자 | 폐기일 | 함수 생성 차단 | 함수 업데이트 차단 |
+|---|---|---|---|---|
+| .NET 8 | `dotnet8` | 2026-11-10 | 2027-07-29 | 2027-08-31 |
+| .NET 9 (컨테이너 전용) | `dotnet9` | 2026-11-10 | 해당 없음 | 해당 없음 |
+| Python 3.10 | `python3.10` | 2026-10-31 | 2027-07-29 | 2027-08-31 |
+| OS 전용 런타임(Amazon Linux 2) | `provided.al2` | 2026-07-31 | 2027-07-29 | 2027-08-31 |
+| Node.js 20 | `nodejs20.x` | 2026-04-30 | 2027-07-29 | 2027-08-31 |
+| Python 3.9 | `python3.9` | 2025-12-15 | 2027-07-29 | 2027-08-31 |
+| Python 3.8 | `python3.8` | 2024-10-14 | 2027-07-29 | 2027-08-31 |
+| Go 1.x | `go1.x` | 2024-01-08 | 2024-02-08 | 2027-08-31 |
+| .NET Core 3.1 | `dotnetcore3.1` | 2023-04-03 | 2023-04-03 | 2023-05-03 |
+
+`dotnetcore1.0`(2019-06-27), `dotnetcore2.0`(2019-05-30), `dotnetcore2.1`(2022-01-05)과 그 밖의 폐기 런타임은 같은 폐기 표에 있습니다. 표의 일부 차단일은 통상의 30일·60일보다 늦게 잡혀 있습니다([3.5절](#35-런타임-폐기-정책과-일정)).
+
+> — 출처: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+
+> — 출처: [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html)
 
 ### 3.5 런타임 폐기 정책과 일정 🆕
 
@@ -295,9 +329,13 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 
 책임 분담: Lambda는 지원되는 관리형 런타임과 컨테이너 기본 이미지의 보안 업데이트를 큐레이션·게시하고 기본적으로 자동 적용합니다. 컨테이너 이미지로 배포한 함수는 **사용자가 최신 기본 이미지로 다시 빌드해 재배포**해야 하고, 컨테이너 이미지 함수에는 **폐기 알림이 제공되지 않습니다.** 어느 경우든 함수 코드와 그 종속성 업데이트는 사용자 책임입니다.
 
+🆕 일부 런타임은 함수 생성 차단일과 업데이트 차단일을 위 최소 기간(30일·60일)보다 늦춰 두었습니다. Lambda는 3.4절 표의 날짜 전에는 차단하지 않습니다. customer-managed runtime은 게시자가 폐기 일정을 정하며 Lambda가 폐기 알림을 보내지 않습니다.
+
 🆕 새 리전에서는 향후 6개월 내 폐기 예정 런타임을 지원하지 않습니다.
 
-> — 출처: [Lambda runtimes — Runtime deprecation policy](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — 출처: [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html)
+
+> — 출처: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
 
 ### 3.6 런타임에 포함된 AWS SDK 🔄
 
@@ -312,7 +350,7 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 
 🆕 실무에서 이것이 문제가 되는 구체적 사례: **재귀 루프 감지**([6.7절](#67-재귀-루프-감지))는 최소 SDK 버전을 요구하므로(Python `boto3` 1.24.46·`botocore` 1.27.46 이상), 런타임 내장 버전이 그보다 낮으면 감지가 동작하지 않습니다.
 
-> — 출처: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — 출처: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
 
 ---
 
@@ -536,7 +574,13 @@ DLQ 메시지 속성은 `RequestID`, `ErrorCode`(HTTP 상태 코드), `ErrorMess
 
 - 새로운 호출 요청은 사용 가능한 실행 환경에서 처리됩니다. 사용할 수 없거나 사용량이 많으면 새 환경이 생성되어 요청을 처리하고, **이 새로운 환경은 다른 실행 환경과 리소스를 공유하지 않습니다.**
 - 런타임은 일정 시간 이벤트가 수신되지 않아 종료된 경우 사용하지 못할 수 있습니다.
-- 모든 요청의 실행 시간은 **15분(900초)** 으로 제한됩니다. **기본 시간 제한은 3초**이고 1~900초 사이에서 설정할 수 있습니다. 기간은 코드가 실행을 시작한 시간부터 반환하거나 종료될 때까지 계산되며 밀리초 단위로 올림 처리됩니다.
+- 함수의 **기본 시간 제한은 3초**이고 1초 단위로 최대 **1,800초(30분)** 까지 설정할 수 있습니다. Lambda Managed Instances 함수의 비동기 호출과 이벤트 소스 매핑 호출(Amazon MQ·DocumentDB 제외)은 최대 5,400초(90분)까지 허용됩니다. 기간은 코드가 실행을 시작한 시간부터 반환하거나 종료될 때까지 계산되며 밀리초 단위로 올림 처리됩니다.
+- 서버리스 서비스 선택 안내서는 이 최댓값을 15분이라고 적어 문서마다 수치가 다릅니다([2.4절](#24-fargate와-lambda-비교)).
+- 동기 호출 서비스는 함수가 끝나기 전에 응답 대기를 멈출 수 있습니다. 함수는 반환하거나 시간 제한에 도달할 때까지 계속 실행되고 그 시간만큼 과금됩니다. 호출자별 대기 시간은 API Gateway REST API 기본 29초, API Gateway HTTP API 최대 30초, Amazon Cognito 사용자 풀 트리거 5초입니다.
+
+> — 출처: [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
+
+> — 출처: [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html)
 
 🆕 현재 문서의 동시성 정의와 계산식:
 
@@ -593,16 +637,18 @@ aws lambda put-provisioned-concurrency-config --function-name my-function \
 
 | 방법 | 설명 |
 |---|---|
-| Lambda 함수 예약 | 함수를 특정 주기로 실행하는 규칙을 만들어 둡니다. EventBridge의 시간 기반 트리거로 함수를 미리 깨워 둡니다 |
+| Lambda 함수 예약 | 함수를 특정 주기로 실행하는 일정을 만들어 둡니다. EventBridge Scheduler의 시간 기반 호출로 함수를 미리 깨워 둡니다 |
 | 프로비저닝된 동시성 | 지정한 개수만큼 Lambda 실행 환경을 미리 초기화해 웜 스타트 상태로 이벤트를 대기시킵니다 |
 
-EventBridge로 함수를 일정에 따라 실행하는 방법은 다음 문서에 정리되어 있습니다.
+EventBridge 예약 규칙(scheduled rules)은 레거시 기능입니다. 문서는 일정에 따라 대상을 호출할 때 **EventBridge Scheduler**를 쓰기를 권장하며, Scheduler는 Lambda 함수를 비동기로 호출합니다. 함수를 일정에 따라 실행하는 방법은 다음 문서에 정리되어 있습니다.
 
-> — 출처: [Tutorial: Schedule AWS Lambda functions using EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html)
+> — 출처: [Tutorial: Schedule a AWS Lambda function](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html)
+
+> — 출처: [Invoke a Lambda Event Function on a schedule](https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html)
 
 프로비저닝된 동시성의 현재 정의와 제약은 [4.7절](#47-동시성)에 정리했습니다. 특히 **`$LATEST`에는 적용할 수 없다**는 제약이 실습에서 자주 걸립니다. 이벤트 소스가 있으면 그 이벤트 소스가 프로비저닝된 동시성을 구성한 별칭·버전을 가리키도록 해야 하며, 그러지 않으면 함수가 프로비저닝된 환경을 쓰지 않습니다.
 
-### 4.9 콜드 스타트 최소화하기 2/2 — Lambda SnapStart 🔄
+### 4.9 콜드 스타트 최소화하기 2/2 — Lambda SnapStart 🆕
 
 콜드 스타트를 줄이는 두 번째 방법이 Lambda SnapStart입니다. 핵심은 다음과 같습니다.
 
@@ -612,17 +658,17 @@ EventBridge로 함수를 일정에 따라 실행하는 방법은 다음 문서�
 
 동작 원리는 이렇습니다. 함수 버전을 게시할 때 Lambda가 함수를 초기화하고, 초기화된 실행 환경의 메모리·디스크 상태에 대한 **Firecracker MicroVM 스냅샷**을 촬영하고 암호화하고 짧은 지연 시간 액세스를 위해 캐시합니다. 처음 호출하거나 호출이 확장될 때 처음부터 초기화하는 대신 캐시된 스냅샷에서 실행 환경을 재개합니다. Lambda는 복원력을 위해 각 스냅샷의 사본 여러 개를 유지하고 최신 런타임·보안 업데이트를 자동으로 패치합니다.
 
-SnapStart는 처음 Java 관리형 런타임 전용으로 출시된 뒤 지원 범위와 요금이 넓어졌습니다. 현재 기준은 다음과 같습니다.
+현재 SnapStart의 지원 범위와 요금 기준은 다음과 같습니다.
 
 | 항목 | 현재 |
 |---|---|
-| 지원 런타임 🔄 | **Java 11 이상, Python 3.12 이상, .NET 8 이상** |
-| 성능 표현 🔄 | **"최대 1초 미만(as low as sub-second) 시작 성능"** |
-| 요금 🔄 | **Java 관리형 런타임만 추가 비용 없음.** 그 밖에는 스냅샷 캐싱 요금(최소 3시간)과 복원 요금 |
+| 지원 런타임 🆕 | **Java 11 이상, Python 3.12 이상, .NET 8 이상**. 해당 런타임의 Lambda 기본 이미지에서 ZIP·컨테이너 이미지 배포 형식 모두 지원 |
+| 성능 표현 🆕 | **"최대 1초 미만(as low as sub-second) 시작 성능"** |
+| 요금 🆕 | **Java 관리형 런타임만 추가 비용 없음.** 그 밖에는 스냅샷 캐싱 요금(최소 3시간)과 복원 요금 |
 
 🆕 함께 알아 둘 제약:
 
-- 그 밖의 관리형 런타임(예: `nodejs24.x`, `ruby4.0`), **OS 전용 런타임, 컨테이너 이미지는 지원하지 않습니다.**
+- 그 밖의 관리형 런타임(예: `nodejs24.x`, `ruby4.0`)과 **OS 전용 런타임은 지원하지 않습니다.** SnapStart 문서는 .NET 지원 범위를 ".NET 8 이상"이라고 적습니다. `.NET 8`은 2026년 11월 10일에 폐기되었습니다([3.4절](#34-지원-런타임)).
 - **프로비저닝된 동시성, Amazon EFS, Amazon S3 Files, 512MB를 초과하는 임시 스토리지를 지원하지 않습니다.**
 - **게시된 버전과 버전을 가리키는 별칭에만** 쓸 수 있고 `$LATEST`에는 쓸 수 없습니다.
 - 대규모 호출에서 가장 효과적이며 **호출 빈도가 낮은 함수는 같은 개선을 보지 못할 수 있습니다.**
@@ -707,7 +753,7 @@ Amazon S3 트리거를 예로 들면, S3가 함수를 호출하려면 함수의 
 
 > — 출처: [Process Amazon S3 event notifications with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 
-### 5.4 리소스 기반 정책 구성 방법 🔄
+### 5.4 리소스 기반 정책 구성 방법 🆕
 
 호출 권한을 부여하는 방법은 **두 가지**이며, 현재는 전체 JSON 정책 방식이 권장됩니다.
 
@@ -966,6 +1012,8 @@ Amazon S3가 함수로 보내는 이벤트의 JSON 구조입니다. 아래 예�
 
 > — 출처: [Process Amazon S3 event notifications with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 
+> — 출처: [Troubleshoot execution issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html)
+
 ### 6.7 재귀 루프 감지 🆕
 
 재귀 코드에 대한 전통적인 대응은 "코드를 고치는 동안 함수의 동시 실행 한도를 즉시 0으로 설정해 모든 호출을 막는 것"이었습니다. **현재 Lambda는 특정 유형의 재귀 루프를 자동으로 감지해 중지합니다.**
@@ -975,7 +1023,7 @@ Amazon S3가 함수로 보내는 이벤트의 JSON 구조입니다. 아래 예�
 | 기본 동작 | 재귀 루프를 감지하면 **함수 호출을 중지하고 알립니다.** 의도적으로 재귀 패턴을 쓴다면 함수 구성을 바꿔 재귀 호출을 허용할 수 있습니다 |
 | 감지 방식 | **AWS X-Ray 트레이싱 헤더**로 이벤트를 추적합니다. X-Ray 활성 트레이싱을 켜지 않아도 동작하고 모든 AWS 고객에게 기본 활성화되어 있으며 **무료**입니다 |
 | 임계값 | 같은 트리거 이벤트로 발생한 호출 시퀀스를 **요청 체인(chain of requests)** 이라 하고, 함수가 같은 체인에서 **약 16회** 호출되면 그 체인의 다음 호출을 중지합니다. 다른 트리거에서 온 호출은 영향을 받지 않습니다 |
-| 감지 범위 | 함수 자신, **Amazon SQS, Amazon S3, Amazon SNS** 사이의 루프와 **Lambda 함수만으로 구성된 루프**(동기·비동기 상호 호출). Amazon DynamoDB처럼 다른 서비스가 루프에 포함되면 **감지·중지할 수 없습니다** |
+| 감지 범위 | 함수 자신, **Amazon SQS, Amazon S3, Amazon SNS, Amazon EventBridge 사용자 지정 이벤트 버스** 사이의 루프와 **Lambda 함수만으로 구성된 루프**(동기·비동기 상호 호출). Amazon DynamoDB처럼 다른 서비스가 루프에 포함되면 **감지·중지할 수 없습니다** |
 | SDK 요구 사항 | 감지에는 최소 SDK 버전이 필요합니다. Python `boto3` 1.24.46·`botocore` 1.27.46, Node.js SDK v2 2.1147.0·v3 3.105.0, Java 8·11 2.17.135, Java 17 2.20.81, Java 21 2.21.24, .NET 3.7.293.0, Ruby 3.134.0, PHP 3.232.0, Go V2 SDK 1.57.0 이상 |
 | 알림 | Health Dashboard(최초 표시까지 최대 3.5시간)와 이메일. CloudWatch 지표로 중지된 재귀 호출 수를 모니터링할 수 있습니다 |
 | 중지된 이벤트 | 온-실패 대상이나 DLQ를 구성했다면 중지된 호출의 이벤트를 거기로 보냅니다. 이때 함수를 호출하는 것과 **같은 리소스를 대상으로 쓰면 또 다른 루프**가 생깁니다 |
@@ -986,7 +1034,7 @@ Amazon S3가 함수로 보내는 이벤트의 JSON 구조입니다. 아래 예�
 
 ### 6.8 컨텍스트 객체 🔄
 
-컨텍스트 객체는 세 언어 모두에서 "남은 시간"을 반환하는 항목을 제공합니다. 세 언어의 컨텍스트 문서는 이 항목을 "**시간 초과 전에 남은 밀리초 수를 반환한다**"고만 기술하고 **고정 기본값을 두지 않습니다.** 이 값은 함수에 구성된 시간 제한을 기준으로 계산되므로 언어별 기본값이 따로 있는 것이 아닙니다. 함수 시간 제한 자체의 기본값이 3초, 최대가 900초(15분)입니다.
+컨텍스트 객체는 세 언어 모두에서 "남은 시간"을 반환하는 항목을 제공합니다. 세 언어의 컨텍스트 문서는 이 항목을 "**시간 초과 전에 남은 밀리초 수를 반환한다**"고만 기술하고 **고정 기본값을 두지 않습니다.** 이 값은 함수에 구성된 시간 제한을 기준으로 계산되므로 언어별 기본값이 따로 있는 것이 아닙니다. 함수 시간 제한 자체의 기본값이 3초, 최댓값이 1,800초(30분)입니다.
 
 세 언어의 컨텍스트 항목 목록입니다.
 
@@ -1000,11 +1048,11 @@ Amazon S3가 함수로 보내는 이벤트의 JSON 구조입니다. 아래 예�
 | `aws_request_id` | `getAwsRequestId()` | `AwsRequestId` |
 | `log_group_name` | `getLogGroupName()` | `LogGroupName` |
 | `log_stream_name` | `getLogStreamName()` | `LogStreamName` |
-| `identity` (모바일 앱) 🔄 | `getIdentity()` (모바일 앱) | `Identity` (모바일 앱) |
-| `client_context` (모바일 앱) 🔄 | `getClientContext()` (모바일 앱) | `ClientContext` (모바일 앱) |
+| `identity` (모바일 앱) 🆕 | `getIdentity()` (모바일 앱) | `Identity` (모바일 앱) |
+| `client_context` (모바일 앱) 🆕 | `getClientContext()` (모바일 앱) | `ClientContext` (모바일 앱) |
 | — | `getLogger()` | `Logger` |
 
-🔄 Python 컨텍스트에도 **`identity`와 `client_context`가 있습니다.** `identity`는 `cognito_identity_id`·`cognito_identity_pool_id`를, `client_context`는 `client.installation_id`·`client.app_title`·`client.app_version_name`·`client.app_version_code`·`client.app_package_name`·`custom`·`env`를 포함합니다.
+🆕 Python 컨텍스트에도 **`identity`와 `client_context`가 있습니다.** `identity`는 `cognito_identity_id`·`cognito_identity_pool_id`를, `client_context`는 `client.installation_id`·`client.app_title`·`client.app_version_name`·`client.app_version_code`·`client.app_package_name`·`custom`·`env`를 포함합니다.
 
 🆕 Java 컨텍스트 객체의 인터페이스는 **`aws-lambda-java-core`** 라이브러리에 있고, 이 인터페이스를 구현해 테스트용 컨텍스트 클래스를 만들 수 있습니다. Python 컨텍스트 객체는 **Lambda 런타임 인터페이스 클라이언트**에 정의된 클래스이며, Powertools for AWS Lambda(Python)가 타입 힌트용 인터페이스 정의를 제공합니다.
 
@@ -1154,7 +1202,7 @@ def lambda_handler(event, context):
 
 기존 코드는 계속 동작하므로 **실습 진행에는 문제가 없습니다.** 새로 작성하는 코드라면 `boto3.client('dynamodb')`를 쓰는 것이 안전합니다. 또 리소스 인스턴스는 **스레드 안전하지 않아** 스레드·프로세스 간에 공유하면 안 되고 스레드마다 새로 만들어야 합니다.
 
-> — 출처: [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html)
+> — 출처: [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
 ### 6.11 레이어
 
@@ -1219,14 +1267,14 @@ aws lambda update-function-configuration --function-name my-function \
 
 > — 출처: [Securing Lambda environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html)
 
-### 6.13 arm64(Graviton2) 아키텍처 🆕
+### 6.13 arm64(AWS Graviton) 아키텍처 🆕
 
 함수를 만들 때 명령 세트 아키텍처를 선택할 수 있습니다. **현재는 모든 지원 런타임이 x86_64와 arm64를 함께 지원합니다.**
 
 | 항목 | 내용 |
 |---|---|
-| 선택지 | **arm64**(AWS Graviton2 프로세서용 64비트 ARM), **x86_64** |
-| 이점 | arm64 함수는 동등한 x86_64 함수보다 **가격·성능이 크게 좋을 수 있습니다.** 고성능 컴퓨팅, 비디오 인코딩, 시뮬레이션처럼 컴퓨팅 집약 워크로드에 적합합니다. Graviton2는 vCPU당 L2 캐시가 커서 웹·모바일 백엔드, 마이크로서비스, 데이터 처리 시스템의 지연 성능을 개선하고 암호화 성능도 좋습니다 |
+| 선택지 | **arm64**(AWS Graviton 프로세서용 64비트 ARM), **x86_64** |
+| 이점 | arm64 함수는 동등한 x86_64 함수보다 **가격·성능이 크게 좋을 수 있습니다.** 고성능 컴퓨팅, 비디오 인코딩, 시뮬레이션처럼 컴퓨팅 집약 워크로드에 적합합니다. Lambda는 하드웨어를 관리하며 특정 프로세서 세대를 보장하지 않습니다. 리전의 하드웨어 가용성에 따라 함수가 다른 Graviton 세대에서 실행될 수 있으므로 코드는 특정 칩셋이 아니라 arm64(AArch64) 호환성만 맞추면 됩니다. Graviton 세대 공통으로 vCPU당 L2 캐시가 커서 웹·모바일 백엔드, 마이크로서비스, 데이터 처리 시스템의 지연 성능을 개선하고, Arm 암호화 확장으로 암호화 성능도 좋습니다 |
 | 마이그레이션 요건 | 배포 패키지가 통제 가능한 오픈 소스·자체 코드로 구성되고, 서드 파티 종속성마다 **arm64 버전**이 있어야 합니다 |
 | 코드 호환성 | 콘솔 내장 코드 편집기로 코드를 넣었다면 대개 수정 없이 두 아키텍처에서 실행됩니다. 업로드한 코드는 대상 아키텍처와 호환되는 새 코드를 올려야 하고, **레이어와 확장도 각각 호환성을 확인**해야 합니다. 컨테이너 이미지는 새 이미지를 만들어야 합니다 |
 | 배포 전략 | 별칭 라우팅 구성(가중치 별칭)으로 x86과 arm64 버전 사이에 트래픽을 나눠 성능·지연을 비교하는 방법을 문서가 권장합니다 |
@@ -1257,7 +1305,7 @@ aws lambda create-function-url-config \
 
 인증 유형을 `NONE`으로 두면 **IAM 인증을 우회해 누구나 함수를 호출할 수 있는 퍼블릭 엔드포인트**가 됩니다. 실습·데모가 아니라면 `AWS_IAM`을 쓰고, `NONE`을 쓸 때는 무엇이 공개되는지 반드시 확인하세요.
 
-> — 출처: [Creating and managing Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)
+> — 출처: [Creating and managing Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html)
 
 ### 6.15 응답 스트리밍 🆕
 
@@ -1315,7 +1363,7 @@ aws lambda create-function --function-name dictate-function --handler app.lambda
 | 함정 | 내용 |
 |---|---|
 | 🔄 `-–role` | 하이픈 두 개가 아니라 **하이픈 하나 + en dash(`–`)** 로 조판되기 쉬워 그대로 붙여 쓰면 셸이 인식하지 못합니다. 모든 플래그는 하이픈 두 개여야 합니다 |
-| 🔄 `python3.8` | **2024년 10월 14일 지원 종료.** 함수 생성 차단은 2027년 2월 1일, 함수 업데이트 차단은 2027년 3월 3일입니다 |
+| 🔄 `python3.8` | **2024년 10월 14일 지원 종료.** 함수 생성 차단은 2027년 7월 29일, 함수 업데이트 차단은 2027년 8월 31일입니다. 새 코드에는 지원 런타임을 씁니다 |
 
 위 명령의 역할 ARN 계정 ID는 문서 예시용 `111122223333`으로 표기했습니다. `--role`·`--runtime` 함정과는 무관하며 명령의 동작에 영향이 없습니다.
 
@@ -1602,7 +1650,7 @@ aws lambda invoke --function-name dictate-function \
 
 > — 출처: [Invoking a Lambda function asynchronously](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html)
 
-### 7.6 오류 처리 🔄
+### 7.6 오류 처리 🆕
 
 Lambda 오류는 두 범주로 나뉩니다.
 
@@ -1620,7 +1668,7 @@ Lambda 오류는 두 범주로 나뉩니다.
 | 직접 호출 | Lambda 응답 |
 | 비동기·ESM·다른 서비스 경유 | **로그, 데드 레터 대기열, 온-실패 대상** |
 
-🔄 동시 실행 한도 1,000개는 현재도 **기본 할당량**으로 유효하지만 두 가지가 달라졌습니다.
+🆕 동시 실행 한도 1,000개는 현재도 **기본 할당량**으로 유효하며, 두 가지를 더 알아 둡니다.
 
 - **증액 요청**으로 수만 단위까지 올릴 수 있습니다.
 - **신규 AWS 계정은 동시성·메모리 할당량이 축소된 상태로 시작**해 사용량에 따라 자동으로 상향됩니다.
@@ -1634,7 +1682,7 @@ Lambda 오류는 두 범주로 나뉩니다.
 | `Sandbox.Timedout` (Init 단계 시간 초과) | `Init` 단계가 시간 초과되면 다음 호출 요청 때 `Init`을 다시 실행합니다(suppressed init). 시간 제한이 3초처럼 짧으면 `Init`이 다시 시간 초과되거나 `Invoke` 시간이 부족해집니다. 시간 제한 연장, 메모리 증가(CPU도 비례 증가), 초기화 코드 최적화로 대응합니다 |
 | `lambda:InvokeFunction not authorized` | 호출 주체에게 `lambda:InvokeFunction` 권한이 없습니다([5.2절](#52-같은-계정에서도-호출-권한은-필요하다)) |
 
-> — 출처: [Troubleshoot execution issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/python-exceptions.html)
+> — 출처: [Troubleshoot execution issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html)
 
 ---
 
@@ -1670,7 +1718,7 @@ Lambda는 **컨테이너 이미지**와 **.zip 파일 아카이브** 두 가지 
 | 방법 | npm, pip 또는 기타 빌드/패키징 도구를 사용해 라이브러리 설치 | Maven, Eclipse IDE 플러그인 또는 기타 빌드/패키징 도구 사용 | Nuget, Visual Studio 플러그인 또는 기타 빌드/패키징 도구 사용 |
 | 위치 | 모든 종속성은 **루트 수준**에 있어야 함 | 루트 수준에서 컴파일된 클래스 및 리소스 파일, **`/lib` 디렉터리**의 필수 jar | **루트 수준의 모든 어셈블리**(`.dll`) |
 
-🔄 위 표의 **".NET Core"** 는 현재 런타임 이름이 아닙니다([3.4절](#34-지원-런타임)). 지금은 `.NET 8`·`.NET 10`입니다.
+🔄 위 표의 **".NET Core"** 는 현재 런타임 이름이 아닙니다([3.4절](#34-지원-런타임)). 현재 지원 관리형 런타임은 `.NET 10`(`dotnet10`)이고, `.NET 8`·`.NET 9`는 2026년 11월 10일에 폐기되었습니다.
 
 언어별 유의점입니다.
 
@@ -1729,12 +1777,12 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 | 리소스 | 이전 값(2021년 9월경) | 현재 | 판정 |
 |---|---|---|---|
 | 메모리 할당 | 128~10,240MB | 128MB~10,240MB, **1MB 단위**. 1,769MB에서 1 vCPU | 그대로 |
-| 최대 런타임(시간 제한) | 15분 | 900초(15분) | 그대로 |
+| 최대 런타임(시간 제한) | 15분 | **1,800초(30분).** Lambda Managed Instances의 비동기·ESM 호출은 최대 5,400초(90분). 서버리스 서비스 선택 안내서는 15분이라고 적어 문서마다 다릅니다 | 🔄 **최댓값 변경** |
 | 버스트 동시성 | 함수당 10초당 최대 1,000회 동시 실행 | 함수·리전당 **10초당 실행 환경 1,000개**. 이름은 **동시성 조정 한도** | 🔄 이름 변경 |
 | 호출 페이로드 | 동기식 6MB / **비동기식 256KB** | 동기식 요청·응답 각각 6MB / **비동기식 1MB** / 스트리밍 응답 200MB / 요청 라인+헤더 값 합계 1MB | 🔄 **비동기 한도 변경** |
 | 배포 패키지 | Zip 50MB, 비압축 250MB, **콘솔 인라인 편집 3MB**, 컨테이너 이미지 10GB | Lambda API·SDK 업로드 50MB(압축), **콘솔 업로드 50MB**, 레이어·사용자 지정 런타임 포함 압축 해제 250MB, 컨테이너 이미지 10GB | 🔄 **콘솔 항목 변경** |
-| `/tmp` 스토리지 | 10GB | **512MB~10,240MB(1MB 단위)** | 🔄 **범위로 변경** |
-| 동시 실행 | 1,000개 | 기본 할당량 1,000, **수만 단위까지 증액 가능**. 신규 계정은 축소된 값에서 시작 | 🔄 |
+| `/tmp` 스토리지 | 10GB | **512MB~10,240MB(1MB 단위)** 범위에서 구성합니다. 10GB(10,240MB)는 최댓값입니다 | 범위로 구성 |
+| 동시 실행 | 1,000개 | 기본 할당량 1,000, **수만 단위까지 증액 가능**. 신규 계정은 축소된 값에서 시작 | 🆕 증액 가능 |
 
 🆕 위 표에 없는 현재 할당량입니다.
 
@@ -1750,7 +1798,7 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 | 파일 설명자 | **1,024** |
 | 실행 프로세스·스레드 | **1,024** |
 | 업로드 함수(.zip)·레이어 스토리지 | Lambda 관리형 스토리지 **300GB**(압축 해제 기준). 증액 불가이며 그 이상은 **자체 관리형 S3 코드 스토리지** |
-| VPC당 ENI | **500**(수천까지 증액 가능) |
+| VPC당 ENI | **3,000**(수천까지 증액 가능) |
 
 🆕 API 요청 할당량:
 
@@ -1763,7 +1811,7 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 | `GetPolicy` | 초당 15건(증액 불가) |
 | 그 밖의 제어 영역 API | **전체 API를 합쳐** 초당 15건(증액 불가) |
 
-함수의 동시성은 특정 시점에 요청을 처리하는 인스턴스의 수이고, 필요한 인스턴스 수가 갑자기 늘어나는 것을 **버스트**라고 합니다.
+이 절의 값은 Event Functions 기준입니다. Durable functions, Lambda MicroVMs(예: MicroVM당 최대 실행 기간 8시간), Lambda Web Functions(예: 요청 제한 시간 기본 30초, 3~900초 범위), customer-managed runtimes의 할당량은 할당량 문서에 별도 표가 있습니다.
 
 🆕 문서가 상기시키는 실무 함정: **서비스 간 할당량 불일치.** API Gateway의 기본 스로틀 한도는 초당 10,000건인데 Lambda의 기본 동시성은 1,000이므로, API Gateway가 Lambda가 처리할 수 있는 것보다 많은 요청을 보낼 수 있습니다. 예상 트래픽에 맞춰 Lambda 동시성 증액을 요청해 해결합니다.
 
@@ -1800,7 +1848,7 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 
 | 지점 | 내용 | 참조 |
 |---|---|---|
-| `python3.8` 런타임 | 2024년 10월 14일 지원 종료. 새 함수 생성은 2027년 2월 1일부터 차단됩니다 | [3.4절](#34-지원-런타임) · [6.17절](#617-lambda-함수-생성aws-cli) |
+| `python3.8` 런타임 | 2024년 10월 14일 지원 종료. 새 함수 생성은 2027년 7월 29일부터 차단됩니다 | [3.4절](#34-지원-런타임) · [6.17절](#617-lambda-함수-생성aws-cli) |
 | `-–role` 표기 | en dash가 섞여 있어 그대로 붙여 쓰면 셸이 인식하지 못합니다 | [6.17절](#617-lambda-함수-생성aws-cli) |
 | `--payload` | AWS CLI v2에서는 `--cli-binary-format raw-in-base64-out`이 필요합니다 | [7.5절](#75-예제-함수-호출) |
 | 환경 변수 덮어쓰기 | `update-function-configuration`은 `Variables` 구조 **전체를 대체**합니다 | [6.12절](#612-환경-변수) |
@@ -1809,7 +1857,7 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 | 프로비저닝된 동시성 | `$LATEST`에는 적용할 수 없습니다 | [4.7절](#47-동시성) |
 | 시간 초과 | 기본 3초입니다. 초기화가 무거우면 `Init` 10초 제한과 겹쳐 시간 초과가 연속 발생할 수 있습니다 | [4.5절](#45-실행-환경-수명-주기) · [7.6절](#76-오류-처리) |
 
-> — 출처: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — 출처: [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
 
 ---
 
@@ -1817,84 +1865,83 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 
 수강생이 공식 교재를 함께 볼 수 있으므로, 이 자료가 교재와 어디서 갈라지는지 한곳에 모았습니다. 앞 장에서 신규·교정으로 표시한 항목의 근거가 여기 있습니다.
 
-이 모듈은 이 과정에서 delta가 가장 큰 모듈입니다. 교재 할당량 표가 **"2021년 9월 현재"** 기준이었고, 그 이후 런타임 목록이 크게 바뀌었으며 SnapStart·함수 URL·응답 스트리밍·재귀 루프 감지처럼 그 뒤에 추가된 기능이 많습니다.
+이 모듈은 이 과정에서 delta가 가장 큰 모듈입니다. 교재 할당량 표는 **"2021년 9월 현재"** 기준이었고, 이 모듈은 그 표와 런타임 목록의 변경을 정리하고 SnapStart·함수 URL·응답 스트리밍·재귀 루프 감지 같은 항목을 더했습니다.
 
 ### 10.1 교재와 다른 점
 
 | 항목 | 교재의 서술 | 확인된 내용 | 근거 |
 |---|---|---|---|
 | 같은 계정의 호출 권한 | "사용자 정의 애플리케이션과 이 애플리케이션이 호출하는 Lambda 함수가 같은 AWS 계정에 속한 경우 명시적인 권한을 부여할 필요가 없습니다" | 계정 관계와 무관하게 호출 주체에게 **`lambda:InvokeFunction` 권한이 필요**합니다. 사용자가 Lambda 리소스에 액세스하면 Lambda는 자격 증명 기반 정책과 리소스 기반 정책을 **모두** 평가하고, AWS 서비스가 호출하면 리소스 기반 정책만 평가합니다. 권한이 없으면 "is not authorized to perform: lambda:InvokeFunction" 오류가 발생하며, 이 요구 사항은 함수를 호출하는 Lambda 함수와 다른 컴퓨팅 리소스에도 적용됩니다 | [Managing permissions in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html) |
-| 컨텍스트 "남은 시간" 기본값 | Python `(기본값 = 3초)`, Java·.NET `(기본값 = 15분)` | 세 언어의 컨텍스트 문서는 모두 **"시간 초과 전에 남은 밀리초 수를 반환한다"** 고만 기술하고 기본값을 명시하지 않습니다. 이 값은 함수에 구성된 시간 제한을 기준으로 계산되므로 언어별 기본값이 따로 있는 것이 아닙니다. 함수 시간 제한 자체의 기본값이 3초, 최대가 900초이므로 Python은 기본값을, Java·.NET은 최대값을 옮긴 것으로 보이는 **내부 불일치**입니다 | [Python 컨텍스트 객체](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
-| Python 컨텍스트 목록 | `function_name`~`log_stream_name` 7개 속성만 | 현재 문서는 Python 컨텍스트에도 **`identity`(모바일 앱)와 `client_context`(모바일 앱)** 가 있다고 기술합니다. `identity`는 `cognito_identity_id`·`cognito_identity_pool_id`를, `client_context`는 `client.installation_id`·`app_title`·`app_version_name`·`app_version_code`·`app_package_name`·`custom`·`env`를 포함합니다 | [Python 컨텍스트 객체](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
+| 컨텍스트 "남은 시간" 기본값 | Python `(기본값 = 3초)`, Java·.NET `(기본값 = 15분)` | 세 언어의 컨텍스트 문서는 모두 **"시간 초과 전에 남은 밀리초 수를 반환한다"** 고만 기술하고 기본값을 명시하지 않습니다. 이 값은 함수에 구성된 시간 제한을 기준으로 계산되므로 언어별 기본값이 따로 있는 것이 아닙니다. 함수 시간 제한의 기본값은 3초이고 교재 당시 최댓값은 900초(15분)였으므로 Python은 기본값을, Java·.NET은 최댓값을 옮긴 것과 일치하는 **내부 불일치**입니다. 현재 최댓값은 1,800초(30분)입니다 | [Python 컨텍스트 객체](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
 | CLI 플래그 `-–role` | 하이픈 하나 + en dash(`–`) | 셸이 인식하지 못합니다. 다른 플래그는 모두 하이픈 두 개입니다. 같은 코드 블록의 출력 JSON에도 `"State": "Active", -n:dictate-function",` 처럼 잘린 조각이 섞여 있습니다. 조판 오류이므로 AWS 문서 근거 없이 표기만 교정했습니다 | — ([10.5절](#105-검증하지-못한-항목)) |
 | 콜드 스타트 최소화 제목 중복 | 두 절의 제목이 모두 "콜드 스타트 최소화하기 1/2" | 앞 절은 예약 트리거와 프로비저닝된 동시성, 뒤 절은 Lambda SnapStart를 다루므로 뒤 절이 **"2/2"** 여야 합니다. 이 자료는 두 절을 1/2·2/2로 구분했습니다 | — ([10.5절](#105-검증하지-못한-항목)) |
+| 미게시 버전 표기 | `$Latest` | Lambda API의 Qualifier 값은 대문자 **`$LATEST`**(패턴 `\$(LATEST(\.PUBLISHED)?)`)이고 문서 전반이 같은 표기를 씁니다 | [Invoke (Lambda API Reference)](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html) |
+| 비동기 호출의 재시도 구성 | "재시도 횟수 및 재시도 간격은 구성 가능합니다" | 구성할 수 있는 것은 **재시도 횟수(`MaximumRetryAttempts`, 0~2)와 이벤트 최대 수명(`MaximumEventAgeInSeconds`, 최대 6시간)** 입니다. `PutFunctionEventInvokeConfig`의 요청 본문에 재시도 간격을 지정하는 파라미터가 없고, 간격은 첫 두 시도 사이 1분, 두 번째와 세 번째 사이 2분으로 서술됩니다 | [PutFunctionEventInvokeConfig (Lambda API Reference)](https://docs.aws.amazon.com/lambda/latest/api/API_PutFunctionEventInvokeConfig.html) |
 
 ### 10.2 동작·기본값이 변경된 항목
 
 | 항목 | 교재의 서술 | 현재 | 근거 |
 |---|---|---|---|
-| 지원 런타임 목록 | "Node.js, Java, Python, .NET Core, Go, Ruby" | 지원 런타임 표는 Node.js(22·24·26 프리뷰), Python(3.10~3.15 프리뷰), Java(8·11·17·21·25), **.NET(8·9·10)**, Ruby(3.3·3.4·4.0), OS 전용 런타임(`provided.al2023`)입니다. `.NET Core` 계열과 `go1.x`는 지원 종료되었고 Go·Rust는 OS 전용 런타임으로 실행합니다. Fargate·Lambda 결정 안내서는 네이티브 지원 언어에 **PowerShell**도 포함합니다 | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
+| 지원 런타임 목록 | "Node.js, Java, Python, .NET Core, Go, Ruby" | 지원 런타임 표는 21행이고 Node.js(22·24·26), Python(3.11~3.15), Java(8·11·17·21·25), **.NET 10**, Ruby(3.3·3.4·4.0), OS 전용 런타임(`provided.al2023`)으로 구성됩니다. `.NET Core` 계열과 `go1.x`는 지원 종료되었고 Go·Rust는 OS 전용 런타임으로 실행합니다. `python3.10`, `.NET 8`, `.NET 9`(컨테이너 전용)는 2026년에 폐기되어 폐기 표로 옮겨졌습니다. 서버리스 서비스 선택 안내서는 네이티브 지원 언어에 **PowerShell**도 포함하지만 Lambda 지원 런타임 표에는 PowerShell 관리형 런타임이 없습니다 | [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
+| 함수 시간 제한 최댓값 | "모든 요청의 실행 시간은 15분(900초)으로 제한됩니다. 기본 시간 제한은 3초이지만 1~900초 사이에서 설정할 수 있습니다". 한도 표의 "최대 런타임(시간 제한) 15분" | 기본값 3초는 같고 **최댓값이 1,800초(30분)** 입니다. Lambda Managed Instances 함수의 비동기·이벤트 소스 매핑 호출(Amazon MQ·DocumentDB 제외)은 최대 5,400초(90분)입니다. 서버리스 서비스 선택 안내서는 아직 15분이라고 적어 **문서마다 수치가 다릅니다.** 이 자료는 Lambda 문서를 따랐고 차이의 원인은 확인하지 못했습니다([10.5절](#105-검증하지-못한-항목)) | [Configure Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html) |
 | 비동기식 호출 페이로드 | 256KB | **1MB.** 동기식 6MB는 교재와 같고, 스트리밍 응답 200MB와 요청 라인+헤더 값 합계 1MB가 추가되었습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| `/tmp` 스토리지 | 10GB (고정값처럼 제시) | **512MB~10,240MB를 1MB 단위로 구성**하는 설정입니다. 512MB까지 추가 비용이 없고 그 이상은 GB-초로 과금되며, SnapStart는 512MB 초과를 지원하지 않습니다 | [Configure ephemeral storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html) |
 | 배포 패키지 "콘솔 인라인 편집 3MB" | 3MB | 현재 할당량 표에 이 항목이 **없습니다.** 표에는 Lambda API·SDK 업로드 50MB(압축), **콘솔 업로드 50MB**, 압축 해제 250MB가 있습니다. 코드 편집기 사용 조건은 **인터프리터 언어 런타임(Python·Node.js·Ruby) + 압축 해제 50MB 미만**이고, 컨테이너 이미지 함수는 콘솔에서 편집할 수 없습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | "버스트 동시성" | 항목 이름 | 수치(함수·리전당 10초당 실행 환경 1,000개)는 같고 **이름이 바뀌었습니다.** 현재는 **동시성 조정 속도(concurrency scaling rate)** 이고 할당량 표에서는 동시성 조정 한도입니다. 쓰지 않은 조정 속도는 누적되지 않습니다 | [Lambda scaling behavior](https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html) |
-| 동시 실행 한도 1,000 | 고정 한도처럼 서술 | **증액 가능한 기본 할당량**입니다(수만 단위까지). **신규 AWS 계정은 동시성·메모리 할당량이 축소된 상태로 시작**해 사용량에 따라 자동 상향됩니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| SnapStart 지원 런타임 | "Java 11 및 Java 17 관리형 런타임" | **Java 11 이상, Python 3.12 이상, .NET 8 이상.** 그 밖의 관리형 런타임, OS 전용 런타임, 컨테이너 이미지는 지원하지 않습니다 | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
-| SnapStart "추가 비용 없이" | 조건 없이 무료 | **Java 관리형 런타임만** 추가 비용이 없습니다. 그 밖에는 버전별 스냅샷 캐싱 요금(**최소 3시간** 과금)과 복원 요금이 발생하며 함수 메모리에 따라 달라집니다 | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
-| SnapStart "최대 10배 향상" | 배수 표현 | 현재 문서는 배수 대신 **"최대 1초 미만(as low as sub-second) 시작 성능"** 으로 기술합니다. 대규모 호출에서 가장 효과적이고 호출 빈도가 낮은 함수는 같은 개선을 보지 못할 수 있다고 명시합니다. 10배가 틀렸다고 단정할 근거는 찾지 못했고 **현재 문서에 그 표현이 없다는 것만** 확인했습니다 | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
 | 비동기 호출 레코드 대상 | AWS Lambda, SNS, SQS, EventBridge 네 개 | 이 네 개 **+ Amazon S3 버킷(실패 시에만)** 총 다섯 개. 대상별로 실행 역할에 `sqs:SendMessage`·`sns:Publish`·`s3:PutObject`+`s3:ListBucket`·`lambda:InvokeFunction`·`events:PutEvents` 권한이 필요합니다 | [Capturing records of asynchronous invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) |
-| 비동기 재시도 구성 | "재시도 횟수 및 재시도 간격은 구성 가능합니다" | 구성 가능한 것은 **재시도 횟수(`MaximumRetryAttempts`, 0~2)와 이벤트 최대 수명(`MaximumEventAgeInSeconds`, 최대 6시간)** 이며 재시도 간격 자체를 지정하는 파라미터는 없습니다. 기본 재시도 간격은 첫 두 시도 사이 1분, 두 번째와 세 번째 사이 2분입니다 | [Configuring error handling settings](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html) |
-| 런타임 내장 SDK | "Python 및 Node.js용 런타임에는 SDK가 내장되어 있으므로 번들링할 필요가 없습니다" | 내장 사실은 맞고 **Ruby도 포함**하지만 결론이 반대입니다. 현재 문서는 종속성 제어와 자동 런타임 업데이트 중 하위 호환성을 위해 SDK 모듈을 **배포 패키지나 레이어에 항상 포함**하도록 권장하고, 내장 SDK는 콘솔 코드 편집기·CloudFormation 인라인 코드처럼 추가 패키지를 넣을 수 없을 때만 쓰라고 기술합니다 | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
 | 코드 저장 위치 | "AWS Lambda는 Amazon S3에 코드를 저장하고 저장된 데이터를 암호화합니다" | 저장 중 암호화는 맞습니다. 저장 위치는 **Lambda 관리형 스토리지**(계정·리전당 300GB, 압축 해제 기준)가 기본이고 사용자 S3 버킷을 쓰는 **자체 관리형 S3 코드 스토리지**가 선택 옵션입니다. 자체 관리형을 쓰면 Lambda가 소스 코드 사본을 저장하지 않습니다 | [Data encryption at rest](https://docs.aws.amazon.com/lambda/latest/dg/security-encryption-at-rest.html) |
-| 재귀 코드 대응 | "동시 런타임 한도를 즉시 0으로 설정" | Lambda가 **재귀 루프를 자동 감지해 중지**합니다(같은 요청 체인에서 약 16회, 기본 활성·무료). 단 감지 범위는 함수 자신·SQS·S3·SNS 사이의 루프와 Lambda 함수만으로 구성된 루프이고 **DynamoDB 등이 포함되면 감지하지 못하므로** 교재의 수동 조치도 여전히 유효합니다 | [Recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html) |
+| 옛 문서 경로 | `limits.html`, `intro-permission-model.html`, `dg/API_AddPermission.html`, `dg/API_CreateEventSourceMapping.html`, `csharp-package-toolkit.html` | 앞의 네 주소는 **301 뒤 200으로 새 주소에 도착합니다.** `limits.html`→`gettingstarted-limits.html`, `intro-permission-model.html`→`lambda-permissions.html`, `dg/API_*.html`→`api/API_*.html`. API 참조가 개발자 안내서에서 별도 문서로 분리되었으므로 새 경로를 직접 인용하는 것이 정확합니다. `csharp-package-toolkit.html`은 302 뒤 200으로 개별 페이지가 아니라 Lambda 개발자 안내서 루트에 도착해 원래 항목이 아닌 곳으로 갑니다. 지원 종료 공지는 확인하지 못했습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | `invoke --payload` | JSON 문자열을 그대로 전달 | AWS CLI **버전 2에서는 `--cli-binary-format raw-in-base64-out`** 이 필요합니다. `aws configure set cli-binary-format raw-in-base64-out`으로 기본값으로 만들 수 있습니다 | [Invoking a function asynchronously](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html) |
-| 이벤트 소스 목록 | Amazon Alexa, AWS CloudTrail, Amazon CloudWatch 포함 | 현재 "Lambda 함수를 호출할 수 있는 서비스" 표(28개)에 **Amazon Alexa와 AWS CloudTrail이 없습니다**(표에 없다는 것이 불가능하다는 뜻은 아니므로 단정하지 않습니다). "Amazon CloudWatch"는 **Amazon CloudWatch Logs**로 구체화되었습니다. 교재는 "이에 국한되지 않습니다"라는 단서를 붙였으므로 목록 자체가 틀린 것은 아닙니다 | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
-| `.NET Core` 열 이름 | ".NET Core" | 현재 런타임 이름은 `.NET 8`·`.NET 9`(컨테이너 전용)·`.NET 10`입니다. `.NET Core` 계열 런타임은 모두 지원 종료되었습니다 | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| `$Latest` 표기 | `$Latest` | 문서 표기는 **`$LATEST`** 입니다 | [Manage Lambda function versions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) |
-| 옛 문서 경로 | `limits.html`, `intro-permission-model.html`, `dg/API_AddPermission.html`, `dg/API_CreateEventSourceMapping.html` | 모두 **리디렉션으로 살아 있습니다.** `limits.html`→`gettingstarted-limits.html`, `intro-permission-model.html`→`lambda-permissions.html`, `dg/API_*.html`→`api/API_*.html`. API 참조가 개발자 안내서에서 별도 문서로 분리되었으므로 새 경로를 직접 인용하는 것이 정확합니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| 호출 권한 부여 방법 | `AddPermission` API만 | 현재 문서는 **전체 JSON 정책(`PutResourcePolicy`)을 권장 경로**로 제시하고 `AddPermission`은 개별 `Allow` 문장 추가용으로 위치시킵니다. 전체 JSON 정책은 IAM 글로벌 조건 키 전체와 명시적 `Deny`를 쓸 수 있고 최대 20KB입니다. `put-resource-policy`는 기존 정책 전체를 **덮어씁니다** | [Working with resource-based policies](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) |
-| DLQ를 비동기 모범 사례로 제시 | "비동기식 호출에 대한 모범 사례는 DLQ를 생성 및 사용하는 것" | 현재 문서는 DLQ를 **온-실패 대상의 대안**으로 제시합니다. 온-실패 대상은 지원 대상이 더 많고 함수 응답 세부 정보를 호출 레코드에 포함하며 함수·버전·별칭 단위로 구성할 수 있습니다. DLQ는 함수 수준만 가능하고 이벤트 내용만 보냅니다. DLQ 자체는 여전히 지원됩니다 | [Capturing records of asynchronous invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) |
-| 서버리스 컴퓨팅 분류 | 서버리스 항목에 Lambda만, Fargate는 보조 설명에만 | 현재 결정 안내서는 **Fargate를 Lambda와 나란히 서버리스 컴퓨팅으로 분류**합니다. 또 AWS Batch, Elastic Beanstalk, ECS/EKS Anywhere, Lightsail 같은 다른 컴퓨팅 선택지도 함께 제시합니다 | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/choosing-aws-compute-service.html) |
-| 개발 도구 | 서드 파티 플러그인(Eclipse, PyCharm, Visual Studio) | 현재 개발 도구 문서는 로컬 개발 도구로 **AWS Toolkit for VS Code**를 제시하고 Eclipse 툴킷은 언급하지 않습니다. PyCharm용 툴킷은 **AWS Toolkit for JetBrains**의 일부입니다. IaC(SAM·CDK·CloudFormation), GitHub Actions, Powertools for AWS Lambda도 함께 제시합니다 | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
+| AWS Toolkit for Eclipse 사용 설명서 링크 | 슬라이드 23 강사 노트의 AWS Toolkit for Eclipse 사용 설명서 URL(`http://docs.aws.amazon.com/AWSToolkitEclipse/latest/GettingStartedGuide/lambda.html`) | 인용된 URL이 **HTTP 404**를 반환합니다. `/toolkit-for-eclipse/v1/user-guide/`와 하위 `lambda.html`은 301 뒤 200으로 AWS Toolkit for JetBrains 사용 설명서에 도착하고, 현재 Lambda 개발 도구 문서는 로컬 개발 도구로 **AWS Toolkit for VS Code**를 제시하며 Eclipse 툴킷을 언급하지 않습니다. 지원 종료를 선언한 문서는 찾지 못했으므로 지원 종료로 단정하지 않습니다([10.5절](#105-검증하지-못한-항목)). JetBrains IDE는 AWS Toolkit for JetBrains, Visual Studio는 AWS Toolkit for Visual Studio를 씁니다 | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
 
 ### 10.3 비권장·지원 종료된 항목
 
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
-| `python3.8` 런타임 | **2024년 10월 14일 지원 종료.** 함수 생성 차단 2027년 2월 1일, 업데이트 차단 2027년 3월 3일 | 현재 지원 런타임 표의 Python 런타임(`python3.12`·`python3.13`·`python3.14` 등). 표의 예상 폐기일은 계획 목적이므로 채택 전에 다시 확인 | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| `.NET Core` 런타임 | 전 계열 지원 종료. `dotnetcore3.1` 2023-04-03, `dotnetcore2.1` 2022-01-05, `dotnetcore1.0` 2019-06-27, `dotnetcore2.0` 2019-05-30 | `.NET 8`(`dotnet8`), `.NET 10`(`dotnet10`). 컨테이너 전용으로는 `dotnet9` | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| Go 1.x 런타임 | **2024년 1월 8일 지원 종료**, 함수 생성 차단 2024년 2월 8일. Lambda는 Go 언어 자체는 계속 지원 | OS 전용 런타임(`provided.al2023`)에 Go 실행 파일 배포. 컨테이너는 AWS OS 전용 기본 이미지 | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| AWS Toolkit for Eclipse 사용 설명서 링크 | 인용 URL이 **HTTP 404**. `/toolkit-for-eclipse/v1/user-guide/`는 AWS Toolkit for JetBrains 사용 설명서로 리디렉션. 현재 개발 도구 문서에 Eclipse 툴킷이 없습니다. 관련해 AWS SDK for Java 1.x는 2025년 12월 31일 지원 종료 | AWS Toolkit for VS Code. JetBrains IDE는 AWS Toolkit for JetBrains, Visual Studio는 AWS Toolkit for Visual Studio | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
-| `csharp-package-toolkit.html` | 개별 페이지로 남아 있지 않고 개발자 안내서 루트로 리디렉션됩니다(상태 200이지만 도착 지점이 원래 항목이 아님) | Lambda 개발 도구 문서 또는 AWS Toolkit for Visual Studio 사용 설명서 | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
-| boto3 리소스 인터페이스 | 비권장. AWS Python SDK 팀이 **새 기능을 추가할 계획이 없고** 새 서비스 기능은 client 인터페이스로만 제공됩니다. 기존 인터페이스는 boto3 수명 주기 동안 계속 동작 | `boto3.client('dynamodb')`. 리소스 인스턴스는 스레드 안전하지 않아 스레드마다 새로 만들어야 합니다 | [Boto3 Resources](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/resources.html) |
+| `python3.8` 런타임 | **2024년 10월 14일 지원 종료.** 함수 생성 차단 2027년 7월 29일, 업데이트 차단 2027년 8월 31일 | 현재 지원 런타임 표의 Python 런타임(`python3.12`·`python3.13`·`python3.14` 등). 표의 예상 폐기일은 계획 목적이므로 채택 전에 다시 확인 | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| `.NET Core` 런타임 | 전 계열 지원 종료. `dotnetcore3.1` 2023-04-03, `dotnetcore2.1` 2022-01-05, `dotnetcore1.0` 2019-06-27, `dotnetcore2.0` 2019-05-30. 이어서 `.NET 8`·`.NET 9`(컨테이너 전용)도 2026-11-10에 폐기 | `.NET 10`(`dotnet10`) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| Go 1.x 런타임 | **2024년 1월 8일 지원 종료**, 함수 생성 차단 2024년 2월 8일. Lambda는 Go 언어 자체는 계속 지원 | OS 전용 런타임(`provided.al2023`)에 Go 실행 파일 배포. 컨테이너는 AWS OS 전용 기본 이미지 | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| boto3 리소스 인터페이스 | 비권장. AWS Python SDK 팀이 **새 기능을 추가할 계획이 없고** 새 서비스 기능은 client 인터페이스로만 제공됩니다. 기존 인터페이스는 boto3 수명 주기 동안 계속 동작 | `boto3.client('dynamodb')`. 리소스 인스턴스는 스레드 안전하지 않아 스레드마다 새로 만들어야 합니다 | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
+| DLQ를 비동기 모범 사례로 제시 | 비권장. 현재 문서는 DLQ를 **온-실패 대상의 대안**으로 제시합니다. 온-실패 대상은 지원 대상이 더 많고 함수 응답 세부 정보를 포함하며 함수·버전·별칭 단위로 구성할 수 있습니다. DLQ는 함수 수준만 가능하고 이벤트 내용만 보냅니다. DLQ 자체는 여전히 지원됩니다 | 온-실패 대상(SQS 표준 대기열, SNS 표준 주제, S3 버킷(실패 시에만), Lambda 함수, EventBridge 이벤트 버스) | [Capturing records of asynchronous invocations](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html) |
+| 런타임 내장 SDK에 의존 | 비권장. 교재는 "Python 및 Node.js용 런타임에는 SDK가 내장되어 있으므로 번들링할 필요가 없습니다"라고 합니다. 내장 사실은 맞고 **Ruby도 포함**하지만, 현재 문서는 종속성 제어와 자동 런타임 업데이트 중 하위 호환성을 위해 SDK 모듈을 **배포 패키지나 레이어에 항상 포함**하도록 권장합니다 | 필요한 SDK 모듈을 배포 패키지나 레이어에 명시적으로 포함. 내장 SDK는 콘솔 코드 편집기·CloudFormation 인라인 코드처럼 추가 패키지를 넣을 수 없을 때만 | [Lambda Event Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
 
 ### 10.4 이 자료에서 더한 점
 
 | 항목 | 요약 | 왜 더했는가 | 근거 |
 |---|---|---|---|
-| 런타임 폐기 정책·일정 | 폐기 예고 최소 180일 → 폐기일(콘솔 생성·업데이트 불가, CLI·SAM·CFN 가능) → 최소 30일 뒤 생성 차단 → 최소 60일 뒤 업데이트 차단. 폐기 후에도 호출은 무기한 가능. 컨테이너 이미지 함수에는 **폐기 알림이 제공되지 않습니다** | 런타임 지원 종료가 이 모듈 최대의 변경이므로, 언제 무엇이 차단되는지 알아야 대응 시점을 잡을 수 있습니다 | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| 함수 URL | `https://<url-id>.lambda-url.<region>.on.aws` 전용 HTTP(S) 엔드포인트. 리소스 기반 정책과 CORS, 인증 유형 `AWS_IAM`·`NONE`. 별칭 또는 `$LATEST`에만 적용. 퍼블릭 인터넷 전용(PrivateLink 미지원) | HTTP 호출 경로가 API Gateway 하나뿐이라는 인식을 바로잡는, 그 뒤에 나온 기능이기 때문입니다 | [Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html) |
+| Lambda 세 컴퓨팅 프리미티브 | Event Functions(원래의 Lambda 함수, 호출당 최대 30분), Web Functions(HTTP 서버, 요청당 최대 15분), MicroVMs(세션당 최대 8시간, 실행·일시 중지 합산). API 작업(`CreateFunction`·`Invoke`), `AWS::Lambda::Function`, ARN은 계속 `function`을 씁니다 | Lambda의 범위가 함수 하나보다 넓고 이 모듈의 "Lambda 함수"가 Event Functions라는 것을 밝히기 위해 더했습니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| 이미 폐기된 런타임 | 2026년에 `python3.10`(10-31), `dotnet8`·`dotnet9`(11-10), `provided.al2`(07-31), `nodejs20.x`(04-30)가 폐기되어 지원 표에서 폐기 표로 옮겨졌습니다. 대부분의 생성 차단일은 2027-07-29, 업데이트 차단일은 2027-08-31입니다 | 지원 런타임 표에 올려 두었던 항목의 폐기일이 지나 목록이 바뀌었으므로, 새 함수에 쓰면 안 되는 런타임을 알아야 하기 때문입니다 | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| 런타임 폐기 정책·일정 | 폐기 예고 최소 180일 → 폐기일(콘솔 생성·업데이트 불가, CLI·SAM·CFN 가능) → 최소 30일 뒤 생성 차단 → 최소 60일 뒤 업데이트 차단. 일부 런타임은 차단일이 더 늦습니다. 폐기 후에도 호출은 무기한 가능. 컨테이너 이미지 함수에는 **폐기 알림이 제공되지 않습니다** | 런타임 지원 종료가 이 모듈 최대의 변경이므로, 언제 무엇이 차단되는지 알아야 대응 시점을 잡을 수 있습니다 | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| 함수 URL | `https://<url-id>.lambda-url.<region>.on.aws` 전용 HTTP(S) 엔드포인트. 리소스 기반 정책과 CORS, 인증 유형 `AWS_IAM`·`NONE`. 별칭 또는 `$LATEST`에만 적용. 퍼블릭 인터넷 전용(PrivateLink 미지원) | HTTP 호출 경로가 API Gateway 하나뿐이라는 인식을 바로잡기 위해 더했습니다 | [Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html) |
 | 응답 스트리밍 | 함수 URL·`InvokeWithResponseStream`·API Gateway 프록시 통합으로 최대 200MB 스트리밍. 첫 6MB 무제한, 이후 2MBps. 관리형 런타임 중 Node.js만 지원. 콘솔 테스트에서는 항상 버퍼링으로 보임 | 6MB 응답 상한을 넘는 방법으로 자주 찾게 되는 기능이라 함께 정리했습니다 | [Response streaming](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html) |
-| 재귀 루프 감지 | X-Ray 트레이싱 헤더로 요청 체인 추적. 같은 체인 약 16회에서 다음 호출 중지. 기본 활성·무료. 감지 범위는 함수 자신·SQS·S3·SNS. 최소 SDK 버전 필요 | 재귀 코드 대응이 "동시성 0"뿐이라는 옛 안내가 지금은 절반만 맞기 때문입니다 | [Recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html) |
-| arm64(Graviton2) | 모든 지원 런타임이 x86_64·arm64를 함께 지원. 가격·성능 이점. 종속성·레이어·확장의 arm64 호환성 확인 필요. `Architectures` 미지정 시 기본 `x86_64` | 아키텍처 선택은 함수 생성 시의 기본 결정인데 기존 설명에는 없어 보완했습니다 | [Instruction set architecture](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html) |
+| 재귀 루프 감지 | X-Ray 트레이싱 헤더로 요청 체인 추적. 같은 체인 약 16회에서 다음 호출 중지. 기본 활성·무료. 감지 범위는 함수 자신·SQS·S3·SNS·EventBridge 사용자 지정 이벤트 버스와 Lambda 함수만으로 구성된 루프. DynamoDB 등이 포함되면 감지하지 못하므로 "동시 실행 한도를 0으로 설정"하는 수동 조치도 여전히 유효합니다. 최소 SDK 버전 필요 | 재귀 코드 대응이 "동시성 0"뿐이라는 옛 안내가 지금은 절반만 맞기 때문입니다 | [Recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html) |
+| arm64(AWS Graviton) | 모든 지원 런타임이 x86_64·arm64를 함께 지원. 가격·성능 이점. Lambda는 특정 Graviton 세대를 보장하지 않음. 종속성·레이어·확장의 arm64 호환성 확인 필요. `Architectures` 미지정 시 기본 `x86_64` | 아키텍처 선택은 함수 생성 시의 기본 결정인데 기존 설명에는 없어 보완했습니다 | [Instruction set architecture](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html) |
 | 가중치 별칭 카나리 배포 | 하나의 별칭이 최대 두 버전으로 트래픽 분할. 두 버전은 실행 역할·DLQ 구성이 같고 둘 다 게시되어야 함. `x-amz-executed-version` 헤더와 `START` 로그로 확인. CodeDeploy·SAM으로 롤링 배포(`AutoPublishAlias`·`DeploymentPreference`) | 별칭이 버전 하나만 가리킨다는 설명을 넘어, 실제 배포에서 쓰는 안전 장치이기 때문입니다 | [Weighted alias canary deployments](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html) |
 | 예약된 동시성의 정확한 의미 | 최대치와 **최소치를 함께** 설정하는 제어. 다운스트림 과부하 방지에도 씁니다. **추가 요금 없음**. 프로비저닝된 동시성은 유료이고 `$LATEST`에 쓸 수 없으며 상한은 미예약 동시성 − 100 | 예약·프로비저닝 두 동시성을 혼동하기 쉬워 목적·요금·제약을 구분했습니다 | [Understanding Lambda function scaling](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
+| 동시 실행 한도 1,000의 의미 | 계정·리전당 **증액 가능한 기본 할당량**(수만 단위까지). **신규 AWS 계정은 동시성·메모리 할당량이 축소된 상태로 시작**해 사용량에 따라 자동 상향됩니다 | 교재의 "동시 실행 한도 1,000개"를 고정 한도로 읽지 않도록 더했습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | 실행 환경 `Init` 10초 제한 | `Init` 단계는 10초 제한. 초과하면 첫 호출 시점에 구성된 시간 제한으로 재시도(suppressed init). 프로비저닝된 동시성·SnapStart·Managed Instances는 130초 또는 구성된 시간 제한 중 더 큰 값(최대 900초) | 초기화가 무거운 함수의 시간 초과 원인을 실습에서 직접 만나기 때문입니다 | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
 | 콜드 스타트 통계 | 전체 호출의 **1% 미만**에서 발생, 지속 시간 100ms 미만~1초 초과. 호출 빈도가 낮은 개발·테스트 함수에서 더 흔함 | 콜드 스타트의 정의만이 아니라 빈도·지속 시간을 알아야 실제 영향을 가늠할 수 있습니다 | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
+| SnapStart 지원 범위·요금 | Java 11 이상, Python 3.12 이상, .NET 8 이상(해당 런타임의 Lambda 기본 이미지에서 ZIP·컨테이너 이미지 모두). **Java 관리형 런타임만 추가 비용 없음**이고 그 밖에는 스냅샷 캐싱 요금(최소 3시간)과 복원 요금이 발생합니다. nodejs24.x·ruby4.0 같은 다른 관리형 런타임과 OS 전용 런타임은 미지원 | SnapStart가 Java 전용이라는 인식을 바로잡고 런타임별 요금 차이를 알리기 위해 더했습니다 | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
 | ESM 배치 동작·프로비저닝 모드 | 배치 창(0~300초, Kinesis·DynamoDB·SQS 기본 0초, Kafka·MQ·DocumentDB 기본 500ms), 배치 크기, 페이로드 6MB 중 하나로 호출. 최소 한 번 처리이므로 멱등성 필수. 프로비저닝 모드는 MSK·Kafka·SQS에서 폴러 최소·최대치 지정 | 폴링 호출 모델을 실제로 튜닝할 때 필요한 값들이기 때문입니다 | [Event source mappings](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html) |
 | DynamoDB ESM 세부 사항 | 초당 4회 폴링은 **기본 속도**. `ParallelizationFactor` 1~10(기본 1)으로 샤드당 동시 처리, 항목 수준 순서 유지. 시작 위치는 `TRIM_HORIZON` 권장. 단일 리전 테이블은 샤드당 최대 2개 함수, 글로벌 테이블은 1개 권장 | 스트림 처리량을 늘릴 때 가장 먼저 만지는 설정이라 구체값을 남겼습니다 | [Using Lambda with DynamoDB](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
-| 공유 가능 테스트 이벤트 | 비공개(함수당 10개)와 공유 가능 두 종류. 공유 가능은 `lambda-testevent-schemas` EventBridge 스키마 레지스트리에 저장되고 관련 API 권한이 모두 필요. `sam remote test-event`로도 호출 | 팀에서 테스트 이벤트를 공유하려다 권한 문제로 막히는 일이 잦기 때문입니다 | [Testing Lambda functions in the console](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html) |
-| `sam local` 하위 명령 | `generate-event`, `invoke`, `start-api`, `start-lambda` | 로컬 테스트를 실제로 돌리려면 하위 명령의 구분이 필요하기 때문입니다 | [Testing with sam local](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html) |
+| 이벤트 소스 표의 현재 구성 | 28개 항목의 표가 호출 방식(이벤트 소스 매핑·동기·비동기·시크릿 교체)을 명시합니다. 교재가 나열한 Amazon Alexa와 AWS CloudTrail은 표에 없고(호출 불가능하다는 뜻은 아닙니다), "Amazon CloudWatch"는 CloudWatch Logs로 구체화되었으며, Amazon MQ·MSK·DocumentDB·Application Load Balancer·EventBridge Scheduler 등이 있습니다. 동기 호출 서비스는 응답 대기 시간이 서비스마다 다릅니다 | 교재 목록은 "이에 국한되지 않는" 예시였으므로 틀린 것은 아니지만 현재 표로 대조할 수 있게 더했습니다 | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| 호출 권한 부여 방법 | 전체 JSON 정책(`PutResourcePolicy`)이 권장 경로이고 `AddPermission`은 개별 `Allow` 문장 추가용입니다. 전체 JSON 정책은 IAM 글로벌 조건 키 전체와 명시적 `Deny`를 쓸 수 있고 최대 20KB이며, `put-resource-policy`는 기존 정책 전체를 **덮어씁니다** | `AddPermission`만 알고 있으면 덮어쓰기 사고와 조건 키 제약을 놓치기 때문입니다 | [Working with resource-based policies](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) |
+| 컴퓨팅 서비스 분류 | 현재 결정 안내서는 **Fargate를 Lambda와 나란히 서버리스 컴퓨팅으로 분류**하고 Lambda를 Event Functions·Web Functions·MicroVMs 세 폼 팩터로 소개합니다. ECS Express Mode·ECS Managed Instances·EKS Auto Mode·EKS Hybrid Nodes, AWS Batch, Elastic Beanstalk, ECS/EKS Anywhere, Lightsail도 함께 제시합니다 | 컴퓨팅 선택지가 넓어져 비교의 틀이 달라졌기 때문입니다 | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
+| 개발 도구 | 로컬 개발은 **AWS Toolkit for VS Code**, IaC는 SAM·CDK·CloudFormation, 배포 자동화는 GitHub Actions, 라이브러리는 Powertools for AWS Lambda를 제시합니다. PyCharm용 툴킷은 **AWS Toolkit for JetBrains**의 일부입니다 | 교재가 서드 파티 플러그인 중심으로 소개한 개발 도구의 현재 구성을 보이기 위해 더했습니다 | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
+| Python 컨텍스트 객체의 모바일 앱 항목 | 현재 문서는 Python 컨텍스트에도 **`identity`(모바일 앱)와 `client_context`(모바일 앱)** 가 있다고 기술합니다. `identity`는 `cognito_identity_id`·`cognito_identity_pool_id`를, `client_context`는 `client.installation_id`·`app_title`·`app_version_name`·`app_version_code`·`app_package_name`·`custom`·`env`를 포함합니다 | Java·.NET 목록과 대응하도록 더했습니다 | [Python 컨텍스트 객체](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
+| `/tmp` 스토리지 구성 | **512MB~10,240MB를 1MB 단위로 구성**하는 설정입니다. 512MB까지 추가 비용이 없고 그 이상은 GB-초로 과금되며, SnapStart는 512MB 초과를 지원하지 않습니다. 10GB(10,240MB)는 최댓값입니다 | 고정값으로 읽히지 않도록 범위와 과금 기준을 더했습니다 | [Configure ephemeral storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html) |
+| 동기 호출자의 응답 대기 시간 | 함수는 최대 30분 실행할 수 있어도 호출자가 먼저 대기를 멈출 수 있습니다. API Gateway REST API 기본 29초, HTTP API 최대 30초, Cognito 사용자 풀 트리거 5초입니다 | 시간 제한을 늘렸는데도 호출자 쪽에서 시간 초과가 나는 흔한 원인이기 때문입니다 | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| EventBridge Scheduler 권장 | EventBridge 예약 규칙은 레거시 기능이고 일정 기반 호출에는 EventBridge Scheduler 사용을 권장합니다. Scheduler는 함수를 비동기로 호출합니다 | 콜드 스타트 완화용 "함수 예약" 방법의 현재 권장 도구를 알리기 위해 더했습니다 | [Tutorial: Schedule a AWS Lambda function](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html) |
+| 자주 보는 호출 오류 두 가지 | 자주 보는 호출 오류인 `Sandbox.Timedout`과 `lambda:InvokeFunction not authorized`의 원인과 대응 | 실습에서 실제로 만나는 오류이기 때문입니다 | [Troubleshoot invocation issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html) |
 | 환경 변수 한도·주의 | 총 4KB, 키는 문자 시작·2자 이상·문자·숫자·`_` 만. **`update-function-configuration`은 `Variables` 구조 전체를 대체**. 민감 정보는 Secrets Manager 권장. 기본 AWS 관리형 키(무료) 또는 고객 관리형 키, 전송 중 암호화 헬퍼 | 전체 대체 동작을 모르면 실습에서 기존 변수를 잃기 때문입니다 | [Environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html) |
 | 레이어 세부 사항 | `/opt` 디렉터리로 추출. **.zip 함수에만** 사용 가능. 내장 SDK 버전 고정 용도. Go·Rust에는 비권장 | 레이어의 제약과 용도를 알아야 언제 쓸지 판단할 수 있기 때문입니다 | [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html) |
 | 컨테이너 이미지 기본 이미지 세 갈래 | AWS 기본 이미지(런타임 인터페이스 에뮬레이터 포함), AWS OS 전용 기본 이미지, AWS가 아닌 기본 이미지. **패키지 유형(.zip ↔ 이미지)은 기존 함수에서 변경 불가.** 다중 아키텍처 이미지 미지원. AL2023 전환 | 컨테이너 배포를 고를 때의 선택지와 되돌릴 수 없는 제약이기 때문입니다 | [Container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) |
 | 버전 게시를 유발하는 변경 목록 | 코드·환경 변수·런타임·핸들러·레이어·메모리·시간 제한·VPC·DLQ·IAM 역할·설명·아키텍처·임시 스토리지·패키지 유형·코드 스토리지 모드·로깅·파일 시스템·SnapStart·트레이싱. **예약된 동시성은 유발하지 않음.** 버전 번호는 재사용되지 않음 | 무엇이 새 버전을 만드는지 알아야 버전 관리가 예측 가능해지기 때문입니다 | [Manage function versions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) |
 | X-Ray 세부 사항 | `Active`·`PassThrough` 모드. 샘플링 초당 1건 + 5%(구성 불가). 트레이스당 2개 세그먼트(`AWS::Lambda`, `AWS::Lambda::Function`). MSK·Kafka·MQ·DocumentDB ESM 미지원 | 항목 이름만 있던 X-Ray 통합을 실제로 읽을 수 있게 세부를 채웠습니다 | [Visualize invocations using AWS X-Ray](https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html) |
 | Lambda API 요청 할당량 | 동기 호출은 인스턴스당 초당 10건(총 호출 한도 = 동시성 × 10). `GetFunction` 초당 100, `GetPolicy` 초당 15, 그 밖의 제어 영역 API 전체 합쳐 초당 15(모두 증액 불가) | 스로틀링 오류를 만났을 때 어느 한도에 걸렸는지 판단할 근거이기 때문입니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| 그 밖의 새 할당량 | 환경 변수 4KB, 리소스 기반 정책 20KB, 스트리밍 대역폭 2MBps, 실행 환경당 네트워크 625Mbps, 컨테이너 이미지 설정 16KB, 테스트 이벤트 10개, 파일 설명자·스레드 1,024, Lambda 관리형 코드 스토리지 300GB, VPC당 ENI 500 | 옛 할당량 표에 없던 항목들이라 현재 값으로 채웠습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| 요금 구조 세분화 | x86·Arm 별도 요금 표와 GB-초 계층 요금, 프리 티어 월 100만 요청 + 400,000 GB-초, 임시 스토리지 512MB 초과분 과금, 프로비저닝된 동시성·SnapStart 별도 과금, Lambda MicroVMs 인스턴스-초 과금 | 콜드 스타트·프로비저닝 동시성의 비용 영향을 이해하려면 과금 구조가 필요하기 때문입니다 | [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/) |
-| Lambda durable functions | 체크포인트·재생 실행으로 **최대 1년** 실행되는 워크플로. 대기 기간에는 컴퓨팅 요금이 발생하지 않습니다. SDK는 JavaScript·TypeScript·Python·Java·C#(.NET) | 15분 실행 한도라는 통념을 넘는, 그 뒤에 나온 실행 모델이기 때문입니다 | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
-| Lambda Managed Instances / MicroVMs | Managed Instances는 다양한 EC2 인스턴스 유형에서 함수를 실행하면서 Lambda의 운영 단순성을 유지합니다. MicroVMs는 신뢰할 수 없는 코드를 실행하는 세션 기반 격리 샌드박스로 별도 컴퓨팅 프리미티브입니다 | 컴퓨팅 선택지가 넓어진 최신 변화라 존재와 위치를 남겼습니다 | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
+| 그 밖의 새 할당량 | 환경 변수 4KB, 리소스 기반 정책 20KB, 스트리밍 대역폭 2MBps, 실행 환경당 네트워크 625Mbps, 컨테이너 이미지 설정 16KB, 테스트 이벤트 10개, 파일 설명자·스레드 1,024, Lambda 관리형 코드 스토리지 300GB, VPC당 ENI 3,000 | 옛 할당량 표에 없던 항목들이라 현재 값으로 채웠습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
+| 요금 구조 세분화 | x86·Arm 별도 요금 표와 아키텍처별 GB-초 계층 요금, 프리 티어 월 100만 요청 + 400,000 GB-초, 임시 스토리지 512MB 초과분 과금, 프로비저닝된 동시성·SnapStart 별도 과금, Lambda MicroVMs 인스턴스-초 과금, Web Functions 요청·활성 CPU 시간 과금 | 콜드 스타트·프로비저닝 동시성의 비용 영향을 이해하려면 과금 구조가 필요하기 때문입니다 | [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/) |
+| Lambda durable functions | 체크포인트·재생 실행으로 **최대 1년** 실행되는 워크플로. 대기 기간에는 컴퓨팅 요금이 발생하지 않습니다. SDK는 JavaScript·TypeScript·Python·Java·C#(.NET) | 호출당 시간 제한을 넘는 실행 모델이므로 존재를 알려 두기 위해 더했습니다 | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
+| Lambda Managed Instances | 다양한 EC2 인스턴스 유형에서 Event Functions를 실행하면서 Lambda의 운영 단순성을 유지합니다. 실행 환경 하나가 여러 요청을 동시에 처리하고 비동기·ESM 호출은 최대 90분입니다 | 컴퓨팅 선택지가 넓어진 변화라 존재와 위치를 남겼습니다 | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
 | ABAC로 함수 액세스 제어 | 함수에 태그를 붙이고 API 요청이나 IAM 주체에 같은 태그를 지정해 IAM 정책의 조건 요소로 함수 액세스를 제어 | 자격 증명·리소스 기반 정책 외에 현재 문서가 제시하는 세 번째 액세스 제어이기 때문입니다 | [Managing permissions in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html) |
 
 ### 10.5 검증하지 못한 항목
@@ -1903,13 +1950,15 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 
 | 항목 | 상태 |
 |---|---|
-| SnapStart "최대 10배 향상" 수치 | 현재 SnapStart 문서에 **10배라는 표현이 없다는 것만** 확인했습니다. 문서는 "최대 1초 미만(as low as sub-second)"으로 기술합니다. 10배가 과거에 맞았는지, 지금 특정 조건에서 성립하는지는 **문서로 판별할 수 없었습니다.** 강의에서 배수를 말할 때는 출처가 교재라는 점을 밝히는 것이 안전합니다 |
+| Event Functions의 호출당 시간 제한 | Lambda 구성 문서, 할당량 문서, 개요 문서, Invoke API 문서는 최대 30분(1,800초)이라고 적지만, 서버리스 서비스 선택 안내서(2026년 8월 21일 갱신)는 호출당 최대 15분이라고 적습니다. **이 자료는 Lambda 문서의 30분을 따랐고 두 문서 사이의 차이가 어느 쪽 갱신 때문인지는 확인하지 못했습니다.** 같은 안내서의 지원 언어에 PowerShell이 있는 것도 Lambda 지원 런타임 표(PowerShell 관리형 런타임 없음)와 다릅니다 |
+| SnapStart "최대 10배 향상" 수치 | 현재 SnapStart 문서에 **10배라는 표현이 없다는 것만** 확인했습니다. 문서는 "최대 1초 미만(as low as sub-second)"으로 기술합니다. 10배가 과거에 맞았는지, 지금 특정 조건에서 성립하는지는 **문서로 판별할 수 없었습니다.** 그래서 교재의 이 서술은 교재와 다른 점으로 등재하지 않았습니다. 강의에서 배수를 말할 때는 출처가 교재라는 점을 밝히는 것이 안전합니다 |
+| Lambda 요금의 계층 구간 경계값 | x86의 첫 구간이 월 60억 GB-초까지(미국 동부(오하이오) 기준)라는 것만 요금 페이지에서 확인했습니다. 이후 구간(x86 다음 90억, 150억 초과)과 Arm 구간의 경계값은 이번에 조회한 페이지 텍스트에 없어 **확인하지 못해** 본문에서 뺐습니다 |
 | AWS 관리형 레이어의 구체적 이름 | 레이어에는 "AWS 관리형 레이어"와 "파트너 또는 서드 파티 레이어"가 있지만 이름을 밝힌 자료를 확인하지 못했습니다. 레이어 문서의 개요·버전·패키징 항목은 확인했지만 **AWS가 제공하는 관리형 레이어의 목록이나 대표 예를 명시한 페이지는 조회하지 않았습니다.** 이름을 추측해 넣지 않았습니다 |
 | Amazon Alexa가 현재도 Lambda를 호출할 수 있는가 | "Lambda 함수를 호출할 수 있는 서비스" 표(28개)에 Amazon Alexa와 AWS CloudTrail이 **없다는 것만** 확인했습니다. 표에 없다는 것이 호출이 불가능하다는 뜻은 아닙니다. `AddPermission` API 문서에는 여전히 "Alexa Smart Home 함수용" `EventSourceToken` 파라미터가 있어 지원이 남아 있음을 시사하지만, **Alexa Skills Kit 쪽 문서는 조회하지 않았습니다** |
 | AWS Toolkit for Eclipse의 공식 지원 상태 | 확인한 것은 세 가지입니다. 교재가 인용한 URL이 404라는 점, `/toolkit-for-eclipse/v1/user-guide/`가 JetBrains 툴킷 안내서로 리디렉션된다는 점, 현재 Lambda 개발 도구 문서에 Eclipse 툴킷이 없다는 점입니다. **"AWS Toolkit for Eclipse가 공식적으로 지원 종료되었다"고 선언한 문장은 찾지 못했습니다.** 문서가 사라졌다는 사실과 지원 종료 선언은 다른 것이므로 단정하지 않았습니다 |
 | CLI `-–role` 조판 오류 | 셸이 인식하지 못하는 표기 오류입니다. AWS 문서로 확인할 성질의 사실이 아니라 교재 자체의 조판 문제이므로 표기만 교정하고 근거 인용은 붙이지 않았습니다. 같은 코드 블록의 출력 JSON에 섞인 `"State": "Active", -n:dictate-function",` 조각도 같습니다 |
 | 콜드 스타트 최소화 제목 중복 | 같은 이유로 문서 검증 대상이 아닙니다. 두 절을 1/2·2/2로 구분했습니다 |
 | 함수 생성 응답 JSON의 나머지 필드 | `LastUpdateStatus`·`RevisionId`·`State`·`PackageType` 같은 필드가 현재 `CreateFunction` 응답에도 있는지는 `CreateFunction` **요청** 문서까지만 확인했고 **응답 요소 전체 목록은 조회하지 않았습니다.** `State`·`StateReason`·`StateReasonCode`가 `GetFunctionConfiguration` 응답에 있다는 것은 확인했습니다 |
-| Lambda MicroVMs·durable functions의 세부 동작 | 두 기능이 존재하고 각각 인스턴스-초 과금·최대 1년 실행이라는 것은 할당량 문서와 결정 안내서로 확인했습니다. **각 기능의 전용 안내서(`lambda-microvms-guide.html`, `durable-functions.html`)는 조회하지 않았습니다.** 이 모듈 범위를 넘어서므로 존재와 위치만 남겼습니다 |
-| Lambda 요금의 실제 단가 | 요금 페이지의 **과금 구조**(요청 수 + GB-초, x86·Arm 분리, 계층 요금 구간, 프리 티어 100만 요청·400,000 GB-초)는 확인했습니다. **구체적인 달러 단가는 페이지가 리전 선택기로 동적 렌더링해 원문 HTML에 값이 들어 있지 않아 조회하지 못했습니다.** 단가가 필요하면 요금 페이지에서 리전을 선택해 직접 확인하세요 |
+| Lambda Web Functions·MicroVMs·durable functions·customer-managed runtimes의 세부 동작 | 개요 문서와 할당량 문서로 세 프리미티브의 존재와 상위 특성(Web Functions의 HTTP 요청당 최대 15분, MicroVMs의 최대 8시간, durable functions의 최대 1년)을 확인했습니다. **각 기능의 전용 안내서(`web-functions.html`, `lambda-microvms-guide.html`, `durable-functions.html`, `runtimes-customer-managed.html`)는 조회하지 않았습니다.** 이 모듈 범위를 넘어서므로 존재와 위치만 남겼습니다 |
+| Lambda 요금의 실제 단가 | 요금 페이지의 **과금 구조**(요청 수 + GB-초, x86·Arm 분리, 프리 티어 100만 요청·400,000 GB-초)는 확인했습니다. **구체적인 달러 단가는 페이지가 리전 선택기로 동적 렌더링해 원문 HTML에 값이 들어 있지 않아 조회하지 못했습니다.** 단가가 필요하면 요금 페이지에서 리전을 선택해 직접 확인하세요 |
 | 실습 4의 상세 절차 | 원본 실습 자료에는 아키텍처 다이어그램과 목표만 있고 단계별 절차 텍스트가 없습니다. 요약할 원문이 없어 이 자료에서는 목표와 [9.3절](#93-실습에서-걸릴-수-있는-지점)의 주의 지점만 다뤘습니다 |
