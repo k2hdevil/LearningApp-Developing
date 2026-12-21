@@ -71,6 +71,7 @@ M01 뒤로는 모듈 3개를 한 묶음으로 병렬 실행합니다. 묶음이 
 - `npm run build`, `npm run check:render`는 돌리지 않습니다. 같은 `webapp/dist`와 개발 서버 포트를 나눠 쓰기 때문입니다. 대신 `python3 pipeline/validate.py MNN-<이름>`을 통과시킵니다. 빌드와 렌더 검사는 메인 에이전트가 묶음마다 한 번 돌립니다.
 - `git add`는 자기 모듈 파일만 지정하고 `git commit`이 `index.lock`으로 실패하면 5초 쉬고 최대 6번 다시 시도합니다.
 - 보고서 이름에 모듈을 넣습니다(`.agents/tasks/builder/<시각>-MNN-<작업>.md`).
+- 작업 전에 `.agents/tasks/cross-module-notes.md`를 읽고 자기 모듈 몫을 처리합니다. 다른 모듈에서 발견한 것은 보고서 "사용자 확인이 필요한 것"이 아니라 이 파일의 표에 행으로 추가하고(파일 끝에 한 줄 추가만, 기존 행은 자기 모듈 몫의 상태 칸만 바꿈), 보고서에는 번호만 적습니다.
 
 ## M01에서 나온 지적 패턴 (builder는 처음부터 지킵니다)
 
