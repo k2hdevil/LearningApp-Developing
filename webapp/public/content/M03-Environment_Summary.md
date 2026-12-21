@@ -159,9 +159,9 @@ Date: <Date>
 | **AWS Management Console** | AWS가 제공하는 기능 대부분에 대한 풍부한 그래픽 인터페이스를 제공합니다. 다만 콘솔 대신 프로그래밍 방식으로 작업하는 것이 더 효율적인 경우가 많습니다 |
 | **AWS CLI** | Linux/macOS 또는 Windows의 명령 프로그램에서 직접 AWS 서비스를 관리합니다. 일관되게 스크립트를 만들어 필요할 때 실행할 수 있습니다 |
 
-관리 콘솔과 AWS CLI는 모두 SDK를 기준으로 만들어졌습니다. AWS CLI는 Boto3의 재시도 방법론과 로깅을 쓰고, 재시도 로그 메시지는 **botocore**가 생성합니다. botocore는 Boto3가 의존하는 Python 패키지입니다([8.5절](#85-검증하지-못한-항목)).
+AWS CLI는 Boto3의 재시도 방법론과 로깅을 쓰고, 재시도 로그 메시지는 **botocore**가 생성합니다. botocore는 Boto3가 의존하는 Python 패키지입니다. AWS CLI v1은 Boto3의 기반이기도 한 저수준 Python 라이브러리 botocore로 만들어졌습니다. 관리 콘솔과 AWS CLI v2가 SDK를 기준으로 만들어졌다는 서술은 AWS 공식 문서로 확인하지 못했습니다([8.5절](#85-검증하지-못한-항목)).
 
-> — 출처: [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html), [Boto3 Error handling](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html)
+> — 출처: [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html), [Boto3 Error handling](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html), [What is the AWS CLI version 1?](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-welcome.html)
 
 ### 2.6 SDK와 서비스 API로 다루는 일반적인 패턴
 
@@ -214,10 +214,10 @@ SDK는 언어별로 제공되고, 메이저 버전마다 지원 상태가 다릅
 알아 둘 점:
 
 - **Node.js는 별도 SDK가 아니라 JavaScript SDK로 지원**됩니다. Android·iOS(Mobile SDK)는 이 수명 주기 문서 범위에 없습니다.
-- Java·Go·JavaScript·.NET은 지원이 종료된 버전이 있으므로, 신규 코드는 위 표의 지원 중인 메이저 버전으로 시작하세요([8.3절](#83-비권장지원-종료된-항목)). 지원 종료일은 AWS SDK for Java 1.x가 2025년 12월 31일, AWS SDK for JavaScript v2가 2025년 9월 8일, AWS SDK for Go V1이 2025년 7월 31일입니다. AWS SDK for .NET 3.x도 위 표에서 지원 종료로 분류되지만 종료일은 표에서 확인하지 못했습니다.
+- Java·Go·JavaScript·.NET은 지원이 종료된 버전이 있으므로, 신규 코드는 위 표의 지원 중인 메이저 버전으로 시작하세요([8.3절](#83-비권장지원-종료된-항목)). 지원 종료일은 AWS SDK for Java 1.x가 2025년 12월 31일, AWS SDK for JavaScript v2가 2025년 9월 8일, AWS SDK for Go V1이 2025년 7월 31일, AWS SDK for .NET 3.x가 2026년 6월 1일입니다. 위 표는 AWS SDK for .NET 1.x·2.x도 지원 종료로 분류합니다.
 - AWS SDK for Python v4는 Developer Preview 단계이고 이 표에 아직 올라 있지 않습니다([3.7절](#37-aws-sdk-for-python-v4-developer-preview)).
 
-> — 출처: [AWS SDKs and Tools version lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html), [Migrate to v3 of the AWS SDK for JavaScript](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html), [What is the AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html), [Announcing end-of-support for AWS SDK for JavaScript v2](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/), [Announcing end-of-support for AWS SDK for Go (v1)](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/)
+> — 출처: [AWS SDKs and Tools version lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html), [Migrate to v3 of the AWS SDK for JavaScript](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html), [What is the AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html), [Announcing end-of-support for AWS SDK for JavaScript v2](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/), [Announcing end-of-support for AWS SDK for Go (v1)](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/), [AWS SDK for .NET V3 end-of-support announcement](https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/)
 
 #### 현재 유효한 SDK 문서 링크 🔄
 
@@ -335,7 +335,7 @@ Python에는 Boto3 외에 **AWS SDK for Python v4**가 Developer Preview 단계�
 | paginator·waiter | 사용 가능 | 아직 없음 |
 | 자격 증명 | IAM Identity Center를 포함한 표준 자격 증명 소스 전부 | IAM Identity Center와 콘솔 로그인(`aws login`) 자격 증명은 아직 지원하지 않음 |
 
-이 모듈의 [waiter 예제(5.4절)](#54-예제-waiterpython)와 [자격 증명 설정(7.2절)](#72-보안-인증-정보-설정)이 쓰는 기능이 v4 Developer Preview에는 아직 없습니다. 두 SDK는 Python 네임스페이스가 달라 같은 애플리케이션에 함께 설치할 수 있습니다.
+[5.4절](#54-예제-waiterpython)의 waiter와 [7.2절](#72-보안-인증-정보-설정)의 콘솔 로그인(`aws login`)·IAM Identity Center 자격 증명은 v4 Developer Preview가 아직 지원하지 않습니다. 두 SDK는 Python 네임스페이스가 달라 같은 애플리케이션에 함께 설치할 수 있습니다.
 
 > — 출처: [Choosing the right AWS SDK for Python](https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html), [Document history for the AWS SDK for Python v4 Developer Guide](https://docs.aws.amazon.com/sdk-for-python/v4/guide/doc-history.html)
 
@@ -366,7 +366,7 @@ AWS CLI는 [AWS Command Line Interface 웹 페이지](https://aws.amazon.com/cli
 
 | 항목 | AWS CLI v1 | AWS CLI v2 |
 |---|---|---|
-| 수명 주기 단계 | **유지 관리 모드(Maintenance)**. AWS 공지 기준으로 2026년 7월 15일부터 | General Availability (2020년 2월 10일) |
+| 수명 주기 단계 | **유지 관리 모드(Maintenance)**. AWS 공지 기준 | General Availability (2020년 2월 10일) |
 | 유지 관리 모드 진입 | **2026년 7월 15일** | — |
 | 지원 종료 | **2027년 7월 15일** | — |
 | Python | 시스템 Python 필요 | **Python 내장.** 시스템 전역 Python을 요구하지 않고 상호 작용하지도 않음 |
@@ -633,9 +633,9 @@ while (status != "ACTIVE")
 }
 ```
 
-현재 .NET SDK(v4) 코드 예제는 같은 폴링 패턴을 비동기 메서드(`CreateTableAsync`, `DescribeTableAsync`)로 구현합니다. 위 예제는 동기 호출 형태입니다.
+현재 .NET SDK(v4) 코드 예제는 같은 폴링 패턴을 비동기 메서드(`CreateTableAsync`, `DescribeTableAsync`)로 구현합니다. 위 예제는 동기 호출 형태입니다. AWS SDK for .NET v4에서 동기 메서드는 .NET Framework 4.7.2 빌드에만 있고, .NET 8 이상과 .NET Standard 2.0 빌드는 비동기 메서드만 제공합니다.
 
-> — 출처: [Use CreateTable with an AWS SDK or CLI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html)
+> — 출처: [Use CreateTable with an AWS SDK or CLI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html), [Platforms supported by the AWS SDK for .NET](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html)
 
 ### 5.4 예제: Waiter(Python)
 
@@ -984,36 +984,31 @@ AWS SDK로 AWS에 액세스하려면 AWS 계정과 AWS 보안 인증 정보가 �
 | 상태 코드의 위치 | 요청 헤더에 상태 및 상태 메시지가 포함된다 | 상태 코드와 상태 메시지는 **응답의 시작 줄(status line)** 에 옵니다. 교재 안에서도 다른 슬라이드는 올바르게 기재해 자체 모순이며, 예제 코드도 첫 줄이 `HTTP/1.1 200 OK` 입니다 | [DynamoDB 저수준 API](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html), [DynamoDB 오류 처리](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
 | CLI 명령 구조 | `aws s3 ls s3://mybucket --recursive` 에서 `s3://mybucket` 에도 "하위 명령" 레이블 | 구조는 `aws <command> <subcommand> [options and parameters]` 이고, 하위 명령은 `ls` 하나이며 `s3://mybucket`은 파라미터입니다 | [Command structure](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-commandstructure.html) |
 | SDK 지원 언어 목록 | 강사 노트(Android, iOS, Node.js 포함)와 그래픽 목록이 서로 불일치 | Node.js는 별도 SDK가 아니라 JavaScript SDK로 지원되고, Android·iOS(Mobile SDK)는 SDK 수명 주기 문서 범위에 없습니다 | [SDK 수명 주기](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| Java 예외 클래스명과 인용 링크 | `com.amazonaws.AmazonServiceException`·`com.amazonaws.AmazonClientException`(1.x 패키지)을 쓰면서 링크는 2.x 안내서 | 2.x 계층은 `AwsServiceException`(`SdkServiceException`의 하위 클래스)과 `SdkClientException` 입니다 | [Java 2.x 오류 처리](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/handling-exceptions.html) |
-| .NET 예제 코드 | 같은 블록에서 `var response`를 두 번 선언 | 그대로는 컴파일되지 않습니다. 두 번째를 `describeResponse`로 바꾸고 `status` 선언을 추가해 교정했습니다 | [CreateTable 코드 예제](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html) |
-| Java waiter 예제 코드 | 지원 종료된 1.x 문법이고 괄호가 하나 빠짐 | 2.x 문법(`client.waiter()` · `waitUntilTableExists`)으로 교정했습니다 | [Waiters v1→v2](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-waiters.html) |
-| 끊어진 문서 링크 | .NET V3 설치 경로와 로케일 고정 CLI 인덱스 경로 | 두 URL 모두 **HTTP 404** 입니다. 유효한 경로로 교체했습니다 | [CLI 명령 참조](https://docs.aws.amazon.com/cli/latest/reference/), [.NET v4 설치](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-install-assemblies.html) |
-| AWS 소유가 아닌 도메인 인용 | Boto3 빠른 시작으로 `boto3.readthedocs.org` 인용 | Boto3 문서는 `docs.aws.amazon.com/boto3/latest/`로 이전되었습니다 | [Boto3 Quickstart](https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html) |
+| .NET 예제 코드 | 같은 블록에서 `var response`를 두 번 선언 | 그대로는 컴파일되지 않습니다. 두 번째를 `describeResponse`로 바꾸고 `status` 선언을 추가해 교정했습니다. 동기 메서드는 AWS SDK for .NET v4의 .NET Framework 4.7.2 빌드에서만 쓸 수 있습니다([5.3절](#53-예제-테이블-상태-확인net)) | [CreateTable 코드 예제](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html), [지원 플랫폼](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html) |
+| 끊어지거나 옮겨진 문서 링크 | .NET V3 설치 경로와 로케일 고정 CLI 인덱스 경로. 그 밖에 AWS 소유가 아닌 `boto3.readthedocs.org`를 Boto3 빠른 시작으로 인용하고, Boto3·DynamoDB 오류 처리·.NET 저수준 테이블 작업의 옛 경로를 인용 | 앞의 두 URL은 **HTTP 404** 입니다. 유효한 경로로 교체했습니다. 나머지는 301 또는 302 뒤 200으로 현재 경로(`docs.aws.amazon.com/boto3/latest/`, `Programming.Errors.html`, `service_code_examples.html`)로 이동합니다. Boto3 문서는 `docs.aws.amazon.com/boto3/latest/`로 옮겨졌습니다 | [CLI 명령 참조](https://docs.aws.amazon.com/cli/latest/reference/), [.NET v4 설치](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-install-assemblies.html), [Boto3 Quickstart](https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html), [Boto3 DynamoDB](https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html), [DynamoDB 오류 처리](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
 
 ### 8.2 동작·기본값이 변경된 항목
 
 | 항목 | 교재의 서술 | 현재 | 근거 |
 |---|---|---|---|
 | 재전송 공격 방어 기준 | "도착까지 걸리는 시간이 너무 긴 이벤트를 만료" | 대부분의 경우 요청이 **타임스탬프로부터 5분 이내**에 AWS에 도달해야 합니다. 임시 자격 증명을 쓰면 서명 계산에 보안 토큰이 추가로 필요합니다 | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
-| 자격 증명 제공 방식 | "IAM 사용자를 사용하는 것이 좋다" | 권장 순서는 콘솔 자격 증명 기반 단기 자격 증명 → IAM Identity Center → IAM 단기 자격 증명 → EC2 인스턴스 메타데이터 → 역할 수임. **IAM 사용자 장기 자격 증명은 "권장하지 않음"** | [CLI 인증](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html), [프로그래밍 방식 액세스](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | Java SDK 지표 활성화 | 시스템 속성 기반으로 안내 | 활성화 방식이 `MetricPublisher` 구현 선택(`CloudWatchMetricPublisher` 등)으로 바뀌었습니다 | [SDK metrics](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metrics.html) |
 | `api_versions` 구성 파일 설정 | 공유 config 파일의 `api_versions` 항목(`ec2 = 2015-03-01` 형태)으로 서비스 API 버전을 고정 | AWS CLI v2는 이 설정을 지원하지 않습니다. 모든 명령이 엔드포인트가 현재 지원하는 최신 버전의 서비스 API를 호출합니다 | [CLI v2 변경 사항](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
-| 문서 경로 이전 | Boto3·DynamoDB 오류 처리·.NET 저수준 테이블 작업의 옛 경로 | 각각 `docs.aws.amazon.com/boto3/latest/`, `Programming.Errors.html`, `service_code_examples.html`로 리디렉션됩니다 | [Boto3 DynamoDB](https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html), [DynamoDB 오류 처리](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
 
 ### 8.3 비권장·지원 종료된 항목
 
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
-| AWS SDK for Java 1.x | **2025년 12월 31일 지원 종료** | AWS SDK for Java 2.x (`software.amazon.awssdk`) | [Java 1.x 지원 종료](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html) |
+| AWS SDK for Java 1.x | **2025년 12월 31일 지원 종료** | AWS SDK for Java 2.x (`software.amazon.awssdk`). 교재의 1.x 예외 클래스(`com.amazonaws.AmazonServiceException`·`AmazonClientException`)는 `AwsServiceException`(`SdkServiceException`의 하위 클래스)·`SdkClientException`으로, 1.x waiter 예제는 2.x 문법(`client.waiter()`·`waitUntilTableExists`)으로 바꿨습니다([5.5절](#55-예제-waiter로-폴링java-2x), [5.6절](#56-예외-및-오류-처리)) | [Java 1.x 지원 종료](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html), [Java 2.x 오류 처리](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/handling-exceptions.html), [Waiters v1→v2](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-waiters.html) |
 | AWS SDK for JavaScript v2 | **2025년 9월 8일 지원 종료** (1.x도 지원 종료) | AWS SDK for JavaScript v3 | [v3 마이그레이션](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html), [지원 종료 공지](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/) |
 | AWS SDK for Go V1 | **2025년 7월 31일 지원 종료** | AWS SDK for Go V2 | [Go V1 지원 종료](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html), [지원 종료 공지](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/) |
-| AWS SDK for .NET 3.x | **지원 종료** (1.x·2.x·3.x 모두). 4.x가 2025년 4월 28일 GA | AWS SDK for .NET 4.x | [SDK 수명 주기](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
+| AWS SDK for .NET 3.x | **2026년 6월 1일 지원 종료** (수명 주기 표에서는 1.x·2.x도 지원 종료). 4.x가 2025년 4월 28일 GA | AWS SDK for .NET 4.x | [SDK 수명 주기](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html), [.NET V3 지원 종료 공지](https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/) |
 | Lambda 런타임 `nodejs12.x` | **2023년 3월 31일 지원 중단.** 같은 날부터 함수 생성 차단, 4월 30일부터 업데이트 차단 | `nodejs22.x` / `nodejs24.x` / `nodejs26.x` | [Lambda 런타임 지원 중단](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
 | AWS CLI v1 | 2026년 7월 15일 유지 관리 모드에 진입했습니다. **2027년 7월 15일 지원 종료 예정** | AWS CLI v2 | [CLI v1 유지 관리 모드 공지](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/) |
 | AWS Cloud9 | **신규 고객에게 제공 중단.** 기존 고객은 계속 사용 가능 | AWS IDE 도구 키트 또는 AWS CloudShell | [AWS Cloud9](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html) |
 | boto3 리소스 인터페이스 (`boto3.resource`) | 신규 기능 추가 계획 없음. 기존 인터페이스는 계속 동작. 스레드 안전하지 않음 | 클라이언트 인터페이스 (`boto3.client`) | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 | Amazon Q Developer IDE 플러그인 | **2027년 4월 30일 지원 중단 예정** | Kiro | [Q Developer IDE 플러그인 지원 종료](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html) |
-| IAM 사용자 장기 액세스 키 | 권장하지 않음 | 콘솔 자격 증명 기반 단기 자격 증명(`aws login`), IAM Identity Center, IAM 역할·인스턴스 프로파일, IAM Roles Anywhere, AWS CloudShell | [프로그래밍 방식 액세스](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
+| IAM 사용자 장기 액세스 키 | 권장하지 않음. 교재는 "IAM 사용자를 사용하는 것이 좋다"고 안내합니다 | AWS CLI 인증 문서의 권장 순서는 콘솔 자격 증명 기반 단기 자격 증명(`aws login`) → IAM Identity Center → IAM 단기 자격 증명 → EC2 인스턴스 메타데이터 → 역할 수임입니다. 프로그래밍 방식 액세스 문서는 IAM 역할·인스턴스 프로파일, IAM Roles Anywhere, AWS CloudShell도 안내합니다 | [CLI 인증](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html), [프로그래밍 방식 액세스](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 
 ### 8.4 이 자료에서 더한 점
 
@@ -1049,5 +1044,5 @@ AWS SDK로 AWS에 액세스하려면 AWS 계정과 AWS 보안 인증 정보가 �
 | Eclipse·Azure DevOps 도구 키트 상태 | 공식 문서가 안내하는 AWS IDE 도구 키트는 JetBrains·VS Code·Visual Studio 세 가지뿐이지만, Eclipse 또는 Azure DevOps 도구 키트의 명시적 지원 종료 발표는 찾지 못했습니다. Eclipse가 Amazon Q Developer 지원 IDE 목록에 포함된다는 점은 확인했습니다 |
 | DynamoDB 쿼리 응답 예제의 본문 | 응답 헤더(`x-amzn-RequestId`, `x-amz-crc32`, `Content-Type: application/x-amz-json-1.0`)가 DynamoDB 저수준 API 문서의 응답 형식과 일치함은 확인했습니다. 본문 JSON(`Count`·`ScannedCount`)은 공식 문서 예제와 대조하지 못했고 모양만 보인 예시로 둡니다 |
 | HTTP 상태 코드 클래스 표(1xx~5xx) | AWS 공식 문서에서 같은 분류표를 찾지 못했습니다. DynamoDB 문서가 성공 응답을 `200 OK`로, 요청 문제를 `400`으로 설명하는 점만 확인했습니다 |
-| 관리 콘솔·AWS CLI가 SDK 기반이라는 서술과 CLI의 Botocore 사용 | 두 서술을 AWS 공식 문서에서 직접 확인하지 못했습니다. AWS CLI가 Boto3의 재시도 방법론·로깅을 쓰고 재시도 로그 메시지를 botocore가 생성한다는 점만 확인했습니다 |
+| 관리 콘솔과 AWS CLI v2가 SDK 기반이라는 서술 | AWS 공식 문서에서 직접 확인하지 못했습니다. AWS CLI v1이 botocore로 만들어졌다는 점, AWS CLI가 Boto3의 재시도 방법론·로깅을 쓰고 재시도 로그 메시지를 botocore가 생성한다는 점만 확인했습니다 |
 | AWS SDK for .NET의 예외 클래스 | `Amazon.Runtime.AmazonServiceException`·`Amazon.Runtime.AmazonClientException`을 현재 .NET 개발자 안내서에서 확인하지 못했습니다. 현재 코드 예제가 DynamoDB 오류를 `AmazonDynamoDBException`으로 잡는 점만 확인했습니다 |

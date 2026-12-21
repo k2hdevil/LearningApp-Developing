@@ -17,14 +17,14 @@
     },
     {
       "id": "sdk-version-lifecycle",
-      "claim": "AWS SDK·도구 메이저 버전의 현재 수명 주기 단계. General Availability: AWS CLI 2.x(2020-02-10), SDK for C++ 1.x, SDK for Go V2 1.x, SDK for Java 2.x, SDK for JavaScript 3.x, SDK for Kotlin 1.x, SDK for .NET 4.x(2025-04-28), SDK for PHP 3.x, SDK for Python(Boto3) 1.x, SDK for Python(Botocore) 1.x, SDK for Ruby 3.x, SDK for SAP ABAP 1.x, SDK for Rust 1.x, SDK for Swift 1.x, Tools for PowerShell 5.x. Maintenance Announcement: AWS CLI 1.x(2026-12-22 조회 시점. AWS 공지 기준으로는 2026-07-15에 유지 관리 모드 진입). AWS SDK for Python v4는 이 표에 없음. End-of-Support: SDK for Go 1.x, SDK for Java 1.x, SDK for JavaScript 1.x·2.x, SDK for .NET 1.x·2.x·3.x, SDK for PHP 2.x, SDK for Python(Boto2) 1.x, SDK for Ruby 1.x·2.x, Tools for PowerShell 2.x·3.x·4.x. 이 문서에 등재된 공식 SDK 언어는 C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, Swift 이다.",
+      "claim": "AWS SDK·도구 메이저 버전의 현재 수명 주기 단계. General Availability: AWS CLI 2.x(2020-02-10), SDK for C++ 1.x, SDK for Go V2 1.x, SDK for Java 2.x, SDK for JavaScript 3.x, SDK for Kotlin 1.x, SDK for .NET 4.x(2025-04-28), SDK for PHP 3.x, SDK for Python(Boto3) 1.x, SDK for Python(Botocore) 1.x, SDK for Ruby 3.x, SDK for SAP ABAP 1.x, SDK for Rust 1.x, SDK for Swift 1.x, Tools for PowerShell 5.x. Maintenance Announcement: AWS CLI 1.x(2026-12-22 조회 시점. AWS 공지 기준으로는 2026-07-15에 유지 관리 모드 진입). AWS SDK for Python v4는 이 표에 없음. End-of-Support: SDK for Go 1.x, SDK for Java 1.x, SDK for JavaScript 1.x·2.x, SDK for .NET 1.x·2.x·3.x, SDK for PHP 2.x, SDK for Python(Boto2) 1.x, SDK for Ruby 1.x·2.x, Tools for PowerShell 2.x·3.x·4.x. 이 문서에 등재된 공식 SDK 언어는 C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, SAP ABAP, Swift 이다.",
       "corrects_courseware": "교재 강사 노트의 SDK 목록(Android, iOS, Go, Java, JavaScript, .NET, Node.js, PHP, Python, Ruby)과 슬라이드 13 그래픽 목록(Python, .NET, Java, C++, Ruby, JavaScript, Go, Node.js, PHP, Rust, Kotlin, Swift)이 서로 불일치하고, 두 목록 모두 버전별 지원 상태를 다루지 않는다. Node.js는 별도 SDK가 아니라 JavaScript SDK로 지원되고, Android·iOS는 이 문서 범위(Mobile SDK 제외)에 없다.",
       "url": "https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html",
       "fetched_with": "mcp",
       "section": "AWS SDKs and Tools version lifecycle",
       "rechecked_on": "2026-12-22",
       "verdict": "time_sensitive",
-      "recheck_note": "표가 2026-12-22에도 AWS CLI 1.x를 Maintenance Announcement로 표시하지만 공지(cli-v1-maintenance)는 2026-07-15 유지 관리 모드 진입을 말함. 본문 4.2절에 두 출처의 시점 차이를 적음. SAP ABAP 1.x 행을 3.2절 표에 추가. .NET 3.x·PowerShell 4.x 행의 날짜 열 값(6/01/2026)은 의미가 불분명해 본문에 쓰지 않음. 표에서 CLI 1.x가 Maintenance로 바뀌는 시점에 다시 확인."
+      "recheck_note": "표가 2026-12-22에도 AWS CLI 1.x를 Maintenance Announcement로 표시하지만 공지(cli-v1-maintenance)는 2026-07-15 유지 관리 모드 진입을 말함. 본문 4.2절에 두 출처의 시점 차이를 적음. SAP ABAP 1.x 행을 3.2절 표에 추가. .NET 3.x·PowerShell 4.x 행의 날짜 열 값(6/01/2026)은 열 이름이 General Availability Date라 지원 종료일로 해석하지 않고 본문에 쓰지 않음. .NET 3.x 지원 종료일은 공지(dotnet-sdk-v3-eos-date)를 근거로 씀(검증 지적 수정 1차). 표에서 CLI 1.x가 Maintenance로 바뀌는 시점에 다시 확인."
     },
     {
       "id": "sdk-maint-policy",
@@ -107,6 +107,16 @@
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
       "recheck_note": "모드·기본값·재시도 대상은 모두 일치. 다만 이 페이지에는 'AWS CLI가 Botocore 라이브러리를 사용한다'는 문장이 없고 Boto3의 재시도 방법론·로깅을 쓴다는 문장과 botocore 로그 메시지 이름만 있음. 본문 2.5절을 고치고 N.5에 남김. 5.7절의 'AWS SDK 전반' 표현을 AWS CLI 기준으로 좁힘."
+    },
+    {
+      "id": "cli-v1-botocore",
+      "claim": "AWS CLI 버전 1은 botocore로 만들어졌다. botocore는 AWS SDK for Python(Boto3)의 기반이 되는 저수준 Python 라이브러리이므로 호환되는 Python을 설치해야 한다.",
+      "url": "https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-welcome.html",
+      "fetched_with": "mcp",
+      "section": "About AWS CLI version 1",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "verifier 권고(L2)에 따라 2.5절의 단정을 확인된 범위(CLI v1)로 좁히려고 기록. 관리 콘솔과 CLI v2가 SDK 기반이라는 서술은 이 페이지에도 없다."
     },
     {
       "id": "cli-authentication-order",
@@ -475,6 +485,17 @@
       "recheck_note": "5.3절 예제의 출처로 service_code_examples.html(예제 색인)을 인용했으나 그 페이지에는 코드가 없어 이 페이지로 바꿈. .NET 예외 클래스 AmazonServiceException·AmazonClientException은 .NET 개발자 안내서에서 확인하지 못해 N.5에 남김."
     },
     {
+      "id": "dotnet-v4-supported-platforms",
+      "claim": "AWS SDK for .NET v4에서 .NET 8 이상 빌드와 .NET Standard 2.0 빌드는 비동기 호출 패턴만 지원한다(서비스 클라이언트, S3 TransferUtility 등). .NET Framework 4.7.2 빌드는 동기·비동기 호출 패턴을 모두 지원한다.",
+      "corrects_courseware": "교재의 .NET 예제는 동기 메서드(CreateTable, DescribeTable)를 쓴다. 동기 호출은 .NET Framework 4.7.2 빌드에서만 가능하다.",
+      "url": "https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html",
+      "fetched_with": "mcp",
+      "section": ".NET 8 and later / .NET Standard 2.0 / .NET Framework 4.7.2",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "verifier 권고(L3)에 따라 5.3절 동기 예제가 동작하는 범위를 밝히려고 기록."
+    },
+    {
       "id": "java-metrics-cwmp",
       "claim": "CloudWatchMetricPublisher는 지표를 모아 지연을 두고 주기적으로 CloudWatch에 업로드하므로 장시간 실행되는 애플리케이션에 가장 적합하다. cloudwatch-metric-publisher 아티팩트를 2.14.0 이상으로 종속성에 넣고, 퍼블리셔 주체에 cloudwatch:PutMetricData 권한이 필요하다. 요청 단위 또는 서비스 클라이언트 단위로 켤 수 있다.",
       "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metric-pub-impl-cwmp.html",
@@ -502,6 +523,17 @@
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
       "recheck_note": "3.2절·8.3절에 지원 종료일을 추가하려고 기록(content-rules 3-1)."
+    },
+    {
+      "id": "dotnet-sdk-v3-eos-date",
+      "claim": "AWS 개발자 도구 블로그 공지: AWS SDK for .NET V3는 2026-03-01에 유지 관리 모드에 들어갔고 2026-06-01에 지원이 종료되었다. 종료 이후 보안 수정을 포함한 업데이트·릴리스 계획이 없고, 기존 릴리스는 NuGet에서 계속 받을 수 있다. V4로 마이그레이션하도록 권장한다.",
+      "corrects_courseware": "교재 강사 노트가 인용한 AWSSdkDocsNET/latest/V3 링크 2건이 V3를 현재 SDK처럼 안내한다(deprecations dotnet-sdk-v3).",
+      "url": "https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/",
+      "fetched_with": "web_fetch",
+      "section": "AWS SDK for .NET V3 end-of-support announcement",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "verifier 권고(L4·L7)에 따라 3.2절·8.3절에 지원 종료일을 추가하려고 기록(content-rules 3-1). 수명 주기 표의 날짜 열 값은 근거로 쓰지 않고 이 공지만 인용."
     },
     {
       "id": "python-sdk-v4-preview",
@@ -546,8 +578,8 @@
     },
     {
       "id": "cli-botocore-and-console-sdk-based",
-      "reason": "AWS CLI가 Botocore를 사용한다는 서술과 관리 콘솔·AWS CLI가 SDK 기반이라는 서술을 AWS 공식 문서에서 직접 확인하지 못했다. AWS CLI가 Boto3의 재시도 방법론·로깅을 쓰고 재시도 로그 메시지를 botocore가 생성한다는 점(sdk-retry-behavior)과 botocore가 Boto3의 종속 패키지라는 점(boto3-error-handling)만 확인했다.",
-      "action": "본문 2.5절을 확인된 범위로 좁히고 8.5절에 남김. 이전 N.1 행(CLI가 사용하는 라이브러리)은 교재 두 서술 중 어느 쪽이 틀렸다고 단정할 근거가 없어 뺌."
+      "reason": "관리 콘솔과 AWS CLI v2가 SDK 기반이라는 서술을 AWS 공식 문서에서 직접 확인하지 못했다. AWS CLI v1이 botocore로 만들어졌다는 점(cli-v1-botocore), AWS CLI가 Boto3의 재시도 방법론·로깅을 쓰고 재시도 로그 메시지를 botocore가 생성한다는 점(sdk-retry-behavior), botocore가 Boto3의 종속 패키지라는 점(boto3-error-handling)만 확인했다.",
+      "action": "본문 2.5절에 CLI v1·재시도 범위만 쓰고 콘솔·CLI v2는 확인하지 못했다고 밝히며 8.5절에 남김. 이전 N.1 행(CLI가 사용하는 라이브러리)은 교재 두 서술 중 어느 쪽이 틀렸다고 단정할 근거가 없어 뺌."
     },
     {
       "id": "dotnet-exception-classes",

@@ -59,11 +59,12 @@ items:
     title: AWS SDK for .NET 3.x
     courseware_location: '슬라이드 13 강사 노트의 AWSSdkDocsNET/latest/V3/DeveloperGuide 링크 2건과 sdkfornet/v3/apidocs'
     detail: >-
-      SDK 수명 주기 표에서 AWS SDK for .NET 1.x·2.x·3.x 는 End-of-Support 이고
+      AWS SDK for .NET 3.x 는 2026년 6월 1일 지원이 종료되었습니다(AWS 개발자 도구
+      블로그 공지). SDK 수명 주기 표에서는 1.x·2.x 도 End-of-Support 이고
       4.x 가 General Availability(2025년 4월 28일)입니다. 교재가 인용한 두 설치 링크는
       HTTP 404 를 반환합니다.
     replacement: AWS SDK for .NET 4.x (https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-install-assemblies.html)
-    evidence: https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html
+    evidence: https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/
 
   - id: lambda-nodejs12-runtime
     module: M03
@@ -190,7 +191,7 @@ items:
   - id: courseware-broken-doc-urls
     module: M03
     state: incorrect
-    title: 끊어진 교재 문서 링크
+    title: 끊어지거나 옮겨진 교재 문서 링크
     courseware_location: '슬라이드 13 강사 노트의 SDK 설치·API 참조 링크 목록'
     detail: >-
       두 링크가 HTTP 404 를 반환합니다.
