@@ -6,6 +6,7 @@ description: >-
   ko→en 번역, 한국어·영어 윤문, content-verifier 지적 사항 수정을 맡고 게이트·빌드·렌더 검사까지
   통과시킨다. "모듈 재검증", "최신화", "M17 작성", "번역", "윤문 반영", "검증 지적 수정" 요청에 쓴다.
   검증(거짓 탐지·불필요한 내용 탐지)은 하지 않는다. 그건 content-verifier 가 한다.
+model: claude-sonnet-5.5
 tools: ["read", "write", "shell", "web", "@aws-docs"]
 includeMcpJson: false
 includePowers: false

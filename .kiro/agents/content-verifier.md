@@ -6,6 +6,7 @@ description: >-
   ko·en·M16·README 사이의 일관성 점검, 지원 종료 표시 누락 점검, 한국어·영어 AI 문체 잔존 점검을
   하고 보고서와 판정만 낸다. "모듈 검증", "거짓말 탐지", "불필요한 내용 찾기", "검토", "verify"
   요청과 content-builder 작업 직후에 쓴다. 콘텐츠 파일은 고치지 않는다.
+model: claude-opus-5.5
 tools: ["read", "write", "shell", "web", "@aws-docs"]
 includeMcpJson: false
 includePowers: false
