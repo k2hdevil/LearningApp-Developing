@@ -20,7 +20,7 @@
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 8](#8-changes-from-the-courseware) for what changed and how.
 > - Example access key IDs and secret keys have **characters 5-8 masked with `#`**, as in `AKIA####ODNN7EXAMPLE` and `wJal####nFEMI/...`, to keep credential scanners from mistaking them for real keys. The four-character prefixes (`AKIA`, `ASIA`) are kept because the distinction is part of the material.
-> - Verified on: August 25, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
+> - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 
 ---
 
@@ -139,11 +139,11 @@ The secret access key **can only be downloaded at creation time.** If you lose i
 
 ### 2.5 Mandatory Root User MFA 🆕
 
-The root user needs protection. The following now applies.
+The root user needs protection. The following applies.
 
 | Item | Detail |
 |---|---|
-| MFA configuration | **Every AWS account type (standalone, management, member) must configure MFA on the root user.** If MFA is not already enabled, the user must register MFA **within 35 days of the first attempt to access the AWS Management Console** |
+| MFA configuration | **Every AWS account type (standalone, management, member) must configure MFA on the root user.** If MFA is not already enabled, the user must register MFA **within 14 days of the first attempt to access the AWS Management Console** |
 | Number of MFA devices | You can register up to **8** MFA devices in combination on the root user. AWS recommends registering several for resilience |
 | MFA types | FIDO-certified hardware security keys, hardware TOTP tokens, virtual MFA applications |
 | Root access keys | **Strongly recommended not to create them.** The root user has full access to all services and resources in the account, including billing. If programmatic access is needed, use `aws login` with root credentials |
@@ -168,7 +168,7 @@ Example job functions: developer, support, DB administrator, quality control, De
 
 ### 3.1 Policy Types 🔄
 
-AWS supports **nine** policy types. In order of how often they are used:
+AWS supports **ten** policy types. In order of how often they are used:
 
 | Policy type | Attached to | Grants permissions | Role |
 |---|---|---|---|
@@ -181,6 +181,7 @@ AWS supports **nine** policy types. In order of how often they are used:
 | Access control list (ACL) | Resources (S3, AWS WAF, Amazon VPC, and so on) | ✅ Grants | Grants access to principals in other accounts. **The only policy type that does not use JSON.** Cannot be used to control principals within the same account |
 | 🆕 AWS RAM resource share | Shared resources | ✅ Grants | Shares resources by account, OU, or organization without writing a resource-based policy per resource |
 | 🆕 Session policy | Role sessions, federated user sessions | ❌ Restricts | Passed at the moment of assuming a role or federating. Restricts the permissions of that session |
+| 🆕 Scope down policy | Temporary credentials created with `GetScopedCredentials` | ❌ Restricts | Passed when you call AWS STS `GetScopedCredentials`. Further narrows the permissions of existing temporary credentials. Even if normal policy evaluation allows a request, it is implicitly denied unless the scope down policy has an applicable `Allow` for the action and resource |
 
 In summary, the policies that **grant permissions** are identity-based, resource-based, ACL, and RAM share, and the rest are policies that **cut down the ceiling of already-granted permissions.** Do not attach only a ceiling policy and expect permissions to appear.
 
@@ -247,7 +248,7 @@ The following example denies permission to perform Amazon S3 actions on the obje
 
 🆕 A terminology distinction: a **resource-based policy** and **resource-level permissions** are different. The former is a policy attached directly to a resource, and the latter is the ability to specify individual resources by ARN in a policy.
 
-> — Source: [Identity-based policies and resource-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html)
+> — Source: [Policies and permissions in AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html), [Identity-based policies and resource-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html)
 
 ### 3.4 Permissions Boundaries
 
@@ -443,7 +444,7 @@ Benefits of temporary credentials:
 | `SessionToken` | The session token. **Its size is not fixed.** It is usually under 4,096 bytes, but the documentation says not to assume a maximum size |
 | `Expiration` | The expiration time |
 
-Besides these `Credentials`, an `AssumeRole` response also includes `AssumedRoleUser` (the ARN and ID of the assumed role session), `PackedPolicySize`, and `SourceIdentity`.
+Besides these `Credentials`, an `AssumeRole` response also includes `AssumedRoleUser` (the ARN and ID of the assumed role session), `SessionTokenSize`, `SessionTokenUtilization`, and `SourceIdentity`. `SessionTokenUtilization` is the percentage (0-100) of the maximum allowed session token size that the token uses. `PackedPolicySize` is a deprecated field, so use `SessionTokenUtilization` instead.
 
 🆕 The AWS STS API can be called on a **global endpoint or a Regional endpoint.** Choosing a nearby endpoint reduces latency, and when you cannot communicate with the original endpoint you can route the call to another Regional endpoint. With an AWS SDK you follow the SDK's Region specification; if you build the HTTP request yourself, you must send it to the correct endpoint directly.
 
@@ -469,7 +470,7 @@ You set the duration of a role session as follows.
 
 ### 4.7 OIDC Federation 🔄
 
-The feature for authenticating with an external identity provider is now called **OIDC federation**, and instead of listing specific social providers it is described in terms of **OIDC-compatible IdPs in general.**
+The AWS documentation describes the feature for authenticating with an external identity provider as **OIDC federation**, and it targets **OIDC-compatible IdPs in general.** The AWS STS API name still carries the web identity wording, as in `AssumeRoleWithWebIdentity`, and that API documentation covers public IdPs such as Login with Amazon, Facebook, and Google together with OIDC-compatible IdPs such as GitHub Actions and Azure DevOps.
 
 | Item | Detail |
 |---|---|
@@ -482,7 +483,7 @@ The feature for authenticating with an external identity provider is now called 
 
 The intent, authenticating with an external IdP without writing custom login code or managing your own user credentials, still holds.
 
-> — Source: [OIDC federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html)
+> — Source: [OIDC federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html), [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html)
 
 ---
 
@@ -783,6 +784,7 @@ Know the limitations before using it.
 - The simulator results **may differ from the real AWS environment.** AWS recommends confirming in the real environment after testing with the simulator.
 - It does not use the real context key values from production and does not actually run the action, so there is no service response.
 - Only one permissions boundary can be simulated **at a time.**
+- It evaluates SCPs but **does not support resource control policies (RCPs).**
 - SCPs report allow or deny, but for security they **do not reveal the matched statement** the way other policy types do.
 - Except in the console, it does not fetch a resource's policy for you. To include a resource-based policy, you must provide it along with the resource.
 
@@ -800,7 +802,7 @@ Know the limitations before using it.
 Operational characteristics:
 
 - When you turn on an analyzer, you designate the organization or account as the **zone of trust.** Access by principals within the zone of trust is considered trusted.
-- When you add or change a policy, it is analyzed within about **30 minutes.** If a notification is missed, it is analyzed in the next periodic scan (within 24 hours).
+- When you add or change a policy, it is analyzed within about **30 minutes.** On rare occasions it may not receive a notification of the change, which can delay findings. If CloudTrail log delivery has a problem or an RCP restriction changes, it analyzes the policy in the next periodic scan (within 24 hours).
 - **External access analyzes only resources in the Region where the analyzer is turned on.** To see all resources, you must create an external access analyzer per Region you use. Unused access is Region-independent, so it does not need one per Region.
 
 #### Last accessed information
@@ -818,7 +820,7 @@ Used to find and remove over-granted permissions. You can query it for identitie
 
 You can **continuously monitor** this information with the unused access analyzer.
 
-> — Source: [IAM policy testing with the IAM policy simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html), [Using AWS Identity and Access Management Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html), [Refine permissions in AWS using last accessed information](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html)
+> — Source: [IAM policy testing with the IAM policy simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html), [Using AWS Identity and Access Management Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html), [Refine permissions in AWS using last accessed information](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html), [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 
 ---
 
@@ -909,7 +911,7 @@ There are three ways to set the format, and lower items win: the `output` key in
 
 - With the AWS CLI you can configure multiple named profiles as collections of settings and credentials.
 - Named profiles let you **switch between accounts, users, roles, and Regions.**
-- IDEs such as VS Code, Eclipse, Visual Studio, and JetBrains support named profiles.
+- IDEs such as VS Code, Visual Studio, and JetBrains support named profiles. We could not confirm this for the AWS Toolkit for Eclipse because it currently has no separate documentation ([Section 7.4](#74-switching-profiles-in-the-ide)).
 - The AWS CLI and the IDE use the default user unless you switch the profile.
 - To add a profile, run `aws configure --profile <name>`.
 
@@ -972,7 +974,9 @@ s3 =
 
 🆕 `retry_mode` and `max_attempts` are still-valid shared `config` file keys. Their environment variables are `AWS_RETRY_MODE` and `AWS_MAX_ATTEMPTS`, with defaults `standard` and `3`. `max_attempts` is the **total number of attempts including the initial request**, so `3` means 1 initial request + 2 retries, and setting it to `1` disables retries.
 
-> — Source: [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html)
+🆕 The `api_versions` setting in the same `config` file is a nested setting that specifies which API version to use for each service (for example `ec2 = 2015-03-01`). If you do not set it, the SDK and the AWS CLI use the latest API version. Support varies by SDK, and **AWS CLI version 2 does not support this setting**; it always calls the latest API version currently supported.
+
+> — Source: [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html), [General configuration settings](https://docs.aws.amazon.com/sdkref/latest/guide/feature-gen-config.html), [Changes in AWS CLI version 2](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html)
 
 ### 7.6 Credential Precedence and the Credential Provider Chain 🔄
 
@@ -1010,6 +1014,8 @@ The sources an SDK checks in order to find valid credentials. **When it finds va
 
 🆕 With standardized credential providers, **the SDK refreshes credentials automatically on expiry.** No extra code is needed. It means the SDK handles for you the part where a new set must be requested when temporary credentials expire.
 
+🆕 For providers that return refreshable credentials (IMDS, container, assume role, IAM Identity Center, login, and Amazon Cognito), the SDK caches the temporary credentials and refreshes them as they near expiration. The advisory refresh window is 5 minutes before expiration for credentials with a lifetime of 20 minutes or less, 15 minutes before for lifetimes of more than 20 and less than 90 minutes, and 60 minutes before for 90 minutes or more. The mandatory refresh window is 1 minute before expiration regardless of lifetime, and the SDK blocks the request until the refresh attempt completes. If a refresh fails temporarily, the SDK keeps signing with the cached credentials (static stability) and tries again after a randomized delay of 1 to 10 minutes. This behavior is always on, and each SDK has a minimum version (for example Java 2.x 2.61.0, Boto3 1.45.0, AWS CLI version 2 2.44.0). The SDK for Kotlin does not support it.
+
 For the detailed behavior of the credential provider chain per language, see each SDK's documentation.
 
 | Language | Documentation |
@@ -1018,7 +1024,7 @@ For the detailed behavior of the credential provider chain per language, see eac
 | .NET | [AWS SDK for .NET credential assignment](https://docs.aws.amazon.com/sdk-for-net/latest/developer-guide/creds-assign.html) |
 | Python (Boto3) | [Boto3 credentials](https://docs.aws.amazon.com/boto3/latest/guide/credentials.html) |
 
-> — Source: [AWS SDKs and tools settings reference](https://docs.aws.amazon.com/sdkref/latest/guide/settings-reference.html), [AWS SDKs and Tools standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html)
+> — Source: [AWS SDKs and tools settings reference](https://docs.aws.amazon.com/sdkref/latest/guide/settings-reference.html), [AWS SDKs and Tools standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html), [Credential refresh behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html)
 
 ### 7.7 Request Signing with SigV4
 
@@ -1065,6 +1071,8 @@ For additional security, send requests over HTTPS. **When using an AWS SDK, the 
 #### JVM TTL setting (Java) 🔄
 
 The JVM caches DNS name lookups. When it resolves a host name to an IP address, it caches that IP for a period (TTL). AWS resources use DNS name entries that change from time to time, so you should keep the TTL short.
+
+The AWS SDK for Java 1.x reached end-of-support on December 31, 2025. New code uses the AWS SDK for Java 2.x, and the settings below follow the 2.x documentation.
 
 | Item | Current (AWS SDK for Java 2.x) |
 |---|---|
@@ -1124,7 +1132,7 @@ Network components such as DNS servers, switches, and load balancers can produce
 
 🆕 The retry behavior described in the documentation **requires opt-in** until it becomes the default. Set `AWS_NEW_RETRIES_2026=true` in the environment. Without it, the pre-2026 behavior applies, with different backoff timing, retry-quota costs, and per-service defaults.
 
-> — Source: [Set the JVM TTL for DNS name lookups](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html), [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html)
+> — Source: [Set the JVM TTL for DNS name lookups](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html), [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html), [AWS SDK for Java 1.x getting started](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html)
 
 ### 7.9 The Lab Environment and AWS Cloud9 🔄
 
@@ -1163,13 +1171,10 @@ Since learners may have the official courseware in front of them, this section g
 
 | Item | What the courseware says | Current | Source |
 |---|---|---|---|
-| Number of policy types | "The two most common policy types are identity-based and resource-based" | **Nine**: identity-based, resource-based, VPC endpoint policy, permissions boundary, SCP, RCP, ACL, AWS RAM resource share, session policy | [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
 | Evaluation logic | A two-step decision of explicit deny → explicit allow → deny | There is a set order by layer: deny evaluation → RCP → SCP → resource-based → identity-based → permissions boundary → session policy | [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html) |
 | Root user requests | "A request with root credentials to that account's resources is always allowed" | True in a single account, but AWS Organizations SCPs and RCPs restrict permissions **including a member account's root user** | [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
 | IAM user creation path | Creating an IAM user and attaching a policy is the default path | Human users should use identity-provider federation (IAM Identity Center recommended), and workloads should use IAM roles. IAM users and long-term keys are limited to exceptional use cases | [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
 | `PowerUserAccess` definition | `NotAction` excludes IAM and Organizations, with service-linked role creation the only exception | In default version v12, `account:*` was added to the exclusions and the exception allow list grew to nine actions | [PowerUserAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html) |
-| Web identity federation | "Amazon, Facebook, Google, and OIDC-compatible providers" | Renamed to **OIDC federation**, described in terms of OIDC-compatible IdPs in general rather than specific social providers. For human user scenarios, consider Amazon Cognito as a broker | [OIDC federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html) |
-| AWS CLI output formats | json, yaml, text | **Six**: json (default), yaml, yaml-stream, text, table, off | [Setting the output format in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-output-format.html) |
 | Credential providers | Per-operation parameters → environment variables → shared files → instance profile | The settings-value precedence (six levels, with JVM system properties for Java and Kotlin) and the credential provider chain (IAM Identity Center, container, IMDS, and so on) are separated | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
 | JVM DNS TTL recommendation | 60 seconds or less | **5 seconds.** `networkaddress.cache.ttl` is a security property, so it cannot be set with a `-D` flag | [Set the JVM TTL for DNS name lookups](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html) |
 | Retry behavior | Only the concept that exponential backoff is implemented | Standardized into three modes, standard (default), adaptive, and legacy. `max_attempts` defaults to 3 (including the initial request). The 2026 behavior requires opting in with `AWS_NEW_RETRIES_2026=true` | [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html) |
@@ -1179,7 +1184,7 @@ Since learners may have the official courseware in front of them, this section g
 | Item | Status | Replacement | Source |
 |---|---|---|---|
 | AWS Cloud9 | **No longer available to new customers.** Existing customers can continue | The AWS IDE toolkits or AWS CloudShell | [What is AWS Cloud9?](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html) |
-| AWS Toolkit for Eclipse | Has no separate documentation. The entire `toolkit-for-eclipse/v1/user-guide/` path redirects to the JetBrains toolkit documentation | The AWS Toolkit for JetBrains, Visual Studio, VS Code | [AWS Toolkit for JetBrains User Guide](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
+| AWS Toolkit for Eclipse | Has no separate documentation (we could not confirm an end-of-support announcement). The entire `toolkit-for-eclipse/v1/user-guide/` path redirects to the JetBrains toolkit documentation | The AWS Toolkit for JetBrains, Visual Studio, VS Code | [AWS Toolkit for JetBrains User Guide](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
 | AWS SDK for Java 1.x | **End of support December 31, 2025** | AWS SDK for Java 2.x | [AWS SDK for Java 1.x getting started](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html) |
 | Using IAM user long-term access keys as the default development path | Works but discouraged. Limited to exceptional use cases | IAM Identity Center, IAM roles, `aws login`, AWS CloudShell | [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | Creating root user access keys | Strongly discouraged | Perform root actions in the console. For programmatic access, use `aws login` with root credentials | [Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html) |
@@ -1192,10 +1197,10 @@ Each item was added because it is needed to understand IAM permissions at a prac
 | Added item | Why it was added | Source |
 |---|---|---|
 | Service control policies (SCPs) and resource control policies (RCPs) | A permissions boundary alone cannot explain the guardrails of a multi-account environment, so we added them. They set the maximum permissions for principals and resources at the organization level, do not grant permissions, and apply even to member-account root | [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
-| VPC endpoint policies, session policies, AWS RAM resource shares | Knowing only two policy types makes the actual evaluation result unpredictable, so we added these. A session policy is passed at role assumption to narrow the session permissions | [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
+| VPC endpoint policies, session policies, scope down policies, AWS RAM resource shares | AWS supports ten policy types, and knowing only two makes the actual evaluation result unpredictable, so we added these. A session policy is passed at role assumption to narrow the session permissions, and a scope down policy is passed when you call `GetScopedCredentials` to narrow the permissions of existing temporary credentials | [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
 | Role session duration figures | "You can customize it" alone does not let you set a value in practice, so we added it. 900-43200 seconds, default 3600 seconds, and up to 1 hour with role chaining | [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) |
 | Cross-account double evaluation | Added to explain why cross-account access fails with a policy on only one side. It is allowed only when both sides are Allow | [Cross-account policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html) |
-| Mandatory root user MFA | Added because root protection is now mandatory and affects lab accounts too. Registration within 35 days of the first console sign-in attempt, up to 8 devices | [Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html) |
+| Mandatory root user MFA | Added because MFA on the root user is required and affects lab accounts too. Registration within 14 days of the first console sign-in attempt, up to 8 devices | [Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html) |
 | The IAM policy simulator | A safer validation method than calling for real, seeing the failure, and tracing back, so we added it. It evaluates policies without sending an actual request | [IAM policy simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html) |
 | IAM Access Analyzer | A practical tool for continuously checking whether granted permissions are actually safe, so we added it. External, internal, and unused access analysis and 100+ policy checks | [Using IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) |
 | Last accessed information | The evidence data for finding excessive permissions and narrowing to least privilege, so we added it. Console reflection in 4 hours, service-information tracking for at least 400 days | [Refine permissions using last accessed information](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html) |
@@ -1203,6 +1208,9 @@ Each item was added because it is needed to understand IAM permissions at a prac
 | `aws login` and AWS CloudShell pre-authentication | The current recommended local development path that does not store long-term keys in a file, so we added it. CloudShell uses the console sign-in credentials automatically and provides 1 GB of storage per Region | [What is AWS CloudShell?](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html) |
 | Access key prefix distinction | Practical knowledge for telling at a glance whether a credential is long-term or temporary, so we added it. `AKIA` is long-term, `ASIA` is AWS STS temporary | [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | The permissions boundary and `NotPrincipal` caution | A pitfall commonly hit in practice, so we added it. For a principal with a permissions boundary, `NotPrincipal` + `Deny` always acts as a deny, so use `ArnNotEquals` + `aws:PrincipalArn` | [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) |
+| AWS CLI output formats | Added because more output formats are available. Besides json (default), yaml, and text, there are yaml-stream (streaming), table, and off | [Setting the output format in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-output-format.html) |
+| The `api_versions` setting | Added because the courseware `~/.aws/config` example contains it. It specifies the API version per service, and AWS CLI version 2 does not support it | [General configuration settings](https://docs.aws.amazon.com/sdkref/latest/guide/feature-gen-config.html), [Changes in AWS CLI version 2](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
+| Credential refresh behavior | Added to make the statement that the SDK refreshes credentials automatically on expiry concrete. The advisory refresh window (5, 15, or 60 minutes before expiration), the mandatory refresh window (1 minute before expiration), and the use of cached credentials when a refresh fails | [Credential refresh behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html) |
 
 ### 8.5 Items We Could Not Verify
 
@@ -1213,5 +1221,4 @@ We leave these here honestly. Confirm them before stating anything definitive in
 | Whether the demos are actually reproducible | We confirmed each command and policy format in the demo procedures against API documentation, but we did not run them in order to verify the same success or failure results. Even after fixing the account-ID and role-name mismatches, prerequisites not described in the courseware, such as trust policy setup, may be needed |
 | The current deployment form of lab 1 | We could not confirm whether Python labs are still deployed on Cloud9 in the lab environment. We confirmed that Cloud9 is not available to new customers, but check directly in the lab environment before class which account it is provided through and whether Cloud9 actually opens |
 | The lab infrastructure setup | The Guacamole/SSH/Remote Desktop connections and CloudFormation provisioning the agenda diagram assumes are not something AWS official documentation verifies, so we carried them over as written |
-| The `api_versions` setting | The `api_versions` entry in the `~/.aws/config` example (`ec2 = 2015-03-01`, `cloudfront = 2015-09-17`) could not be confirmed in the current documentation. The `retry_mode`, `max_attempts`, and `s3` sub-settings were confirmed |
-| Changes to the AWS IDE toolkit family | The composition and naming of the toolkit family may be changing. This document confirmed only the current validity of the toolkit documentation URLs cited, and did not include product-strategy changes in its verification scope |
+| Changes to the AWS IDE toolkit family | The composition and naming of the toolkit family may be changing. This document confirmed only the current validity of the toolkit documentation URLs cited, and did not include product-strategy changes in its verification scope. We could not confirm an end-of-support announcement for the AWS Toolkit for Eclipse, only the redirect of its user guide path |
