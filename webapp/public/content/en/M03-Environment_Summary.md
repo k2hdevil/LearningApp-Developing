@@ -19,7 +19,7 @@
 >
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 8](#8-changes-from-the-courseware) for what changed and how.
-> - Verified on: August 25, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
+> - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 
 ---
 
@@ -51,7 +51,7 @@ client application  ──── request ────▶  AWS REST API  ──�
 
 ### 2.2 Signing Requests and SigV4 🔄
 
-For security, most AWS requests must be signed. **Signature Version 4 (SigV4)** is the process of adding authentication information to an AWS request sent over HTTP, and it is currently the default signing method for most AWS service operations.
+For security, most AWS requests must be signed. **Signature Version 4 (SigV4)** is the AWS signing protocol for adding authentication information to AWS API requests.
 
 What signing does:
 
@@ -63,7 +63,7 @@ What signing does:
 
 - SigV4 can be expressed in the **HTTP `Authorization` header** or the **URL query string**.
 - When you write your own code to send API requests, you must include the signing code. Using the AWS SDKs and the AWS CLI **authenticates the request automatically** with the access keys you provide.
-- 🆕 **SigV4a** is an ECDSA-based asymmetric signature required for multi-Region API requests (for example, Amazon S3 multi-Region access points). SDKs use it automatically for global endpoint calls. AWS stores only the public key, and the public key cannot sign requests.
+- 🆕 **SigV4a** is an ECDSA-based asymmetric signature required for multi-Region API requests (for example, Amazon S3 multi-Region access points). The AWS SDKs and AWS CLI automatically switch the signature type to SigV4a when you invoke functionality that requires multi-Region signing. AWS stores only the public key, and the public key cannot sign requests.
 
 > — Source: [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
 
@@ -128,7 +128,7 @@ When a service responds to a request, the **start line (status line) of the resp
 | 4xx | Client error | A client error. Bad syntax or another user error preventing fulfillment |
 | 5xx | Server error | A server error that prevented an apparently valid request from being fulfilled |
 
-Example DynamoDB query response:
+Example DynamoDB response (the headers follow the response format in the low-level API documentation; the JSON body is only an illustration):
 
 ```http
 HTTP/1.1 200 OK
@@ -144,7 +144,9 @@ Date: <Date>
 }
 ```
 
-> — Source: [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
+We could not confirm the 1xx to 5xx class table above in the official AWS documentation ([Section 8.5](#85-items-we-could-not-verify)).
+
+> — Source: [DynamoDB low-level API](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html), [Error handling with DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html)
 
 ### 2.5 The Four Ways to Access AWS Services
 
@@ -157,9 +159,9 @@ You can access AWS services and features in several ways. **All four are based o
 | **AWS Management Console** | Provides a rich graphical interface to most of what AWS offers. Still, working programmatically is often more efficient than the console |
 | **AWS CLI** | Manages AWS services directly from a command program on Linux/macOS or Windows. You can script it consistently and run it when needed |
 
-The Management Console and the AWS CLI are both built on top of the SDKs. The AWS CLI uses a Python library called **Botocore** that Boto3 is built on, and it uses Boto3's retry methodology and logging.
+The Management Console and the AWS CLI are both built on top of the SDKs. The AWS CLI uses Boto3's retry methodology and logging, and **botocore** generates its retry log messages. botocore is a Python package that Boto3 depends on ([Section 8.5](#85-items-we-could-not-verify)).
 
-> — Source: [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html)
+> — Source: [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html), [Boto3 Error handling](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html)
 
 ### 2.6 Common Patterns You Handle with SDKs and Service APIs
 
@@ -203,17 +205,19 @@ SDKs are provided per language, and each major version has a different support s
 | SDK for PHP | 3.x | 2.x |
 | SDK for Python (Boto3 / Botocore) | 1.x | Boto2 1.x |
 | SDK for Ruby | 3.x | 1.x, 2.x |
+| SDK for SAP ABAP | 1.x | — |
 | SDK for Rust | 1.x | — |
 | SDK for Swift | 1.x | — |
-| AWS CLI | 2.x | 🔄 1.x is in Maintenance Announcement ([Section 4.2](#42-aws-cli-v1-and-v2)) |
+| AWS CLI | 2.x | 🔄 1.x entered maintenance mode on July 15, 2026 ([Section 4.2](#42-aws-cli-v1-and-v2)) |
 | Tools for PowerShell | 5.x | 2.x, 3.x, 4.x |
 
 Worth knowing:
 
 - **Node.js is not a separate SDK; it is supported through the JavaScript SDK.** Android and iOS (Mobile SDK) are out of scope of this lifecycle documentation.
-- Java, Go, JavaScript, and .NET have end-of-support versions, so start new code on a supported major version from the table above ([Section 8.3](#83-discouraged-and-end-of-support-items)).
+- Java, Go, JavaScript, and .NET have end-of-support versions, so start new code on a supported major version from the table above ([Section 8.3](#83-discouraged-and-end-of-support-items)). End-of-support dates: AWS SDK for Java 1.x on December 31, 2025, AWS SDK for JavaScript v2 on September 8, 2025, and AWS SDK for Go V1 on July 31, 2025. The table also classifies AWS SDK for .NET 3.x as end-of-support, but it does not give an end date.
+- AWS SDK for Python v4 is in Developer Preview and is not yet in this table ([Section 3.7](#37-aws-sdk-for-python-v4-developer-preview)).
 
-> — Source: [AWS SDKs and Tools version lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html), [Migrate to v3 of the AWS SDK for JavaScript](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html), [What is the AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html)
+> — Source: [AWS SDKs and Tools version lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html), [AWS SDK for Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html), [Migrate to v3 of the AWS SDK for JavaScript](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html), [What is the AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html), [Announcing end-of-support for AWS SDK for JavaScript v2](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/), [Announcing end-of-support for AWS SDK for Go (v1)](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/)
 
 #### Currently Valid SDK Documentation Links 🔄
 
@@ -290,11 +294,13 @@ def listResource():
 
 > — Source: [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
-### 3.6 API Version Locking
+### 3.6 API Version Locking 🔄
 
 AWS services have versioned APIs, and you can lock them at the SDK level or the service level. Because APIs can change, if your code depends on a specific API version, it is best to pin the service to the version number you use. You can also pin by SDK version, but to optimize the application, pull in only the components you need instead of the whole SDK.
 
 Boto3's configuration lookup order is **Config object → environment variables → `~/.aws/config`**, and the `Config` object's `signature_version` defaults to Signature Version 4.
+
+🔄 AWS CLI v2 does not support the `api_versions` configuration file setting. All AWS CLI commands call the latest version of the service APIs that the endpoint currently supports.
 
 ```python
 import boto3
@@ -313,7 +319,25 @@ my_config = Config(
 client = boto3.client('kinesis', config=my_config)
 ```
 
-> — Source: [Boto3 Configuration](https://docs.aws.amazon.com/boto3/latest/guide/configuration.html)
+> — Source: [Boto3 Configuration](https://docs.aws.amazon.com/boto3/latest/guide/configuration.html), [New features and changes in the AWS CLI version 2](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html)
+
+### 3.7 AWS SDK for Python v4 (Developer Preview) 🆕
+
+Besides Boto3, Python has the **AWS SDK for Python v4** in Developer Preview. The AWS documentation says to use this SDK **only in development and test environments** and to use Boto3 for production workloads. The document history of this SDK's developer guide lists the initial release on August 26, 2026 and the Developer Preview release on November 16, 2026.
+
+| Item | Boto3 | AWS SDK for Python v4 |
+|---|---|---|
+| Release status | General Availability | Developer Preview |
+| Production use | Yes | No |
+| Asynchronous support | Through community wrappers (aiobotocore, aioboto3) | Native `async` and `await` with `asyncio` |
+| Packaging | A single `boto3` package for all services | Per-service packages (for example, `aws-sdk-dynamodb`) |
+| Service coverage | All AWS services | A subset of AWS services |
+| Paginators and waiters | Available | Not yet available |
+| Credentials | All standard credential sources, including IAM Identity Center | IAM Identity Center and console sign-in (`aws login`) credentials are not supported yet |
+
+The features used by this module's [waiter example (Section 5.4)](#54-example-waiter-python) and [credential setup (Section 7.2)](#72-setting-up-credentials) are not yet in the v4 Developer Preview. The two SDKs use separate Python namespaces, so you can install both in the same application.
+
+> — Source: [Choosing the right AWS SDK for Python](https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html), [Document history for the AWS SDK for Python v4 Developer Guide](https://docs.aws.amazon.com/sdk-for-python/v4/guide/doc-history.html)
 
 ---
 
@@ -329,7 +353,7 @@ You run the AWS CLI in a terminal program to use AWS services. The AWS CLI works
 | Local | Windows command line | Windows Command Prompt or PowerShell |
 | Local | macOS | Terminal |
 | Remote | EC2 over SSH/PuTTY | A remote terminal program such as PuTTY or SSH on an EC2 instance |
-| Remote | AWS CloudShell | 🆕 A browser-based **pre-authenticated** shell. Launches straight from the AWS Management Console and is recommended as an alternative to long-term access keys |
+| Remote | AWS CloudShell | 🆕 A browser-based **pre-authenticated** shell. Launches straight from the AWS Management Console and is listed as an alternative to long-term access keys |
 | Remote | AWS Systems Manager session | Run commands using Systems Manager |
 
 You can download the AWS CLI from the [AWS Command Line Interface web page](https://aws.amazon.com/cli/).
@@ -342,7 +366,7 @@ Which version you install matters.
 
 | Item | AWS CLI v1 | AWS CLI v2 |
 |---|---|---|
-| Lifecycle phase | **Maintenance Announcement** | General Availability (February 10, 2020) |
+| Lifecycle phase | **Maintenance mode**, since July 15, 2026 per the AWS announcement | General Availability (February 10, 2020) |
 | Enters maintenance mode | **July 15, 2026** | — |
 | End of support | **July 15, 2027** | — |
 | Python | Requires system Python | **Python bundled.** Does not require or interact with a global system Python |
@@ -353,11 +377,13 @@ Which version you install matters.
 | Credential management | — | `aws login`, `aws configure import`, `aws configure list-profiles` |
 | Other v2-only | — | Docker image, high-level DynamoDB `ddb put`/`ddb select`, `aws logs tail`, `--copy-props` for `s3` commands, SDK-compatible `AWS_REGION` environment variable |
 
-During maintenance mode (2026-07-15 to 2027-07-14), only **critical bug fixes and security updates** are provided. Changes to AWS CLI v1 itself, new services, existing-service API updates, and Region/endpoint expansion are not added.
+During maintenance mode (2026-07-15 to 2027-07-14), only **critical bug fixes and security updates** are provided. Changes to AWS CLI v1 itself, new services, existing-service API updates, and Region/endpoint expansion are not added. However, the AWS SDKs and Tools version lifecycle table (retrieved December 22, 2026) still lists v1 as Maintenance Announcement, so the announcement and the table were updated at different times.
 
 v2 features not backported to v1: high-level DynamoDB commands, EC2 Instance Connect using an SSH client, and CloudWatch Logs Live Tail interactive mode.
 
-> — Source: [CLI v1 Maintenance Mode Announcement](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/), [New features and changes in the AWS CLI version 2](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html)
+🆕 When you move v1 scripts to v2, you can use the upgrade debug mode introduced in v1 1.44.0 and the AWS CLI v1-to-v2 Migration Tool. The first highlights features that changed from v1 to v2 when you run your commands or scripts, and the second lints and upgrades scripts.
+
+> — Source: [CLI v1 Maintenance Mode Announcement](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/), [New features and changes in the AWS CLI version 2](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html), [AWS SDKs and Tools version lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html)
 
 ### 4.3 Command Structure
 
@@ -497,27 +523,27 @@ dynamodb =
 
 ### 4.5 Example: Creating a Lambda Function with the AWS CLI 🔄
 
-When you create a Lambda function, you specify a runtime identifier. Creating a function is blocked for end-of-support runtimes (for example `nodejs12.x`), so use a currently supported runtime.
+When you create a Lambda function, you specify a runtime identifier. A deprecated runtime stops accepting new functions and updates after a set period. Creating a function on `nodejs12.x` is already blocked, so use a currently supported runtime.
 
 ```bash
 # Create a function with a currently supported Node.js runtime
 aws lambda create-function --function-name ProcessDynamoDBRecords \
-  --zip-file fileb://function.zip --handler index.handler --runtime nodejs22.x \
+  --zip-file fileb://function.zip --handler index.handler --runtime nodejs24.x \
   --role arn:aws:iam::123456789012:role/lambda-dynamodb-role
 ```
 
 | Node.js runtime | Identifier | Status |
 |---|---|---|
-| Node.js 26 | `nodejs26.x` | Supported. No deprecation scheduled |
+| Node.js 26 | `nodejs26.x` | Supported. Deprecation scheduled April 30, 2029 |
 | Node.js 24 | `nodejs24.x` | Supported. Deprecation scheduled April 30, 2028 |
-| Node.js 22 | `nodejs22.x` | Supported. Deprecation scheduled April 30, 2027 |
+| Node.js 22 | `nodejs22.x` | Supported. Deprecation scheduled May 30, 2027 |
 | Node.js 20 | `nodejs20.x` | Deprecated April 30, 2026 |
 | Node.js 18 | `nodejs18.x` | Deprecated September 1, 2025 |
 | **Node.js 12** | **`nodejs12.x`** | **Deprecated March 31, 2023. Function creation blocked the same day, updates blocked April 30** |
 
-AWS deprecates a runtime when a major component reaches end of community long-term support and can no longer receive security updates. The `lambda-dynamodb-role` in the example is broad, so narrow it to least privilege in practice.
+AWS deprecates a runtime when a major component reaches end of community long-term support and can no longer receive security updates. The scheduled deprecation dates are for planning and can change. The `lambda-dynamodb-role` in the example is broad, so narrow it to least privilege in practice.
 
-> — Source: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+> — Source: [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html)
 
 ---
 
@@ -607,7 +633,9 @@ while (status != "ACTIVE")
 }
 ```
 
-> — Source: [Code examples for DynamoDB using AWS SDKs](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/service_code_examples.html)
+The current .NET SDK (v4) code example implements the same polling pattern with asynchronous methods (`CreateTableAsync` and `DescribeTableAsync`). The example above is the synchronous form.
+
+> — Source: [Use CreateTable with an AWS SDK or CLI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html)
 
 ### 5.4 Example: Waiter (Python)
 
@@ -695,7 +723,9 @@ The `com.amazonaws.*` family (`AmazonServiceException`, `AmazonClientException`)
 
 #### AWS SDK for .NET exceptions
 
-The .NET AWS SDK, like Java, throws `Amazon.Runtime.AmazonServiceException` and `Amazon.Runtime.AmazonClientException`.
+We could not confirm the exception classes `Amazon.Runtime.AmazonServiceException` and `Amazon.Runtime.AmazonClientException` of the AWS SDK for .NET in the current .NET developer guide ([Section 8.5](#85-items-we-could-not-verify)). The current .NET code example ([Section 5.3](#53-example-checking-table-status-net)) catches DynamoDB service errors with `AmazonDynamoDBException`.
+
+> — Source: [Use CreateTable with an AWS SDK or CLI](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html)
 
 #### Boto3 exceptions 🆕
 
@@ -712,7 +742,7 @@ Know that beyond `ClientError`, **botocore's own exceptions exist separately** f
 
 ### 5.7 Automatic Retry Behavior 🆕
 
-AWS SDKs implement automatic retry logic. In practice there are **three retry modes**, and the default differs by version.
+AWS SDKs implement automatic retry logic. The AWS CLI has **three retry modes**, and the default differs by version.
 
 | Mode | Default in | Max attempts | Retry targets | Backoff |
 |---|---|---|---|---|
@@ -752,13 +782,14 @@ Make your system observable. You can enable metrics and logs from the SDK or the
 | Amazon CloudWatch | Dashboards, logs, metrics, alarms, events. Collects, aggregates, and summarizes compute utilization such as CPU, memory, disk, and network data, plus diagnostic information |
 | AWS X-Ray | Traces, analysis, service map. Provides an end-to-end, cross-service view of requests sent to your application. Aggregates data collected from individual services into a single unit called a **trace** (the path a request takes through each service and layer) and generates a service map |
 
-🔄 Enabling metrics in the AWS SDK for Java is done by choosing a **`MetricPublisher` implementation**, not through system properties.
+🔄 In the AWS SDK for Java 2.x, metrics collection is off by default, and you turn it on by **choosing a `MetricPublisher` implementation**.
 
-- `CloudWatchMetricPublisher` sends metrics directly to CloudWatch. Because of possible data loss, it is **not suitable for short-lived Lambda functions.**
-- Metrics can be enabled **per specific request** or **per specific service client**, and require the `cloudwatch-metric-publisher` artifact dependency.
-- There is also a logging publisher that prints metrics to the console.
+- `CloudWatchMetricPublisher` aggregates metrics and uploads them to CloudWatch periodically, so it is **best suited for long-running applications.** It requires the `cloudwatch-metric-publisher` artifact dependency.
+- For AWS Lambda functions, the documentation points to `EmfMetricLoggingPublisher`.
+- To print metrics to the console while developing or debugging, use `LoggingMetricPublisher`.
+- Metrics can be enabled **per specific request** or **per specific service client**.
 
-> — Source: [Monitor application performance with SDK metrics](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metrics.html)
+> — Source: [Publish SDK metrics from the AWS SDK for Java 2.x](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metrics.html), [Publish SDK metrics from long-running applications](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metric-pub-impl-cwmp.html)
 
 ---
 
@@ -778,7 +809,7 @@ An IDE can be installed locally or be cloud-based. Benefits of a cloud-based IDE
 
 ### 6.2 AWS IDE Toolkits 🔄
 
-The AWS Toolkit is available for several IDEs and makes it easier to create, debug, and deploy applications using AWS. The official "additional AWS IDE toolkits" guidance lists three.
+The AWS Toolkit is available for several IDEs and makes it easier to create, debug, and deploy applications using AWS. The official documentation lists three AWS IDE toolkits: for JetBrains IDEs, VS Code, and Visual Studio.
 
 | Toolkit | Target |
 |---|---|
@@ -880,11 +911,11 @@ It connects conceptual product requirements with technical implementation detail
 | Model Context Protocol (MCP) | Extends capabilities through specialized modules |
 | Multimodal context handling | Handles context across files, terminal output, and documents for a richer understanding of the codebase |
 
-#### Model Context Protocol (MCP) 🔄
+#### Model Context Protocol (MCP) 🆕
 
-MCP is an open protocol for securely connecting AI models to external data sources, tools, and systems. Worth knowing:
+MCP is an open protocol for connecting AI models to external data sources, tools, and systems. Worth knowing:
 
-- MCP is an **open protocol introduced by Anthropic.** It is not an AWS-created standard.
+- MCP is an **open protocol introduced by Anthropic.**
 - It integrates LLM applications with external data sources and tools to give access to real-time information.
 
 🆕 The three core primitives of MCP:
@@ -917,13 +948,13 @@ To access AWS with an AWS SDK, you need an AWS account and AWS credentials.
 
 ### 7.2 Setting Up Credentials 🔄
 
-An IAM user is better than the root user. And the current recommendation is **short-term (temporary) credentials**, not an IAM user's **long-term access keys**. The AWS documentation classifies IAM user long-term credentials as "not recommended."
+The current recommendation is **short-term (temporary) credentials**, not an IAM user's **long-term access keys**. The AWS documentation classifies IAM user long-term credentials as "not recommended."
 
 | Method | Recommendation |
 |---|---|
 | Console credentials used as temporary credentials | **Recommended** |
-| Temporary credentials from IAM Identity Center workforce credentials | Recommended |
-| IAM temporary credentials (AWS STS) | Recommended |
+| Temporary credentials from IAM Identity Center workforce credentials | Short-term credentials. The documentation recommends short-term access keys when possible |
+| IAM temporary credentials (AWS STS) | Short-term credentials. The documentation recommends short-term access keys when possible |
 | IAM user long-term credentials | **Not recommended** |
 
 🆕 Alternatives to long-term access keys:
@@ -950,12 +981,11 @@ Since learners may have the official courseware in front of them, this section g
 
 | Item | What the courseware says | What is confirmed now | Source |
 |---|---|---|---|
-| Location of the status code | The status and status message are in the request headers | The status code and status message are on the **start line (status line) of the response.** The courseware even states it correctly on another slide, so it contradicts itself, and the example code has `HTTP/1.1 200 OK` on the first line | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
+| Location of the status code | The status and status message are in the request headers | The status code and status message are on the **start line (status line) of the response.** The courseware even states it correctly on another slide, so it contradicts itself, and the example code has `HTTP/1.1 200 OK` on the first line | [DynamoDB low-level API](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html), [DynamoDB error handling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
 | CLI command structure | Labels `s3://mybucket` as a "subcommand" in `aws s3 ls s3://mybucket --recursive` | The structure is `aws <command> <subcommand> [options and parameters]`, the subcommand is just `ls`, and `s3://mybucket` is a parameter | [Command structure](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-commandstructure.html) |
 | SDK supported language list | The instructor notes (including Android, iOS, Node.js) and the graphic list disagree | Node.js is not a separate SDK; it is supported through the JavaScript SDK, and Android/iOS (Mobile SDK) are out of scope of the SDK lifecycle documentation | [SDK lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| The library the CLI uses | One place says "uses the Python SDK," another says "uses Botocore" | It is precisely **Botocore.** The AWS CLI uses Boto3's retry methodology and logging | [AWS CLI retries](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html) |
 | Java exception class names and cited link | Uses `com.amazonaws.AmazonServiceException` and `com.amazonaws.AmazonClientException` (the 1.x package) while linking the 2.x guide | The 2.x layer is `AwsServiceException` (a subclass of `SdkServiceException`) and `SdkClientException` | [Java 2.x error handling](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/handling-exceptions.html) |
-| .NET example code | Declares `var response` twice in the same block | It does not compile as-is. We renamed the second to `describeResponse` and added the `status` declaration | [DynamoDB code examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/service_code_examples.html) |
+| .NET example code | Declares `var response` twice in the same block | It does not compile as-is. We renamed the second to `describeResponse` and added the `status` declaration | [CreateTable code examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html) |
 | Java waiter example code | End-of-support 1.x syntax, and missing a closing parenthesis | Corrected to 2.x syntax (`client.waiter()` and `waitUntilTableExists`) | [Waiters v1→v2](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-waiters.html) |
 | Broken documentation links | The .NET V3 install path and a locale-pinned CLI index path | Both URLs return **HTTP 404.** Replaced with valid paths | [CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/), [.NET v4 install](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-install-assemblies.html) |
 | Citing a non-AWS domain | Cites `boto3.readthedocs.org` for the Boto3 quickstart | The Boto3 documentation moved to `docs.aws.amazon.com/boto3/latest/` | [Boto3 Quickstart](https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html) |
@@ -965,24 +995,21 @@ Since learners may have the official courseware in front of them, this section g
 | Item | What the courseware says | Current | Source |
 |---|---|---|---|
 | Replay-attack defense criterion | "Expires events that take too long to arrive" | In most cases the request must reach AWS within **5 minutes of the timestamp.** With temporary credentials, the signature calculation also needs a security token | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
-| Automatic retry behavior | "Implements automatic retry logic" plus "with exponential backoff" | There are three retry modes: `standard`, `legacy`, and `adaptive`. AWS CLI v2 defaults to `standard` (3 total calls, up to 20-second backoff); v1 defaults to `legacy` (5 total, 10 for DynamoDB) | [AWS CLI retries](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html) |
 | How credentials are provided | "It is best to use an IAM user" | The recommended order is console-credential short-term credentials → IAM Identity Center → IAM short-term credentials → EC2 instance metadata → assuming a role. **IAM user long-term credentials are "not recommended"** | [CLI authentication](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html), [Programmatic access](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
-| `aws configure` | Introduced only as a single command | It has `set`, `get`, `import`, `list`, `list-profiles`, `mfa-login`, `sso`, `sso-session`, and `export-credentials` subcommands, and the configuration file added `sso-session` and `services` section types | [Configuration and credential file settings](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
 | Enabling Java SDK metrics | Guides toward a system-property approach | The enablement method changed to choosing a `MetricPublisher` implementation (such as `CloudWatchMetricPublisher`) | [SDK metrics](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metrics.html) |
+| The `api_versions` configuration file setting | Pins a service API version with an `api_versions` entry (the `ec2 = 2015-03-01` form) in the shared config file | AWS CLI v2 does not support this setting. Every command calls the latest version of the service APIs that the endpoint currently supports | [CLI v2 changes](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
 | Documentation path relocations | The old paths for Boto3, DynamoDB error handling, and .NET low-level table work | They redirect to `docs.aws.amazon.com/boto3/latest/`, `Programming.Errors.html`, and `service_code_examples.html` respectively | [Boto3 DynamoDB](https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html), [DynamoDB error handling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html) |
-| The forms Kiro comes in | "An AI-powered IDE built on Code OSS" | It is AWS's agentic development system and comes in **three forms: IDE, CLI, and autonomous web agent** | [Kiro](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html) |
-| The origin of MCP | "An open-source standard" | It is an **open protocol introduced by Anthropic**, made of three primitives (Resources, Tools, Prompts) | [What is MCP?](https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-deployment-patterns-on-aws/what-is-the-model-context-protocol-mcp.html) |
 
 ### 8.3 Discouraged and End-of-Support Items
 
 | Item | Status | Replacement | Source |
 |---|---|---|---|
 | AWS SDK for Java 1.x | **End of support December 31, 2025** | AWS SDK for Java 2.x (`software.amazon.awssdk`) | [Java 1.x end-of-support](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html) |
-| AWS SDK for JavaScript v2 | **End of support** (both 1.x and 2.x) | AWS SDK for JavaScript v3 | [v3 migration](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html) |
-| AWS SDK for Go V1 | **End of support** | AWS SDK for Go V2 | [Go V1 end-of-support](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html) |
+| AWS SDK for JavaScript v2 | **End of support September 8, 2025** (1.x is also end-of-support) | AWS SDK for JavaScript v3 | [v3 migration](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html), [End-of-support announcement](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/) |
+| AWS SDK for Go V1 | **End of support July 31, 2025** | AWS SDK for Go V2 | [Go V1 end-of-support](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html), [End-of-support announcement](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/) |
 | AWS SDK for .NET 3.x | **End of support** (1.x, 2.x, 3.x). 4.x reached GA April 28, 2025 | AWS SDK for .NET 4.x | [SDK lifecycle](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| Lambda runtime `nodejs12.x` | **Deprecated March 31, 2023.** Function creation blocked the same day, updates blocked April 30, 2023 | `nodejs22.x` / `nodejs24.x` / `nodejs26.x` | [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| AWS CLI v1 | In Maintenance Announcement. **Maintenance mode July 15, 2026, end of support July 15, 2027** | AWS CLI v2 | [CLI v1 Maintenance Mode Announcement](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/) |
+| Lambda runtime `nodejs12.x` | **Deprecated March 31, 2023.** Function creation blocked the same day, updates blocked April 30, 2023 | `nodejs22.x` / `nodejs24.x` / `nodejs26.x` | [Lambda runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| AWS CLI v1 | Entered maintenance mode on July 15, 2026. **End of support scheduled July 15, 2027** | AWS CLI v2 | [CLI v1 Maintenance Mode Announcement](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/) |
 | AWS Cloud9 | **No longer available to new customers.** Existing customers can continue | The AWS IDE toolkits or AWS CloudShell | [AWS Cloud9](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html) |
 | boto3 resource interface (`boto3.resource`) | No plans to add new features. The existing interface keeps working. Not thread-safe | The client interface (`boto3.client`) | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 | Amazon Q Developer IDE plugins | **End of support scheduled April 30, 2027** | Kiro | [Q Developer IDE plugins end of support](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html) |
@@ -995,7 +1022,7 @@ Each item was added because it is needed to understand the development foundatio
 | Added item | Why it was added | Source |
 |---|---|---|
 | The five-phase SDK major version lifecycle | You need to know the support phases to decide which SDK version to start on. Developer Preview → GA (at least 24 months) → Maintenance Announcement (announced at least 6 months ahead) → Maintenance (12 months by default) → End-of-Support | [SDK maintenance policy](https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html) |
-| SigV4a | Added because it is the signing method you meet with multi-Region API requests. An ECDSA-based asymmetric signature that SDKs use automatically for global endpoint calls | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
+| SigV4a | Added because it is the signing method you meet with multi-Region API requests. An ECDSA-based asymmetric signature that the SDKs and CLI switch to automatically when you invoke functionality that requires multi-Region signing | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
 | AWS CLI v2-only features | Which version you install shapes the lab experience, so we added it. Bundled Python, wizards, auto-prompt, IAM Identity Center authentication, `ddb`, `logs tail`, and so on | [CLI v2 new features](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
 | Access key prefix distinction | Practical knowledge for telling at a glance whether a credential is long-term or temporary. `AKIA` is long-term, `ASIA` is STS temporary | [Programmatic access](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | The `aws wait` command structure | The standard way to wait on an asynchronous operation from the CLI | [Command structure](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-commandstructure.html) |
@@ -1003,9 +1030,14 @@ Each item was added because it is needed to understand the development foundatio
 | The list of individual JetBrains toolkit IDEs | Added so you can decide which toolkit to install for which IDE. CLion, GoLand, IntelliJ, WebStorm, Rider, PhpStorm, PyCharm, RubyMine, DataGrip | [AWS Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
 | The Amazon Q Developer supported-IDE matrix | You need the per-IDE feature differences of a tool approaching end of support. Inline chat is unsupported on Visual Studio, transformations on Eclipse | [Amazon Q Developer in the IDE](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE.html) |
 | The rationale for spec-driven development | Added to explain why Kiro's approach is valid: a specification separates agent behavior from its author, documentation is produced as a by-product, and the upfront investment is recovered later | [Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsus03-bp03.html) |
-| MCP primitives and benefits | Added so MCP is understood as an actual structure, not a one-line concept. The three primitives Resources, Tools, and Prompts, plus standardization, discoverability, security, maintainability, and scalability | [What is MCP?](https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-deployment-patterns-on-aws/what-is-the-model-context-protocol-mcp.html) |
+| MCP primitives and benefits | Added so MCP is understood as an actual structure, not a one-line concept. That it is an open protocol introduced by Anthropic, the three primitives Resources, Tools, and Prompts, plus standardization, discoverability, security, maintainability, and scalability | [What is MCP?](https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-deployment-patterns-on-aws/what-is-the-model-context-protocol-mcp.html) |
 | botocore's own exceptions | Understanding Boto3 error handling as only `ClientError` misses credential and validation errors, so we added them. `NoCredentialsError`, `ParamValidationError`, `ProfileNotFound`, `WaiterError`, and so on | [Boto3 error handling](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html) |
 | DynamoDB `CreateTable` constraints and the S3→Lambda loop caution | Pitfalls you hit when actually using asynchronous patterns. Tables with secondary indexes are created sequentially, and a self-triggering bucket causes a loop | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html), [Process S3 event notifications](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html) |
+| Automatic retry modes | Knowing only that retries are "implemented" hides the differences in defaults, so we added it. The three modes `standard`, `legacy`, and `adaptive`, and the defaults of AWS CLI v2 (`standard`) and v1 (`legacy`) | [AWS CLI retries](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html) |
+| `aws configure` subcommands and configuration file sections | Needed to manage profiles and SSO settings from commands. `set`, `get`, `import`, `list`, `list-profiles`, `mfa-login`, `sso`, `sso-session`, `export-credentials`, and the `sso-session` and `services` sections | [Configuration and credential file settings](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
+| The three forms Kiro comes in | Knowing Kiro only as an IDE hides the CLI and web agent options, so we added it. IDE, CLI, and autonomous web agent | [Kiro](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html) |
+| Tools for moving from AWS CLI v1 to v2 | A way for v1 users to prepare the move. The upgrade debug mode in v1 1.44.0 and the AWS CLI v1-to-v2 Migration Tool | [CLI v1 Maintenance Mode Announcement](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/) |
+| AWS SDK for Python v4 (Developer Preview) | Python developers need to know the option besides Boto3 and its limits. The developer guide's initial release was August 26, 2026, and production should use Boto3 | [Choosing the right AWS SDK for Python](https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html), [Document history](https://docs.aws.amazon.com/sdk-for-python/v4/guide/doc-history.html) |
 
 ### 8.5 Items We Could Not Verify
 
@@ -1013,7 +1045,9 @@ We leave these here honestly. Confirm them before stating anything definitive in
 
 | Item | Status |
 |---|---|
-| The `api_versions` shared configuration setting | We **could not find** the courseware's `api_versions` entry (the `ec2 = 2015-03-01` form) in the current Boto3 configuration guide or the AWS CLI configuration and credential file settings documentation. The API version locking document found in the search was the end-of-support AWS SDK for JavaScript v2 page. We did not include it in this document |
-| The status of the Eclipse and Azure DevOps toolkits | The official "additional AWS IDE toolkits" guidance lists only JetBrains, VS Code, and Visual Studio, but we could not find an explicit end-of-support announcement for the Eclipse or Azure DevOps toolkits. We did confirm that Eclipse is on the Amazon Q Developer supported-IDE list |
-| The CreateBucket HTTP request example | We could not confirm whether the example's `Date` header and `Authorization: authorization string` form match the current request example in the Amazon S3 API reference. We read the CreateBucket API reference but did not find a comparable example block, so we kept it as-is |
-| The DynamoDB query response example | We could not compare the response example (`x-amzn-RequestId`, `x-amz-crc32`, `Content-Type: application/x-amz-json-1.0`) against official documentation. We kept it as-is |
+| The `api_versions` shared configuration setting (Boto3) | We confirmed that AWS CLI v2 does not support the courseware's `api_versions` entry (the `ec2 = 2015-03-01` form) ([Section 8.2](#82-changed-behavior-and-defaults)). We still **could not find** it in the current Boto3 configuration guide. The API version locking document found in the search was the end-of-support AWS SDK for JavaScript v2 page. We did not include it in this document |
+| The status of the Eclipse and Azure DevOps toolkits | The official documentation lists only the JetBrains, VS Code, and Visual Studio toolkits, but we could not find an explicit end-of-support announcement for the Eclipse or Azure DevOps toolkits. We did confirm that Eclipse is on the Amazon Q Developer supported-IDE list |
+| The body of the DynamoDB query response example | We confirmed that the response headers (`x-amzn-RequestId`, `x-amz-crc32`, `Content-Type: application/x-amz-json-1.0`) match the response format in the DynamoDB low-level API documentation. We could not compare the JSON body (`Count` and `ScannedCount`) against an official example and keep it as an illustration |
+| The HTTP status code class table (1xx to 5xx) | We could not find the same classification table in the official AWS documentation. We confirmed only that the DynamoDB documentation describes a successful response as `200 OK` and a request problem as `400` |
+| The statements that the Management Console and AWS CLI are built on SDKs, and that the CLI uses Botocore | We could not confirm either statement directly in the official AWS documentation. We confirmed only that the AWS CLI uses Boto3's retry methodology and logging and that botocore generates the retry log messages |
+| Exception classes of the AWS SDK for .NET | We could not confirm `Amazon.Runtime.AmazonServiceException` and `Amazon.Runtime.AmazonClientException` in the current .NET developer guide. We confirmed only that the current code example catches DynamoDB errors with `AmazonDynamoDBException` |

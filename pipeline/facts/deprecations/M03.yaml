@@ -13,7 +13,7 @@
 #
 # verified_on 은 아래 항목을 공식 문서로 확인한 날짜입니다.
 
-verified_on: 2026-08-25
+verified_on: 2026-12-22
 
 items:
   - id: js-sdk-v2
@@ -22,9 +22,9 @@ items:
     title: AWS SDK for JavaScript v2
     courseware_location: '슬라이드 13 강사 노트의 API 참조 링크 https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/'
     detail: >-
-      AWS SDK for JavaScript v2 는 지원이 종료되었습니다(SDK 수명 주기 표에서
-      1.x·2.x 모두 End-of-Support). 교재가 인용한 AWSJavaScriptSDK/latest 는
-      v2 API 참조 경로이고, 이 URL 자체는 아직 응답합니다.
+      AWS SDK for JavaScript v2 는 2025년 9월 8일 지원이 종료되었습니다(AWS 개발자
+      도구 블로그 공지. SDK 수명 주기 표에서 1.x·2.x 모두 End-of-Support). 교재가 인용한
+      AWSJavaScriptSDK/latest 는 v2 API 참조 경로이고, 이 URL 자체는 아직 응답합니다.
     replacement: AWS SDK for JavaScript v3 (https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html)
     evidence: https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/migrate.html
 
@@ -48,8 +48,8 @@ items:
     title: AWS SDK for Go V1
     courseware_location: '슬라이드 13 강사 노트의 https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html'
     detail: >-
-      AWS SDK for Go V1 은 지원이 종료되었습니다. 교재는 V1 개발자 안내서를
-      설치 안내로 제시합니다.
+      AWS SDK for Go V1 은 2025년 7월 31일 지원이 종료되었습니다(AWS 개발자 도구
+      블로그 공지). 교재는 V1 개발자 안내서를 설치 안내로 제시합니다.
     replacement: AWS SDK for Go V2 (https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/welcome.html)
     evidence: https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html
 
@@ -83,10 +83,10 @@ items:
     title: AWS CLI v1
     courseware_location: '슬라이드 19·20 "AWS CLI" (버전 구분 없이 단일 제품으로 설명)'
     detail: >-
-      AWS CLI v1 은 Maintenance Announcement 단계이며 2026년 7월 15일 유지 관리
-      모드에 진입하고 2027년 7월 15일 지원이 종료됩니다. 유지 관리 모드에서는
-      중요 버그 수정과 보안 업데이트만 제공되고 신규 서비스·API 업데이트·신규
-      리전은 반영되지 않습니다. 교재는 v1 과 v2 를 구분하지 않아 수강생이 어느
+      AWS CLI v1 은 AWS 공지 기준으로 2026년 7월 15일 유지 관리 모드에 진입했고
+      2027년 7월 15일 지원이 종료됩니다(SDK 수명 주기 표는 2026-12-22 조회 시점에도
+      v1 을 Maintenance Announcement 로 표시). 유지 관리 모드에서는 중요 버그 수정과
+      보안 업데이트만 제공되고 신규 서비스·API 업데이트·신규 리전은 반영되지 않습니다. 교재는 v1 과 v2 를 구분하지 않아 수강생이 어느
       버전을 설치해야 하는지 알 수 없습니다.
     replacement: AWS CLI v2 (Python 내장, IAM Identity Center 인증, 위저드·자동 프롬프트, aws login)
     evidence: https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/
@@ -137,7 +137,7 @@ items:
     courseware_location: '슬라이드 19 강사 노트, 슬라이드 41 "AWS SDK 시작하기" 강사 노트'
     detail: >-
       교재는 'IAM 사용자를 사용하여 액세스 보안 인증 정보를 제공하는 것이 좋습니다'
-      라고 기재합니다. 루트 사용자보다 낫다는 점은 맞지만, 현재 AWS CLI 자격 증명
+      라고 기재합니다. 현재 AWS CLI 자격 증명
       권장 순서에서 IAM 사용자 장기 자격 증명은 '권장하지 않음'으로 분류됩니다.
       권장 순서는 콘솔 자격 증명 기반 단기 자격 증명 → IAM Identity Center →
       IAM 단기 자격 증명 → EC2 인스턴스 메타데이터 → 역할 수임 입니다.
@@ -171,7 +171,7 @@ items:
       여부가 표시됩니다"라고 올바르게 기재해 자체 모순입니다. 슬라이드 7 의 예제
       코드 블록도 첫 줄이 `HTTP/1.1 200 OK` 로 응답 시작 줄입니다.
     replacement: 상태 코드와 상태 메시지는 응답의 시작 줄에 온다
-    evidence: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+    evidence: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html
 
   - id: sdk-language-list-mismatch
     module: M03
@@ -184,7 +184,7 @@ items:
       JavaScript, Go, Node.js, PHP, Rust, Kotlin, Swift)이 서로 다릅니다.
       Node.js 는 별도 SDK 가 아니라 JavaScript SDK 로 지원되고, Android·iOS 는
       AWS SDK 및 도구 수명 주기 문서 범위(Mobile SDK 제외)에 없습니다.
-    replacement: 'C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, Swift (AWS SDK 및 도구 수명 주기 문서 등재 기준)'
+    replacement: 'C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, SAP ABAP, Swift (AWS SDK 및 도구 수명 주기 문서 등재 기준)'
     evidence: https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html
 
   - id: courseware-broken-doc-urls
@@ -211,7 +211,8 @@ items:
       교재가 인용한 세 링크는 모두 응답합니다. 다만 'AWS SDK for Java의 지표
       활성화'(/sdk-for-java/latest/developer-guide/metrics.html)는 현재 2.x 내용을
       제공하고, 활성화 방식이 1.x 의 시스템 속성이 아니라 MetricPublisher 구현
-      선택(CloudWatchMetricPublisher 등)으로 바뀌었습니다. '.NET 고급 구성' 링크는
+      선택(장시간 실행 애플리케이션은 CloudWatchMetricPublisher, Lambda 는
+      EmfMetricLoggingPublisher 등)으로 바뀌었습니다. '.NET 고급 구성' 링크는
       여전히 v3 경로입니다.
     replacement: Java 2.x 는 MetricPublisher 구성. .NET 은 v4 개발자 안내서 참조
     evidence: https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/metrics.html
@@ -229,3 +230,28 @@ items:
       다중 리전 요청에는 비대칭 서명인 SigV4a 가 쓰입니다.
     replacement: 5분 허용 창, 임시 자격 증명의 보안 토큰, 다중 리전 요청용 SigV4a
     evidence: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+  - id: dotnet-createtable-example-var
+    module: M03
+    state: incorrect
+    title: .NET 테이블 상태 확인 예제의 변수 중복 선언
+    courseware_location: '슬라이드 27 "예제: 테이블 상태 확인(.NET)" 코드 블록'
+    detail: >-
+      교재 예제는 같은 블록에서 `var response` 를 CreateTable 호출과 DescribeTable
+      호출에 두 번 선언하고 `status` 변수 선언 없이 값을 대입합니다. 이 상태로는
+      컴파일되지 않습니다. 현재 .NET SDK(v4) CreateTable 예제는 변수 이름을 구분하고
+      비동기 메서드(CreateTableAsync, DescribeTableAsync)를 씁니다.
+    replacement: 'var response / var describeResponse 로 이름을 구분하고 status 를 먼저 선언. 신규 코드는 비동기 메서드 사용'
+    evidence: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html
+  - id: cli-v2-api-versions
+    module: M03
+    state: changed
+    title: AWS CLI v2 의 api_versions 구성 파일 설정 미지원
+    courseware_location: '슬라이드 17 "API 버전 잠금" 공유 config 파일의 api_versions 항목 예시'
+    detail: >-
+      교재는 공유 config 파일에 api_versions 항목(ec2 = 2015-03-01 형태)을 두어
+      서비스 API 버전을 고정하는 구성을 보입니다. AWS CLI v2 는 이 설정으로 이전 버전의
+      서비스 API 를 호출하는 것을 지원하지 않고, 모든 명령이 엔드포인트가 현재 지원하는
+      최신 버전의 서비스 API 를 호출합니다. Boto3 구성 안내서에서는 이 항목을 확인하지
+      못했습니다(citations 의 unverified 참조).
+    replacement: AWS CLI v2 는 API 버전을 고정하지 않음. SDK 를 쓰는 코드는 SDK 버전 고정으로 대응
+    evidence: https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html
