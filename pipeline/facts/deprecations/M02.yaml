@@ -8,8 +8,10 @@
 # M02는 과정 애플리케이션(Pollynotes)의 아키텍처 워크스루 모듈입니다. 슬라이드 4~13이
 # 같은 다이어그램을 두고 서비스를 개요 수준으로 소개하므로, 등재 대상은
 #   (1) 교재가 단정한 프레이밍이 현재 지침과 다른 항목 (REST API 단독, EC2 대 Lambda, 콘솔 기능 동등성)
-#   (2) 서비스의 문서 서술·콘솔 위치가 옮겨진 항목 (X-Ray 콘솔, Cognito managed login·기능 요금제,
-#       S3 정적 웹 사이트 호스팅 권장 경로, DynamoDB 기본 용량 모드)
+#   (2) 서비스의 문서 서술·콘솔 위치가 옮겨진 항목 (X-Ray 콘솔, S3 정적 웹 사이트 호스팅 권장 경로,
+#       DynamoDB 기본 용량 모드, Lambda 컴퓨팅 프리미티브, CloudWatch의 추적 서술)
+#   교재 서술이 지금도 맞거나 AWS 가 두 표기를 함께 쓰는 항목(DynamoDB 정의 문장, Cognito 로그인 화면·기능
+#   요금제)은 등재하지 않고 모듈 문서의 '이 자료에서 더한 점'에 둔다(2026-12-22 검증 지적 수정).
 #   (3) 교재 내부에서 서로 어긋나는 표기 (외부 문서로 검증할 대상이 아님)
 # 세 종류입니다. (3)은 evidence 를 붙이지 않고 courseware_internal: true 로 표시합니다.
 #
@@ -64,7 +66,7 @@ items:
       간단하다" 는 결론은 문서가 지지하지 않습니다. 이 과정의 CRUD 워크로드에 Lambda 가
       맞는다는 판단 자체는 유효하고, 근거는 비용이 아니라 요청·이벤트 구동 워크로드라는
       특성입니다.
-    replacement: 워크로드 특성에 따른 선택. 요청·이벤트 구동 CRUD 는 Lambda Functions, 세밀한 제어가 필요하면 EC2
+    replacement: 워크로드 특성에 따른 선택. 요청·이벤트 구동 CRUD 는 Lambda Event Functions, 세밀한 제어가 필요하면 EC2
     evidence: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html
     rechecked_on: 2026-12-22
     verdict: partial
@@ -102,7 +104,7 @@ items:
       기술합니다. X-Ray Service map 과 CloudWatch ServiceLens map 은 CloudWatch 콘솔 안의
       X-Ray trace map 으로 통합되었고, X-Ray Insights 도 CloudWatch 콘솔의 Insights 에
       포함됩니다. X-Ray 자체가 종료된 것은 아니므로 state 는 ended 가 아니라 discouraged
-      입니다. 달라지는 것은 화면 경로입니다. M01 도 같은 사안을 같은 근거로 기록했습니다.
+      입니다. 문서는 CloudWatch 콘솔과 X-Ray 콘솔을 모두 쓸 수 있다고 적으므로 본문은 CloudWatch 콘솔에서도 볼 수 있다고 씁니다. M01 도 같은 사안을 같은 근거로 기록했습니다.
     replacement: Amazon CloudWatch 콘솔의 X-Ray traces → Trace Map. 서비스 단위 관찰은 CloudWatch Application Signals
     evidence: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html
     rechecked_on: 2026-12-22
@@ -126,52 +128,6 @@ items:
     rechecked_on: 2026-12-22
     verdict: confirmed
 
-  - id: cognito-builtin-signup-signin-ui
-    module: M02
-    state: changed
-    title: 기본 제공 가입 및 로그인 옵션
-    courseware_location: '슬라이드 11 "사용자 액세스" 강사 노트의 "사용자 풀은 애플리케이션 사용자의 기본 제공 가입 및 로그인 옵션을 생성하는 사용자 디렉터리입니다"'
-    detail: >-
-      사용자 풀이 가입·로그인 화면을 제공한다는 사실은 그대로입니다. 달라진 것은 그 화면의
-      이름과 사용자 지정 경로입니다. 현재 문서에는 managed login 과 hosted UI (classic) 두
-      브랜딩 버전이 있고, 사용자 풀 도메인에서 둘 중 하나만 고릅니다. 문서는 classic hosted UI
-      를 managed login 서비스의 1세대 버전(first-generation version)이라고 하며 로그인
-      페이지 디자인이 더 단순하고 기능이 적다고 기술합니다(예: 패스키 로그인 불가). 기능 요금제
-      문서는 classic hosted UI 를 "더 얇고 덜 사용자 지정 가능한 선행 버전" 이라고 부릅니다.
-      두 버전 모두 가입·로그인·암호 관리를 지원하고 MFA 완료와 webAuthn 인증자 등록을
-      포함하지만, managed login 은 속성 변경·MFA 기본 설정 같은 사용자 자기 서비스 프로필
-      관리를 지원하지 않아 그 부분은 애플리케이션 코드로 직접 구현해야 합니다. TLS 요구도
-      다릅니다. managed login 은 사용자 지정 도메인과 접두사 도메인 모두에 TLS 1.2 를
-      요구하고 classic hosted UI 는 사용자 지정 도메인에 요구하지 않습니다. 콘솔에서 앱
-      클라이언트를 만들면 브랜딩 스타일이 자동 할당되지만 CreateUserPoolClient 로 만들면
-      CreateManagedLoginBranding 을 호출할 때까지 managed login 을 쓸 수 없습니다.
-    replacement: managed login (classic보다 나중에 도입된 업데이트 버전) / hosted UI (classic)
-    evidence: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html
-    rechecked_on: 2026-12-22
-    verdict: partial
-    recheck_note: "managed login 문서에서 '더 얇고 덜 사용자 지정 가능한 선행 버전' 인용이 사라지고 'first-generation version'으로 바뀌었다(인용은 기능 요금제 문서에 있음). detail 을 고치고 replacement 의 근거 없는 '권장' 표현을 '나중에 도입된 업데이트 버전'으로 바꿨다."
-
-  - id: cognito-feature-plans-added
-    module: M02
-    state: changed
-    title: Amazon Cognito
-    courseware_location: 슬라이드 11 본문의 "Amazon Cognito / 사용자 풀 / 자격 증명 풀" 구성
-    detail: >-
-      교재는 Amazon Cognito 를 사용자 풀·자격 증명 풀 두 구성 요소로만 소개하고 요금제
-      개념을 다루지 않습니다. 현재 사용자 풀에는 기능 요금제(feature plan)가 있습니다.
-      Lite(로그인 기능과 classic hosted UI 를 포함한 저비용 요금제), Essentials(최신 인증 기능
-      전체, 선택 기반 로그인·이메일 MFA 포함), Plus(Essentials 에 위협 보호 추가) 세 가지이고
-      신규 사용자 풀의 기본값은 Essentials 입니다. 요금제는 사용자 풀 단위로 적용되며 앱
-      클라이언트별로 다르게 둘 수 없습니다. API 에서는 CreateUserPool·UpdateUserPool 의
-      UserPoolTier 파라미터, AWS CLI 에서는 --user-pool-tier 인자로 설정하고 값을 지정하지
-      않으면 Essentials 가 됩니다. 예전에 "advanced security features" 요금 구조에 있던
-      기능들은 지금 Essentials 또는 Plus 로 편입되었습니다. 실습에서 사용자 풀을 만들 때
-      교재에 없는 선택 화면을 만나게 됩니다.
-    replacement: Lite / Essentials(기본값) / Plus 기능 요금제
-    evidence: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html
-    rechecked_on: 2026-12-22
-    verdict: confirmed
-
   - id: s3-frontend-hosting-recommendation
     module: M02
     state: changed
@@ -188,25 +144,6 @@ items:
       OAC 를 써야 합니다. M06 6.1절이 같은 근거로 같은 내용을 기록했습니다.
     replacement: AWS Amplify Hosting(1순위 권장) / CloudFront + OAC(SSE-KMS 버킷은 필수) / S3 웹 사이트 엔드포인트(교재 방식)
     evidence: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html
-    rechecked_on: 2026-12-22
-    verdict: confirmed
-
-  - id: dynamodb-fast-and-predictable-wording
-    module: M02
-    state: changed
-    title: 완전관리형 NoSQL 데이터베이스 서비스로서 원활한 확장성과 함께 빠르고 예측 가능한 성능
-    courseware_location: 슬라이드 8 "사용자 저장 데이터 관리" 강사 노트
-    detail: >-
-      교재는 DynamoDB 를 "완전관리형 NoSQL 데이터베이스 서비스로서 원활한 확장성과 함께
-      빠르고 예측 가능한 성능을 제공" 한다고 서술합니다. 현재 문서의 첫 문장은 "어떤
-      규모에서도 한 자릿수 밀리초 성능을 내는 서버리스 완전 관리형 분산 NoSQL 데이터베이스"
-      입니다. 성능 서술이 "빠르고 예측 가능한" 에서 "한 자릿수 밀리초" 로 구체화되었고,
-      "서버리스" 와 "분산" 이 정의 문장에 들어왔습니다. 서버리스 특성으로는 다운타임 없는
-      유지 관리, 버전(주·부·패치) 없음, 유지 관리 기간 없음, 온디맨드에서 트래픽이 없으면
-      0 까지 축소되고 콜드 스타트가 없다는 점이 기술됩니다. 의미가 뒤집히는 오류는 아니지만
-      수강생이 문서를 찾아갈 때 문장이 달라 보입니다.
-    replacement: 어떤 규모에서도 한 자릿수 밀리초 성능을 내는 서버리스 완전 관리형 분산 NoSQL 데이터베이스
-    evidence: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
     rechecked_on: 2026-12-22
     verdict: confirmed
 

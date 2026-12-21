@@ -117,7 +117,7 @@ Pollynotes는 인증된 사용자가 텍스트 노트를 만들고, 저장하고
 
 ### 3.3 서버리스 서비스 범주와 Pollynotes 🆕
 
-AWS 서버리스 서비스 선택 안내서(최종 업데이트 2026년 9월 4일)는 서버리스 서비스를 컴퓨팅, API 계층, 데이터 스토리지, 배포와 IaC, 관측 같은 범주로 나눕니다. Pollynotes가 쓰는 서비스는 이 범주에 다음과 같이 놓입니다.
+AWS 서버리스 서비스 선택 안내서(최종 업데이트 2026년 9월 4일)는 서버리스 서비스를 일곱 범주로 나눕니다. 그중 Pollynotes가 쓰는 범주는 컴퓨팅, API 계층, 데이터 스토리지, 배포와 IaC, 관측 다섯 가지이고, 서비스는 다음과 같이 놓입니다.
 
 | 범주 | 안내서가 설명하는 용도 | Pollynotes에서 쓰는 서비스 |
 |---|---|---|
@@ -127,7 +127,7 @@ AWS 서버리스 서비스 선택 안내서(최종 업데이트 2026년 9월 4�
 | 배포와 IaC | 서버리스 인프라와 애플리케이션 코드를 코드로 정의·배포·관리 | AWS SAM |
 | 관측 | 성능 모니터링, 서비스 간 요청 추적, 문제 진단 | Amazon CloudWatch, AWS X-Ray |
 
-안내서는 AWS 서버리스 서비스를 서버를 프로비저닝하거나 관리하지 않고 애플리케이션을 만들고 실행하게 해 주는 서비스로 소개합니다. 사용한 리소스에 대해서만 요금을 내고, 수요에 따라 자동으로 확장됩니다. 웹 API와 모바일 백엔드 같은 동기 요청·응답 워크로드에는 API Gateway가 HTTP 요청을 Lambda 함수로 라우팅하고 DynamoDB가 낮은 지연 시간의 데이터 접근을 맡는 구성을 제시하며, 인증은 Amazon Cognito로, 리소스 정의는 AWS SAM으로 할 수 있다고 덧붙입니다. 이 구성이 Pollynotes의 경로와 같습니다.
+안내서는 AWS 서버리스 서비스를 서버를 프로비저닝하거나 관리하지 않고 애플리케이션을 만들고 실행하게 해 주는 서비스로 소개합니다. 사용한 리소스에 대해서만 요금을 내고, 수요에 따라 자동으로 확장됩니다. 웹 API와 모바일 백엔드 같은 동기 요청·응답 워크로드에는 API Gateway가 HTTP 요청을 Lambda 함수로 라우팅하고 DynamoDB가 낮은 지연 시간의 데이터 접근을 맡는 구성을 제시하며, 인증은 Amazon Cognito로, 리소스 정의는 AWS SAM으로 할 수 있다고 덧붙입니다. Pollynotes의 API 경로(API Gateway → Lambda → DynamoDB)가 이 구성에 해당합니다.
 
 > — 출처: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 
@@ -217,7 +217,7 @@ Amazon S3는 확장성·데이터 가용성·보안·성능을 제공하는 객�
 
 > — 출처: [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)
 
-### 5.3 MP3를 만드는 쪽: Amazon Polly 🔄
+### 5.3 MP3를 만드는 쪽: Amazon Polly 🆕
 
 Amazon Polly는 텍스트를 사람 같은 음성으로 변환합니다. 음성 엔진은 네 가지입니다.
 
@@ -266,13 +266,12 @@ DynamoDB 테이블의 처리량은 용량 모드로 정합니다. **온디맨드
 | 과금 | 읽기·쓰기 요청당 지불. 트래픽이 0이면 처리량 요금 없음 |
 | 확장 | 이미 도달한 트래픽 수준으로는 즉시 대응, 새 최고치에서는 자동 확장 |
 | 품질 | 프로비저닝 모드와 같은 한 자릿수 밀리초 지연 시간, SLA, 보안 |
-| 모드 전환 | 프로비저닝 → 온디맨드는 24시간 롤링 윈도우에서 최대 4회, 온디맨드 → 프로비저닝은 언제든 |
 
 실습에서 바로 체감됩니다. **기본 설정으로 테이블을 만들면 온디맨드 모드가 됩니다.** 용량 단위(RCU·WCU·RRU·WRU)와 Auto Scaling은 모듈 7·8에서 다룹니다.
 
 > — 출처: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html)
 
-### 6.3 AWS Lambda
+### 6.3 AWS Lambda 🔄
 
 애플리케이션의 CRUD 작업은 여러 Lambda 함수가 구동합니다. Lambda는 워크로드 패턴에 따라 설계된 **세 가지 컴퓨팅 프리미티브**를 제공합니다. Lambda Event Functions는 원래 Lambda 함수라고 부르던 유형의 이름이고 Lambda 콘솔에는 **Event function**으로 표시됩니다. 기반 리소스는 그대로여서 API 작업(`CreateFunction`, `Invoke` 등), AWS SDK, AWS CLI, `AWS::Lambda::Function` 리소스 타입, ARN은 계속 `function`을 씁니다. 코드·인프라 템플릿·IAM 권한을 바꿀 필요가 없습니다.
 
@@ -337,7 +336,7 @@ API Gateway는 어떤 규모에서도 **REST·HTTP·WebSocket** 세 가지 API�
 | API 키, 클라이언트별 스로틀링, 요청 검증, AWS WAF 통합, 프라이빗 API 엔드포인트 | **REST API** |
 | 위 기능이 필요 없음 | **HTTP API**(더 저렴) |
 
-주요 차이를 몇 개 더 보면, 엔드포인트 유형에서 REST는 edge-optimized·regional·private을 모두 지원하고 HTTP는 regional만 지원합니다. 권한 부여에서 IAM, Lambda 권한 부여자, JWT 권한 부여자는 두 유형이 모두 지원하고, Amazon Cognito는 JWT 권한 부여자와 함께 쓸 수 있으며, 리소스 정책은 REST만 지원합니다. 테스트 호출·캐싱·요청 검증·카나리 릴리스 배포·개발자 포털은 REST만, 자동 배포는 HTTP만 지원합니다. **이 과정이 REST API를 쓰는 것은 적절한 선택입니다.** API 유형과 통합 방식은 모듈 10이 자세히 다룹니다.
+권한 부여에서 IAM, Lambda 권한 부여자, JWT 권한 부여자는 두 유형이 모두 지원하고, Amazon Cognito는 JWT 권한 부여자와 함께 쓸 수 있습니다. 엔드포인트 유형, 캐싱, 카나리 릴리스 같은 나머지 차이는 모듈 10이 자세히 다룹니다. **이 과정이 REST API를 쓰는 것은 적절한 선택입니다.**
 
 🆕 REST API의 JWT 권한 부여자 지원은 API Gateway 문서 이력에 2026년 11월 17일 항목으로 올라 있습니다. 이 항목이 올라온 날짜는 문서 이력으로만 확인했습니다.
 
@@ -374,7 +373,7 @@ Pollynotes의 사용자 → Cognito → API Gateway → Lambda → DynamoDB·S3 
 
 > — 출처: [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
 
-### 7.5 로그인 화면과 요금제 🔄
+### 7.5 로그인 화면과 요금제 🆕
 
 사용자 풀이 가입·로그인 화면을 제공한다는 점은 그대로이고, 실습에서 콘솔 화면이 달라 보일 지점이 두 곳 있습니다.
 
@@ -385,15 +384,7 @@ Pollynotes의 사용자 → Cognito → API Gateway → Lambda → DynamoDB·S3 
 | **managed login** | classic hosted UI보다 나중에 도입된 업데이트 버전. 코드 없이 쓰는 시각 편집기인 브랜딩 편집기로 사용자 지정 |
 | hosted UI (classic) | managed login의 **1세대(first-generation) 버전.** 로그인 페이지 디자인이 더 단순하고 기능이 적음(예: 패스키 로그인 불가). 파일 기반 브랜딩 |
 
-사용자 풀 도메인에서는 둘 중 하나만 고르며 함께 쓰지 않습니다. 둘 다 가입·로그인·암호 관리를 지원하고, 여기에는 다중 인증(MFA) 완료와 webAuthn 인증자 등록이 포함됩니다. 알아 둘 제약이 몇 가지 있습니다.
-
-| 항목 | 내용 |
-|---|---|
-| 프로필 관리 | managed login은 속성 변경·MFA 기본 설정 같은 **사용자 자기 서비스 프로필 관리를 지원하지 않음.** 애플리케이션 코드로 직접 구현해야 함 |
-| 세션 쿠키 | 로그인하면 브라우저에 쿠키가 설정되고 같은 인증 방법으로 **한 시간** 동안 다시 로그인 가능. 쿠키로 재로그인해도 쿠키 기간은 연장되지 않음 |
-| TLS | managed login은 사용자 지정 도메인과 접두사 도메인 **모두 TLS 1.2 요구.** classic hosted UI는 사용자 지정 도메인에 요구하지 않음 |
-| CORS | 두 버전 모두 사용자 지정 CORS 오리진 정책을 **지원하지 않음.** CORS 정책은 애플리케이션 프런트 엔드에 구현 |
-| 브랜딩 스타일 자동 할당 | 콘솔에서 앱 클라이언트를 만들면 자동 할당. `CreateUserPoolClient`로 만들면 `CreateManagedLoginBranding`을 호출할 때까지 managed login을 쓸 수 없음 |
+사용자 풀 도메인에서는 둘 중 하나만 고르며 함께 쓰지 않습니다. 둘 다 가입·로그인·암호 관리를 지원하고, 여기에는 다중 인증(MFA) 완료와 webAuthn 인증자 등록이 포함됩니다. 알아 둘 제약으로, managed login은 속성 변경·MFA 기본 설정 같은 **사용자 자기 서비스 프로필 관리를 지원하지 않아** 그 부분은 애플리케이션 코드로 직접 구현해야 합니다. 로그인하면 브라우저에 쿠키가 설정되어 같은 인증 방법으로 **한 시간** 동안 다시 로그인할 수 있습니다. 사용자 지정 도메인 TLS, CORS, 브랜딩 스타일 할당 같은 나머지 제약은 모듈 12가 자세히 다룹니다.
 
 > — 출처: [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
 
@@ -402,14 +393,10 @@ Pollynotes의 사용자 → Cognito → API Gateway → Lambda → DynamoDB·S3 
 | 요금제 | 포함 |
 |---|---|
 | Lite | 월 활성 사용자가 적은 사용자 풀용 저비용 요금제. 로그인 기능과 **classic hosted UI**(managed login의 "더 얇고 덜 사용자 지정 가능한 선행 버전") 포함. Lite에서 도메인 서비스로 쓸 수 있는 것은 classic hosted UI뿐. 액세스 토큰 사용자 지정·패스키 인증 같은 기능은 미포함 |
-| **Essentials** | **신규 사용자 풀의 기본값.** 최신 사용자 풀 인증 기능 전체. 선택 기반 로그인(choice-based sign-in), 이메일 MFA 같은 고급 인증 기능 |
+| **Essentials** | **신규 사용자 풀의 기본값.** 문서 표현으로 "최신 사용자 풀 인증 기능 전체"를 포함. 선택 기반 로그인(choice-based sign-in), 이메일 MFA 같은 고급 인증 기능 |
 | Plus | Essentials의 모든 것 + 위협 보호. 로그인·가입·암호 관리 요청에서 침해 지표를 모니터링(예상치 못한 위치에서의 로그인, 공개 유출된 암호 감지) |
 
-| 항목 | 내용 |
-|---|---|
-| 적용 단위 | **사용자 풀 하나.** 같은 계정의 다른 사용자 풀은 다른 요금제를 가질 수 있지만 사용자 풀 안의 앱 클라이언트별로 다르게 둘 수는 없음 |
-| API·CLI | `CreateUserPool`·`UpdateUserPool`의 `UserPoolTier` 파라미터. 값을 지정하지 않으면 `Essentials`. AWS CLI는 `--user-pool-tier` 인자 |
-| 전환 | 언제든 요금제를 바꿀 수 있음. 일부 전환은 활성 기능을 먼저 꺼야 함 |
+요금제는 **사용자 풀 하나**에 적용됩니다. 같은 계정의 다른 사용자 풀은 다른 요금제를 가질 수 있지만 사용자 풀 안의 앱 클라이언트별로 다르게 둘 수는 없습니다. 신규 사용자 풀의 기본값은 Essentials이고, 콘솔에서는 사용자 풀의 `Settings` 메뉴 → `Feature plans` 탭에서 요금제를 확인하고 바꿉니다. `UserPoolTier` 같은 API 설정과 요금제 전환 규칙은 모듈 12가 자세히 다룹니다.
 
 > — 출처: [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html)
 
@@ -419,9 +406,9 @@ Pollynotes의 사용자 → Cognito → API Gateway → Lambda → DynamoDB·S3 
 
 애플리케이션에는 문제를 찾아 고치기 위한 모니터링·문제 해결이 필요합니다. **Amazon CloudWatch**가 실행 가능한 인사이트를 제공하고, **AWS X-Ray**가 분산 애플리케이션의 분석과 디버깅을 돕습니다.
 
-### 8.1 추적은 CloudWatch 안으로 들어왔습니다 🔄
+### 8.1 CloudWatch는 추적을 관찰 가능성의 일부로 다룹니다 🔄
 
-CloudWatch 문서는 추적(tracing)을 관찰 가능성의 일부로 다룹니다.
+CloudWatch 문서에서 추적(tracing)이 등장하는 지점은 다음과 같습니다.
 
 | CloudWatch 항목 | 추적이 등장하는 지점 |
 |---|---|
@@ -429,7 +416,7 @@ CloudWatch 문서는 추적(tracing)을 관찰 가능성의 일부로 다룹니�
 | 교차 계정 관찰 가능성 | 중앙 모니터링 계정에서 소스 계정의 **지표·로그·추적**을 조회 |
 | OpenTelemetry 지원 | 네이티브 OTLP 엔드포인트로 **지표·로그·추적**을 OpenTelemetry 표준으로 수집. PromQL 쿼리 지원 |
 
-관측 영역에 추가된 기능도 있습니다.
+관측 영역에는 다음 기능도 있습니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -454,7 +441,7 @@ X-Ray 서비스는 종료되지 않았습니다. 달라진 것은 **화면 경�
 | 서비스 단위 관찰 | CloudWatch **Application Signals.** SLO 기반 상태 지표에서 상관된 X-Ray 추적으로 내려가 문제 해결 |
 | 함께 보기 | CloudWatch 콘솔에서 CloudWatch 로그·지표와 X-Ray 추적 데이터를 한 화면에서 조회 |
 
-실습 7(모듈 14)의 화면 경로가 달라지는 지점입니다.
+실습 7(모듈 14)의 추적 맵은 CloudWatch 콘솔의 `X-Ray traces` → `Trace Map`에서도 볼 수 있습니다.
 
 > — 출처: [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html)
 
@@ -464,7 +451,7 @@ X-Ray 서비스는 종료되지 않았습니다. 달라진 것은 **화면 경�
 
 수강생이 공식 교재를 함께 볼 수 있으므로, 이 자료가 교재와 어디서 갈라지는지 한곳에 모았습니다. 앞 장에서 신규·교정으로 표시한 항목의 근거가 여기 있습니다.
 
-M02는 개요 모듈이라 기술적 오류보다 **프레이밍 교정과 콘솔·문서 위치 이동**이 많습니다. 이 모듈에서 **지원이 종료된 항목은 없습니다.**
+M02는 개요 모듈이라 기술적 오류보다 **프레이밍 교정과 콘솔·문서 위치 이동**이 많습니다.
 
 ### 9.1 교재와 다른 점
 
@@ -472,19 +459,28 @@ M02는 개요 모듈이라 기술적 오류보다 **프레이밍 교정과 콘�
 |---|---|---|---|
 | API 유형 | `REST API` 하나만 제시 | **REST·HTTP·WebSocket** 세 가지가 있고 기능·가격 기준으로 고릅니다. API 키·클라이언트별 스로틀링·요청 검증·AWS WAF 통합·프라이빗 엔드포인트가 필요하면 REST, 필요 없으면 더 저렴한 HTTP입니다. 이 과정이 REST를 쓰는 것 자체는 적절합니다 | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
 | 콘솔의 기능 범위 | 콘솔이 필요한 **모든 기능**을 지원한다 | 동등성은 **IaaS** 관리·운영·액세스 기능으로 한정되고 방향도 반대입니다. "콘솔의 모든 IaaS 기능이 AWS API·AWS CLI에서 제공되고, 새 IaaS 기능은 출시 시점 또는 **180일** 안에 도달한다"입니다. 콘솔이 모든 기능의 상위 집합은 아닙니다 | [What is the AWS Command Line Interface?](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html) |
-| DynamoDB 정의 | `완전관리형 NoSQL 데이터베이스 서비스로서 원활한 확장성과 함께 빠르고 예측 가능한 성능` | 현재 정의는 **"어떤 규모에서도 한 자릿수 밀리초 성능을 내는 서버리스 완전 관리형 분산 NoSQL 데이터베이스"** 입니다. 성능 서술이 구체화되고 `서버리스`·`분산`이 정의에 들어왔습니다 | [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
+| API Gateway 서비스 이름 표기 | 다이어그램 텍스트 상자에 `Amazon APIGateway`(공백 없음) | 서비스 이름은 `Amazon API Gateway`입니다. 같은 교재의 슬라이드 10 본문과 강사 노트는 공백이 있는 표기를 씁니다 | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| IAM 약어 표기 | 슬라이드 2 다이어그램에 `AWS Identity and Access Management(AWS IAM)` | 문서의 약어는 `IAM`입니다. 같은 교재의 다른 슬라이드는 `IAM`을 씁니다 | [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
+
+### 9.2 동작·기본값이 변경된 항목
+
+| 항목 | 교재의 서술 | 지금 확인된 내용 | 근거 |
+|---|---|---|---|
 | DynamoDB 용량 모드 | 용량 모드 구분 없이 `용량 크기 조정`이라고만 제시 | **온디맨드 모드가 기본이자 권장 처리량 옵션**입니다. 기본 설정으로 테이블을 만들면 온디맨드가 되므로 실습 화면이 예전 캡처와 다를 수 있습니다 | [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
 | AWS Lambda의 범위 | Lambda를 함수 하나의 개념으로 제시 | **Lambda Event Functions**(이전 이름 Lambda functions), **Lambda Web Functions**, **Lambda MicroVMs** 세 컴퓨팅 프리미티브가 있습니다. 이 과정의 실습은 Event Functions 경로이고, 그 호출당 시간 제한은 최대 30분(1,800초)입니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | EC2와 Lambda의 대비 | EC2는 유지 관리가 필요하고 Lambda로 옮기면 비용을 절감한다 | 유지 관리 부분은 방향이 같지만, 컴퓨팅 선택은 **열두 가지 요소의 균형** 문제이고 "세밀한 제어가 필요한 사용 사례에서는 그 오버헤드가 **정당화되는 경우가 많다**"고 봅니다. 비용도 Lambda 이전이 아니라 인스턴스 선택·구매 플랜·적정 크기 조정으로 접근하며, **단일 워크로드에 여러 컴퓨팅을 함께 쓸 수 있습니다.** Lambda 선택의 근거는 비용이 아니라 요청·이벤트 구동 워크로드라는 특성입니다 | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
 | 프런트엔드 호스팅 방식 | S3 버킷에 직접 정적 웹 사이트 호스팅 | 1순위 권장은 **AWS Amplify Hosting**(CloudFront 기반 전역 CDN, 공개 HTTPS URL 생성)입니다. 버킷이 **SSE-KMS로 암호화된 경우 CloudFront + OAC가 필수**입니다 | [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) |
-| Cognito 로그인 화면 | `기본 제공 가입 및 로그인 옵션` | 브랜딩 버전이 **managed login**과 **hosted UI (classic)** 두 개이고, classic은 managed login의 1세대 버전으로 디자인이 더 단순하고 기능이 적습니다. managed login은 자기 서비스 프로필 관리를 지원하지 않아 그 부분은 앱 코드로 구현합니다 | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
 | 관찰과 추적의 분리 | 관찰은 CloudWatch, 추적은 X-Ray로 서비스 단위 배정 | CloudWatch가 추적을 관찰 가능성의 일부로 다룹니다(에이전트가 지표·로그·추적을 함께 수집, 교차 계정 관찰에서 추적 조회, OTLP 엔드포인트로 추적 수집) | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
-| AWS X-Ray 콘솔 | X-Ray를 독립 콘솔로 제시 | X-Ray 콘솔은 **비권장**입니다("AWS는 X-Ray 콘솔을 더 이상 개발하지 않는다"). X-Ray 서비스 자체는 종료되지 않았고, 화면은 **CloudWatch 콘솔**의 `X-Ray traces` → `Trace Map`으로 옮겨졌습니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
-| Cognito 요금제 | 사용자 풀·자격 증명 풀 두 구성 요소만 소개하고 요금제는 다루지 않음 | 사용자 풀에 **기능 요금제**(Lite·Essentials·Plus)가 있고 신규 사용자 풀의 기본값은 **Essentials**입니다. 실습에서 사용자 풀을 만들 때 선택 화면을 만날 수 있습니다 | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
-| API Gateway 서비스 이름 표기 | 다이어그램 텍스트 상자에 `Amazon APIGateway`(공백 없음) | 서비스 이름은 `Amazon API Gateway`입니다. 같은 교재의 슬라이드 10 본문과 강사 노트는 공백이 있는 표기를 씁니다 | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| IAM 약어 표기 | 슬라이드 2 다이어그램에 `AWS Identity and Access Management(AWS IAM)` | 문서의 약어는 `IAM`입니다. 같은 교재의 다른 슬라이드는 `IAM`을 씁니다 | [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
 
-### 9.2 이 자료에서 더한 점
+### 9.3 비권장·지원 종료된 항목
+
+| 항목 | 상태 | 대체 | 근거 |
+|---|---|---|---|
+| AWS X-Ray 콘솔 (교재는 X-Ray를 독립 콘솔로 제시) | **비권장.** 문서는 "AWS는 X-Ray 콘솔을 더 이상 개발하지 않는다"고 명시합니다. X-Ray 서비스 자체는 종료되지 않았습니다 | **Amazon CloudWatch 콘솔**의 `X-Ray traces` → `Trace Map`에서도 볼 수 있습니다. 서비스 단위 관찰은 CloudWatch **Application Signals**. X-Ray Insights도 CloudWatch 콘솔의 Insights에 포함됩니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+
+지원이 **종료**된 항목은 이 모듈에 없습니다.
+
+### 9.4 이 자료에서 더한 점
 
 각 항목은 개요 이해에 필요해서 더했습니다. 상세는 표에 적은 담당 모듈에서 다룹니다.
 
@@ -493,8 +489,8 @@ M02는 개요 모듈이라 기술적 오류보다 **프레이밍 교정과 콘�
 | 서버리스 서비스 범주와 Pollynotes | 교재가 세 서비스를 "서버리스"로 묶기만 하므로, 서버리스 선택 안내서의 범주(컴퓨팅·API 계층·데이터 스토리지·배포와 IaC·관측)에 Pollynotes 구성을 대응시켜 구성의 근거를 보였습니다 | [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html) |
 | API Gateway HTTP·WebSocket API | REST 하나만 알면 API 유형 선택지가 있다는 것을 놓치므로, 무상태 HTTP(최소 기능·저가)와 상태 저장 WebSocket을 함께 정리했습니다 | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
 | API Gateway의 AWS WAF·X-Ray 통합 | 실무에서 API 앞단 방어와 지연 분석에 바로 쓰이는 통합이라, 카나리 배포·CloudFormation 생성과 함께 더했습니다 | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| Cognito 기능 요금제(Lite·Essentials·Plus) | 사용자 풀을 만들 때 반드시 만나는 선택이고 기본값이 Essentials이므로, 실습 화면과 요금을 이해하도록 더했습니다 | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
-| Cognito managed login과 브랜딩 편집기 | 로그인 화면 이름과 사용자 지정 방식이 바뀌어 실습 콘솔이 달라 보이므로, 선택 기반 로그인·이메일 MFA·패스키와 함께 더했습니다 | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
+| Cognito 기능 요금제(Lite·Essentials·Plus) | 사용자 풀마다 기능 요금제가 있고 신규 사용자 풀의 기본값이 Essentials이므로, 실습 화면과 요금을 이해하도록 더했습니다. 콘솔에서는 `Settings` 메뉴의 `Feature plans` 탭에서 확인합니다 | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
+| Cognito managed login과 브랜딩 편집기 | 로그인 화면에 브랜딩 버전이 두 가지(managed login, hosted UI (classic))가 있어 실습 콘솔이 달라 보일 수 있으므로, 선택 기반 로그인·이메일 MFA·패스키와 함께 더했습니다 | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
 | CloudWatch Application Signals·Synthetics·RUM·SLO | 관측을 지표·로그·추적으로만 이해하면 현재 APM 도구를 놓치므로, 수동 계측 없는 관측 도구들을 더했습니다. Lambda Insights는 콜드 스타트 분석을 제공합니다 | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | CloudWatch OpenTelemetry 지원 | 표준 계측으로 CloudWatch와 서드파티에 함께 보낼 수 있어 실무 관측 설계에 중요하므로 더했습니다 | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | AWS SAM의 IaC 도구 비교 | 배포 레이블만으로는 SAM을 언제 쓰는지 알 수 없으므로, CloudFormation·CDK와의 선택 기준과 커넥터·`sam sync`·Terraform 지원을 더했습니다 | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
@@ -502,7 +498,7 @@ M02는 개요 모듈이라 기술적 오류보다 **프레이밍 교정과 콘�
 | IDE별 AWS Toolkit | `도구 키트`가 실제로 어떤 제품인지 보이도록 IDE별 Toolkit과 공유 기준 문서를 더했습니다 | [What is covered in the AWS SDKs and Tools Reference Guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) |
 | REST API의 JWT 권한 부여자와 Polly 엔진 추가 날짜 | API 유형 비교에서 REST도 JWT 권한 부여자를 지원한다는 점과, 음성 엔진 선택지가 문서 이력상 언제 추가되었는지를 함께 보이기 위해 더했습니다. 두 날짜는 문서 이력으로만 확인했습니다(API Gateway 2026년 11월 17일, Polly Long-form 2023년 11월 16일·Generative 2024년 3월 28일) | [Document history (Amazon API Gateway)](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html), [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html) |
 
-### 9.3 검증하지 못한 항목
+### 9.5 검증하지 못한 항목
 
 정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
@@ -512,7 +508,7 @@ M02는 개요 모듈이라 기술적 오류보다 **프레이밍 교정과 콘�
 | EC2 관리 부담을 줄이는 관리형 옵션 | 결정 안내서에서 확인한 것은 EC2 관리 책임의 범위(설정·확장·패치·보안)와 그 오버헤드가 정당화될 수 있다는 서술, Elastic Beanstalk이 관리형 업데이트를 제공한다는 언급까지입니다. **AWS Systems Manager Patch Manager 같은 패치 자동화가 유지 관리 부담을 얼마나 완화하는지는 확인하지 않았습니다** |
 | Lambda Web Functions·MicroVMs·Durable Functions의 세부 동작 | 세 기능의 존재와 상위 특성(Web Functions의 HTTP 요청당 최대 15분, MicroVMs의 최대 8시간 세션, 최대 1년 워크플로, 과금 단위)은 Lambda 개요 문서로 확인했습니다. **각 기능의 전용 안내서는 조회하지 않았습니다.** 이 개요 모듈의 범위를 넘어서므로 존재와 위치만 남겼습니다. M09도 같은 항목을 같은 이유로 남겼습니다 |
 | 서버리스 개발자 안내서의 정의 | 이전 판이 인용한 서버리스 개발자 안내서(`serverless/latest/devguide`) 주소는 현재 서버리스 서비스 선택 안내서로 리다이렉트(HTTP 301)되고, 옮겨 간 페이지에는 이전 서술(서버리스 핵심 서비스 네 가지, "장기 실행 서버를 관리하지 않는" 정의)이 없습니다. 그 서술은 확인하지 못해 본문에서 뺐습니다 |
-| Event Functions의 호출당 시간 제한 | Lambda 구성 문서와 Lambda 개요 문서는 최대 30분(1,800초)이라고 적지만, 서버리스 서비스 선택 안내서는 Event Functions를 최대 15분이라고 적습니다. **이 모듈은 Lambda 구성 문서를 따랐고 두 문서 사이의 차이가 어느 쪽 갱신 때문인지는 확인하지 못했습니다** |
+| Event Functions의 호출당 시간 제한 | Lambda 구성 문서, Lambda 개요 문서, [Lambda 할당량 문서](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)는 최대 30분(1,800초)이라고 적지만, 서버리스 서비스 선택 안내서는 Event Functions를 최대 15분이라고 적습니다. **이 모듈은 Lambda 구성 문서를 따랐고 두 문서 사이의 차이가 어느 쪽 갱신 때문인지는 확인하지 못했습니다** |
 | API Gateway 통합 유형과 Pollynotes가 실제로 쓰는 구성 | 확인한 것은 API 유형 세 가지와 그 기능 차이입니다. **이 과정의 API가 실제로 어떤 통합 유형(Lambda 프록시·비프록시 등)과 스테이지 구성을 쓰는지는 이 모듈의 범위 밖입니다.** 모듈 10과 실습 5의 대상입니다 |
 | Cognito 요금제 선택이 이 과정 실습에 미치는 영향 | 신규 사용자 풀 기본값이 Essentials라는 것과 요금제별 기능 차이는 확인했습니다. **이 과정의 실습 6(캡스톤)이 어느 요금제를 전제하는지는 실습 가이드를 확인해야 합니다** |
 | 각 서비스의 할당량·요금 수치 | 이 모듈은 개요 모듈이라 서비스별 할당량과 요금을 다루지 않습니다. 스토리지는 모듈 5·6, 데이터베이스는 모듈 7·8, 컴퓨팅은 모듈 9의 해당 절을 보세요 |

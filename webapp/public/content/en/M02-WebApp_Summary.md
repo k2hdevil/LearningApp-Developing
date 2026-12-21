@@ -117,7 +117,7 @@ You build a fully working web application. A user authenticated through Amazon C
 
 ### 3.3 Serverless Service Categories and Pollynotes 🆕
 
-The AWS serverless service decision guide (last updated September 4, 2026) groups serverless services into categories such as compute, API layer, data storage, deployment and IaC, and observability. The services Pollynotes uses fall into those categories as follows.
+The AWS serverless service decision guide (last updated September 4, 2026) divides serverless services into seven categories. Pollynotes uses five of them (compute, API layer, data storage, deployment and IaC, and observability), and its services fall into them as follows.
 
 | Category | Purpose the guide describes | Service Pollynotes uses |
 |---|---|---|
@@ -127,7 +127,7 @@ The AWS serverless service decision guide (last updated September 4, 2026) group
 | Deployment and IaC | Define, deploy, and manage serverless infrastructure and application code as code | AWS SAM |
 | Observability | Monitor performance, trace requests across services, and diagnose issues | Amazon CloudWatch, AWS X-Ray |
 
-The guide introduces AWS serverless services as services that let you build and run applications without provisioning or managing servers. You pay only for the resources you use, and they scale automatically with demand. For synchronous request-response workloads such as web APIs and mobile backends, it presents a setup in which API Gateway routes HTTP requests to Lambda functions and DynamoDB handles low-latency data access, and it adds that you can handle authentication with Amazon Cognito and define the resources with AWS SAM. This setup is the same as the Pollynotes path.
+The guide introduces AWS serverless services as services that let you build and run applications without provisioning or managing servers. You pay only for the resources you use, and they scale automatically with demand. For synchronous request-response workloads such as web APIs and mobile backends, it presents a setup in which API Gateway routes HTTP requests to Lambda functions and DynamoDB handles low-latency data access, and it adds that you can handle authentication with Amazon Cognito and define the resources with AWS SAM. The Pollynotes API path (API Gateway → Lambda → DynamoDB) corresponds to this setup.
 
 > — Source: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 
@@ -217,7 +217,7 @@ Module 6 covers these three paths and the constraints of the website endpoint in
 
 > — Source: [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)
 
-### 5.3 The Side That Creates the MP3: Amazon Polly 🔄
+### 5.3 The Side That Creates the MP3: Amazon Polly 🆕
 
 Amazon Polly turns text into lifelike speech. There are four voice engines.
 
@@ -266,13 +266,12 @@ A DynamoDB table's throughput is set with a capacity mode. **On-demand is the de
 | Billing | Pay per read and write request. With zero traffic there is no throughput charge |
 | Scaling | Responds instantly up to traffic levels already reached, and auto-scales at new peaks |
 | Quality | Same single-digit-millisecond latency, SLA, and security as provisioned mode |
-| Mode switch | Provisioned → on-demand up to 4 times in a 24-hour rolling window; on-demand → provisioned any time |
 
 You feel this directly in the labs. **Creating a table with default settings gives you on-demand mode.** Capacity units (RCU, WCU, RRU, WRU) and Auto Scaling are covered in modules 7 and 8.
 
 > — Source: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html)
 
-### 6.3 AWS Lambda
+### 6.3 AWS Lambda 🔄
 
 Several Lambda functions drive the application's CRUD operations. Lambda offers **three compute primitives** designed for different workload patterns. Lambda Event Functions is the name for the original Lambda function type, and the Lambda console labels it **Event function**. The underlying resource is unchanged, so the API operations (such as `CreateFunction` and `Invoke`), the AWS SDKs, the AWS CLI, the `AWS::Lambda::Function` resource type, and ARNs continue to use *function*. You do not need to change any code, infrastructure templates, or IAM permissions.
 
@@ -337,7 +336,7 @@ Neither is recommended across the board; you choose **by feature and price**.
 | API keys, per-client throttling, request validation, AWS WAF integration, private API endpoints | **REST API** |
 | None of the above | **HTTP API** (cheaper) |
 
-A few more differences: for endpoint type, REST supports edge-optimized, regional, and private, while HTTP supports regional only. For authorization, both types support IAM, Lambda authorizers, and JWT authorizers, Amazon Cognito can be used with a JWT authorizer, and resource policies are REST only. Test invocations, caching, request validation, canary release deployments, and a developer portal are REST only, while automatic deployment is HTTP only. **This course using a REST API is an appropriate choice.** Module 10 covers API types and integration methods in detail.
+For authorization, both types support IAM, Lambda authorizers, and JWT authorizers, and Amazon Cognito can be used with a JWT authorizer. Module 10 covers the remaining differences, such as endpoint types, caching, and canary releases, in detail. **This course using a REST API is an appropriate choice.**
 
 🆕 Support for JWT authorizers on REST APIs appears in the API Gateway document history as an entry dated November 17, 2026. We confirmed that date only from the document history.
 
@@ -374,7 +373,7 @@ The Pollynotes path of user → Cognito → API Gateway → Lambda → DynamoDB/
 
 > — Source: [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
 
-### 7.5 The Login Screen and Feature Plans 🔄
+### 7.5 The Login Screen and Feature Plans 🆕
 
 The fact that a user pool provides sign-up and sign-in screens is unchanged, and there are two places where the console screen looks different in the labs.
 
@@ -385,15 +384,7 @@ The fact that a user pool provides sign-up and sign-in screens is unchanged, and
 | **managed login** | The updated version introduced after the classic hosted UI. Customized with the branding editor, a no-code visual editor |
 | hosted UI (classic) | The **first-generation version** of managed login. The login pages have a simpler design and fewer features (for example, no passkey sign-in). File-based branding |
 
-You choose one or the other for a user pool domain, and the two are not used together. Both support sign-up, sign-in, and password management, including completing multi-factor authentication (MFA) and registering a webAuthn authenticator. There are a few constraints to know.
-
-| Item | Detail |
-|---|---|
-| Profile management | managed login **does not support user self-service profile management** such as changing attributes or MFA preferences. You must implement that in application code |
-| Session cookie | Signing in sets a cookie in the browser, allowing you to sign in again with the same authentication method for **one hour**. Re-signing in with the cookie does not extend the cookie's lifetime |
-| TLS | managed login **requires TLS 1.2 for both custom and prefix domains.** classic hosted UI does not require it for custom domains |
-| CORS | Neither version **supports a custom CORS origin policy.** Implement the CORS policy in the application front end |
-| Automatic branding-style assignment | Creating an app client in the console assigns it automatically. If you create it with `CreateUserPoolClient`, you cannot use managed login until you call `CreateManagedLoginBranding` |
+You choose one or the other for a user pool domain, and the two are not used together. Both support sign-up, sign-in, and password management, including completing multi-factor authentication (MFA) and registering a webAuthn authenticator. Among the constraints to know, managed login **does not support user self-service profile management** such as changing attributes or MFA preferences, so you must implement that in application code. Signing in sets a cookie in the browser, so you can sign in again with the same authentication method for **one hour**. Module 12 covers the remaining constraints, such as custom-domain TLS, CORS, and branding style assignment, in detail.
 
 > — Source: [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
 
@@ -402,14 +393,10 @@ You choose one or the other for a user pool domain, and the two are not used tog
 | Plan | Includes |
 |---|---|
 | Lite | A low-cost plan for user pools with few monthly active users. Includes login functionality and the **classic hosted UI** (a "slimmer, less customizable predecessor to managed login"). The classic hosted UI is the only option for domain services in Lite. Does not include features such as access token customization and passkey authentication |
-| **Essentials** | **The default for new user pools.** All of the latest user pool authentication features. Advanced authentication features such as choice-based sign-in and email MFA |
+| **Essentials** | **The default for new user pools.** In the documentation's words, "all of the latest user pool authentication features." Advanced authentication features such as choice-based sign-in and email MFA |
 | Plus | Everything in Essentials plus threat protection. Monitors for compromise indicators on sign-in, sign-up, and password-management requests (sign-ins from unexpected locations, detection of publicly leaked passwords) |
 
-| Item | Detail |
-|---|---|
-| Unit of application | **One user pool.** Other user pools in the same account can have different plans, but you cannot set it per app client within a user pool |
-| API/CLI | The `UserPoolTier` parameter of `CreateUserPool` and `UpdateUserPool`. If you do not specify a value, it is `Essentials`. The AWS CLI uses the `--user-pool-tier` argument |
-| Switching | You can change the plan any time. Some switches require turning off active features first |
+A plan applies to **one user pool**. Other user pools in the same account can have different plans, but you cannot set a plan per app client within a user pool. The default for new user pools is Essentials, and in the console you review and change the plan on the `Feature plans` tab under the user pool's `Settings` menu. Module 12 covers API settings such as `UserPoolTier` and the rules for switching plans in detail.
 
 > — Source: [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html)
 
@@ -419,9 +406,9 @@ You choose one or the other for a user pool domain, and the two are not used tog
 
 An application needs monitoring and troubleshooting to find and fix problems. **Amazon CloudWatch** provides actionable insights, and **AWS X-Ray** helps analyze and debug distributed applications.
 
-### 8.1 Tracing Has Moved into CloudWatch 🔄
+### 8.1 CloudWatch Treats Tracing as Part of Observability 🔄
 
-The CloudWatch documentation treats tracing as part of observability.
+Tracing appears in the CloudWatch documentation at the following points.
 
 | CloudWatch item | Where tracing appears |
 |---|---|
@@ -429,7 +416,7 @@ The CloudWatch documentation treats tracing as part of observability.
 | Cross-account observability | Views **metrics, logs, and traces** from source accounts in a central monitoring account |
 | OpenTelemetry support | Collects **metrics, logs, and traces** in the OpenTelemetry standard through a native OTLP endpoint. Supports PromQL queries |
 
-Some features have also been added to the observability area.
+The observability area also includes the following features.
 
 | Item | Detail |
 |---|---|
@@ -454,7 +441,7 @@ The X-Ray service has not been discontinued. What changed is the **screen path**
 | Service-level observability | CloudWatch **Application Signals.** Drill from SLO-based health metrics down to correlated X-Ray traces to troubleshoot |
 | Viewing together | View CloudWatch logs and metrics alongside X-Ray trace data on one screen in the CloudWatch console |
 
-This is where the screen path for lab 7 (module 14) differs.
+In lab 7 (module 14), you can also view the trace map in the CloudWatch console under `X-Ray traces` → `Trace Map`.
 
 > — Source: [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html)
 
@@ -464,7 +451,7 @@ This is where the screen path for lab 7 (module 14) differs.
 
 Since learners may have the official courseware in front of them, this section gathers in one place where this material diverges from it. The evidence behind every item marked new or corrected in the sections above is here.
 
-M02 is an overview module, so it has more **framing corrections and console/documentation relocations** than technical errors. There are **no end-of-support items in this module.**
+M02 is an overview module, so it has more **framing corrections and console/documentation relocations** than technical errors.
 
 ### 9.1 Differences from the Courseware
 
@@ -472,19 +459,28 @@ M02 is an overview module, so it has more **framing corrections and console/docu
 |---|---|---|---|
 | API types | Presents only `REST API` | There are **REST, HTTP, and WebSocket**, and you choose by feature and price. Use REST if you need API keys, per-client throttling, request validation, AWS WAF integration, or private endpoints; otherwise use the cheaper HTTP. This course using REST is itself appropriate | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
 | Scope of console functionality | The console supports **all** the functionality you need | Equivalence is limited to **IaaS** management, operational, and access functionality, and the direction is reversed: "all of the console's IaaS functionality is available in the AWS API and AWS CLI, and new IaaS features arrive at launch or within **180 days**." The console is not a superset of all functionality | [What is the AWS Command Line Interface?](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html) |
-| DynamoDB definition | `A fully managed NoSQL database service that delivers fast and predictable performance with seamless scalability` | The current definition is **"a serverless, fully managed, distributed NoSQL database that delivers single-digit-millisecond performance at any scale."** The performance wording is more specific, and `serverless` and `distributed` have entered the definition | [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
+| API Gateway service name spelling | Diagram text boxes use `Amazon APIGateway` (no space) | The service name is `Amazon API Gateway`. The body and instructor notes of slide 10 in the same courseware use the spelling with a space | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| IAM abbreviation | The slide 2 diagram uses `AWS Identity and Access Management(AWS IAM)` | The abbreviation in the documentation is `IAM`. Other slides in the same courseware use `IAM` | [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
+
+### 9.2 Changed Behavior and Defaults
+
+| Item | What the courseware says | What is confirmed now | Source |
+|---|---|---|---|
 | DynamoDB capacity mode | Presents only `capacity sizing` with no mode distinction | **On-demand is the default and recommended throughput option.** Creating a table with default settings gives you on-demand, so the lab screen may differ from older captures | [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
 | Scope of AWS Lambda | Presents Lambda as the concept of a single function | There are three compute primitives, **Lambda Event Functions** (formerly Lambda functions), **Lambda Web Functions**, and **Lambda MicroVMs**. The labs in this course use the Event Functions path, whose per-invocation time limit is up to 30 minutes (1,800 seconds) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | Contrasting EC2 and Lambda | EC2 needs maintenance, and moving to Lambda cuts cost | The maintenance point holds in direction, but compute choice is a **balance of twelve factors**, and for use cases that need fine-grained control "that overhead is **often justified**." Cost, too, is approached through instance selection, purchase plans, and right-sizing rather than moving to Lambda, and **you can use several kinds of compute together in a single workload.** The basis for choosing Lambda is the request-driven, event-driven nature of the workload, not cost | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
 | Front-end hosting method | Host a static website directly from an S3 bucket | The first recommendation is **AWS Amplify Hosting** (global CDN on CloudFront, generates a public HTTPS URL). **CloudFront + OAC is required when the bucket is encrypted with SSE-KMS** | [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) |
-| Cognito login screen | `Built-in sign-up and sign-in options` | There are two branding versions, **managed login** and **hosted UI (classic)**, where classic is the first-generation version of managed login, with a simpler design and fewer features. managed login does not support self-service profile management, so that part is implemented in app code | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
 | Separation of observability and tracing | Assigns observability to CloudWatch and tracing to X-Ray, per service | CloudWatch treats tracing as part of observability (the agent collects metrics, logs, and traces together; cross-account observability views traces; the OTLP endpoint collects traces) | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
-| The AWS X-Ray console | Presents X-Ray as a standalone console | The X-Ray console is **discouraged** ("AWS is no longer developing the X-Ray console"). The X-Ray service itself is not discontinued, and the screen has moved to the **CloudWatch console** under `X-Ray traces` → `Trace Map` | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
-| Cognito plans | Introduces only the two components, user pool and identity pool, and does not cover plans | User pools have **feature plans** (Lite, Essentials, Plus), and the default for new user pools is **Essentials**. You may meet a selection screen when you create a user pool in the labs | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
-| API Gateway service name spelling | Diagram text boxes use `Amazon APIGateway` (no space) | The service name is `Amazon API Gateway`. The body and instructor notes of slide 10 in the same courseware use the spelling with a space | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| IAM abbreviation | The slide 2 diagram uses `AWS Identity and Access Management(AWS IAM)` | The abbreviation in the documentation is `IAM`. Other slides in the same courseware use `IAM` | [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
 
-### 9.2 What This Material Adds
+### 9.3 Discouraged and End-of-Support Items
+
+| Item | Status | Replacement | Source |
+|---|---|---|---|
+| The AWS X-Ray console (the courseware presents X-Ray as a standalone console) | **Discouraged.** The documentation states that "AWS is no longer developing the X-Ray console." The X-Ray service itself has not been discontinued | The **Amazon CloudWatch console**, where you can also view it under `X-Ray traces` → `Trace Map`. For service-level observability, CloudWatch **Application Signals**. X-Ray Insights is also included under Insights in the CloudWatch console | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+
+There are no **end-of-support** items in this module.
+
+### 9.4 What This Material Adds
 
 Each item was added because it is needed to understand the overview. The detail is covered in the module noted in the table.
 
@@ -493,8 +489,8 @@ Each item was added because it is needed to understand the overview. The detail 
 | Serverless service categories and Pollynotes | Because the courseware only groups three services as "serverless," we mapped the Pollynotes composition onto the categories in the serverless decision guide (compute, API layer, data storage, deployment and IaC, observability) to show the basis for the composition | [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html) |
 | API Gateway HTTP and WebSocket APIs | Knowing only REST misses that there is a choice of API type, so we laid out the stateless HTTP (minimal features, lower price) and the stateful WebSocket alongside it | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
 | API Gateway's AWS WAF and X-Ray integration | These integrations are used directly in practice for front-line API defense and latency analysis, so we added them along with canary deployments and CloudFormation creation | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| Cognito feature plans (Lite, Essentials, Plus) | This is a choice you always meet when creating a user pool, and the default is Essentials, so we added it to help you understand the lab screen and pricing | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
-| Cognito managed login and the branding designer | The login screen's name and customization method changed, making the lab console look different, so we added it along with choice-based sign-in, email MFA, and passkeys | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
+| Cognito feature plans (Lite, Essentials, Plus) | Every user pool has a feature plan, and the default for new user pools is Essentials, so we added it to help you understand the lab screen and pricing. In the console you review it on the `Feature plans` tab of the `Settings` menu | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
+| Cognito managed login and the branding editor | The login screen has two branding versions (managed login and hosted UI (classic)), which can make the lab console look different, so we added it along with choice-based sign-in, email MFA, and passkeys | [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) |
 | CloudWatch Application Signals, Synthetics, RUM, SLO | Understanding observability as only metrics, logs, and traces misses the current APM tools, so we added the observability tools that need no manual instrumentation. Lambda Insights provides cold-start analysis | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | CloudWatch OpenTelemetry support | It matters for real-world observability design because you can send to CloudWatch and third parties with the same instrumentation, so we added it | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | The IaC tool comparison for AWS SAM | A deployment label alone does not tell you when to use SAM, so we added the choice criteria against CloudFormation and the CDK, plus connectors, `sam sync`, and Terraform support | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
@@ -502,7 +498,7 @@ Each item was added because it is needed to understand the overview. The detail 
 | The AWS Toolkit per IDE | Added the per-IDE Toolkit and shared reference documentation so you can see what the `toolkits` label actually is | [What is covered in the AWS SDKs and Tools Reference Guide](https://docs.aws.amazon.com/sdkref/latest/guide/overview.html) |
 | JWT authorizers on REST APIs and the dates Polly engines were added | Added so the API type comparison shows that REST also supports JWT authorizers, and so the voice engine choices come with the dates they were added according to the document history. Both dates were confirmed only from document histories (API Gateway November 17, 2026; Polly long-form November 16, 2023 and generative March 28, 2024) | [Document history (Amazon API Gateway)](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html), [Document History for Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/doc-history.html) |
 
-### 9.3 Items We Could Not Verify
+### 9.5 Items We Could Not Verify
 
 We leave these here honestly. Confirm them before stating anything definitive in class.
 
@@ -512,7 +508,7 @@ We leave these here honestly. Confirm them before stating anything definitive in
 | Managed options that reduce the EC2 management burden | What we confirmed in the decision guide is the scope of EC2 management responsibility (setup, scaling, patching, security), the statement that the overhead can be justified, and the mention that Elastic Beanstalk provides managed updates. **We did not verify how much patch automation such as AWS Systems Manager Patch Manager eases the maintenance burden** |
 | The detailed behavior of Lambda Web Functions, MicroVMs, and Durable Functions | We confirmed the existence and top-level characteristics of all three (up to 15 minutes per HTTP request for Web Functions, up to 8-hour sessions for MicroVMs, up to one-year workflows, billing units) from the Lambda overview documentation. **We did not consult each feature's dedicated guide.** It is beyond this overview module, so we left only their existence and location. M09 leaves the same item for the same reason |
 | The definition in the serverless developer guide | The address of the Serverless Developer Guide (`serverless/latest/devguide`) that the previous version cited now redirects (HTTP 301) to the serverless service decision guide, and the page it moved to does not contain the earlier statements (the four core serverless services and the definition "without managing long-running servers"). We could not confirm those statements, so we removed them from the text |
-| The per-invocation time limit of Event Functions | The Lambda configuration and overview documentation give a maximum of 30 minutes (1,800 seconds), but the serverless service decision guide gives a maximum of 15 minutes for Event Functions. **This module follows the Lambda configuration documentation, and we could not determine which page's update accounts for the difference** |
+| The per-invocation time limit of Event Functions | The Lambda configuration documentation, the Lambda overview documentation, and the [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) page give a maximum of 30 minutes (1,800 seconds), but the serverless service decision guide gives a maximum of 15 minutes for Event Functions. **This module follows the Lambda configuration documentation, and we could not determine which page's update accounts for the difference** |
 | API Gateway integration types and what Pollynotes actually uses | What we confirmed is the three API types and their feature differences. **What integration type (Lambda proxy, non-proxy, etc.) and stage configuration this course's API actually uses is beyond this module.** That is the subject of module 10 and lab 5 |
 | How the Cognito plan choice affects this course's labs | We confirmed that the default for new user pools is Essentials and the feature differences between plans. **Which plan lab 6 (the capstone) assumes needs to be checked in the lab guide** |
 | Per-service quotas and pricing figures | This is an overview module, so it does not cover per-service quotas and pricing. See the relevant sections of modules 5 and 6 for storage, modules 7 and 8 for databases, and module 9 for compute |

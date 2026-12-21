@@ -42,23 +42,24 @@
       "id": "cognito-managed-login",
       "claim": "Amazon Cognito 사용자 풀의 기본 제공 로그인 화면은 managed login 과 hosted UI (classic) 두 가지 브랜딩 버전으로 나뉘며, 이 페이지는 classic hosted UI 를 managed login 서비스의 1세대 버전(first-generation version)이라고 하고, 로그인 페이지 디자인이 더 단순하며 기능이 적다(예: classic 에서는 패스키 로그인 불가)고 기술한다. 둘 중 하나만 사용자 풀 도메인에 고르며 함께 쓰지 않고 Lite 요금제에서는 classic 만 쓸 수 있다. 'a slimmer, less customizable predecessor to managed login' 표현은 이 페이지가 아니라 기능 요금제 페이지(cognito-feature-plans)의 Lite 설명에 있다. 브랜딩은 managed login 이 비주얼 브랜딩 편집기, classic 이 파일 기반(로고 이미지와 CSS 값 파일)이다. managed login 과 classic hosted UI 는 가입, 로그인, 암호 관리를 지원하고 여기에는 다중 인증(MFA) 완료와 webAuthn 인증자 등록이 포함된다. managed login 은 속성 변경·MFA 기본 설정 같은 사용자 자기 서비스 프로필 관리를 지원하지 않으므로 프로필 관리는 애플리케이션 코드로 직접 구현해야 한다. 사용자가 로그인하면 Amazon Cognito 가 브라우저에 쿠키를 설정하고 같은 인증 방법으로 한 시간 동안 다시 로그인할 수 있다. TLS 요구가 다르며 classic hosted UI 는 사용자 지정 도메인에 TLS 1.2 를 요구하지 않는 반면 managed login 은 사용자 지정 도메인과 접두사 도메인 모두에 TLS 1.2 를 요구한다. managed login 과 hosted UI 는 사용자 지정 CORS 오리진 정책을 지원하지 않으므로 CORS 정책은 애플리케이션 프런트 엔드에 구현한다. AWS Management Console 에서 앱 클라이언트를 만들면 브랜딩 스타일이 자동 할당되지만 CreateUserPoolClient 로 프로그래밍 방식으로 만들면 스타일이 생성되지 않고 CreateManagedLoginBranding 요청을 보낼 때까지 managed login 을 쓸 수 없다.",
       "supports_courseware": "교재 슬라이드 11 의 '기본 제공 가입 및 로그인 옵션' 이 현재도 사용자 풀이 제공하는 기능임을 확인한다.",
-      "corrects_courseware": "교재는 사용자 풀의 로그인 화면을 '기본 제공 가입 및 로그인 옵션' 이라고만 적는다. 현재 문서에는 managed login 과 hosted UI (classic) 두 브랜딩 버전이 있고 hosted UI 는 1세대 버전으로 기술된다. 화면 이름과 콘솔 경로, 사용자 지정 방식(브랜딩 편집기)이 교재 이후 달라졌다.",
+      "corrects_courseware": "교재는 사용자 풀의 로그인 화면을 '기본 제공 가입 및 로그인 옵션' 이라고만 적고 화면 이름을 적지 않는다. 이 문장은 지금도 맞다. 현재 문서에는 managed login 과 hosted UI (classic) 두 브랜딩 버전이 있고 hosted UI 는 1세대 버전으로 기술된다. 문서는 managed login 도입 날짜를 적지 않으므로 교재 이후의 변화라고 단정하지 않고, 화면 이름과 버전 구분을 이 자료가 더한 정보(본문 7.5, 9.4)로 둔다.",
       "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html",
       "fetched_with": "mcp",
       "section": "Managed login / Customizing your authentication pages / Things to know about managed login and the hosted UI",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "세션 쿠키 1시간·TLS 1.2·CORS·프로필 관리 미지원·CreateManagedLoginBranding 서술은 그대로 확인됨. 다만 '더 얇고 덜 사용자 지정 가능한 선행 버전' 인용은 이 페이지에서 사라졌고(기능 요금제 페이지에 있음) 이 페이지는 'first-generation version'이라고 쓴다. 본문 7.5·9.1 의 인용을 '1세대 버전, 더 단순한 디자인과 적은 기능'으로 고치고 '최신 버전' 표현을 '나중에 도입된 업데이트 버전'으로 바꿨다. Lite 행에는 기능 요금제 페이지의 인용을 옮겼다."
+      "recheck_note": "세션 쿠키 1시간·TLS 1.2·CORS·프로필 관리 미지원·CreateManagedLoginBranding 서술은 그대로 확인됨. 다만 '더 얇고 덜 사용자 지정 가능한 선행 버전' 인용은 이 페이지에서 사라졌고(기능 요금제 페이지에 있음) 이 페이지는 'first-generation version'이라고 쓴다. 본문 7.5 의 인용을 '1세대 버전, 더 단순한 디자인과 적은 기능'으로 고치고 '최신 버전' 표현을 '나중에 도입된 업데이트 버전'으로 바꿨다. Lite 행에는 기능 요금제 페이지의 인용을 옮겼다. 2026-12-22 검증 지적 수정에서 이 항목을 deprecations 에서 빼고(교재 문장이 지금도 맞음) 9.4 더한 점으로 옮겼다."
     },
     {
       "id": "cognito-feature-plans",
       "claim": "Amazon Cognito 사용자 풀에는 기능 요금제(feature plan)가 있고 각 요금제는 기능 집합과 활성 사용자당 월 비용을 가진다. 요금제는 Lite, Essentials, Plus 세 가지이며 뒤로 갈수록 더 많은 기능이 열린다. Lite 는 월 활성 사용자가 적은 사용자 풀을 위한 저비용 요금제로 로그인 기능과 classic hosted UI 를 포함하고, 액세스 토큰 사용자 지정·패스키 인증 같은 최신 기능은 포함하지 않는다. Essentials 는 최신 사용자 풀 인증 기능 전체를 포함하며 선택 기반 로그인(choice-based sign-in)과 이메일 MFA 같은 고급 인증 기능이 있다. Plus 는 Essentials 의 모든 것에 위협 보호 기능을 더해 로그인·가입·암호 관리 요청에서 침해 지표를 모니터링한다. 신규 사용자 풀의 기본 요금제 선택은 Essentials 다. 요금제 선택은 사용자 풀 단위로 적용되고 같은 AWS 계정의 다른 사용자 풀은 다른 요금제를 가질 수 있으며, 사용자 풀 안의 앱 클라이언트별로 다른 요금제를 적용할 수는 없다. CreateUserPool·UpdateUserPool 의 UserPoolTier 파라미터로 설정하고 값을 지정하지 않으면 Essentials 가 기본값이며, AWS CLI 에서는 --user-pool-tier 인자다. 문서는 이전에 일부 사용자 풀 기능이 'advanced security features' 요금 구조에 포함되어 있었고 그 기능들이 지금은 Essentials 또는 Plus 요금제로 편입되었다고 알린다.",
-      "corrects_courseware": "교재는 Amazon Cognito 를 사용자 풀·자격 증명 풀 두 구성 요소로만 소개하고 요금제 개념을 다루지 않는다. 현재는 사용자 풀을 만들 때 기능 요금제(Lite·Essentials·Plus)를 고르며 기본값이 Essentials 다. 실습에서 사용자 풀을 만들 때 교재에 없는 선택 화면을 만나게 된다.",
+      "corrects_courseware": "교재는 Amazon Cognito 를 사용자 풀·자격 증명 풀 두 구성 요소로만 소개하고 요금제 개념을 다루지 않는다. 교재가 서술한 내용이 틀린 것은 아니며 요금 구조는 이 자료가 더한 정보(본문 7.5, 9.4)다. 현재 사용자 풀에는 기능 요금제(Lite·Essentials·Plus)가 있고 신규 사용자 풀의 기본값은 Essentials 다. 문서의 콘솔 절차는 사용자 풀을 고르거나 만든 뒤 Settings 메뉴의 Feature plans 탭에서 요금제를 확인·변경하는 것이며, 생성 단계에서 요금제를 고른다고 쓰지는 않는다.",
       "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html",
       "fetched_with": "mcp",
       "section": "User pool feature plans / Select a feature plan",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정: 본문의 '반드시 만나는 선택'·'선택 화면을 만난다' 표현을 문서 절차(Settings → Feature plans 탭에서 확인·변경)대로 고쳤다. 이 항목은 교재 서술이 틀리지 않았으므로 deprecations 에서 빼고 9.4 더한 점으로 옮겼다."
     },
     {
       "id": "polly-voice-engines",
@@ -135,7 +136,7 @@
       "section": "What is AWS Lambda? / How Lambda compute primitives compare",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "문서가 두 가지에서 세 가지(Event Functions·Web Functions·MicroVMs)로 바뀌었고 기존 Lambda Functions 는 Event Functions 로 이름이 바뀌었다. MicroVMs 의 8시간은 '실행·일시 중지 시간을 합쳐'이다. Event Functions 의 호출당 시간이 15분에서 30분(lambda-event-function-timeout 로 교차 확인)으로 바뀌었다. 본문 6.3·9.1·9.2·9.3 을 ko·en 모두 고쳤다. id 는 M01 과 같게 유지했다."
+      "recheck_note": "문서가 두 가지에서 세 가지(Event Functions·Web Functions·MicroVMs)로 바뀌었고 기존 Lambda Functions 는 Event Functions 로 이름이 바뀌었다. MicroVMs 의 8시간은 '실행·일시 중지 시간을 합쳐'이다. 이 모듈의 이전 본문이 적은 Event Functions 호출당 시간 15분을 현재 문서의 30분(lambda-event-function-timeout, lambda-quotas-function-timeout 로 교차 확인)으로 고쳤다. 본문 6.3·9.2·9.4·9.5 를 ko·en 모두 고쳤다. id 는 M01 과 같게 유지했다."
     },
     {
       "id": "compute-decision-guide-management-and-cost",
@@ -163,7 +164,7 @@
     {
       "id": "xray-console-status",
       "claim": "X-Ray 는 Amazon CloudWatch 콘솔 또는 X-Ray 콘솔로 사용할 수 있다. CloudWatch 콘솔에는 X-Ray 콘솔에서 다시 설계해 더 쓰기 쉽게 만든 새 X-Ray 기능이 포함되어 있고, CloudWatch 콘솔에서 CloudWatch 로그·지표와 X-Ray 추적 데이터를 함께 볼 수 있다. 문서는 'AWS 는 X-Ray 콘솔을 더 이상 개발하지 않는다(AWS is no longer developing the X-Ray console)' 고 명시한다. X-Ray Service map 과 CloudWatch ServiceLens map 은 Amazon CloudWatch 콘솔 안의 X-Ray trace map 으로 통합되었고, CloudWatch 콘솔 왼쪽 탐색 창의 X-Ray traces 아래 Trace Map 에서 연다. CloudWatch 에는 애플리케이션 서비스·클라이언트·Synthetics canary·서비스 종속성을 검색하고 모니터링하는 Application Signals 가 포함되어 있으며, 여기서 서비스 수준 목표(SLO) 기반 상태 지표를 보고 상관된 X-Ray 추적으로 내려가 자세히 문제를 해결할 수 있다. X-Ray Insights 도 CloudWatch 콘솔의 Insights 에 포함된다.",
-      "corrects_courseware": "교재 슬라이드 12 는 Amazon CloudWatch(관찰 기능)와 AWS X-Ray(추적)를 나란히 놓인 별개 서비스로 제시하고, 슬라이드 4~13 다이어그램도 두 레이블을 따로 둔다. 현재 문서는 X-Ray 콘솔이 더 이상 개발되지 않으며 추적 화면이 CloudWatch 콘솔로 통합되었다고 기술한다. X-Ray 서비스 자체가 종료된 것은 아니고 화면 경로가 달라진 것이다. M01 3.4절이 같은 출처로 확인한 내용과 같다.",
+      "corrects_courseware": "교재 슬라이드 12 는 Amazon CloudWatch(관찰 기능)와 AWS X-Ray(추적)를 나란히 놓인 별개 서비스로 제시하고, 슬라이드 4~13 다이어그램도 두 레이블을 따로 둔다. 현재 문서는 X-Ray 콘솔이 더 이상 개발되지 않으며 추적 화면이 CloudWatch 콘솔로 통합되었다고 기술한다. X-Ray 서비스 자체가 종료된 것은 아니고, 문서는 CloudWatch 콘솔과 X-Ray 콘솔을 모두 쓸 수 있다고 적는다. 본문은 CloudWatch 콘솔에서도 볼 수 있다고 쓴다. M01 3.4절이 같은 출처로 확인한 내용과 같다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html",
       "fetched_with": "mcp",
       "section": "Use a console / Use the Amazon CloudWatch console / Use the X-Ray console / Explore the X-Ray console",
@@ -271,6 +272,16 @@
       "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html",
       "fetched_with": "mcp",
       "section": "Introduction / Understand / Choose (Serverless category table, Synchronous API backend)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "lambda-quotas-function-timeout",
+      "claim": "Lambda 할당량 문서의 'Function configuration, deployment, and execution' 표는 함수 시간 제한(Function timeout)을 1,800초(30분)로 적고, Lambda Managed Instances 를 쓰는 함수의 비동기 호출과 이벤트 소스 매핑 호출(Amazon MQ·Amazon DocumentDB 제외)은 최대 5,400초(90분)까지 지원한다고 적는다. 개요 문단도 '하나의 호출에서 코드는 최대 30분 실행될 수 있다'고 적는다.",
+      "corrects_courseware": "교재 M02 는 시간 제한을 서술하지 않는다. Lambda 구성 문서·개요 비교 표와 같은 30분이고, 서버리스 서비스 선택 안내서의 15분과는 다르다. 본문 9.5 가 이 차이를 검증하지 못한 항목으로 남기며 이 문서를 두 번째 근거로 인용한다.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+      "fetched_with": "mcp",
+      "section": "Lambda quotas / Function configuration, deployment, and execution",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed"
     }
