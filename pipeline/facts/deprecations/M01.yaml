@@ -19,9 +19,10 @@
 #
 # verified_on 은 아래 항목을 공식 문서로 확인한 날짜입니다.
 
-verified_on: 2026-08-30
+verified_on: 2026-12-22
 
 items:
+
   - id: xray-console-no-longer-developed
     module: M01
     state: discouraged
@@ -37,6 +38,8 @@ items:
       discouraged 입니다. 달라지는 것은 화면 경로입니다.
     replacement: Amazon CloudWatch 콘솔의 X-Ray traces → Trace Map. 서비스 단위 관찰은 CloudWatch Application Signals
     evidence: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html
+    rechecked_on: 2026-12-22
+    verdict: confirmed
 
   - id: polly-voice-mode-two-engines
     module: M01
@@ -46,25 +49,33 @@ items:
     detail: >-
       교재는 "음성 모드"라고만 서술하고 선택지를 제시하지 않습니다. 현재 Amazon Polly
       문서는 음성 엔진을 네 가지(Generative, Long-form, Neural, Standard)로 명시합니다.
-      Generative 와 Long-form 은 교재 이후 추가된 엔진입니다. 음성을 쓰려면 엔진과
+      문서 이력상 Long-form 은 2023-11-16, Generative 는 2024-03-28에 추가된 엔진이며 교재 노트는 이 선택지를 적지 않습니다. 음성을 쓰려면 엔진과
       음성 합성 API 작업을 선택하고 입력 텍스트와 오디오 출력 형식을 제공합니다.
     replacement: Generative · Long-form · Neural · Standard 네 가지 음성 엔진
     evidence: https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html
+    rechecked_on: 2026-12-22
+    verdict: partial
+    recheck_note: "엔진 네 가지는 재확인. '교재 이후 추가' 단정은 문서 이력의 날짜(Long-form 2023-11-16, Generative 2024-03-28)로 바꿨다."
 
   - id: lambda-two-compute-primitives
     module: M01
     state: changed
-    title: AWS Lambda 함수
+    title: AWS Lambda 함수 (Lambda Event Functions)
     courseware_location: 슬라이드 9~11 어젠다의 모듈 9·실습 4 "AWS Lambda 함수를 구축하여 DynamoDB에 웹 애플리케이션의 데이터 저장"
     detail: >-
       교재는 Lambda 를 함수 하나의 개념으로만 다룹니다. 현재 Lambda 문서는 워크로드
-      패턴에 따라 설계된 두 가지 컴퓨팅 프리미티브를 제시합니다. Lambda Functions 는
-      이벤트·API 호출에 응답해 코드를 실행하고, Lambda MicroVMs 는 시작이 거의 즉시이고
-      최대 8시간까지 상태를 유지하는 격리된 컴퓨팅 환경입니다. 이 과정의 실습은
-      Lambda Functions 경로이므로 실습 내용이 달라지는 것은 아니지만, 문서를 찾아갈 때
-      두 프리미티브가 구분되어 있다는 점을 알아야 합니다.
-    replacement: Lambda Functions(이 과정의 실습 경로) / Lambda MicroVMs
+      패턴에 따라 설계된 세 가지 컴퓨팅 프리미티브를 제시합니다. Lambda Event Functions
+      (이전 이름 Lambda functions)는 이벤트·API 호출에 응답해 코드를 실행하고,
+      Lambda Web Functions 는 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행하며,
+      Lambda MicroVMs 는 시작이 거의 즉시이고 실행·일시 중지 시간을 합쳐 최대 8시간
+      유지되는 격리된 컴퓨팅 환경입니다. API 작업 이름과 리소스 타입은 계속 function 을
+      씁니다. 이 과정의 실습은 Event Functions 경로이므로 실습 내용이 달라지는 것은
+      아니지만, 문서를 찾아갈 때 프리미티브가 구분되어 있다는 점을 알아야 합니다.
+    replacement: Lambda Event Functions(이 과정의 실습 경로) / Lambda Web Functions / Lambda MicroVMs
     evidence: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+    rechecked_on: 2026-12-22
+    verdict: partial
+    recheck_note: "문서가 컴퓨팅 프리미티브를 세 가지(Lambda Event Functions·Lambda Web Functions·Lambda MicroVMs)로 제시한다. Event Functions 는 이전 Lambda functions 의 새 이름이다. 본문·항목을 세 가지 기준으로 갱신했다."
 
   - id: classroom-pages-moved-to-skillbuilder
     module: M01
@@ -80,6 +91,8 @@ items:
       Coursera · edX 에서 제공된다고 블로그가 알립니다.
     replacement: AWS Skill Builder 의 과정 페이지. aws.amazon.com/training/classroom/<과정>/ 로 들어가도 자동으로 이동합니다
     evidence: https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/
+    rechecked_on: 2026-12-22
+    verdict: confirmed
 
   - id: builder-labs-now-immersive-learning
     module: M01
@@ -95,6 +108,8 @@ items:
       경로(환영 이메일의 고유 등록 URL → AWS Builder Labs 대시보드)는 교재와 같습니다.
     replacement: AWS Skill Builder 몰입형 학습 페이지의 AWS Builder Labs 항목
     evidence: https://aws.amazon.com/training/digital/immersive-learning/
+    rechecked_on: 2026-12-22
+    verdict: confirmed
 
   - id: api-gateway-name-spacing
     module: M01
@@ -108,6 +123,8 @@ items:
       올바르게 적고 있어 교재 안에서 표기가 엇갈립니다.
     replacement: Amazon API Gateway
     evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+    rechecked_on: 2026-12-22
+    verdict: confirmed
 
   - id: iam-abbreviation-aws-iam
     module: M01
@@ -121,6 +138,8 @@ items:
       엇갈립니다. 의미가 달라지는 오류는 아니지만 수강생이 대조할 때 눈에 띄는 차이입니다.
     replacement: AWS Identity and Access Management(IAM)
     evidence: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+    rechecked_on: 2026-12-22
+    verdict: confirmed
 
   - id: module-title-course-overview-vs-intro
     module: M01
@@ -134,6 +153,9 @@ items:
       라고 적습니다. 어느 쪽이 맞는지는 AWS 문서로 판별할 대상이 아니라 교재 내부
       불일치입니다. 이 문서는 슬라이드 2 를 따릅니다.
     replacement: '모듈 1: 과정 개요 (슬라이드 2 부제)'
+    rechecked_on: 2026-12-22
+    verdict: confirmed
+    recheck_note: "교재 추출본(pipeline/extracted/M01.txt, M11·M12)과 대조해 교재 내부 불일치가 그대로임을 재확인했다."
 
   - id: lab1-description-in-english
     module: M01
@@ -147,6 +169,9 @@ items:
       영어입니다. 같은 노트의 다른 모듈 설명은 모두 한국어입니다. 번역 누락으로 보이는
       교재 내부 문제이며 외부 문서로 검증할 대상이 아닙니다.
     replacement: 개발 환경에서 IAM 권한을 구성하고 테스트합니다.
+    rechecked_on: 2026-12-22
+    verdict: confirmed
+    recheck_note: "교재 추출본(pipeline/extracted/M01.txt, M11·M12)과 대조해 교재 내부 불일치가 그대로임을 재확인했다."
 
   - id: lab2-title-vs-note-mismatch
     module: M01
@@ -162,6 +187,9 @@ items:
       다른 실습(3·4·6)은 상자 제목과 노트 설명이 대응하므로 노트 쪽이 다른 모듈의
       학습 목표를 잘못 옮긴 것으로 보입니다. 외부 문서로 판별할 대상은 아닙니다.
     replacement: 실습 2 - Amazon S3를 사용한 솔루션 개발 (상자 제목 기준)
+    rechecked_on: 2026-12-22
+    verdict: confirmed
+    recheck_note: "교재 추출본(pipeline/extracted/M01.txt, M11·M12)과 대조해 교재 내부 불일치가 그대로임을 재확인했다."
 
   - id: agenda-module-titles-vs-decks
     module: M01
@@ -176,6 +204,9 @@ items:
       M12 덱은 "내 애플리케이션의 사용자에게 액세스 권한 부여하기" 입니다. 수강생이
       어젠다와 모듈 표지를 대조하면 바로 눈에 띕니다. 교재 내부 불일치입니다.
     replacement: 모듈 11 모던 애플리케이션(Modern Application) 구축 / 모듈 12 내 애플리케이션의 사용자에게 액세스 권한 부여하기 (개별 덱 기준)
+    rechecked_on: 2026-12-22
+    verdict: confirmed
+    recheck_note: "교재 추출본(pipeline/extracted/M01.txt, M11·M12)과 대조해 교재 내부 불일치가 그대로임을 재확인했다."
 
   - id: connection-options-two-vs-three
     module: M01
@@ -190,6 +221,9 @@ items:
       운영 사항이라 AWS 문서로 확인할 수 없습니다. Apache Guacamole 도 AWS 가 운영하는
       도메인의 문서 대상이 아니므로 근거를 붙일 수 없습니다.
     replacement: (확인 불가. 실제 접속 방법은 실습 환경 안내를 따를 것)
+    rechecked_on: 2026-12-22
+    verdict: confirmed
+    recheck_note: "교재 추출본(pipeline/extracted/M01.txt, M11·M12)과 대조해 교재 내부 불일치가 그대로임을 재확인했다."
 
   - id: language-list-python-dotnet-java-vs-csharp
     module: M01
@@ -204,3 +238,6 @@ items:
       시작 시점에 어느 축으로 물어야 하는지 정리해 두는 편이 낫습니다. 교재 내부
       표기 차이이며 외부 문서로 검증할 대상은 아닙니다.
     replacement: (언어 축으로 통일하면 Java / Python / C# · 플랫폼 축으로 통일하면 Java / Python / .NET)
+    rechecked_on: 2026-12-22
+    verdict: confirmed
+    recheck_note: "교재 추출본(pipeline/extracted/M01.txt, M11·M12)과 대조해 교재 내부 불일치가 그대로임을 재확인했다."
