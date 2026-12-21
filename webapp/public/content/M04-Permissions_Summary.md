@@ -166,7 +166,7 @@ IAM 사용자에 자격 증명 기반 정책을 연결하고, API 인증에 액�
 
 ## 3. 정책과 권한
 
-### 3.1 정책 유형 🔄
+### 3.1 정책 유형 🆕
 
 AWS가 지원하는 정책 유형은 **10가지**입니다. 사용 빈도가 높은 순서입니다.
 
@@ -214,7 +214,7 @@ IAM 사용자에게 AWS 서비스 액세스 권한을 부여하는 방법은 IAM
 }
 ```
 
-두 문장이 나뉜 이유를 짚어 둘 만합니다. `s3:ListBucket`은 **버킷**에 대한 작업이므로 리소스가 `arn:aws:s3:::notes`이고, `s3:*Object`는 **객체**에 대한 작업이므로 리소스가 `arn:aws:s3:::notes/*`입니다. ARN을 하나로 합치면 동작하지 않습니다.
+`s3:ListBucket`은 **버킷**에 대한 작업이므로 리소스가 `arn:aws:s3:::notes`이고, `s3:*Object`는 **객체**에 대한 작업이므로 리소스가 `arn:aws:s3:::notes/*`입니다. ARN을 하나로 합치면 동작하지 않습니다.
 
 ### 3.3 리소스 기반 정책
 
@@ -468,9 +468,9 @@ IAM 사용자 또는 ID 페더레이션으로 인증한 사용자를 위한 **�
 
 > — 출처: [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
 
-### 4.7 OIDC 페더레이션 🔄
+### 4.7 OIDC 페더레이션 🆕
 
-외부 자격 증명 공급자로 인증하는 기능을 AWS 문서는 **OIDC 페더레이션(OIDC federation)** 이라는 이름으로 설명하며, **OIDC 호환 IdP 전반**을 대상으로 합니다. AWS STS API 이름에는 `AssumeRoleWithWebIdentity`처럼 웹 ID(web identity) 표기가 그대로 남아 있고, 이 API 문서는 Login with Amazon·Facebook·Google 같은 공개 IdP와 GitHub Actions·Azure DevOps 같은 OIDC 호환 IdP를 함께 대상으로 설명합니다.
+외부 자격 증명 공급자로 인증하는 기능을 AWS 문서는 **OIDC 페더레이션(OIDC federation)** 이라는 이름으로 설명하며, **OIDC 호환 IdP 전반**을 대상으로 합니다. AWS STS API 이름에는 `AssumeRoleWithWebIdentity`처럼 웹 ID(web identity) 표기가 그대로 남아 있고, 임시 보안 인증 정보 요청 문서는 이 API가 Login with Amazon·Facebook·Google 같은 공개 IdP와 GitHub Actions·Azure DevOps 같은 OIDC 호환 IdP를 함께 대상으로 한다고 설명합니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -534,7 +534,7 @@ IAM 사용자 또는 ID 페더레이션으로 인증한 사용자를 위한 **�
 
 ### 5.4 AWS 집행 코드의 평가 순서 🆕
 
-위 2단 다이어그램은 결론을 정확히 요약하지만, 실제 집행 코드(enforcement code)는 정책 유형별로 정해진 순서를 따릅니다. 순서 자체가 결과에 영향을 줍니다.
+위 2단 다이어그램은 결론을 정확히 요약하지만, 실제 집행 코드(enforcement code)는 정책 유형별로 정해진 순서를 따릅니다. 문서는 이 순서가 정책을 평가하는 방식에 영향을 준다고 설명합니다. 최종 결정 규칙(명시적 거부 우선, 허용이 있어야 허용)은 5.3과 같습니다.
 
 | 단계 | 계층 | 통과 조건 | 불통과 시 |
 |---|---|---|---|
@@ -577,7 +577,7 @@ IAM 사용자 또는 ID 페더레이션으로 인증한 사용자를 위한 **�
 
 또한 AWS Organizations로 관리하는 멤버 계정에서는 루트 자격 증명 자체를 제거할 수 있습니다. 제거하면 그 멤버 계정은 루트로 로그인하거나 루트 암호를 복구할 수 없습니다([2.5절](#25-루트-사용자-mfa-의무화)).
 
-정리하면 루트 사용자의 완전한 액세스는 **단일 계정에서는 참, 조직 안에서는 거짓**입니다.
+정리하면 루트 사용자의 완전한 액세스는 **단일 계정에서는 참**이지만, 조직의 멤버 계정에서는 SCP·RCP가 루트 사용자도 제한할 수 있습니다.
 
 > — 출처: [Policies and permissions in AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html), [How AWS enforcement code logic evaluates requests to allow or deny access](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
 
@@ -813,7 +813,7 @@ aws s3 mb s3://devonawstest-bucket
 |---|---|
 | 정보 유형 | 허용된 **AWS 서비스** 정보와 허용된 **작업** 정보. AWS API 접근 시도 날짜·시각을 포함 |
 | 콘솔 반영 시간 | 최근 활동은 **4시간** 안에 IAM 콘솔에 표시 |
-| 추적 기간 | 서비스 정보는 **최소 400일**. 작업 정보 추적 시작일은 Amazon S3 2020년 4월 12일, Amazon EC2·IAM·Lambda 2021년 4월 7일, 그 외 모든 서비스 2023년 5월 23일 |
+| 추적 기간 | 서비스 정보는 **최소 400일**. 작업 정보 추적 시작일은 서비스마다 다릅니다(문서 참조) |
 | 기록되는 시도 | **성공한 시도만이 아니라 모든 시도**를 포함합니다. 콘솔·SDK·CLI 경로 전부 해당합니다. 예상 못한 항목이 보인다고 계정이 침해된 것은 아닙니다(요청이 거부됐을 수 있음). 성공·거부 여부의 권위 있는 출처는 CloudTrail 로그입니다 |
 | 제외 항목 | `iam:PassRole`은 추적되지 않습니다. 데이터 플레인 이벤트에 대한 작업 정보도 제공되지 않습니다 |
 | AWS Organizations | 관리 계정 자격 증명으로 로그인하면 조직 루트·OU·계정 단위로 SCP가 허용하는 서비스에 대한 정보를 볼 수 있습니다 |
@@ -850,7 +850,7 @@ Default output format [None]: json
 
 $ aws configure --profile user1
 AWS Access Key ID [None]: AKIA####H8DHBEXAMPLE
-AWS Secret Access Key [None]: PsdaswtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+AWS Secret Access Key [None]: Psda####nFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 Default region name [None]: us-east-1
 Default output format [None]: json
 ```
@@ -886,7 +886,7 @@ aws_secret_access_key=…Co8nbEXAMPLEKEY
 | Linux, macOS, Unix | `~/.aws/credentials` | `~/.aws/config` |
 | Windows | `%USERPROFILE%\.aws\credentials` | `%USERPROFILE%\.aws\config` |
 
-#### 출력 형식 🔄
+#### 출력 형식 🆕
 
 현재 AWS CLI가 지원하는 형식은 **6가지**입니다.
 
@@ -937,7 +937,7 @@ aws s3 mb s3://mybucket --profile user1
 - AWS는 **IAM Identity Center 인증을 권장**합니다.
 - 보안 위험을 피하기 위해, 목적이 있는 소프트웨어를 개발하거나 실제 데이터를 다룰 때는 **IAM 사용자로 인증하지 말고** IAM Identity Center 같은 자격 증명 공급자와의 페더레이션을 사용하세요.
 
-🔄 **Eclipse용 AWS Toolkit은 더 이상 별도 문서가 제공되지 않습니다.** `toolkit-for-eclipse/v1/user-guide/` 경로 전체가 현재 JetBrains 툴킷 문서로 리다이렉트됩니다.
+🔄 **Eclipse용 AWS Toolkit은 더 이상 별도 문서가 제공되지 않습니다.** `toolkit-for-eclipse/v1/user-guide/` 경로 전체가 현재 JetBrains 툴킷 문서로 리다이렉트됩니다. 지원 종료 공지는 확인하지 못했습니다.
 
 | IDE | 현재 문서 |
 |---|---|
@@ -972,7 +972,7 @@ s3 =
     multipart_threshold = 64MB
 ```
 
-🆕 `retry_mode`와 `max_attempts`는 현재도 유효한 공유 `config` 파일 키입니다. 대응 환경 변수는 각각 `AWS_RETRY_MODE`와 `AWS_MAX_ATTEMPTS`이고, 기본값은 `standard`와 `3`입니다. `max_attempts`는 **초기 요청을 포함한 총 시도 횟수**이므로 `3`은 초기 요청 1회 + 재시도 2회를 뜻하고, `1`로 두면 재시도가 비활성화됩니다.
+🆕 `retry_mode`와 `max_attempts`는 현재도 유효한 공유 `config` 파일 키입니다. 대응 환경 변수는 각각 `AWS_RETRY_MODE`와 `AWS_MAX_ATTEMPTS`이고, 문서가 설명하는 2026 동작([7.8절](#78-ide-고려-사항))에서 기본값은 `standard`와 `3`입니다(DynamoDB·DynamoDB Streams 클라이언트는 `4`). `max_attempts`는 **초기 요청을 포함한 총 시도 횟수**이므로 `3`은 초기 요청 1회 + 재시도 2회를 뜻하고, `1`로 두면 재시도가 비활성화됩니다.
 
 🆕 같은 `config` 파일의 `api_versions`는 서비스별로 쓸 API 버전을 지정하는 중첩 설정입니다(예: `ec2 = 2015-03-01`). 지정하지 않으면 SDK와 AWS CLI가 최신 API 버전을 씁니다. 지원 여부는 SDK마다 다르고, **AWS CLI 버전 2는 이 설정을 지원하지 않아** 항상 현재 지원되는 최신 API 버전을 호출합니다.
 
@@ -1014,7 +1014,7 @@ SDK가 유효한 자격 증명을 찾기 위해 순서대로 확인하는 소스
 
 🆕 표준화된 자격 증명 공급자를 사용하면 **SDK가 만료 시 자격 증명을 자동으로 갱신합니다.** 추가 코드는 필요하지 않습니다. 임시 자격 증명이 만료되면 새 세트를 요청해야 하는 부분을 SDK가 대신 처리해 준다는 뜻입니다.
 
-🆕 갱신이 가능한 공급자(IMDS, 컨테이너, 역할 수임, IAM Identity Center, 로그인, Amazon Cognito)에서는 SDK가 임시 자격 증명을 캐시하고 만료가 가까워지면 갱신합니다. 선택 갱신 창은 자격 증명 수명이 20분 이하이면 만료 5분 전, 20분 초과 90분 미만이면 15분 전, 90분 이상이면 60분 전입니다. 필수 갱신 창은 수명과 무관하게 만료 1분 전이며, 이때는 갱신이 끝날 때까지 요청을 막습니다. 갱신이 일시적으로 실패하면 캐시된 자격 증명으로 계속 서명하고(static stability) 1~10분의 무작위 지연 뒤에 다시 시도합니다. 이 동작은 항상 켜져 있으며 SDK마다 최소 버전이 있습니다(예: Java 2.x 2.61.0, Boto3 1.45.0, AWS CLI 버전 2 2.44.0). Kotlin용 SDK는 지원하지 않습니다.
+🆕 갱신이 가능한 공급자(IMDS, 컨테이너, 역할 수임, IAM Identity Center, 로그인, Amazon Cognito)에서는 SDK가 임시 자격 증명을 캐시하고 만료가 가까워지면 갱신합니다. 선택 갱신 창은 자격 증명 수명이 20분 이하이면 만료 5분 전, 20분 초과 90분 미만이면 15분 전, 90분 이상이면 60분 전입니다. 필수 갱신 창은 수명과 무관하게 만료 1분 전이며, 이때는 갱신이 끝날 때까지 요청을 막습니다. 갱신이 일시적으로 실패하면 캐시된 자격 증명으로 계속 서명하고(static stability) 1~10분의 무작위 지연 뒤에 다시 시도합니다. 이 동작은 항상 켜져 있으며 SDK마다 최소 버전이 있습니다(문서의 지원 표 참조). Kotlin용 SDK는 지원하지 않습니다.
 
 언어별 자격 증명 공급자 체인의 상세 동작은 각 SDK 문서를 참조하세요.
 
@@ -1036,7 +1036,7 @@ SDK가 유효한 자격 증명을 찾기 위해 순서대로 확인하는 소스
 |---|---|
 | 요청자의 자격 증명 확인 | 유효한 액세스 키 ID와 비밀 액세스 키가 있는 주체가 요청을 발행했는지 확인. 임시 보안 인증 정보를 쓰면 서명 계산에 **보안 토큰도 필요**합니다 |
 | 전송 데이터 보호 | 일부 요청 요소로 해시(다이제스트)를 계산해 요청에 포함하고, AWS가 같은 정보로 해시를 다시 계산해 대조합니다. 값이 다르면 요청을 거부합니다 |
-| 재전송 공격 방어 | **대부분의 경우 요청이 타임스탬프로부터 5분 안에 AWS에 도달해야 합니다.** 🔄 |
+| 재전송 공격 방어 | **대부분의 경우 요청이 타임스탬프로부터 5분 안에 AWS에 도달해야 합니다.** 🆕 |
 
 #### 어떻게 서명하는가
 
@@ -1084,7 +1084,7 @@ AWS SDK for Java 1.x는 2025년 12월 31일 지원이 종료되었습니다. 새
 설정 방법 세 가지:
 
 ```java
-// 옵션 1: 애플리케이션에서 프로그래밍 방식으로 설정 (권장)
+// 옵션 1: 애플리케이션에서 프로그래밍 방식으로 설정
 // SDK 클라이언트를 만들기 전, 네트워크 요청 전에 애플리케이션 시작 초기에 호출합니다.
 import java.security.Security;
 
@@ -1138,7 +1138,7 @@ DNS 서버, 스위치, 로드 밸런서 같은 네트워크 구성 요소는 요
 
 실습은 샌드박스 환경에 연결해, 적절한 도구가 설치되고 AWS 서비스에 액세스하도록 구성되어 있는지 확인하는 것으로 시작합니다. 특정 IDE를 살펴보고, AWS Toolkit이 작동하는 방식을 배우고, AWS IAM으로 권한이 작동하는 방식을 이해합니다.
 
-실습 환경이 AWS Cloud9을 개발 환경으로 쓸 수 있는데, 알아 둘 점이 있습니다. **AWS Cloud9은 신규 고객에게 더 이상 제공되지 않습니다.** 기존 AWS Cloud9 고객은 서비스를 그대로 계속 사용할 수 있고, AWS는 마이그레이션 경로로 **AWS IDE 툴킷 또는 AWS CloudShell** 을 안내합니다.
+실습 환경이 AWS Cloud9을 개발 환경으로 쓸 수 있는데, 알아 둘 점이 있습니다. **AWS Cloud9은 2024년 7월 25일부터 신규 고객에게 제공되지 않습니다.** 기존 AWS Cloud9 고객은 서비스를 그대로 계속 사용할 수 있고, AWS는 마이그레이션 경로로 **AWS IDE 툴킷 또는 AWS CloudShell** 을 안내합니다.
 
 실무 함의:
 
@@ -1165,26 +1165,24 @@ DNS 서버, 스위치, 로드 밸런서 같은 네트워크 구성 요소는 요
 | JetBrains 툴킷 설정 경로 | "JetBrains용 AWS Toolkit는 Eclipse 기본 설정 창을 통해 프로세스를 간소화합니다" | 서로 다른 IDE를 섞은 서술입니다. 현재 경로는 AWS Connection Settings → Set up authentication → Authenticate with IAM | [AWS IAM credentials — Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/setup-credentials.html) |
 | 우선순위 목록의 인스턴스 프로파일 | 설정 값 우선순위 목록의 마지막 항목으로 "인스턴스 프로파일" 기재 | 인스턴스 프로파일은 설정 값 소스가 아니라 **자격 증명 공급자**입니다. 두 개념이 분리되어 있습니다 | [Settings reference](https://docs.aws.amazon.com/sdkref/latest/guide/settings-reference.html) |
 | "가장 제한적인 정책이 적용됩니다" | 충돌 시 가장 제한적인 정책이 적용된다고 서술 | 결과는 같지만 정확한 규칙은 "명시적 거부가 우선한다"입니다. 정책 범위를 비교하는 것이 아니라, 어느 계층에든 `Deny`가 있으면 그 시점에 거부가 확정됩니다 | [Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html) |
-| SigV4 재전송 방어 기간 | "요청 타임스탬프로부터 n분이며 정확한 기간은 서비스마다 다릅니다" | 대부분의 경우 요청은 타임스탬프로부터 **5분** 안에 AWS에 도달해야 합니다 | [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
 
 ### 8.2 동작·기본값이 변경된 항목
 
 | 항목 | 교재의 서술 | 현재 | 근거 |
 |---|---|---|---|
-| 평가 로직 | 명시적 거부 → 명시적 허용 → 거부 2단 판정 | 계층별 순서가 정해져 있습니다. 거부 평가 → RCP → SCP → 리소스 기반 → 자격 증명 기반 → 권한 경계 → 세션 정책 | [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html) |
 | 루트 사용자 요청 | "루트 보안 인증 정보로 해당 계정의 리소스를 요청하는 경우는 항상 허용됩니다" | 단일 계정에서는 참이지만, AWS Organizations의 SCP·RCP는 **멤버 계정 루트 사용자를 포함해** 권한을 제한합니다 | [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
-| IAM 사용자 생성 경로 | IAM 사용자를 만들고 정책을 연결하는 것이 기본 경로 | 사람 사용자는 자격 증명 공급자 페더레이션(IAM Identity Center 권장), 워크로드는 IAM 역할이 권장 경로. IAM 사용자·장기 키는 예외적 사용 사례로 한정 | [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
 | `PowerUserAccess` 정의 | `NotAction`으로 IAM·Organizations 제외, 서비스 연결 역할 생성 권한만 예외 | 기본 버전 v12에서 `account:*`가 제외 대상에 추가되고, 예외 허용 작업이 9개로 늘었습니다 | [PowerUserAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html) |
 | 자격 증명 공급자 | 작업별 파라미터 → 환경 변수 → 공유 파일 → 인스턴스 프로파일 | 설정 값 우선순위(6단, Java·Kotlin은 JVM 시스템 속성 포함)와 자격 증명 공급자 체인(IAM Identity Center·컨테이너·IMDS 등)이 분리되어 있습니다 | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
 | JVM DNS TTL 권장값 | 60초 이하 | **5초.** `networkaddress.cache.ttl`은 보안 속성이므로 `-D` 플래그로 설정할 수 없습니다 | [Set the JVM TTL for DNS name lookups](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html) |
-| 재시도 동작 | 지수 백오프를 구현한다는 개념 설명만 | standard(기본)·adaptive·legacy 세 모드로 표준화. `max_attempts` 기본값 3(초기 요청 포함). 2026 동작은 `AWS_NEW_RETRIES_2026=true` 옵트인 필요 | [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html) |
+| 교재가 인용한 문서 경로 | 교재 강사 노트의 문서 링크. 두 개는 `http` 스킴이고, 옛 경로가 여럿입니다(예: `AccessPolicyLanguage_EvaluationLogic.html`, `cli-configure-profiles.html`, `general/latest/gr/signature-version-4.html`) | 링크를 열면 301 뒤 200으로 현재 문서에 도착합니다(예: `reference_policies_evaluation-logic.html`, `cli-configure-files.html`, `IAM/latest/UserGuide/reference_sigv.html`). 이 자료는 `https` 최종 경로를 인용합니다 | [Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) |
+| Boto3 문서 도메인 | `boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html` | 301 뒤 200으로 `docs.aws.amazon.com/boto3/latest/guide/credentials.html`에 도착합니다. 이 자료는 `docs.aws.amazon.com` 경로를 인용합니다 | [Boto3 credentials](https://docs.aws.amazon.com/boto3/latest/guide/credentials.html) |
+| AWS Toolkit for Eclipse 사용 설명서 | 슬라이드 강사 노트의 Eclipse 툴킷 문서 링크 | `toolkit-for-eclipse/v1/user-guide/` 경로 전체가 301 뒤 200으로 JetBrains 툴킷 문서에 도착합니다. 별도 사용 설명서는 확인되지 않고, 지원 종료 공지는 확인하지 못했습니다 | [AWS Toolkit for JetBrains 사용 설명서](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
 
 ### 8.3 비권장·지원 종료된 항목
 
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
-| AWS Cloud9 | **신규 고객에게 제공 종료.** 기존 고객은 계속 사용 가능 | AWS IDE 툴킷 또는 AWS CloudShell | [What is AWS Cloud9?](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html) |
-| AWS Toolkit for Eclipse | 별도 문서가 제공되지 않습니다(지원 종료 공지는 확인하지 못했습니다). `toolkit-for-eclipse/v1/user-guide/` 경로 전체가 JetBrains 툴킷 문서로 리다이렉트됩니다 | JetBrains·Visual Studio·VS Code용 AWS Toolkit | [AWS Toolkit for JetBrains 사용 설명서](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
+| AWS Cloud9 | 비권장. **신규 고객에게는 제공되지 않습니다.** 기존 고객은 계속 사용할 수 있습니다 | AWS IDE 툴킷 또는 AWS CloudShell | [What is AWS Cloud9?](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html) |
 | AWS SDK for Java 1.x | **2025년 12월 31일 지원 종료** | AWS SDK for Java 2.x | [AWS SDK for Java 1.x getting started](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/getting-started.html) |
 | IAM 사용자 장기 액세스 키를 개발 기본 경로로 사용 | 동작하지만 비권장. 예외 사용 사례로만 한정 | IAM Identity Center, IAM 역할, `aws login`, AWS CloudShell | [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | 루트 사용자 액세스 키 생성 | 강력히 비권장 | 루트 작업은 콘솔에서 수행. 프로그래밍 방식은 루트 자격 증명으로 `aws login` | [Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html) |
@@ -1208,9 +1206,12 @@ DNS 서버, 스위치, 로드 밸런서 같은 네트워크 구성 요소는 요
 | `aws login`·AWS CloudShell 사전 인증 | 장기 키를 파일에 저장하지 않는 현재 권장 로컬 개발 경로라 더했습니다. CloudShell은 콘솔 로그인 자격 증명을 자동 사용하고 리전당 1GB 스토리지를 제공합니다 | [What is AWS CloudShell?](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html) |
 | 액세스 키 접두사 구분 | 자격 증명이 장기인지 임시인지 한눈에 구분하는 실무 지식이라 더했습니다. `AKIA`는 장기, `ASIA`는 AWS STS 임시 | [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | 권한 경계와 `NotPrincipal` 주의 | 실무에서 흔히 걸리는 함정이라 더했습니다. 권한 경계가 붙은 보안 주체에는 `NotPrincipal` + `Deny`가 항상 거부로 작동하므로 `ArnNotEquals` + `aws:PrincipalArn`을 씁니다 | [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) |
-| AWS CLI 출력 형식 | 쓸 수 있는 형식이 늘어서 더했습니다. json(기본)·yaml·text 외에 yaml-stream(스트리밍)·table·off가 있습니다 | [Setting the output format in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-output-format.html) |
+| AWS CLI 출력 형식 | 교재가 예로 든 json·yaml·text 외에도 yaml-stream(스트리밍)·table·off가 있어서 더했습니다. json이 기본값입니다 | [Setting the output format in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-output-format.html) |
 | `api_versions` 설정 | 교재의 `~/.aws/config` 예시에 이 설정이 있어서 더했습니다. 서비스별 API 버전을 지정하는 설정이며 AWS CLI 버전 2는 지원하지 않습니다 | [General configuration settings](https://docs.aws.amazon.com/sdkref/latest/guide/feature-gen-config.html), [Changes in AWS CLI version 2](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
 | 자격 증명 갱신 동작 | SDK가 만료 시 자격 증명을 자동으로 갱신한다는 설명을 구체화하려고 더했습니다. 선택 갱신 창(만료 5·15·60분 전)과 필수 갱신 창(만료 1분 전), 갱신 실패 시 캐시된 자격 증명을 계속 쓰는 동작 | [Credential refresh behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html) |
+| AWS 집행 코드의 평가 순서 | 2단 판정(명시적 거부 → 명시적 허용 → 거부)만으로는 SCP·RCP·권한 경계·세션 정책이 섞인 요청의 평가를 설명할 수 없어서 더했습니다. 거부 평가 → RCP → SCP → 리소스 기반 → 자격 증명 기반 → 권한 경계 → 세션 정책 순서입니다 | [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html) |
+| SigV4 요청 유효 시간 | 교재가 "n분"으로 비워 둔 기간에 수치를 채우려고 더했습니다. 대부분의 경우 요청은 타임스탬프로부터 5분 안에 AWS에 도달해야 합니다 | [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
+| SDK 재시도 모드 | 교재가 지수 백오프 개념만 설명해서 SDK가 실제로 제공하는 모드를 더했습니다. standard·adaptive·legacy 세 모드로 표준화되어 있고, 문서가 설명하는 2026 동작은 `AWS_NEW_RETRIES_2026=true` 옵트인이 필요합니다. 그 동작의 기본값은 standard와 `max_attempts` 3(초기 요청 포함, DynamoDB 계열은 4)입니다 | [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html) |
 
 ### 8.5 검증하지 못한 항목
 
@@ -1222,3 +1223,4 @@ DNS 서버, 스위치, 로드 밸런서 같은 네트워크 구성 요소는 요
 | 실습 1의 현재 배포 형태 | 실습 환경에 여전히 Python 실습이 Cloud9에 배포되어 있는지는 확인할 수 없었습니다. Cloud9이 신규 고객에게 제공되지 않는다는 것은 확인했지만, 실습 환경이 어떤 계정으로 제공되고 실제로 Cloud9이 열리는지는 강의 전에 직접 확인하세요 |
 | 실습 인프라 구성 | 어젠다 다이어그램이 전제하는 Guacamole·SSH·원격 데스크톱 연결과 CloudFormation 프로비저닝은 AWS 공식 문서의 검증 대상이 아니므로 그대로 옮겼습니다 |
 | AWS IDE 툴킷 제품군의 변화 | 툴킷 제품군의 구성·명칭 변화가 진행 중일 수 있습니다. 이 문서는 인용한 툴킷 문서 URL의 현재 유효성만 확인했고, 제품 전략 변화는 검증 범위에 넣지 않았습니다. Eclipse용 AWS Toolkit의 지원 종료 공지는 확인하지 못했고, 사용 설명서 경로의 리다이렉트만 확인했습니다 |
+| 옵트인 전 재시도 기본값 | 옵트인하지 않았을 때 SDK별 `retry_mode` 기본값은 문서로 확인하지 못했습니다. 문서는 2026년 이전 동작의 백오프 타이밍·재시도 할당량 비용·서비스별 기본값이 다르다고만 설명합니다 |

@@ -243,7 +243,7 @@
       "section": "Configuring retries",
       "rechecked_on": "2026-12-22",
       "verdict": "time_sensitive",
-      "recheck_note": "2026-12-22 현재 문서 상단이 'AWS_NEW_RETRIES_2026=true 로 옵트인해야 한다'고 안내하며 본문 7.8 도 그대로다. 문서가 기본 동작이 되었다고 바꾸면 7.8 의 옵트인 문장과 8.2 재시도 행을 고쳐야 한다. 다음 재검증 때 가장 먼저 다시 본다. standard 기본, adaptive 권장 용도, legacy 가용 SDK, max_attempts 기본 3(DynamoDB 4)은 확인됨."
+      "recheck_note": "2026-12-22 현재 문서 상단이 'AWS_NEW_RETRIES_2026=true 로 옵트인해야 한다'고 안내하며 본문 7.8 도 그대로다. 문서가 기본 동작이 되었다고 바꾸면 7.5·7.8 의 옵트인·기본값 문장과 8.4 SDK 재시도 모드 행을 고쳐야 한다. 다음 재검증 때 가장 먼저 다시 본다. standard 기본, adaptive 권장 용도, legacy 가용 SDK, max_attempts 기본 3(DynamoDB 4)은 확인됨. 2026-12-22 수정 라운드에서 문서를 다시 읽었다. 기본값 표(standard, max_attempts 3)는 옵트인 동작 기준이고 DynamoDB·DynamoDB Streams 클라이언트는 4 다. 옵트인 전 SDK별 기본값은 문서로 확인하지 못해 본문 8.5에 적었다."
     },
     {
       "id": "jvm-ttl-dns",
@@ -277,13 +277,13 @@
     },
     {
       "id": "cloud9-migration-blog",
-      "claim": "AWS Cloud9 문서가 마이그레이션 안내로 연결하는 AWS DevOps 블로그 글 'How to migrate from AWS Cloud9 to AWS IDE Toolkits or AWS CloudShell' 의 URL 이 유효하다. Cloud9 문서 배너의 Learn more 링크 대상이 이 글이라는 것이 본문 인용의 근거다.",
+      "claim": "AWS DevOps 블로그 글 'How to migrate from AWS Cloud9 to AWS IDE Toolkits or AWS CloudShell' 은 2024년 7월 25일부로 AWS Cloud9 의 신규 고객 접근을 닫았고(close new customer access to AWS Cloud9, effective July 25, 2024) 기존 고객은 서비스를 평소와 같이 계속 사용할 수 있으며 새 기능은 계획하지 않는다고 밝힌다. 대체 수단으로 AWS IDE 툴킷(Visual Studio Code, IntelliJ, PyCharm 등 IDE 의 오픈 소스 플러그인)과 AWS CloudShell(콘솔에서 쓰는 브라우저 기반 셸, 사전 인증·사전 구성, AWS CLI 사전 설치)을 안내한다.",
       "url": "https://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/",
-      "fetched_with": "link_check",
-      "section": "AWS DevOps Blog",
+      "fetched_with": "web_fetch",
+      "section": "본문 첫 문단(신규 고객 접근 종료 공지), Overview, Getting started",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "curl 로 200 을 다시 확인했다. Cloud9 문서 상단 배너의 Learn more 가 이 글을 가리킨다."
+      "recheck_note": "2026-12-22 web_fetch 로 글 본문을 읽고 신규 고객 접근 종료일(2024-07-25), 기존 고객 계속 사용, 두 대체 수단을 확인했다. 이전에는 fetched_with 가 link_check 였으나 본문 7.9 가 글의 내용을 근거로 쓰므로 web_fetch 로 바꿨다. Cloud9 분류는 문서 근거(신규 고객 불가, 기존 고객 계속 사용)에 맞춰 discouraged 로 둔다."
     },
     {
       "id": "cloudshell-preauthenticated",
@@ -307,14 +307,14 @@
     },
     {
       "id": "eclipse-toolkit-doc-redirect",
-      "claim": "교재 슬라이드 26 이 인용한 Eclipse 용 AWS Toolkit 문서 경로 https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/setup-credentials.html 과 https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/welcome.html 은 모두 https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html 로 리다이렉트된다(HTTP 200, 최종 URL 확인). 즉 Eclipse 용 AWS Toolkit 의 별도 사용 설명서가 더 이상 제공되지 않는다. 이 항목의 주장은 URL 의 최종 도달 지점 자체이며 페이지 내용에 근거한 주장이 아니다. docs.aws.amazon.com/awstoolkiteclipse/ 안내 페이지는 남아 있지만 거기서 연결하는 User Guide 경로가 같은 JetBrains 문서로 리다이렉트된다. Eclipse 용 AWS Toolkit 의 지원 종료 공지는 확인하지 못했다.",
+      "claim": "교재 슬라이드 26 이 인용한 Eclipse 용 AWS Toolkit 문서 경로 https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/setup-credentials.html 과 https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/welcome.html 은 모두 https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html 로 리다이렉트된다(301 뒤 200, 최종 URL 확인). 즉 이 경로에서는 Eclipse 용 AWS Toolkit 의 별도 사용 설명서가 확인되지 않는다. 이 항목의 주장은 URL 의 최종 도달 지점 자체이며 페이지 내용에 근거한 주장이 아니다. docs.aws.amazon.com/awstoolkiteclipse/ 안내 페이지는 남아 있지만 거기서 연결하는 User Guide 경로가 같은 JetBrains 문서로 리다이렉트된다. Eclipse 용 AWS Toolkit 의 지원 종료 공지는 확인하지 못했다.",
       "corrects_courseware": "교재는 JetBrains·Eclipse·Visual Studio·Visual Studio Code 네 툴킷의 자격 증명 설정 문서를 나란히 인용한다. Eclipse 링크만 다른 툴킷 문서로 리다이렉트된다.",
       "url": "https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html",
       "fetched_with": "link_check",
       "section": "리다이렉트 도착 지점",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "curl 로 두 Eclipse 경로가 모두 200 으로 JetBrains welcome.html 에 도착함을 다시 확인했다. 다만 지원 종료를 알리는 공식 문서는 찾지 못했으므로 deprecations 의 ended 분류는 근거가 리다이렉트뿐이다. 본문은 '별도 문서가 제공되지 않습니다(지원 종료 공지는 확인하지 못했습니다)'로 쓰고 8.5에 한계를 적었다. 분류 재검토는 사용자 확인 필요."
+      "recheck_note": "curl 로 두 Eclipse 경로가 301 뒤 200 으로 JetBrains welcome.html 에 도착함을 다시 확인했다. 지원 종료를 알리는 공식 문서는 찾지 못했다(search_documentation 2회 포함). 그래서 deprecations 분류를 ended 에서 changed 로 낮췄고, 본문은 '지원 종료 공지는 확인하지 못했습니다' 범위로만 쓴다. 본문 8.2 행과 7.4·8.5에 같은 범위로 적었다."
     },
     {
       "id": "bucket-naming-rules",
@@ -338,18 +338,18 @@
     },
     {
       "id": "courseware-url-redirects",
-      "claim": "교재가 인용한 URL 중 다음이 현재 다른 경로로 리다이렉트된다(HTTP 200, 최종 URL 확인). IAM/latest/UserGuide/AccessPolicyLanguage_EvaluationLogic.html -> IAM/latest/UserGuide/reference_policies_evaluation-logic.html. IAM/latest/UserGuide/getting-started_create-admin-group.html -> IAM/latest/UserGuide/getting-started-account-iam.html. IAM/latest/UserGuide/id_roles_terms-and-concepts.html -> IAM/latest/UserGuide/id_roles.html#id_roles_terms-and-concepts. cli/latest/userguide/cli-configure-profiles.html -> cli/latest/userguide/cli-configure-files.html. cli/latest/userguide/cli-configure-quickstart.html -> cli/latest/userguide/cli-chap-configure.html. sdkref/latest/guide/settings-global.html -> sdkref/latest/guide/settings-reference.html. sdk-for-net/v3/developer-guide/net-dg-config-creds.html -> sdk-for-net/v3/developer-guide/creds-idc.html. general/latest/gr/signature-version-4.html 과 general/latest/gr/signing_aws_api_requests.html -> IAM/latest/UserGuide/reference_sigv.html. general/latest/gr/api-retries.html -> sdkref/latest/guide/feature-retry-behavior.html. sdk-for-java/v1/developer-guide/java-dg-jvm-ttl.html -> sdk-for-java/v1/developer-guide/jvm-ttl-dns.html. 리다이렉트 없이 그대로 유효한 URL: IAM/latest/UserGuide/id.html, IAM/latest/UserGuide/access_policies_identity-vs-resource.html, IAM/latest/UserGuide/access_policies_job-functions.html, IAM/latest/UserGuide/id_roles.html, IAM/latest/UserGuide/id_roles_create_for-service.html, IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html, IAM/latest/UserGuide/id_credentials_temp.html, STS/latest/APIReference/API_Operations.html, IAM/latest/UserGuide/id_credentials_temp_use-resources.html, sdkref/latest/guide/environment-variables.html, cli/latest/userguide/cli-configure-envvars.html, toolkit-for-jetbrains/latest/userguide/setup-credentials.html, toolkit-for-visual-studio/latest/user-guide/keys-profiles-credentials.html, toolkit-for-vscode/latest/userguide/setup-credentials.html. 이 항목의 주장은 URL 의 도달 여부와 최종 경로 자체이며 페이지 내용에 근거한 주장이 아니다.",
+      "claim": "교재가 인용한 URL 중 다음이 현재 다른 경로로 리다이렉트된다(301 뒤 200, 최종 URL 확인). IAM/latest/UserGuide/AccessPolicyLanguage_EvaluationLogic.html -> IAM/latest/UserGuide/reference_policies_evaluation-logic.html. IAM/latest/UserGuide/getting-started_create-admin-group.html -> IAM/latest/UserGuide/getting-started-account-iam.html. IAM/latest/UserGuide/id_roles_terms-and-concepts.html -> IAM/latest/UserGuide/id_roles.html#id_roles_terms-and-concepts. cli/latest/userguide/cli-configure-profiles.html -> cli/latest/userguide/cli-configure-files.html. cli/latest/userguide/cli-configure-quickstart.html -> cli/latest/userguide/cli-chap-configure.html. sdkref/latest/guide/settings-global.html -> sdkref/latest/guide/settings-reference.html. sdk-for-net/v3/developer-guide/net-dg-config-creds.html -> sdk-for-net/v3/developer-guide/creds-idc.html. general/latest/gr/signature-version-4.html 과 general/latest/gr/signing_aws_api_requests.html -> IAM/latest/UserGuide/reference_sigv.html. general/latest/gr/api-retries.html -> sdkref/latest/guide/feature-retry-behavior.html. sdk-for-java/v1/developer-guide/java-dg-jvm-ttl.html -> sdk-for-java/v1/developer-guide/jvm-ttl-dns.html. 리다이렉트 없이 그대로 유효한 URL: IAM/latest/UserGuide/id.html, IAM/latest/UserGuide/access_policies_identity-vs-resource.html, IAM/latest/UserGuide/access_policies_job-functions.html, IAM/latest/UserGuide/id_roles.html, IAM/latest/UserGuide/id_roles_create_for-service.html, IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html, IAM/latest/UserGuide/id_credentials_temp.html, STS/latest/APIReference/API_Operations.html, IAM/latest/UserGuide/id_credentials_temp_use-resources.html, sdkref/latest/guide/environment-variables.html, cli/latest/userguide/cli-configure-envvars.html, toolkit-for-jetbrains/latest/userguide/setup-credentials.html, toolkit-for-visual-studio/latest/user-guide/keys-profiles-credentials.html, toolkit-for-vscode/latest/userguide/setup-credentials.html. 이 항목의 주장은 URL 의 도달 여부와 최종 경로 자체이며 페이지 내용에 근거한 주장이 아니다.",
       "corrects_courseware": "교재 강사 노트의 두 링크는 http 스킴을 쓴다(AccessPolicyLanguage_EvaluationLogic.html, signing_aws_api_requests.html). 본문에서는 모두 https 최종 경로로 교체했다.",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
       "fetched_with": "link_check",
       "section": "리다이렉트 도착 지점",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "curl 로 모든 경로를 다시 확인했다(리다이렉트 11건 모두 200 도착, 직접 유효 14건 모두 200). 본문 7.6 의 .NET 링크(sdk-for-net/latest/.../creds-assign.html)는 현재 sdk-for-net/v4/ 경로로 리다이렉트되어 200 으로 응답한다."
+      "recheck_note": "curl 로 모든 경로를 다시 확인했다(리다이렉트 11건 모두 301 뒤 200 도착, 직접 유효 14건 모두 200). 본문 7.6 의 .NET 링크(sdk-for-net/latest/.../creds-assign.html)는 현재 sdk-for-net/v4/ 경로로 리다이렉트되어 301 뒤 200 으로 응답한다."
     },
     {
       "id": "boto3-docs-moved",
-      "claim": "교재 슬라이드 28 이 인용한 Boto3 자격 증명 문서 https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html 은 https://docs.aws.amazon.com/boto3/latest/guide/credentials.html 로 리다이렉트된다(HTTP 200, 최종 URL 확인). AWS SDKs and Tools 참조 가이드의 SDK 별 자격 증명 공급자 체인 목록도 SDK for Python (Boto3) 항목을 docs.aws.amazon.com/boto3/latest/guide/credentials.html 로 연결한다. 이 항목의 주장은 URL 의 최종 도달 지점 자체이며 페이지 내용에 근거한 주장이 아니다.",
+      "claim": "교재 슬라이드 28 이 인용한 Boto3 자격 증명 문서 https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html 은 https://docs.aws.amazon.com/boto3/latest/guide/credentials.html 로 리다이렉트된다(301 뒤 200, 최종 URL 확인). AWS SDKs and Tools 참조 가이드의 SDK 별 자격 증명 공급자 체인 목록도 SDK for Python (Boto3) 항목을 docs.aws.amazon.com/boto3/latest/guide/credentials.html 로 연결한다. 이 항목의 주장은 URL 의 최종 도달 지점 자체이며 페이지 내용에 근거한 주장이 아니다.",
       "corrects_courseware": "교재는 Boto3 문서를 boto3.amazonaws.com 경로로 인용한다. 현재는 docs.aws.amazon.com 으로 통합되었다.",
       "url": "https://docs.aws.amazon.com/boto3/latest/guide/credentials.html",
       "fetched_with": "link_check",
@@ -379,6 +379,17 @@
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
       "recheck_note": "2026-12-22 신규 확인. 이전에는 unverified 항목(api-versions-config-setting)이었고 이번에 확인되어 unverified 에서 뺐다. CLI v2 비지원은 cliv2-migration-changes 페이지(cli/latest/userguide/cliv2-migration-changes.html, 'The api_versions configuration file setting is not supported')도 같은 내용을 적는다."
+    },
+    {
+      "id": "cliv2-migration-changes",
+      "claim": "AWS CLI 버전 2 는 api_versions 설정 파일 설정으로 이전 버전의 AWS 서비스 API 를 호출하는 것을 지원하지 않는다. 모든 AWS CLI 명령은 엔드포인트가 현재 지원하는 최신 서비스 API 버전을 호출한다(All AWS CLI commands now call the latest version of the service APIs that are currently supported by the endpoint).",
+      "supports_courseware": "교재 슬라이드 27 ~/.aws/config 예시의 api_versions 가 AWS CLI 버전 2 에서는 효과가 없음을 뒷받침한다.",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html",
+      "fetched_with": "mcp",
+      "section": "The api_versions configuration file setting is not supported",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증자 지적(7.5 출처 줄의 이 URL 에 대응하는 citations 항목이 없음)에 따라 api-versions-config-setting 에서 분리해 독립 항목으로 만들었다. 수정 라운드에서 MCP 로 페이지를 다시 읽고 해당 절의 문장을 확인했다."
     },
     {
       "id": "credential-refresh-behavior",
