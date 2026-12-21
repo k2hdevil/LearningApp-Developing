@@ -21,7 +21,7 @@
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Chapter 9](#9-changes-from-the-courseware) for what changed and how.
 > - Items that cannot be settled with external documentation carry no marker; they are flagged in the body and collected in [Chapter 9](#9-changes-from-the-courseware).
-> - Verified on August 30, 2026. Documentation may be updated after this date, so check the linked originals before relying on this for an exam or production work.
+> - Verified on December 22, 2026. Documentation may be updated after this date, so check the linked originals before relying on this for an exam or production work.
 
 ---
 
@@ -81,7 +81,7 @@ The example application's API resources and methods are as follows.
 
 Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing APIs that access AWS or other third-party services. The documentation describes API Gateway as the **'front door'** through which applications access data, business logic, or functionality from backend services. Typical backends are workloads running on Amazon EC2, code running on AWS Lambda, web applications, and real-time communication applications.
 
-API Gateway handles all the tasks involved in accepting and processing thousands of concurrent API calls. These tasks include traffic management, authorization and access control, monitoring, and API version management.
+API Gateway handles all the tasks involved in accepting and processing up to hundreds of thousands of concurrent API calls. These tasks include traffic management, authorization and access control, monitoring, and API version management.
 
 > — Source: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
 
@@ -118,8 +118,8 @@ Here is the main feature comparison. It is worth noting that most of the feature
 | Security | Certificates for backend authentication, AWS WAF | Yes | No |
 | Authorization | IAM, Lambda authorizers | Yes | Yes |
 | Authorization | Resource policies | Yes | No |
-| Authorization | Amazon Cognito | Directly | Through a JWT authorizer |
-| Authorization | JWT authorizer | No (validate JWTs with a Lambda authorizer) | Yes |
+| Authorization | Amazon Cognito | Yes (user pool authorizer, or together with a JWT authorizer) | Yes (together with a JWT authorizer) |
+| Authorization | JWT authorizer | Yes | Yes |
 | API management | API keys, per-client rate limiting, per-client usage throttling, developer portal | Yes | No |
 | API management | Custom domains | Yes | Yes |
 | Development | Test invocations, caching, custom gateway responses, canary release deployments, request validation, request body transformation | Yes | No |
@@ -190,7 +190,7 @@ The access-control mechanisms are, 🆕 as of the current documentation, as broa
 
 | Purpose | Mechanism |
 |---|---|
-| Authentication and authorization | Resource policies, standard AWS IAM roles and policies, IAM tags, endpoint policies for interface VPC endpoints, **Lambda authorizers**, **Amazon Cognito user pools** |
+| Authentication and authorization | Resource policies, standard AWS IAM roles and policies, IAM tags, endpoint policies for interface VPC endpoints, **JWT authorizers**, **Lambda authorizers**, **Amazon Cognito user pools** |
 | Other access-control tasks | CORS, client-side SSL certificates, **AWS WAF** |
 | Tracking and limiting granted access | **Usage plans** (track and limit stage and method usage per API key) |
 
@@ -257,11 +257,11 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 
 The hierarchy is API endpoint → resource → method → resource configuration (request, response, integration). Typical methods are `GET`, `POST`, `HEAD`, and `DELETE`, and you can choose others including `ANY`.
 
-The example application's API resources are the two resources `/notes` and `/notes/search` (matching the method list in [Chapter 1](#1-module-overview)). Some source material shows a third resource, `/notes/list`, but it conflicts with the method list, so this document uses the two resources ([Section 9.1](#91-differences-from-the-courseware)).
+The example application's API resources are the two resources `/notes` and `/notes/search` (matching the method list in [Chapter 1](#1-module-overview)).
 
 > — Source: [Amazon API Gateway concepts](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-basic-concept.html)
 
-### 3.3 Endpoint Types and the Default 🔄
+### 3.3 Endpoint Types and the Default
 
 The names and characteristics of the three endpoint types are as follows.
 
@@ -271,13 +271,14 @@ The names and characteristics of the three endpoint types are as follows.
 | Regional | Intended for clients in the same Region. When a client running on an EC2 instance calls an API in the same Region, or when the API serves a small number of clients with high demands, it reduces connection overhead. A custom domain name is specific to the Region where the API is deployed and can be used with Route 53 for latency-based routing. Passes header names through as-is |
 | Private | Accessible only from your Amazon VPC through an interface VPC endpoint (ENI) created in your VPC. Passes header names through as-is |
 
-🔄 The default deserves care. The **default endpoint type for a REST API is edge-optimized.** The current documentation, describing edge-optimized endpoints, states **"This is the default endpoint type for API Gateway REST APIs,"** and the concepts page also defines an edge-optimized API endpoint as "the default hostname of an API Gateway API" (the claim that "Regional is the default" is not accurate). If most of your clients are in the same Region, select the Regional type explicitly.
+The default reads differently depending on the context. The endpoint types page, describing edge-optimized endpoints, states **"This is the default endpoint type for API Gateway REST APIs,"** and the concepts page also defines an edge-optimized API endpoint as "the default hostname of an API Gateway API." The getting-started procedure for creating a REST API in the console, on the other hand, tells you to keep **API endpoint type** set to **Regional**, so the console's create-API screen appears to preselect Regional. The documentation does not say "preselected" directly, so this is recorded in [Section 9.5](#95-items-we-could-not-verify). If most of your clients are in the same Region, select the Regional type explicitly.
 
 > — Source: [API endpoint types for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html)
+> — Source: [Step 2: Create a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started-rest-new-console.html)
 
 ### 3.4 Valid Method Authorization Values 🔄
 
-You control method access through authorization. It is easy to assume there are only two valid values (`none`, `AWS_IAM`), but 🔄 in the `PutMethod` API reference, `authorizationType` is a **required parameter** and there are four valid values.
+You control method access through authorization. It is easy to assume there are only two valid values (`none`, `AWS_IAM`), but 🔄 in the `PutMethod` API reference, `authorizationType` is a **required parameter** and there are five valid values.
 
 | Value | Meaning |
 |---|---|
@@ -285,6 +286,7 @@ You control method access through authorization. It is easy to assume there are 
 | `AWS_IAM` | API Gateway uses IAM permissions to control client access. The client must sign requests with an AccessKey and SecretKey and must support **Signature Version 4 (SigV4)** |
 | `CUSTOM` | A custom authorizer, that is, a **Lambda authorizer** |
 | `COGNITO_USER_POOLS` | An **Amazon Cognito user pool** authorizer |
+| `JWT` | A **JWT authorizer** |
 
 `authorizerId` specifies the `Authorizer` to use when the type is `CUSTOM` or `COGNITO_USER_POOLS`. `apiKeyRequired` is a Boolean; to require an API key to call the method, set it to `true`.
 
@@ -299,9 +301,14 @@ The authorizer takes the caller's identity as input and returns **an IAM policy 
 
 **Amazon Cognito user pool authorizers.** You create an authorizer of the `COGNITO_USER_POOLS` type and configure the method to use it. The client signs the user in to the user pool, obtains an identity or access token, and calls the method with that token, typically in the `Authorization` header. The identity token authorizes based on identity claims of the signed-in user; the access token authorizes based on custom scopes of access-protected resources. Cognito is covered in detail in Module 12.
 
+**JWT authorizers.** 🆕 JWT authorizers for REST APIs appear in the API Gateway document history as an entry dated November 17, 2026. They validate JSON Web Tokens issued by a provider that supports OpenID Connect (OIDC) and OAuth 2.0, including Amazon Cognito user pools, in the gateway without running a function. You declare the issuers you trust, the audiences you accept from each issuer, and the signing algorithms you allow (`RS256`, `RS384`, `RS512`, `ES256`, `ES384`, `ES512`), and each method can require its own authorization scopes. A missing, malformed, expired, or untrusted token receives `401 Unauthorized`; a valid token that lacks a required scope or fails an additional claim rule receives `403 Forbidden`. You can use them on Regional, edge-optimized, and private REST APIs, and one JWT authorizer can have 10 issuers, 100 audiences per issuer, and 10 additional claims per issuer (none can be increased). The documentation says to use a Lambda authorizer when you need custom authorization logic, such as checking claims a JWT authorizer cannot evaluate, and to use an Amazon Cognito user pool authorizer when your users are in Cognito user pools and you want to accept tokens from any app client in those pools without listing each client ID.
+
 > — Source: [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html)
 > — Source: [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html)
 > — Source: [Control access to REST APIs using Amazon Cognito user pools as an authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html)
+> — Source: [Control access to REST APIs using JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html)
+> — Source: [Quotas for configuring and running a REST API in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html)
+> — Source: [Document history](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html)
 
 ### 3.5 Integration Types 🔄
 
@@ -313,7 +320,7 @@ You choose an integration type according to the type of integration endpoint you
 | Non-proxy | Data mapping is your responsibility | You must configure both the integration request and the integration response | You can choose the passthrough behavior | `AWS`, `HTTP` |
 | Mock | Useful for API testing | Returns a response without sending the request to a backend | Not applicable (no backend is called) | `MOCK` |
 
-A Mock integration does not call a backend, so passthrough does not apply (some source material mislabels this cell; the table above corrects it — [Section 9.1](#91-differences-from-the-courseware)).
+A Mock integration does not call a backend, so passthrough does not apply.
 
 Definitions by type.
 
@@ -325,7 +332,7 @@ Definitions by type.
 | `HTTP_PROXY` | **HTTP proxy integration.** Lets a client access backend HTTP endpoints with a single API method. You set neither the integration request nor the integration response; requests and responses pass through |
 | `MOCK` | API Gateway returns a response without sending the request to a backend. Lets you test the integration setup without incurring backend charges and enables collaborative development |
 
-🔄 Three points that are often confused.
+🆕 Three points that are often confused.
 
 | Item | What is actually true |
 |---|---|
@@ -384,7 +391,7 @@ The function must return the following format. If the output is of a different f
 
 Proxy integration requires the client to know more about backend requirements, so the backend developer must communicate those requirements clearly and provide a robust error feedback mechanism when they are not met.
 
-🆕 **Payload format version for HTTP APIs.** When you create a Lambda proxy integration for an HTTP API you specify `payloadFormatVersion`. The console defaults to the latest version, but **when you use the AWS CLI, CloudFormation, or an SDK you must specify it**. The supported values are `1.0` and `2.0`.
+🆕 **Payload format version for HTTP APIs.** When you create a Lambda proxy integration for an HTTP API you specify `payloadFormatVersion`. The console defaults to the version the documentation calls the "latest version," but **when you use the AWS CLI, CloudFormation, or an SDK you must specify it**. The supported values are `1.0` and `2.0`.
 
 | Difference | `1.0` | `2.0` |
 |---|---|---|
@@ -555,7 +562,7 @@ Content-Type: application/json
 Accept: application/json
 ```
 
-The method request payload to validate writes the array element key as **`Note`**, because `NotesInputModel` in [Section 4.3](#43-example-request-model) requires `Note` in each array element. Some source material writes this key as `Notes`, and validating that payload against this model fails with `400` ([Section 9.1](#91-differences-from-the-courseware)).
+The method request payload to validate writes the array element key as **`Note`**, because `NotesInputModel` in [Section 4.3](#43-example-request-model) requires `Note` in each array element. A payload that writes the array element key as `Notes` fails validation against this model with `400`.
 
 ```json
 {
@@ -647,7 +654,7 @@ In the response direction you can transform a JSON payload into XML and strip en
 }
 ```
 
-The commonly seen original template also leaves `$elem` undefined for the same reason as in [Section 4.5](#45-mapping-templates-request-direction). Here is the corrected form.
+The commonly seen template also leaves `$elem` undefined for the same reason as in [Section 4.5](#45-mapping-templates-request-direction). Here is the corrected form.
 
 ```text
 ## Take the root of the integration response body into $inputRoot
@@ -689,7 +696,7 @@ There are four families of variables available in mapping templates.
 |---|---|
 | `$context.accountId` | The API owner's AWS account ID |
 | `$context.apiId` | The identifier API Gateway assigns to your API |
-| `$context.authorizer.claims.property` | A property of the claims returned from the Cognito user pool. **Calling `$context.authorizer.claims` itself returns null** |
+| `$context.authorizer.claims.property` | A property of the claims returned from the Cognito user pool. For a JWT authorizer, it holds the claims of the validated token. **Calling `$context.authorizer.claims` itself returns the whole claims map** |
 | `$context.authorizer.principalId` | The principal user identification returned from a Lambda authorizer |
 | `$context.authorizer.property` | The **stringified** value of the specified key-value pair of the `context` map returned from a Lambda authorizer function. The only supported special character in the property name is the underscore |
 
@@ -834,7 +841,7 @@ You can test a REST API with the invoke URL, the API Gateway console, or a third
 
 ### 6.2 Testing with the API Gateway Console 🔄
 
-🔄 The guidance "choose TEST in the Client box of the Method Execution pane" reflects the previous console UI. Here is the current procedure.
+🔄 The guidance "choose TEST in the Client box of the Method Execution pane" does not appear in the current documentation's procedure. The current procedure is as follows.
 
 1. Sign in to the API Gateway console
 2. Choose a REST API
@@ -939,16 +946,18 @@ The five things you can do with stage settings are as follows.
 - Define stage variables ([Section 7.2](#72-using-stage-variables))
 - Attach a canary release for testing ([Section 7.3](#73-canary-releases))
 
-🔄 The guidance that "a **Stage Editor pane** appears when deployment finishes" reflects the previous console. In the current console, stage settings live in the **Stages** pane, and after choosing a stage they are split across two places.
+🔄 The guidance that "a **Stage Editor pane** appears when deployment finishes" no longer matches the documented flow. The current documentation has you choose a stage in the **Stages** pane, where the settings are split across two places. The same page still calls this screen the "Stage editor," so the name itself has not disappeared.
 
 | Location | Settings |
 |---|---|
 | Stage details → Edit | Cache settings (Provision API cache, Default method-level caching, Cache capacity, Encrypt cache data, Cache TTL), throttling settings (Rate, Burst), firewall and certificate settings (Web ACL, Client certificate) |
 | Logs and tracing → Edit | CloudWatch Logs logging level, Data tracing, Detailed metrics, Custom access logging, X-Ray tracing |
 
-The invoke URL appears in the **Invoke URL** field of the stage details. Stage names can only contain alphanumeric characters, hyphens, and underscores, with a maximum length of 128 characters. 🆕 After changing stage settings you must **redeploy the API** for the new settings to take effect. Log and stage variable updates, however, do not require a redeployment.
+The invoke URL appears in the **Invoke URL** field of the stage details. Stage names can only contain alphanumeric characters, hyphens, and underscores, with a maximum length of 128 characters. 🆕 The stage settings documentation tells you to **redeploy the API** after changing settings. The logging documentation, however, says you don't need to redeploy when you update stage settings, logs, or stage variables, so the two pages disagree ([Section 9.5](#95-items-we-could-not-verify)).
 
 > — Source: [Set up a stage for a REST API in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html)
+> — Source: [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html)
+> — Source: [Access logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.html)
 
 ### 7.2 Using Stage Variables 🔄
 
@@ -1032,7 +1041,7 @@ Once a canary release is enabled, the deployment stage **cannot be associated wi
 
 🆕 Logging is also separated. When you enable API execution logging, the canary release generates its own logs and metrics for all canary requests and reports them to both the production stage log group and a canary-specific log group. The canary log group name carries a `/Canary` suffix. Access logging behaves the same way. These separate logs help when validating new API changes and deciding whether to promote.
 
-**Promotion.** 🔄 Promoting the canary sends 100% of traffic to that version. The actual mechanism has three steps.
+**Promotion.** 🆕 Promoting the canary sends 100% of traffic to that version. The actual mechanism has three steps.
 
 1. Reset the stage's `deploymentId` with the canary's `deploymentId`. This updates the stage's API snapshot with the canary's, making the test version the production release
 2. Update stage variables with the canary stage variables, if any. Without this, the new API version may produce unexpected results
@@ -1103,7 +1112,7 @@ Caching reduces the number of calls made to the endpoint and improves request la
 | Default TTL | **300 seconds** |
 | Maximum TTL | **3600 seconds** |
 | Disabling caching | `TTL=0` |
-| Maximum cacheable response size | **1,048,576 bytes.** Cache data encryption may increase the size of the response when it is cached |
+| Maximum cacheable response size | **1,048,576 bytes (1 MB).** API Gateway compresses a response before caching it and applies this limit to the compressed size, so a response larger than 1 MB can still be cached if it compresses to 1 MB or less. Cache data encryption may increase the size of the response when it is cached |
 | Cache capacity (`cacheClusterSize`, GB) | `0.5`, `1.6`, `6.1`, `13.5`, `28.4`, `58.2`, `118`, `237` |
 | Methods cached by default | **`GET` methods only.** This is the default for API safety and availability; you can enable caching for other methods by overriding method settings |
 | Cache instance creation and deletion time | About 4 minutes |
@@ -1230,11 +1239,13 @@ The console offers three logging levels.
 
 🆕 **Data tracing** can be useful to troubleshoot APIs but can result in logging sensitive data, so the documentation recommends **not using it for production APIs.**
 
+🆕 Standard execution logging truncates log events at 1 KB, and API Gateway chooses the log group name, so you cannot pick it. If you configure Amazon CloudWatch Logs delivery instead, you can send execution logs to several destinations that you own (CloudWatch Logs log groups, Amazon S3 buckets, or Firehose streams), and log events can be up to 1 MB. Creating a delivery makes API Gateway stop writing to the auto-managed log group, so update any dashboards, alarms, or subscription filters that reference that log group first.
+
 The access log format must include at least `$context.requestId` or `$context.extendedRequestId`, and as a best practice you include **both.**
 
 | Variable | Content |
 |---|---|
-| `$context.requestId` | Logs the value in the `x-amzn-RequestId` header. Clients can override it with a UUID-format value; overridden request IDs that are not in UUID format are replaced with `UUID_REPLACED_INVALID_REQUEST_ID` in your access logs |
+| `$context.requestId` | Logs the value in the `x-amzn-RequestId` header. Clients can override it with a UUID-format value; overridden request IDs that are not in UUID format are replaced with `{UUID}_REPLACED_INVALID_REQUEST_ID` in your access logs |
 | `$context.extendedRequestId` | A unique ID that API Gateway generates, returned in the `x-amz-apigw-id` response header. An API caller cannot provide or override it, and you might need to provide this value to AWS Support |
 
 CLF (Common Log Format), JSON, XML, and CSV format examples appear in the console and the documentation. Here is the JSON format example.
@@ -1260,6 +1271,8 @@ CLF (Common Log Format), JSON, XML, and CSV format examples appear in the consol
 ```
 
 > — Source: [Set up CloudWatch logging for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html)
+> — Source: [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html)
+> — Source: [Access logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.html)
 
 ### 8.2 CloudWatch Metrics 🆕
 
@@ -1330,8 +1343,7 @@ Since learners may have the official courseware in front of them, this section g
 
 | Item | Courseware statement | What was verified | Source |
 |---|---|---|---|
-| Default endpoint type | "In endpoint type, the Regional API endpoint is selected by default" | The endpoint types page, describing edge-optimized endpoints, states **"This is the default endpoint type for API Gateway REST APIs,"** and the concepts page defines edge-optimized as "the default hostname of an API Gateway API." The names and characteristics of the three types are correct | [API endpoint types](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html) |
-| Valid method authorization values | Valid values `NONE` and `AWS_IAM`. "The default is set to none or AWS_IAM" | `authorizationType` is a **required parameter** and there are **four** valid values: `NONE`, `AWS_IAM`, `CUSTOM` (Lambda authorizer), and `COGNITO_USER_POOLS`. The documentation never says one of the two is a default | [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html) |
+| Valid method authorization values | Valid values `NONE` and `AWS_IAM`. "The default is set to none or AWS_IAM" | `authorizationType` is a **required parameter** and there are **five** valid values: `NONE`, `AWS_IAM`, `CUSTOM` (Lambda authorizer), `COGNITO_USER_POOLS`, and `JWT` (JWT authorizer). The documentation never says one of the two is a default | [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html) |
 | Mock integrations on HTTP APIs | HTTP APIs support "Mock and HTTP proxy integrations" | The integrations table in the comparison document marks **Mock integrations as REST API only.** The remaining items (Lambda proxy, AWS services, private resources in a VPC, HTTP proxy) are correct | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
 | Request validator value types | `"validateRequestBody": "false"`, `"validateRequestParameters": "true"` | Both fields are **Boolean** flags. The string `"false"` can be treated as truthy in JSON and behave contrary to intent | [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html) |
 | `$elem` in mapping templates | Declares `$inputRoot` with `#set` but never uses it, and references `$elem` without an iteration directive | In the official examples, collection iteration is always expressed with **`#foreach` ... `#end`** and commas are inserted with `$foreach.hasNext`. Pasting this template as-is leaves the values unfilled. Note, however, that the mapping template concepts page in the AWS documentation contains the same notation, so no sentence in the documentation declares this pattern an error ([Section 9.5](#95-items-we-could-not-verify)) | [Mapping template examples](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-variable-examples.html) |
@@ -1348,13 +1360,10 @@ Since learners may have the official courseware in front of them, this section g
 | Item | Courseware statement | Current | Source |
 |---|---|---|---|
 | Specification name | "Designing APIs with Swagger," `swagger: "2.0"`, "Swagger features" | The documentation calls it **"Develop REST APIs using OpenAPI in API Gateway"** and supports **OpenAPI v2.0 and v3.0.** The extensions page is titled "OpenAPI extensions for API Gateway." The export paths split into `exports/oas30` and `exports/swagger` | [Develop REST APIs using OpenAPI](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html) |
-| Authorizer naming | "Lambda authorizer" (the current name, so correct) | The documentation writes **"Lambda authorizer (formerly known as a custom authorizer)."** It helps to also know the two types (`REQUEST` and `TOKEN`), the documentation's preference for `REQUEST`, and the `CUSTOM` method authorization value | [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html) |
 | Number of throttling setting types | "**Two** basic types of throttling-related settings" | **Four**: AWS throttling limits / per-account limits / per-API, per-stage limits / per-client limits. The order of application is specified, and throttles and quotas are best-effort targets rather than hard limits | [Throttle requests to your REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) |
 | Integration passthrough | "Two conditions" | A **setting** with three options: `WHEN_NO_MATCH` / `WHEN_NO_TEMPLATES` (**recommended**) / `NEVER`. The latter two reject unmapped content types with `415 Unsupported Media Type` | [Method request behavior for payloads without mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html) |
-| Console test path | "Choose TEST in the Client box of the Method Execution pane" | **Resources pane → choose the method → Test tab → Test.** The Method Execution pane and Client box belong to the previous console UI | [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html) |
-| Stage settings UI | "Stage Editor pane" | Split across **Stages → the stage → Stage details / Logs and tracing** Edit. The definition of a stage as a named reference to a deployment and the five settings are unchanged. After changing settings you must redeploy the API | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
-| Canary promotion | "Promote the canary version and send 100% of traffic to this API version" (outcome only) | The mechanism is copying the deployment ID, copying the stage variables, and setting `percentTraffic` to **0.0.** **Promotion alone does not disable the canary**; to return to a regular deployment you must remove `canarySettings` | [Promote a canary release](https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.html) |
-| `HTTP` and `HTTP_PROXY` definitions | "Integrates with HTTP endpoints, including private HTTP endpoints in a VPC" | Both types are **backend HTTP endpoint** integrations. Private integrations are a separate setup: `HTTP_PROXY` + `connectionType=VPC_LINK` + a **VPC link V2**, which can target both an NLB and an ALB | [Set up a private integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-private-integration.html) |
+| Console test path | "Choose TEST in the Client box of the Method Execution pane" | **Resources pane → choose the method → Test tab → Test.** The Method Execution pane and Client box do not appear in the current documentation's procedure | [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html) |
+| Stage settings UI | "Stage Editor pane" | Split across **Stages → the stage → Stage details / Logs and tracing** Edit. The definition of a stage as a named reference to a deployment and the five settings are unchanged, and the same page also calls this screen the "Stage editor." It tells you to redeploy after changing settings, but the logging documentation says otherwise, so it is recorded in [Section 9.5](#95-items-we-could-not-verify) | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
 
 ### 9.3 Discouraged and End-of-Support Items
 
@@ -1364,18 +1373,15 @@ Since learners may have the official courseware in front of them, this section g
 |---|---|---|---|
 | Using mapping templates as the main path for data transformation | Discouraged | The documented order is **① proxy integration → ② parameter mapping (no VTL) → ③ mapping template transformations.** Use mapping templates when you need to change the body or perform conditional overrides and cannot use a proxy integration | [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html) |
 | Using API keys to control API access | Discouraged | Use **IAM roles, Lambda authorizers, and Amazon Cognito user pools** for access control, because one API key in a usage plan grants access to every API in that plan. Use API keys only to identify clients and associate them with usage plans | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
-| Using usage plan quotas to control cost and access | Discouraged | Throttles and quotas are best-effort targets, not hard limits. Use **AWS Budgets** to monitor costs and **AWS WAF** to block requests | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
-| Passing sensitive configuration through stage variables | Discouraged | Stage variables are not for sensitive data such as credentials. Pass sensitive data to integrations through the **output of a Lambda authorizer.** Passing non-sensitive configuration is still a legitimate use | [Use stage variables for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html) |
-| Enabling Data tracing on a production stage | Discouraged | Use execution logging at the **Errors only or Errors and info logs** level and turn Data tracing on only temporarily while troubleshooting. It can log sensitive data | [Set up CloudWatch logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html) |
 
 ### 9.4 What This Material Adds
 
 | Item | Summary | Why it was added | Source |
 |---|---|---|---|
-| REST API vs HTTP API selection criteria | Choose based on feature count and price. Request validation, mapping templates, caching, canary releases, usage plans, test invocations, execution logs, and X-Ray — most of what this module covers — are **REST API only.** HTTP API only features are automatic deployments, JWT authorizers, and AWS Cloud Map private integrations | Understanding why this module uses a REST API requires knowing the feature differences between the two | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
+| REST API vs HTTP API selection criteria | Choose based on feature count and price. Request validation, mapping templates, caching, canary releases, usage plans, test invocations, execution logs, and X-Ray — most of what this module covers — are **REST API only.** HTTP API only features are automatic deployments and AWS Cloud Map private integrations | Understanding why this module uses a REST API requires knowing the feature differences between the two | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
 | Lambda proxy integration recommendation | The documentation highly recommends Lambda proxy as "the preferred integration type to call a Lambda function through API Gateway." Lambda custom integration is for the advanced scenario of reusing mapping templates across endpoints | The current guidance on which Lambda integration to reach for first is clear | [Choose an API Gateway API integration type](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.html) |
 | Lambda proxy input and output formats | Input event keys (`resource`, `path`, `httpMethod`, `headers`, `multiValueHeaders`, `queryStringParameters`, `requestContext`, `body`, `isBase64Encoded`, and so on) and the output format (`isBase64Encoded`, `statusCode`, `headers`, `multiValueHeaders`, `body`). A different format returns **`502 Bad Gateway`**. The `{proxy+}` + `ANY` combination | Not honoring the format returns a 502, so this is essential to actually use proxy integration | [Lambda proxy integrations](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html) |
-| HTTP API payload format versions | `1.0` and `2.0`. The console defaults to the latest version, but the CLI, CloudFormation, and SDKs **require** it. `2.0` has no `multiValueHeaders`, adds `rawPath` and `cookies`, and infers a response from valid JSON without a `statusCode` | Not specifying it fails on CLI or IaC, and the two versions have different formats that are easy to confuse | [Create AWS Lambda proxy integrations for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) |
+| HTTP API payload format versions | `1.0` and `2.0`. The console defaults to the version the documentation calls the "latest version," but the CLI, CloudFormation, and SDKs **require** it. `2.0` has no `multiValueHeaders`, adds `rawPath` and `cookies`, and infers a response from valid JSON without a `statusCode` | Not specifying it fails on CLI or IaC, and the two versions have different formats that are easy to confuse | [Create AWS Lambda proxy integrations for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) |
 | Parameter mapping | Modifies path, query string, and header values in the integration request and response **without VTL.** It cannot modify the body. Used for static CORS header values | It is the transformation option to consider before mapping templates but is not well known | [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html) |
 | The full set of mapping template variables | `$input` (`body`, `json`, `path`, `params`), `$context` (52 entries), `$stageVariables` (three notations), `$util` (`escapeJavaScript`, `parseJson`, `urlEncode`, `urlDecode`, `base64Encode`, `base64Decode`) | An example using only two variables is not enough to write a real mapping template | [Variables for data transformations](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-template-reference.html) |
 | Scope of request validation | Parameters are checked for **existence only**, not type or format. Failure returns `400` and publishes results to CloudWatch Logs. Use `$default` to apply one model regardless of content type | Assuming validation checks types leads to unexpected values reaching the backend | [Request validation for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html) |
@@ -1393,6 +1399,15 @@ Since learners may have the official courseware in front of them, this section g
 | `x-amazon-apigateway-integration` properties | `type` (lowercase, such as `aws_proxy`), `payloadFormatVersion`, `timeoutInMillis` (50–29,000 ms), `responseTransferMode` (`BUFFERED`, `STREAM`), `connectionType`, `passthroughBehavior`, `contentHandling`, and others | Actually authoring an API definition as code requires knowing the extension's properties | [x-amazon-apigateway-integration object](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-swagger-extensions-integration.html) |
 | Other uses of Mock integrations | Provisioning a landing page, returning CORS headers (the console configures the `OPTIONS` method as a mock integration), and gateway responses. **Not suited to large response templates**, for which you use a Lambda integration | You need to know that mock integrations are not just for testing, and their limits | [Mock integrations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html) |
 | Developer portal and Quick create | The developer portal (an application where API providers share APIs and documentation with consumers, grouping APIs into products; REST API only) and Quick create (creates an HTTP API with a Lambda or HTTP integration, a default catch-all route, and an auto-deploying default stage) | These two features from the concepts page broaden the API operation and creation flows | [Amazon API Gateway concepts](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-basic-concept.html) |
+| Default endpoint type for REST APIs | The endpoint types page states that edge-optimized is the default endpoint type for REST APIs. The console getting-started procedure tells you to keep API endpoint type set to Regional. The names and characteristics of the three types are unchanged | The default can read differently at the API level and on the console screen, so you need both statements | [API endpoint types](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html), [Step 2: Create a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started-rest-new-console.html) |
+| JWT authorizers for REST APIs | `JWT` is a valid `authorizationType` value in `PutMethod`. The gateway validates tokens from OIDC and OAuth 2.0 providers (including Cognito user pools) without a function; you declare issuers, audiences, and signing algorithms, and each method can require scopes. It appears in the API Gateway document history as an entry dated November 17, 2026 | It is another choice for REST APIs alongside the authorization options this module covers (IAM, Lambda, Cognito) | [Control access to REST APIs using JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html), [Document history](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html) |
+| Former name and types of Lambda authorizers | The former name is custom authorizer. The types are `REQUEST` (preferred by the documentation) and `TOKEN`, and the method authorization value is `CUSTOM` | You may meet the former name in older material and in console or API responses | [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html) |
+| Canary promotion mechanism | Promotion resets the stage `deploymentId` to the canary `deploymentId`, copies the canary stage variables to the stage variables, and sets `percentTraffic` to 0.0 in three steps. Promotion alone does not disable the canary; to return to a regular deployment you must remove `canarySettings` | The outcome (100% of traffic) alone does not show that the canary settings remain | [Promote a canary release](https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.html) |
+| Private integrations and VPC link V2 | `HTTP` and `HTTP_PROXY` are backend HTTP endpoint integrations. A private integration is `HTTP_PROXY` + `connectionType=VPC_LINK` + a VPC link V2, can target both an NLB and an ALB, and can take `connectionId` from a stage variable. ALB private integrations for REST APIs appear in the document history as an entry dated November 21, 2025 | You need to know the properties and targets that make up a private integration | [Set up a private integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-private-integration.html), [Document history](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html) |
+| Best-effort nature of usage plans and throttles | Usage plan throttling and quotas are best-effort targets, not hard limits, so clients can exceed them. The documentation says not to rely on them to control costs or block access, and to consider AWS Budgets for cost monitoring and AWS WAF for managing requests. The stage-level throttle settings carry the same warning | It is easy to mistake the limits for cost or access controls | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
+| Stage variables and sensitive data | Stage variables are not intended for sensitive data such as credentials; the documentation says to pass sensitive data to integrations in the output of a Lambda authorizer. Specifying a different backend endpoint and passing configuration through mapping templates are the use cases the documentation gives | You need to know the limits of using stage variables to pass configuration | [Use stage variables for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html) |
+| Data tracing | It logs full request and response data, which helps with troubleshooting but can log sensitive data, so the documentation recommends not using it for production APIs. Use execution logging at the `ERROR` or `INFO` level | You need to know the risk of one of the choices when you turn on stage logging | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
+| CloudWatch Logs delivery for execution logs | Standard execution logging truncates log events at 1 KB and writes only to the log group API Gateway chooses. A delivery allows log events up to 1 MB and several destinations that you own (CloudWatch Logs, Amazon S3, Firehose); once a delivery is active, the auto-managed log group receives no new events | You need to know that you can choose where execution logs go and the event size limit | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
 
 ### 9.5 Items We Could Not Verify
 
@@ -1401,9 +1416,10 @@ We leave these honestly. Confirm them before stating anything definitively in cl
 | Item | Status |
 |---|---|
 | "HTTP APIs have lower latency than REST APIs" | The axes the official comparison document presents are **feature count and price**; latency does not appear as a comparison item. The lower-cost statement was verified ("designed with minimal features so that they can be offered at a lower price"). **No sentence supporting the lower-latency claim was found in that document.** We do not declare it wrong, only that we could not verify it |
-| What the console preselects as the endpoint type | What the documentation confirms is that **edge-optimized is the default endpoint type for REST APIs.** A console-UI note says Regional is selected by default in the endpoint type control, but **which item the current console preselects could not be confirmed from the documentation.** In practice, choose the endpoint type explicitly |
+| What the console preselects as the endpoint type | What the documentation confirms is the statement that **edge-optimized is the default endpoint type for REST APIs** and the console getting-started step "Keep **API endpoint type** set to **Regional**." The documentation does not say directly that the latter means the console create screen preselects Regional, so **we could not state definitively which item the current console preselects.** In practice, choose the endpoint type explicitly |
 | The `$elem` notation in mapping templates | We confirmed that collection iteration in the official examples is expressed with `#foreach` ... `#end`. However, **the mapping template concepts page in the AWS documentation also contains a `$elem` reference without `#foreach`**, so no sentence in the documentation declares this pattern an error. This document corrects it to a working form, but there is no basis for saying "the documentation forbids it" |
-| The separator in the execution log group name | The logging setup page writes `API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}` (underscore) while the canary page writes `API-Gateway-Execution-Logs/{rest-api-id}/{stage-name}` (slash), so **the two pages disagree.** Which is the actual name cannot be settled from the documentation, so the body uses the logging setup page's notation. Check the actual log group name in the console |
+| The separator in the execution log group name | The execution logging page writes `API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}` (underscore) while the canary page writes `API-Gateway-Execution-Logs/{rest-api-id}/{stage-name}` (slash), so **the two pages disagree** (the canary example in the AWS Compute Blog uses the underscore notation). Which is the actual name cannot be settled from the documentation, so the body uses the execution logging page's notation. Check the actual log group name in the console |
+| Whether a redeployment is needed after changing stage settings | The stage settings page says to redeploy the API for new settings to take effect, while the execution logging and access logging pages say you don't need to redeploy when you update stage settings, logs, or stage variables, so **the two pages disagree.** Which one applies to each setting could not be settled from the documentation, so we do not state it definitively. Check that the change takes effect after you make it |
 | `/notes/list` in the resource list | Inside the original material, one note disagrees with the diagram and the method list. **AWS documentation cannot settle** which is the correct design for this application. This document followed the majority evidence of the diagram and the method list |
 | The Passthrough cell of the Mock row in the integration types table | A notation error that breaks the column meaning. This is not the kind of fact AWS documentation verifies but an error in the original itself, so we corrected only the cell and attached no source citation |
 | The `Notes` key in the validation payload | An internal contradiction in the original for the same reason. Corrected to `Note` to match the model |

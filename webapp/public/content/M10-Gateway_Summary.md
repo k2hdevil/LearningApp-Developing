@@ -21,7 +21,7 @@
 > - 🆕 강의에서 다루지 않은 내용. AWS 공식 문서로 확인해 더한 항목입니다.
 > - 🔄 강의 당시와 달라져 교정한 항목입니다. 무엇이 어떻게 달라졌는지는 [9장](#9-교재-대비-변경-사항)에 모아 두었습니다.
 > - 외부 문서로 판별할 수 없는 항목은 표기를 붙이지 않고 본문에서 짚은 뒤 [9장](#9-교재-대비-변경-사항)에 모았습니다.
-> - 검증일: 2026년 8월 30일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
+> - 검증일: 2026년 12월 22일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
 
 ---
 
@@ -81,7 +81,7 @@
 
 Amazon API Gateway는 AWS나 다른 타사 서비스에 액세스하는 API를 생성, 게시, 유지 관리, 모니터링 및 보호하는 AWS 서비스입니다. 문서는 API Gateway를 애플리케이션이 백엔드 서비스의 데이터, 비즈니스 로직, 기능에 액세스하는 **'프런트 도어(front door)'** 로 기술합니다. 대표적인 백엔드는 Amazon EC2에서 실행되는 워크로드, AWS Lambda에서 실행되는 코드, 웹 애플리케이션, 실시간 통신 애플리케이션입니다.
 
-API Gateway는 수천 건의 동시 API 호출을 수락하고 처리하는 데 관련된 모든 작업을 처리합니다. 여기에는 트래픽 관리, 권한 부여와 액세스 제어, 모니터링, API 버전 관리가 포함됩니다.
+API Gateway는 최대 수십만 건의 동시 API 호출을 수락하고 처리하는 데 관련된 모든 작업을 처리합니다. 여기에는 트래픽 관리, 권한 부여와 액세스 제어, 모니터링, API 버전 관리가 포함됩니다.
 
 > — 출처: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
 
@@ -118,8 +118,8 @@ API Gateway는 **REST, HTTP, WebSocket** 세 종류의 API를 만들 수 있습�
 | 보안 | 백엔드 인증용 인증서, AWS WAF | 지원 | 미지원 |
 | 권한 부여 | IAM, Lambda 권한 부여자 | 지원 | 지원 |
 | 권한 부여 | 리소스 정책 | 지원 | 미지원 |
-| 권한 부여 | Amazon Cognito | 직접 지원 | JWT 권한 부여자를 통해 |
-| 권한 부여 | JWT 권한 부여자 | 미지원(JWT 검증은 Lambda 권한 부여자로) | 지원 |
+| 권한 부여 | Amazon Cognito | 지원(사용자 풀 권한 부여자, 또는 JWT 권한 부여자와 함께) | 지원(JWT 권한 부여자와 함께) |
+| 권한 부여 | JWT 권한 부여자 | 지원 | 지원 |
 | API 관리 | API 키, 클라이언트별 요청 속도 제한, 클라이언트별 사용량 스로틀링, 개발자 포털 | 지원 | 미지원 |
 | API 관리 | 사용자 지정 도메인 | 지원 | 지원 |
 | 개발 | 테스트 호출, 캐싱, 사용자 지정 게이트웨이 응답, 카나리 릴리스 배포, 요청 검증, 요청 본문 변환 | 지원 | 미지원 |
@@ -190,7 +190,7 @@ API Gateway의 개발자 기능 여덟 가지와, 각 항목이 이 문서 어�
 
 | 목적 | 메커니즘 |
 |---|---|
-| 인증·권한 부여 | 리소스 정책, 표준 AWS IAM 역할·정책, IAM 태그, 인터페이스 VPC 엔드포인트용 엔드포인트 정책, **Lambda 권한 부여자**, **Amazon Cognito 사용자 풀** |
+| 인증·권한 부여 | 리소스 정책, 표준 AWS IAM 역할·정책, IAM 태그, 인터페이스 VPC 엔드포인트용 엔드포인트 정책, **JWT 권한 부여자**, **Lambda 권한 부여자**, **Amazon Cognito 사용자 풀** |
 | 그 밖의 액세스 제어 작업 | CORS, 클라이언트 측 SSL 인증서, **AWS WAF** |
 | 부여한 액세스 추적·제한 | **사용량 계획**(API 키별로 스테이지·메서드 사용량 추적·제한) |
 
@@ -257,11 +257,11 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 
 계층 구조는 API 엔드포인트 → 리소스 → 메서드 → 리소스 구성(요청, 응답, 통합)입니다. 대표적인 메서드는 `GET`, `POST`, `HEAD`, `DELETE`이며 `ANY`를 포함해 다른 메서드도 선택할 수 있습니다.
 
-예제 애플리케이션의 API 리소스는 `/notes`와 `/notes/search` 두 개입니다([1장](#1-모듈-개요)의 메서드 목록과 일치). 일부 원본 자료에는 `/notes/list`라는 세 번째 리소스가 등장하지만 메서드 목록과 어긋나므로 이 문서는 두 리소스로 씁니다([9.1절](#91-교재와-다른-점)).
+예제 애플리케이션의 API 리소스는 `/notes`와 `/notes/search` 두 개입니다([1장](#1-모듈-개요)의 메서드 목록과 일치).
 
 > — 출처: [Amazon API Gateway concepts](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-basic-concept.html)
 
-### 3.3 엔드포인트 유형과 기본값 🔄
+### 3.3 엔드포인트 유형과 기본값
 
 세 엔드포인트 유형의 이름과 특성은 다음과 같습니다.
 
@@ -271,13 +271,14 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 | 리전 (Regional) | 같은 리전의 클라이언트를 위한 유형입니다. EC2 인스턴스에서 실행되는 클라이언트가 같은 리전의 API를 호출하거나 요구가 큰 소수 클라이언트를 대상으로 할 때 연결 오버헤드를 줄입니다. 사용자 지정 도메인 이름은 배포된 리전에 한정되며 Route 53과 함께 지연 시간 기반 라우팅에 쓸 수 있습니다. 헤더 이름을 그대로 전달합니다 |
 | 프라이빗 (private) | VPC 안에 만든 인터페이스 VPC 엔드포인트(ENI)를 통해 사용자의 Amazon VPC에서만 액세스할 수 있습니다. 헤더 이름을 그대로 전달합니다 |
 
-🔄 기본값에 주의가 필요합니다. REST API의 **기본 엔드포인트 유형은 엣지 최적화**입니다. 현재 문서는 엣지 최적화 엔드포인트를 "API Gateway REST API의 기본 엔드포인트 유형"으로 명시하고, 개념 문서도 이를 "API Gateway API의 기본 호스트 이름"으로 정의합니다("리전 엔드포인트가 기본"이라는 설명은 사실과 다릅니다). 같은 리전 클라이언트가 대부분이면 리전 유형을 명시적으로 선택하세요.
+기본값은 맥락에 따라 다르게 읽힙니다. 엔드포인트 유형 문서는 엣지 최적화 엔드포인트를 설명하면서 **"API Gateway REST API의 기본 엔드포인트 유형"** 이라고 명시하고, 개념 문서도 엣지 최적화 엔드포인트를 "API Gateway API의 기본 호스트 이름"으로 정의합니다. 한편 콘솔에서 REST API를 만드는 시작하기 절차는 **API endpoint type**을 **Regional**로 둔 채 진행하라고 안내하므로 콘솔의 API 생성 화면은 리전을 미리 선택해 두는 것으로 보입니다. 다만 문서가 "미리 선택"이라고 직접 쓰지는 않아 [9.5절](#95-검증하지-못한-항목)에 남겼습니다. 같은 리전 클라이언트가 대부분이면 리전 유형을 명시적으로 선택하세요.
 
 > — 출처: [API endpoint types for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html)
+> — 출처: [Step 2: Create a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started-rest-new-console.html)
 
 ### 3.4 메서드 권한 부여 유효값 🔄
 
-권한 부여로 메서드 액세스를 제어합니다. `none`·`AWS_IAM` 두 값만 있는 것으로 오해하기 쉽지만, 🔄 `PutMethod` API 참조에서 `authorizationType`은 **필수 파라미터**이고 유효값은 네 개입니다.
+권한 부여로 메서드 액세스를 제어합니다. `none`·`AWS_IAM` 두 값만 있는 것으로 오해하기 쉽지만, 🔄 `PutMethod` API 참조에서 `authorizationType`은 **필수 파라미터**이고 유효값은 다섯 개입니다.
 
 | 값 | 의미 |
 |---|---|
@@ -285,6 +286,7 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 | `AWS_IAM` | AWS IAM 권한으로 클라이언트 액세스를 제어합니다. 클라이언트는 AccessKey와 SecretKey로 요청에 서명해야 하고 **서명 버전 4(SigV4)** 를 지원해야 합니다 |
 | `CUSTOM` | 사용자 지정 권한 부여자, 즉 **Lambda 권한 부여자** |
 | `COGNITO_USER_POOLS` | **Amazon Cognito 사용자 풀** 권한 부여자 |
+| `JWT` | **JWT 권한 부여자** |
 
 `authorizerId`는 유형이 `CUSTOM` 또는 `COGNITO_USER_POOLS`일 때 쓸 `Authorizer` 식별자를 지정합니다. `apiKeyRequired`는 Boolean이며, API 키로 메서드를 호출하게 하려면 이 값을 `true`로 설정합니다.
 
@@ -299,9 +301,14 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 
 **Amazon Cognito 사용자 풀 권한 부여자.** `COGNITO_USER_POOLS` 유형의 권한 부여자를 만들고 메서드가 그 권한 부여자를 쓰도록 구성합니다. 클라이언트는 사용자를 사용자 풀에 로그인시켜 자격 증명 토큰 또는 액세스 토큰을 얻고 보통 `Authorization` 헤더에 넣어 호출합니다. 자격 증명 토큰은 로그인한 사용자의 클레임을 기준으로, 액세스 토큰은 액세스 보호 리소스의 사용자 지정 범위를 기준으로 승인합니다. Cognito는 모듈 12에서 자세히 다룹니다.
 
+**JWT 권한 부여자.** 🆕 REST API의 JWT 권한 부여자는 API Gateway 문서 이력에 2026년 11월 17일 항목으로 올라 있습니다. 함수를 실행하지 않고 게이트웨이에서 OpenID Connect(OIDC)와 OAuth 2.0을 지원하는 공급자(Amazon Cognito 사용자 풀 포함)가 발급한 JSON Web Token을 검증합니다. 신뢰할 발급자, 발급자별로 받아들일 대상(audience), 허용할 서명 알고리즘(`RS256`·`RS384`·`RS512`·`ES256`·`ES384`·`ES512`)을 선언하고, 메서드마다 필요한 권한 부여 범위(scope)를 요구할 수 있습니다. 토큰이 없거나 형식이 잘못되었거나 만료되었거나 신뢰할 수 없으면 `401 Unauthorized`를, 토큰은 유효하지만 필요한 범위가 없거나 추가 클레임 규칙에 어긋나면 `403 Forbidden`을 받습니다. 리전·엣지 최적화·프라이빗 REST API에서 모두 쓸 수 있고, JWT 권한 부여자 하나에 발급자 10개, 발급자당 대상 100개와 추가 클레임 10개까지 둘 수 있습니다(모두 상향 불가). 문서는 JWT 권한 부여자가 평가할 수 없는 클레임을 확인하는 것처럼 사용자 지정 권한 부여 논리가 필요하면 Lambda 권한 부여자를, 사용자가 Cognito 사용자 풀에 있고 풀의 모든 앱 클라이언트 토큰을 클라이언트 ID 나열 없이 받으려면 Cognito 사용자 풀 권한 부여자를 쓰라고 안내합니다.
+
 > — 출처: [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html)
 > — 출처: [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html)
 > — 출처: [Control access to REST APIs using Amazon Cognito user pools as an authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html)
+> — 출처: [Control access to REST APIs using JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html)
+> — 출처: [Quotas for configuring and running a REST API in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html)
+> — 출처: [Document history](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html)
 
 ### 3.5 통합 유형 🔄
 
@@ -313,7 +320,7 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 | 비프록시 | 데이터 매핑은 사용자의 책임 | 통합 요청과 통합 응답을 모두 구성해야 합니다 | 패스스루 동작을 선택할 수 있습니다 | `AWS`, `HTTP` |
 | Mock | API 테스트에 유용 | 백엔드에 요청을 보내지 않고 응답을 반환합니다 | 해당 없음(백엔드를 호출하지 않습니다) | `MOCK` |
 
-Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되지 않습니다(일부 원본 자료는 이 칸을 잘못 표기하는데, 위 표에서 바로잡았습니다 — [9.1절](#91-교재와-다른-점)).
+Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되지 않습니다.
 
 유형별 정의입니다.
 
@@ -325,7 +332,7 @@ Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되�
 | `HTTP_PROXY` | **HTTP 프록시 통합.** 단일 API 메서드로 백엔드 HTTP 엔드포인트에 액세스합니다. 통합 요청·응답을 설정하지 않고 요청과 응답을 그대로 전달합니다 |
 | `MOCK` | 요청을 백엔드로 보내지 않고 API Gateway가 응답을 반환합니다. 백엔드 사용 비용 없이 통합 설정을 테스트하고 협업 개발을 가능하게 합니다 |
 
-🔄 자주 헷갈리는 세 지점입니다.
+🆕 자주 헷갈리는 세 지점입니다.
 
 | 항목 | 실제 내용 |
 |---|---|
@@ -384,7 +391,7 @@ Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되�
 
 프록시 통합은 클라이언트가 백엔드 요구 사항을 더 자세히 알아야 하므로, 백엔드 개발자가 요구 사항을 명확히 전달하고 요구가 충족되지 않을 때 견고한 오류 피드백을 제공해야 합니다.
 
-🆕 **HTTP API의 페이로드 형식 버전.** HTTP API에서 Lambda 프록시 통합을 만들 때는 `payloadFormatVersion`을 지정합니다. 콘솔은 기본으로 최신 버전을 쓰지만 **AWS CLI·CloudFormation·SDK로 만들면 반드시 지정해야** 합니다. 지원 값은 `1.0`과 `2.0`입니다.
+🆕 **HTTP API의 페이로드 형식 버전.** HTTP API에서 Lambda 프록시 통합을 만들 때는 `payloadFormatVersion`을 지정합니다. 콘솔은 지정하지 않으면 문서가 "latest version"이라 쓴 버전을 기본으로 쓰지만 **AWS CLI·CloudFormation·SDK로 만들면 반드시 지정해야** 합니다. 지원 값은 `1.0`과 `2.0`입니다.
 
 | 차이 | `1.0` | `2.0` |
 |---|---|---|
@@ -555,7 +562,7 @@ Content-Type: application/json
 Accept: application/json
 ```
 
-검증할 메서드 요청 페이로드는 배열 요소 키를 **`Note`** 로 씁니다. [4.3절](#43-예-요청-모델)의 `NotesInputModel`이 배열 요소에 `Note`를 필수로 요구하기 때문입니다. 일부 원본 자료는 이 키를 `Notes`로 적는데, 그 페이로드를 이 모델로 검증하면 `400`으로 실패합니다([9.1절](#91-교재와-다른-점)).
+검증할 메서드 요청 페이로드는 배열 요소 키를 **`Note`** 로 씁니다. [4.3절](#43-예-요청-모델)의 `NotesInputModel`이 배열 요소에 `Note`를 필수로 요구하기 때문입니다. 배열 요소 키를 `Notes`로 쓴 페이로드는 이 모델로 검증할 때 `400`으로 실패합니다.
 
 ```json
 {
@@ -647,7 +654,7 @@ Accept: application/json
 }
 ```
 
-흔히 보이는 원본 템플릿도 [4.5절](#45-매핑-템플릿-요청-방향)과 같은 이유로 `$elem`이 정의되지 않습니다. 교정한 형태입니다.
+흔히 보이는 템플릿도 [4.5절](#45-매핑-템플릿-요청-방향)과 같은 이유로 `$elem`이 정의되지 않습니다. 교정한 형태입니다.
 
 ```text
 ## 통합 응답 본문의 루트를 $inputRoot 로 받는다
@@ -689,7 +696,7 @@ Accept: application/json
 |---|---|
 | `$context.accountId` | API 소유자의 AWS 계정 ID |
 | `$context.apiId` | API Gateway가 API에 할당한 식별자 |
-| `$context.authorizer.claims.속성` | Cognito 사용자 풀이 반환한 클레임의 속성. **`$context.authorizer.claims` 자체를 호출하면 `null`을 반환합니다** |
+| `$context.authorizer.claims.속성` | Cognito 사용자 풀이 반환한 클레임의 속성. JWT 권한 부여자에서는 검증된 토큰의 클레임입니다. **`$context.authorizer.claims` 자체를 호출하면 전체 클레임 맵을 반환합니다** |
 | `$context.authorizer.principalId` | Lambda 권한 부여자가 반환한 프린시펄 사용자 식별 |
 | `$context.authorizer.속성` | Lambda 권한 부여자 함수가 반환한 `context` 맵 값의 **문자열화된** 값. 속성 이름에 지원되는 특수 문자는 밑줄뿐입니다 |
 
@@ -834,7 +841,7 @@ REST API를 테스트하는 방법은 호출 URL, API Gateway 콘솔, Postman �
 
 ### 6.2 API Gateway 콘솔을 사용한 테스트 🔄
 
-🔄 "Method Execution 창의 Client 상자에서 TEST를 선택한다"는 안내는 이전 콘솔의 UI 기준입니다. 현재 절차는 다음과 같습니다.
+🔄 "Method Execution 창의 Client 상자에서 TEST를 선택한다"는 경로는 현재 문서의 절차에 나오지 않습니다. 현재 문서의 절차는 다음과 같습니다.
 
 1. API Gateway 콘솔에 로그인합니다
 2. REST API를 선택합니다
@@ -939,16 +946,18 @@ aws apigateway test-invoke-method \
 - 스테이지 변수 정의 ([7.2절](#72-스테이지-변수-사용))
 - 테스트를 위해 canary 릴리스 첨부 ([7.3절](#73-canary-릴리스))
 
-🔄 "배포가 완료되면 **Stage Editor 창**에서 설정한다"는 안내는 이전 콘솔 기준입니다. 현재 콘솔에서 스테이지 설정은 **Stages** 창에서 스테이지를 고른 뒤 두 곳으로 나뉘어 있습니다.
+🔄 "배포가 완료되면 **Stage Editor 창**에서 설정한다"는 흐름 대신, 현재 문서는 **Stages** 창에서 스테이지를 고른 뒤 설정이 두 곳으로 나뉜다고 안내합니다. 같은 문서가 이 화면을 "Stage editor"라고도 부르므로 이름 자체가 사라진 것은 아닙니다.
 
 | 위치 | 설정 |
 |---|---|
 | Stage details → Edit | 캐시 설정(Provision API cache, Default method-level caching, Cache capacity, Encrypt cache data, Cache TTL), 제한 설정(Rate, Burst), 방화벽·인증서 설정(Web ACL, Client certificate) |
 | Logs and tracing → Edit | CloudWatch Logs 로깅 수준, Data tracing, Detailed metrics, Custom access logging, X-Ray tracing |
 
-호출 URL은 스테이지 상세의 **Invoke URL** 필드에 표시됩니다. 스테이지 이름은 영숫자·하이픈·밑줄만 쓸 수 있고 최대 128자입니다. 🆕 스테이지 설정을 바꾼 뒤에는 **API를 다시 배포해야** 새 설정이 적용됩니다. 다만 로그·스테이지 변수 업데이트는 재배포가 필요하지 않습니다.
+호출 URL은 스테이지 상세의 **Invoke URL** 필드에 표시됩니다. 스테이지 이름은 영숫자·하이픈·밑줄만 쓸 수 있고 최대 128자입니다. 🆕 스테이지 설정 문서는 설정을 바꾼 뒤 **API를 다시 배포하라**고 안내합니다. 반면 로깅 문서는 스테이지 설정·로그·스테이지 변수를 업데이트할 때 재배포가 필요하지 않다고 적고 있어 두 문서의 안내가 다릅니다([9.5절](#95-검증하지-못한-항목)).
 
 > — 출처: [Set up a stage for a REST API in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html)
+> — 출처: [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html)
+> — 출처: [Access logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.html)
 
 ### 7.2 스테이지 변수 사용 🔄
 
@@ -1032,7 +1041,7 @@ Canary 릴리스는 테스트 목적으로 API의 새 버전을 배포하고 기
 
 🆕 로깅도 분리됩니다. 실행 로깅을 켜면 카나리 릴리스가 모든 카나리 요청에 대해 자체 로그와 지표를 생성하고 프로덕션 스테이지 로그 그룹과 카나리 전용 로그 그룹에 모두 보고합니다. 카나리 전용 로그 그룹 이름에는 `/Canary` 접미사가 붙습니다. 액세스 로깅도 같습니다. 새 API 변경을 검증하고 승격 여부를 결정할 때 이 분리된 로그가 유용합니다.
 
-**승격.** 🔄 카나리 버전을 승격하면 트래픽 100%가 그 버전으로 갑니다. 실제 메커니즘은 세 단계입니다.
+**승격.** 🆕 카나리 버전을 승격하면 트래픽 100%가 그 버전으로 갑니다. 실제 메커니즘은 세 단계입니다.
 
 1. 스테이지의 `deploymentId`를 카나리의 `deploymentId`로 재설정합니다. 스테이지의 API 스냅샷이 카나리 스냅샷으로 갱신되어 테스트 버전이 프로덕션 릴리스가 됩니다
 2. 카나리 스테이지 변수가 있으면 스테이지 변수를 그 값으로 갱신합니다. 갱신하지 않으면 새 API 버전이 예상치 못한 결과를 낼 수 있습니다
@@ -1103,7 +1112,7 @@ aws apigateway update-stage \
 | 기본 TTL | **300초** |
 | 최대 TTL | **3600초** |
 | 캐싱 비활성화 | `TTL=0` |
-| 캐시 가능한 응답 최대 크기 | **1,048,576바이트**. 캐시 데이터 암호화는 캐시되는 응답 크기를 늘릴 수 있습니다 |
+| 캐시 가능한 응답 최대 크기 | **1,048,576바이트(1MB)**. API Gateway가 응답을 압축해서 캐시하고 이 한도를 압축된 크기에 적용하므로, 1MB보다 큰 응답도 압축 뒤 1MB 이하이면 캐시할 수 있습니다. 캐시 데이터 암호화는 캐시되는 응답 크기를 늘릴 수 있습니다 |
 | 캐시 용량(`cacheClusterSize`, GB) | `0.5`, `1.6`, `6.1`, `13.5`, `28.4`, `58.2`, `118`, `237` |
 | 기본 캐싱 대상 메서드 | **`GET` 메서드만.** API 안전성·가용성을 위한 기본값이며 메서드 설정 재정의로 다른 메서드에도 켤 수 있습니다 |
 | 캐시 인스턴스 생성·삭제 시간 | 약 4분 |
@@ -1230,11 +1239,13 @@ API Gateway는 권한 부여 헤더, API 키 값과 유사한 민감한 요청 �
 
 🆕 **Data tracing** 은 문제 해결에 유용하지만 민감한 데이터가 로깅될 수 있어 문서가 **프로덕션 API에는 쓰지 않도록 권장합니다.**
 
+🆕 표준 실행 로깅은 로그 이벤트를 1KB로 잘라 쓰고 로그 그룹 이름도 API Gateway가 정하므로 고를 수 없습니다. 대안인 Amazon CloudWatch Logs 전송(delivery)을 구성하면 실행 로그를 직접 가진 CloudWatch Logs 로그 그룹, Amazon S3 버킷, Firehose 스트림 여러 곳으로 보낼 수 있고 로그 이벤트는 최대 1MB입니다. 전송을 만들면 API Gateway가 자동 관리 로그 그룹에 쓰기를 멈추므로, 그 로그 그룹을 참조하는 대시보드·경보·구독 필터를 먼저 바꿔야 합니다.
+
 액세스 로그 형식에는 최소한 `$context.requestId` 또는 `$context.extendedRequestId`가 포함되어야 하고 모범 사례는 **둘 다** 넣는 것입니다.
 
 | 변수 | 내용 |
 |---|---|
-| `$context.requestId` | `x-amzn-RequestId` 헤더 값을 기록합니다. 클라이언트가 UUID 형식 값으로 재정의할 수 있고, UUID 형식이 아닌 재정의 값은 액세스 로그에서 `UUID_REPLACED_INVALID_REQUEST_ID`로 대체됩니다 |
+| `$context.requestId` | `x-amzn-RequestId` 헤더 값을 기록합니다. 클라이언트가 UUID 형식 값으로 재정의할 수 있고, UUID 형식이 아닌 재정의 값은 액세스 로그에서 `{UUID}_REPLACED_INVALID_REQUEST_ID` 형태의 값으로 대체됩니다 |
 | `$context.extendedRequestId` | API Gateway가 생성하는 고유 ID로 `x-amz-apigw-id` 응답 헤더로 반환됩니다. 호출자가 제공하거나 재정의할 수 없고 AWS Support 문제 해결에 제공해야 할 수 있습니다 |
 
 로그 형식으로 CLF(Common Log Format), JSON, XML, CSV 예제가 콘솔과 문서에 제시됩니다. JSON 형식 예입니다.
@@ -1260,6 +1271,8 @@ API Gateway는 권한 부여 헤더, API 키 값과 유사한 민감한 요청 �
 ```
 
 > — 출처: [Set up CloudWatch logging for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html)
+> — 출처: [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html)
+> — 출처: [Access logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.html)
 
 ### 8.2 CloudWatch 지표 🆕
 
@@ -1330,8 +1343,7 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 
 | 항목 | 교재의 서술 | 확인된 내용 | 근거 |
 |---|---|---|---|
-| 엔드포인트 유형 기본값 | "엔드포인트 유형에서는 리전 API 엔드포인트가 기본적으로 선택됩니다" | 엔드포인트 유형 문서는 엣지 최적화를 설명하면서 **"이것이 API Gateway REST API의 기본 엔드포인트 유형"** 이라고 명시하고, 개념 문서도 엣지 최적화를 "API Gateway API의 기본 호스트 이름"으로 정의합니다. 세 유형의 이름과 특성 서술은 맞습니다 | [API endpoint types](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html) |
-| 메서드 권한 부여 유효값 | 유효값 `NONE`·`AWS_IAM` 두 개. "기본값은 none 또는 AWS_IAM으로 설정됩니다" | `authorizationType`은 **필수 파라미터**이고 유효값은 `NONE`·`AWS_IAM`·`CUSTOM`(Lambda 권한 부여자)·`COGNITO_USER_POOLS` **네 개**입니다. 두 값 중 하나가 기본값이라는 서술은 문서에 없습니다 | [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html) |
+| 메서드 권한 부여 유효값 | 유효값 `NONE`·`AWS_IAM` 두 개. "기본값은 none 또는 AWS_IAM으로 설정됩니다" | `authorizationType`은 **필수 파라미터**이고 유효값은 `NONE`·`AWS_IAM`·`CUSTOM`(Lambda 권한 부여자)·`COGNITO_USER_POOLS`·`JWT`(JWT 권한 부여자) **다섯 개**입니다. 두 값 중 하나가 기본값이라는 서술은 문서에 없습니다 | [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html) |
 | HTTP API의 Mock 통합 | HTTP API가 "Mock 및 HTTP 프록시 통합"을 지원 | 비교 문서의 통합 표는 **Mock 통합을 REST API 전용**으로 표시합니다. 나머지 항목(Lambda 프록시, AWS 서비스, VPC 프라이빗 리소스, HTTP 프록시)은 맞습니다 | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
 | 요청 검증자 값 유형 | `"validateRequestBody": "false"`, `"validateRequestParameters": "true"` | 두 필드는 **Boolean** 플래그입니다. 문자열 `"false"`는 JSON에서 참으로 취급될 수 있어 의도와 다르게 동작할 위험이 있습니다 | [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html) |
 | 매핑 템플릿의 `$elem` | `#set`으로 `$inputRoot`를 선언하지만 쓰지 않고 `$elem`을 반복 지시자 없이 참조 | 공식 예제에서 컬렉션 순회는 항상 **`#foreach` ... `#end`** 로 표현하고 `$foreach.hasNext`로 구분자를 넣습니다. 이 템플릿을 그대로 붙여 넣으면 값이 채워지지 않습니다. 다만 AWS 문서의 매핑 템플릿 개념 페이지 예제에도 같은 표기가 있어, 문서가 이 패턴을 명시적으로 오류라고 서술한 문장은 찾지 못했습니다([9.5절](#95-검증하지-못한-항목)) | [Mapping template examples](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-variable-examples.html) |
@@ -1348,13 +1360,10 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 | 항목 | 교재의 서술 | 현재 | 근거 |
 |---|---|---|---|
 | 규격 이름 | "Swagger를 사용한 API 설계", `swagger: "2.0"`, "Swagger 기능" | 문서는 **"Develop REST APIs using OpenAPI in API Gateway"** 로 부르고 **OpenAPI v2.0과 v3.0** 을 지원합니다. 확장 목록 페이지 제목도 "OpenAPI extensions for API Gateway"입니다. 내보내기 경로가 `exports/oas30`과 `exports/swagger`로 나뉩니다 | [Develop REST APIs using OpenAPI](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html) |
-| 권한 부여자 명칭 | "Lambda 권한 부여자"(현재 이름이라 맞음) | 문서는 **"Lambda authorizer (formerly known as a custom authorizer)"** 로 표기합니다. 유형 구분(`REQUEST`·`TOKEN`), 문서가 `REQUEST`를 권장한다는 점, 메서드 권한 부여 값이 `CUSTOM`이라는 점을 함께 알아 두면 좋습니다 | [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html) |
 | 제한 설정 유형 수 | "제한에 관한 **두 가지** 기본적인 유형" | **네 가지** 입니다: AWS 제한 한도 / 계정별 한도 / API별·스테이지별 한도 / 클라이언트별 한도. 적용 순서도 명시되어 있고, 스로틀과 할당량은 하드 한도가 아니라 best-effort 목표입니다 | [Throttle requests to your REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) |
 | 통합 패스스루 | "조건 두 가지" | 세 가지 선택지가 있는 **설정**입니다: `WHEN_NO_MATCH` / `WHEN_NO_TEMPLATES`(**권장**) / `NEVER`. `NEVER`와 `WHEN_NO_TEMPLATES`는 매핑되지 않은 콘텐츠 유형을 `415 Unsupported Media Type`으로 거부합니다 | [Method request behavior for payloads without mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html) |
-| 콘솔 테스트 경로 | "Method Execution 창의 Client 상자에서 TEST를 선택" | **Resources 창에서 메서드 선택 → Test 탭 → Test.** Method Execution 창과 Client 상자는 이전 콘솔 UI입니다 | [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html) |
-| 스테이지 설정 UI | "Stage Editor 창" | **Stages → 스테이지 → Stage details / Logs and tracing** 의 Edit 두 곳으로 나뉩니다. 스테이지가 배포에 대한 명명된 참조라는 정의와 다섯 가지 설정 항목은 그대로입니다. 설정 변경 후에는 API를 다시 배포해야 적용됩니다 | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
-| Canary 승격 | "canary 버전을 승격하고 트래픽 100%를 이 API 버전으로 보낼 수 있습니다"(결과만) | 메커니즘은 배포 ID 복사 + 스테이지 변수 복사 + `percentTraffic`을 **0.0** 으로 설정입니다. **승격만으로는 카나리가 비활성화되지 않으며** 일반 배포로 되돌리려면 `canarySettings`를 제거해야 합니다 | [Promote a canary release](https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.html) |
-| `HTTP`·`HTTP_PROXY` 정의 | "VPC에 있는 프라이빗 HTTP 엔드포인트를 포함한 HTTP 엔드포인트와 통합" | 두 유형은 **백엔드 HTTP 엔드포인트** 통합입니다. 프라이빗 통합은 `HTTP_PROXY` + `connectionType=VPC_LINK` + **VPC 링크 V2** 로 구성하는 별도 설정이며 NLB와 ALB를 모두 대상으로 삼을 수 있습니다 | [Set up a private integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-private-integration.html) |
+| 콘솔 테스트 경로 | "Method Execution 창의 Client 상자에서 TEST를 선택" | **Resources 창에서 메서드 선택 → Test 탭 → Test.** 현재 문서의 절차에는 Method Execution 창과 Client 상자가 나오지 않습니다 | [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html) |
+| 스테이지 설정 UI | "Stage Editor 창" | **Stages → 스테이지 → Stage details / Logs and tracing** 의 Edit 두 곳으로 나뉩니다. 스테이지가 배포에 대한 명명된 참조라는 정의와 다섯 가지 설정 항목은 그대로이고, 같은 문서가 이 화면을 "Stage editor"라고도 부릅니다. 설정 변경 뒤 재배포를 안내하지만 로깅 문서의 안내와 달라 [9.5절](#95-검증하지-못한-항목)에 남겼습니다 | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
 
 ### 9.3 비권장·지원 종료된 항목
 
@@ -1364,18 +1373,15 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 |---|---|---|---|
 | 데이터 변환의 주 경로로 매핑 템플릿 사용 | 비권장 | 문서의 권장 순서는 **① 프록시 통합 → ② 파라미터 매핑(VTL 불필요) → ③ 매핑 템플릿 변환** 입니다. 매핑 템플릿은 본문을 바꿔야 하거나 조건부 재정의가 필요하고 프록시 통합을 쓸 수 없을 때 씁니다 | [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html) |
 | API 키로 API 액세스 통제 | 비권장 | 액세스 제어에는 **IAM 역할 · Lambda 권한 부여자 · Amazon Cognito 사용자 풀** 을 씁니다. 한 사용량 계획의 API 키 하나로 그 계획의 모든 API에 액세스할 수 있기 때문입니다. API 키는 클라이언트 식별과 사용량 계획 연결에만 씁니다 | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
-| 사용량 계획 할당량으로 비용·액세스 통제 | 비권장 | 제한·할당량은 하드 한도가 아니라 best-effort 목표입니다. 비용 모니터링에는 **AWS Budgets**, 요청 차단에는 **AWS WAF** 를 씁니다 | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
-| 스테이지 변수로 민감한 구성 전달 | 비권장 | 스테이지 변수는 자격 증명 같은 민감한 데이터용이 아닙니다. 민감한 데이터는 **Lambda 권한 부여자의 출력**으로 통합에 전달합니다. 민감하지 않은 구성 전달은 여전히 정당한 용도입니다 | [Use stage variables for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html) |
-| 프로덕션 스테이지에서 Data tracing 활성화 | 비권장 | 실행 로깅은 **Errors only 또는 Errors and info logs** 수준으로 쓰고 Data tracing은 문제 해결 중에만 임시로 켭니다. 민감한 데이터가 로깅될 수 있습니다 | [Set up CloudWatch logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html) |
 
 ### 9.4 이 자료에서 더한 점
 
 | 항목 | 요약 | 왜 더했는가 | 근거 |
 |---|---|---|---|
-| REST API vs HTTP API 선택 기준 | 기능 수와 가격 기준으로 고릅니다. 이 모듈이 다루는 요청 검증·매핑 템플릿·캐싱·카나리·사용량 계획·테스트 호출·실행 로그·X-Ray는 대부분 **REST API 전용** 입니다. HTTP API 전용은 자동 배포, JWT 권한 부여자, AWS Cloud Map 프라이빗 통합입니다 | 왜 이 모듈이 REST API를 쓰는지 이해하려면 두 API의 기능 차이를 알아야 하기 때문입니다 | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
+| REST API vs HTTP API 선택 기준 | 기능 수와 가격 기준으로 고릅니다. 이 모듈이 다루는 요청 검증·매핑 템플릿·캐싱·카나리·사용량 계획·테스트 호출·실행 로그·X-Ray는 대부분 **REST API 전용** 입니다. HTTP API 전용은 자동 배포와 AWS Cloud Map 프라이빗 통합입니다 | 왜 이 모듈이 REST API를 쓰는지 이해하려면 두 API의 기능 차이를 알아야 하기 때문입니다 | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
 | Lambda 프록시 통합 권장 | 문서는 Lambda 프록시를 "Lambda 함수를 호출하는 데 선호되는 통합 유형"으로 강력히 권장합니다. Lambda 사용자 지정 통합은 매핑 템플릿을 여러 엔드포인트에서 재사용할 때 쓰는 고급 시나리오용입니다 | 두 Lambda 통합 중 무엇을 먼저 고려할지에 대한 현재 권장이 분명하기 때문입니다 | [Choose an API Gateway API integration type](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.html) |
 | Lambda 프록시 입력·출력 형식 | 입력 이벤트 키(`resource`·`path`·`httpMethod`·`headers`·`multiValueHeaders`·`queryStringParameters`·`requestContext`·`body`·`isBase64Encoded` 등)와 출력 형식(`isBase64Encoded`·`statusCode`·`headers`·`multiValueHeaders`·`body`). 형식이 다르면 **`502 Bad Gateway`**. `{proxy+}` + `ANY` 조합 | 형식을 지키지 않으면 502가 나므로 프록시 통합을 실제로 쓰려면 필수 지식이기 때문입니다 | [Lambda proxy integrations](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html) |
-| HTTP API 페이로드 형식 버전 | `1.0`과 `2.0`. 콘솔은 최신 버전을 기본으로 쓰지만 CLI·CloudFormation·SDK로 만들면 **필수 지정**. `2.0`은 `multiValueHeaders`가 없고 `rawPath`·`cookies`가 있으며 `statusCode` 없는 유효 JSON 응답을 추론합니다 | CLI·IaC로 만들 때 지정하지 않으면 실패하고, 두 버전의 형식이 달라 혼동하기 쉽기 때문입니다 | [Create AWS Lambda proxy integrations for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) |
+| HTTP API 페이로드 형식 버전 | `1.0`과 `2.0`. 콘솔은 문서가 "latest version"이라 쓴 버전을 기본으로 쓰지만 CLI·CloudFormation·SDK로 만들면 **필수 지정**. `2.0`은 `multiValueHeaders`가 없고 `rawPath`·`cookies`가 있으며 `statusCode` 없는 유효 JSON 응답을 추론합니다 | CLI·IaC로 만들 때 지정하지 않으면 실패하고, 두 버전의 형식이 달라 혼동하기 쉽기 때문입니다 | [Create AWS Lambda proxy integrations for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) |
 | 파라미터 매핑 | 통합 요청·응답의 경로·쿼리 문자열·헤더 값을 **VTL 없이** 수정합니다. 본문은 수정할 수 없습니다. CORS용 정적 헤더 값에 씁니다 | 매핑 템플릿보다 먼저 고려할 변환 수단인데 잘 알려져 있지 않기 때문입니다 | [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html) |
 | 매핑 템플릿 변수 전체 | `$input`(`body`·`json`·`path`·`params`), `$context`(52개 항목), `$stageVariables`(세 표기), `$util`(`escapeJavaScript`·`parseJson`·`urlEncode`·`urlDecode`·`base64Encode`·`base64Decode`) | 두 변수만 쓰는 예제만으로는 실제 매핑 템플릿을 작성할 수 없기 때문입니다 | [Variables for data transformations](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-template-reference.html) |
 | 요청 검증의 범위 | 파라미터는 **존재만** 확인하고 유형·형식은 확인하지 않습니다. 실패 시 `400`을 반환하고 결과를 CloudWatch Logs에 게시합니다. 콘텐츠 유형과 무관하게 같은 모델을 쓰려면 `$default` | 검증이 유형까지 봐 준다고 오해하면 백엔드에서 예상치 못한 값을 만나기 때문입니다 | [Request validation for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html) |
@@ -1393,6 +1399,15 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 | `x-amazon-apigateway-integration` 속성 | `type`(소문자 `aws_proxy` 등), `payloadFormatVersion`, `timeoutInMillis`(50~29,000ms), `responseTransferMode`(`BUFFERED`·`STREAM`), `connectionType`, `passthroughBehavior`, `contentHandling` 등 | 코드형 API 정의를 실제로 작성하려면 확장의 속성들을 알아야 하기 때문입니다 | [x-amazon-apigateway-integration object](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-swagger-extensions-integration.html) |
 | Mock 통합의 다른 용도 | 랜딩 페이지 프로비저닝, CORS 헤더 반환(콘솔은 `OPTIONS` 메서드를 Mock 통합으로 구성), 게이트웨이 응답. **큰 응답 템플릿에는 부적합**하므로 그때는 Lambda 통합을 씁니다 | Mock 통합이 테스트 용도만은 아니라는 점과 그 한계를 알아야 하기 때문입니다 | [Mock integrations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html) |
 | 개발자 포털과 Quick create | 개발자 포털(API 제공자가 API와 문서를 공유하며 API를 제품으로 묶는 애플리케이션, REST API 전용)과 Quick create(Lambda·HTTP 통합, 기본 catch-all 경로, 자동 배포 스테이지로 HTTP API를 간단히 생성) | 개념 문서가 제시하는 이 두 기능이 API 운영·생성 흐름을 넓혀 주기 때문입니다 | [Amazon API Gateway concepts](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-basic-concept.html) |
+| REST API의 기본 엔드포인트 유형 | 엔드포인트 유형 문서는 엣지 최적화를 REST API의 기본 엔드포인트 유형으로 명시합니다. 콘솔 시작하기 절차는 API endpoint type을 Regional로 둔 채 진행하라고 안내합니다. 세 유형의 이름과 특성은 그대로입니다 | 기본값이 API 수준과 콘솔 화면에서 다르게 읽힐 수 있어 두 서술을 함께 알아야 하기 때문입니다 | [API endpoint types](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html), [Step 2: Create a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/getting-started-rest-new-console.html) |
+| REST API의 JWT 권한 부여자 | `PutMethod`의 `authorizationType` 유효값에 `JWT`가 있습니다. 함수 없이 게이트웨이에서 OIDC·OAuth 2.0 공급자(Cognito 사용자 풀 포함)의 토큰을 검증하고, 발급자·대상·서명 알고리즘을 선언하며 메서드마다 범위를 요구할 수 있습니다. API Gateway 문서 이력에 2026년 11월 17일 항목으로 올라 있습니다 | 이 모듈의 권한 부여 선택지(IAM·Lambda·Cognito)에 더해 REST API에서도 고를 수 있는 선택지이기 때문입니다 | [Control access to REST APIs using JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html), [Document history](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html) |
+| Lambda 권한 부여자의 이전 명칭과 유형 | 이전 명칭은 사용자 지정 권한 부여자(custom authorizer)입니다. 유형은 `REQUEST`(문서 권장)와 `TOKEN`이고 메서드 권한 부여 값은 `CUSTOM`입니다 | 오래된 자료와 콘솔·API 응답에서 이전 명칭을 만날 수 있기 때문입니다 | [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html) |
+| 카나리 승격 메커니즘 | 승격은 스테이지의 `deploymentId`를 카나리의 `deploymentId`로 재설정하고, 카나리 스테이지 변수를 스테이지 변수로 복사하고, `percentTraffic`을 0.0으로 내리는 세 단계입니다. 승격만으로는 카나리가 비활성화되지 않으며 일반 배포로 되돌리려면 `canarySettings`를 제거해야 합니다 | 승격 결과(트래픽 100%)만으로는 카나리 설정이 남는다는 점을 알 수 없기 때문입니다 | [Promote a canary release](https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.html) |
+| 프라이빗 통합과 VPC 링크 V2 | `HTTP`·`HTTP_PROXY`는 백엔드 HTTP 엔드포인트 통합입니다. 프라이빗 통합은 `HTTP_PROXY` + `connectionType=VPC_LINK` + VPC 링크 V2로 구성하고 NLB와 ALB를 모두 대상으로 삼을 수 있으며 `connectionId`를 스테이지 변수로 넘길 수 있습니다. REST API의 ALB 프라이빗 통합은 문서 이력에 2025년 11월 21일 항목으로 올라 있습니다 | 프라이빗 통합을 구성하는 속성과 대상 범위를 알아야 하기 때문입니다 | [Set up a private integration](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-private-integration.html), [Document history](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html) |
+| 사용량 계획·스로틀의 best-effort 성격 | 사용량 계획의 제한과 할당량은 하드 한도가 아니라 best-effort 목표여서 클라이언트가 초과할 수 있습니다. 문서는 비용 통제나 API 차단에 의존하지 말고 비용 모니터링에는 AWS Budgets, 요청 관리에는 AWS WAF를 고려하라고 안내합니다. 스테이지 수준 제한 설정에도 같은 경고가 붙어 있습니다 | 한도를 비용·액세스 통제 수단으로 오해하기 쉽기 때문입니다 | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
+| 스테이지 변수와 민감한 데이터 | 스테이지 변수는 자격 증명 같은 민감한 데이터에 쓰도록 의도된 것이 아니며, 민감한 데이터는 Lambda 권한 부여자의 출력으로 통합에 넘기라고 문서가 안내합니다. 다른 백엔드 엔드포인트 지정과 매핑 템플릿으로 구성 전달은 문서가 제시하는 사용 사례입니다 | 구성 전달 용도의 한계를 알아야 하기 때문입니다 | [Use stage variables for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html) |
+| Data tracing | 전체 요청·응답 데이터를 기록하므로 문제 해결에는 유용하지만 민감한 데이터가 기록될 수 있어 문서는 프로덕션 API에서 쓰지 말라고 권장합니다. 실행 로깅은 `ERROR` 또는 `INFO` 수준으로 씁니다 | 스테이지 로깅을 켤 때 고르는 선택지의 위험을 알아야 하기 때문입니다 | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
+| 실행 로그의 CloudWatch Logs 전송(delivery) | 표준 실행 로깅은 로그 이벤트를 1KB로 자르고 API Gateway가 정한 로그 그룹에만 씁니다. 전송을 만들면 로그 이벤트가 최대 1MB이고 직접 가진 CloudWatch Logs·Amazon S3·Firehose 여러 대상으로 보낼 수 있으며, 전송이 활성화되면 자동 관리 로그 그룹은 새 이벤트를 받지 않습니다 | 실행 로그를 보낼 곳과 이벤트 크기 한도를 고를 수 있다는 점을 알아야 하기 때문입니다 | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
 
 ### 9.5 검증하지 못한 항목
 
@@ -1401,9 +1416,10 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 | 항목 | 상태 |
 |---|---|
 | "HTTP API가 REST API보다 대기 시간이 짧다" | 두 API를 비교하는 공식 문서가 제시하는 축은 **기능 수와 가격**이고 대기 시간은 비교 항목으로 나오지 않습니다. 비용이 더 낮다는 서술은 문서로 확인했습니다("designed with minimal features so that they can be offered at a lower price"). **대기 시간이 더 짧다는 서술을 뒷받침하는 문장은 이 문서에서 찾지 못했습니다.** 교재가 틀렸다고 단정하지 않고, 확인하지 못했다고만 적습니다 |
-| 콘솔이 엔드포인트 유형으로 무엇을 미리 선택하는가 | 문서로 확인한 것은 **엣지 최적화가 REST API의 기본 엔드포인트 유형**이라는 서술입니다. "콘솔의 엔드포인트 유형에서 리전이 기본 선택된다"는 콘솔 UI 설명도 있지만, **현재 콘솔이 어느 항목을 미리 선택해 두는지는 문서에서 확인하지 못했습니다.** 실무에서는 엔드포인트 유형을 명시적으로 고르세요 |
+| 콘솔이 엔드포인트 유형으로 무엇을 미리 선택하는가 | 문서로 확인한 것은 **엣지 최적화가 REST API의 기본 엔드포인트 유형**이라는 서술과, 콘솔 시작하기 절차의 "Keep **API endpoint type** set to **Regional**"(리전으로 둔 채 진행) 안내입니다. 후자가 콘솔 생성 화면이 리전을 미리 선택해 둔다는 뜻이라고 문서가 직접 말하지는 않으므로 **현재 콘솔이 어느 항목을 미리 선택해 두는지는 단정하지 못했습니다.** 실무에서는 엔드포인트 유형을 명시적으로 고르세요 |
 | 매핑 템플릿의 `$elem` 표기 | 공식 예제에서 컬렉션 순회가 `#foreach` ... `#end` 로 표현된다는 것은 확인했습니다. 그런데 **AWS 문서의 매핑 템플릿 개념 페이지 예제에도 `#foreach` 없이 `$elem`을 쓰는 표기가 있어**, 문서가 이 패턴을 명시적으로 오류라고 서술한 문장은 찾지 못했습니다. 이 문서는 동작하는 형태로 교정했지만 "문서가 금지한다"고 말할 근거는 없습니다 |
-| 실행 로그 그룹 이름의 구분자 | 로깅 설정 문서는 `API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}`(밑줄), 카나리 문서는 `API-Gateway-Execution-Logs/{rest-api-id}/{stage-name}`(슬래시)로 적어 **두 페이지의 표기가 다릅니다.** 어느 쪽이 실제 이름인지는 문서만으로 판별할 수 없어 로깅 설정 문서 표기를 본문에 실었습니다. 실제 로그 그룹 이름은 콘솔에서 확인하세요 |
+| 실행 로그 그룹 이름의 구분자 | 실행 로깅 문서는 `API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}`(밑줄), 카나리 문서는 `API-Gateway-Execution-Logs/{rest-api-id}/{stage-name}`(슬래시)로 적어 **두 페이지의 표기가 다릅니다**(AWS 컴퓨팅 블로그의 카나리 예제는 밑줄 표기를 씁니다). 어느 쪽이 실제 이름인지는 문서만으로 판별할 수 없어 실행 로깅 문서 표기를 본문에 실었습니다. 실제 로그 그룹 이름은 콘솔에서 확인하세요 |
+| 스테이지 설정 변경 뒤 재배포 필요 여부 | 스테이지 설정 문서는 설정을 저장한 뒤 새 설정을 적용하려면 API를 다시 배포하라고 안내하고, 실행 로깅·액세스 로깅 문서는 스테이지 설정·로그·스테이지 변수를 업데이트할 때 재배포가 필요하지 않다고 적어 **두 페이지의 안내가 다릅니다.** 설정마다 어느 쪽이 맞는지는 문서만으로 판별하지 못해 단정하지 않습니다. 변경한 뒤 실제로 반영되는지 확인하세요 |
 | 리소스 목록의 `/notes/list` | 원본 자료 안에서 노트와 도형·메서드 목록이 어긋납니다. 어느 쪽이 이 애플리케이션의 올바른 설계인지는 **AWS 문서로 판별할 수 없습니다.** 이 문서는 도형과 메서드 목록의 다수 근거를 따랐습니다 |
 | 통합 유형 표 Mock 행의 패스스루 칸 | 열 의미가 어긋난 표기 오류입니다. AWS 문서로 검증할 성질의 사실이 아니라 원본 자체의 오류이므로 칸만 교정하고 근거 인용은 붙이지 않았습니다 |
 | 검증 예 페이로드의 `Notes` 키 | 같은 이유로 원본 내부 불일치입니다. `NotesInputModel`에 맞춰 `Note`로 교정했습니다 |
