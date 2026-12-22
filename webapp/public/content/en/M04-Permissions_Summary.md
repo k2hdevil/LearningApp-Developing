@@ -83,14 +83,13 @@ Resource-based policies **exist only as inline policies.** There are no managed 
 
 IAM provides the infrastructure needed to control authentication and authorization for a service. A request goes through these steps.
 
-```text
-  Principal ── sign in ──▶ Authentication ──▶ Request ──▶ Authorization
-   root/IAM user/role/                                     │  check applicable policies for allow/deny
-   federated user                                          │  (3a: cross-account via resource-based policy)
-                                                            ▼
-                                          Approve action/operation ──▶ Perform on resource
-                                          (e.g. s3:CreateBucket)          (e.g. an S3 bucket)
-```
+![A principal signs in and is authenticated, sends a request, and after authorization the approved action or operation is performed on the resource](/diagrams/m04-iam-request-flow.en.png)
+
+1. The principal signs in. A principal is a root user, IAM user, role, or federated user.
+2. Authentication takes place.
+3. The principal sends a request.
+4. In the authorization step, the applicable policies determine allow or deny. Cross-account access through a resource-based policy is also decided in this step.
+5. The approved action or operation (for example, `s3:CreateBucket`) is performed on the resource (for example, an S3 bucket).
 
 Information included in the request:
 
@@ -506,22 +505,7 @@ The intent, authenticating with an external IdP without writing custom login cod
 
 ### 5.3 Evaluation Logic Diagram
 
-```text
-Evaluate all applicable policies.
-        │
-        ▼
-  Explicit deny? ──── yes ──▶ Deny (explicit deny)
-        │
-        no
-        │
-        ▼
-  Explicit allow? ─── yes ──▶ Allow
-        │
-        no
-        │
-        ▼
-      Deny (implicit deny)
-```
+![The decision order: evaluate all applicable policies, deny on an explicit deny, otherwise allow on an explicit allow, and deny implicitly when there is no allow](/diagrams/m04-policy-evaluation.en.png)
 
 - All policies applied to an IAM entity are evaluated.
 - **The order in which policies are evaluated does not affect the result.**
