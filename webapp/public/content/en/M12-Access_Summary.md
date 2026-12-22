@@ -118,7 +118,7 @@ There are three areas developers have to take on themselves, and each turns back
 | Authentication schemes | Single sign-on (SSO) / integrating multiple providers / 2FA and MFA / federated users | Select and configure the appropriate service that can support your application |
 | Frameworks | SAML 2.0 / OAuth 2.0 / OpenID Connect (OIDC) / tokens (for example JWT) | Which protocols and methods must the service use to implement your user security solution? |
 
-These three areas are the security responsibilities and challenges developers face when implementing a solution, and Amazon Cognito is the solution that addresses this authentication and authorization for your application.
+These three areas are the security responsibilities developers face when implementing a solution, and Amazon Cognito is the service that handles this authentication and authorization for your application.
 
 Here is where each of the three areas leads in this document.
 
@@ -198,7 +198,7 @@ These are the three headline features. The compliance list is covered in [Sectio
 
 ### 3.2 Two Components: User Pools and Identity Pools 🔄
 
-The two components can be separated with a question.
+The two components can be told apart with a question.
 
 | Question | Component | Role |
 |---|---|---|
@@ -207,7 +207,7 @@ The two components can be separated with a question.
 
 > What an identity pool issues is **temporary AWS credentials.** Calling them "access keys" can be confused with an IAM user's long-term access keys, so this document says "temporary credentials."
 
-The features of the two components, following the documentation's comparison table. The rows where the check mark moves are exactly the design decision points.
+The features of the two components, following the documentation's comparison table. The rows where the check mark differs between the two are the design decision points.
 
 | Feature | User pool | Identity pool |
 |---|---|---|
@@ -360,7 +360,7 @@ There are two things to tell apart in the compliance information for Amazon Cogn
 | ISO standard | The ISO standard the Amazon Cognito documentation names is **ISO 27001** (information security management systems). ISO 9001 is quality management and does not appear in the Cognito documentation |
 | Standards-based authentication and MFA | These are **service features**, not compliance programs. Only programs belong in a compliance list |
 
-Organized by the shared responsibility model. **There is one item where "security of the cloud" and "security in the cloud" diverge.**
+Organized by the shared responsibility model. **There is one item where "security of the cloud" and "security in the cloud" differ.**
 
 | Category | Compliance scope |
 |---|---|
@@ -386,7 +386,7 @@ The documentation calls this feature **threat protection** and states that it wa
 
 There are two modes. **Audit mode** applies no security mitigations and only publishes detected risk indicators to CloudWatch, while **Full function mode** actually applies the automatic responses you configured.
 
-Three constraints, and these are the ones you hit in a lab.
+Three constraints. You run into them in the lab.
 
 | Constraint | Content |
 |---|---|
@@ -467,11 +467,11 @@ The items in the right column are covered in the following sections with concret
 
 | Item | Where it is filled in |
 |---|---|
-| Password policy enforcement | [Section 4.4](#44-password-policy) — defaults, ranges, and what requires Essentials or higher |
-| Multi-factor authentication | [Section 4.5](#45-multi-factor-authentication-mfa) — the three second factors |
-| Support for authentication flows | [Section 4.7](#47-authentication-flows) — `ExplicitAuthFlows` values and choice-based sign-in |
+| Password policy enforcement | [Section 4.4](#44-password-policy): defaults, ranges, and what requires Essentials or higher |
+| Multi-factor authentication | [Section 4.5](#45-multi-factor-authentication-mfa): the three second factors |
+| Support for authentication flows | [Section 4.7](#47-authentication-flows): `ExplicitAuthFlows` values and choice-based sign-in |
 | Server-side encryption of all data | [Section 3.6](#36-encryption-at-rest-and-in-transit) |
-| Scales to millions of users | [Section 3.9](#39-service-quotas-and-billing-unit) — 1 billion per user pool |
+| Scales to millions of users | [Section 3.9](#39-service-quotas-and-billing-unit): 1 billion per user pool |
 
 ### 4.2 Nine Things a User Pool Can Do
 
@@ -483,7 +483,7 @@ The nine things a user pool can do, with the corresponding section of this docum
 | 2 | Require the attributes needed for sign-up and user profile creation, such as user profile email, birthdate, picture, and custom attributes | [Section 5.1](#51-attributes) |
 | 3 | Specify policies (password strength, requiring administrator sign-up, setting temporary password expiration, and so on) | [Section 4.4](#44-password-policy) |
 | 4 | Enable multi-factor authentication (MFA) and remembering user devices | [Section 4.5](#45-multi-factor-authentication-mfa) · [Section 4.6](#46-remembered-devices) |
-| 5 | Set user account recovery options | [Section 4.5](#45-multi-factor-authentication-mfa) — MFA and account recovery channels cannot overlap |
+| 5 | Set user account recovery options | [Section 4.5](#45-multi-factor-authentication-mfa): MFA and account recovery channels cannot overlap |
 | 6 | Set short message service (SMS) and custom email delivery options | [Section 4.10](#410-sms-and-email-delivery) |
 | 7 | Add tags so you can categorize and manage the user pool | — |
 | 8 | Specify the application clients that can access the user pool. An app client receives a unique ID and an optional secret key for accessing the user pool | [Section 4.9](#49-app-clients-public-and-confidential) |
@@ -496,10 +496,10 @@ Creating a user pool in the console follows an **application-centric flow.**
 | Step | Content |
 |---|---|
 | 1 | In the console's User pools menu, choose **Create user pool** or `Get started for free in less than five minutes` |
-| 2 | **Define your application** — choose the **Application type** that matches the scenario you are building |
-| 3 | **Name your application** — enter a name |
-| 4 | **Configure options** — the default choices that **cannot be changed after the user pool is created**: `Options for sign-in identifiers` (username, email address, phone number, or a combination) and `Required attributes for sign-up` |
-| 5 | **Add a return URL** — enter the redirect path after authentication completes |
+| 2 | **Define your application**: choose the **Application type** that matches the scenario you are building |
+| 3 | **Name your application**: enter a name |
+| 4 | **Configure options**: the default choices that **cannot be changed after the user pool is created**: `Options for sign-in identifiers` (username, email address, phone number, or a combination) and `Required attributes for sign-up` |
+| 5 | **Add a return URL**: enter the redirect path after authentication completes |
 | 6 | Choose **Create your application** |
 
 Amazon Cognito creates **both the user pool and an app client** with the defaults for the application type. Additional options such as external identity providers and MFA are configured after the resources are created. The `AmazonCognitoPowerUser` policy is sufficient for creating a user pool.
@@ -717,7 +717,7 @@ The documentation names two **security best practices for public client apps.**
 - **Enable only the authorization code grant OAuth flow** ([Section 5.5](#55-the-three-oauth-20-grants)).
 - **Implement PKCE** to restrict token exchange ([Section 5.6](#56-pkce)).
 
-There is a pitfall in attribute permissions too. If you create an app client and do not customize attribute read and write permissions, **read and write permissions are granted for every user pool attribute.** Limiting to the minimum set you need is a best practice, and you cannot grant app client write permission for `email_verified` or `phone_number_verified`.
+There is something to watch for in attribute permissions too. If you create an app client and do not customize attribute read and write permissions, **read and write permissions are granted for every user pool attribute.** Limiting to the minimum set you need is a best practice, and you cannot grant app client write permission for `email_verified` or `phone_number_verified`.
 
 > — Source: [App client types](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html)
 
@@ -973,7 +973,7 @@ A **resource server** is an OAuth 2.0 API server. To protect access-protected re
 
 The recommended scope format is **`resourceServerIdentifier/scopeName`**. For example you request `scope=solar-system-data/asteroids.add`.
 
-🆕 **This is where a constraint bites in the lab.** An access token obtained through Amazon Cognito user pool API sign-in (`InitiateAuth` or `AdminInitiateAuth`) contains **only the `aws.cognito.signin.user.admin` scope**, because those two operations are for human-interactive authentication. So **a token from API sign-in cannot be used for custom-scope-based API authorization.** If you need an access token carrying custom scopes you must use an OAuth flow that goes through the token endpoint. This is the constraint you hit directly when adding scopes to an API Gateway authorizer ([Section 8](#8-securing-api-access)).
+🆕 **You meet this constraint in the lab.** An access token obtained through Amazon Cognito user pool API sign-in (`InitiateAuth` or `AdminInitiateAuth`) contains **only the `aws.cognito.signin.user.admin` scope**, because those two operations are for human-interactive authentication. So **a token from API sign-in cannot be used for custom-scope-based API authorization.** If you need an access token carrying custom scopes you must use an OAuth flow that goes through the token endpoint. You meet this constraint directly when adding scopes to an API Gateway authorizer ([Section 8](#8-securing-api-access)).
 
 Two more things about managing scopes:
 
@@ -992,8 +992,8 @@ The flows that can request scopes are the authorization code, implicit, and clie
 
 | Grant | `response_type` | Tokens issued | The documentation's assessment |
 |---|---|---|---|
-| **Authorization code** | `code` | ID, Access, and Refresh — **all three** | **The most secure form of authorization grant** |
-| **Implicit** | `token` | ID and Access — **only two** | **A legacy authorization grant** |
+| **Authorization code** | `code` | ID, Access, and Refresh (**all three**) | **The most secure form of authorization grant** |
+| **Implicit** | `token` | ID and Access (**only two**) | **A legacy authorization grant** |
 | **Client credentials** | — | Access | **Authorization only**, for machine-to-machine access |
 
 The authorization code grant exchanges the code for tokens at the token endpoint, so it **does not show the token contents directly to the user.** The documentation states that this grant is the **only way in Amazon Cognito to receive all three token types from the authorization server.**
@@ -1035,7 +1035,7 @@ Implementation requires a **domain** and a **public app client** on the user poo
 
 ## 6. Tokens
 
-This is the core of the module.
+This chapter covers the tokens a user pool issues.
 
 ### 6.1 The User Pool Sign-in Flow
 
@@ -1048,14 +1048,14 @@ User pool sign-in proceeds in four steps.
 | 3 | Amazon Cognito verifies the sign-in information |
 | 4 | On success it **creates a session** and returns **ID, Access, and Refresh tokens** for the authenticated user |
 
-After step 4 the app can do one of two things, and this divides the remaining half of the module.
+After step 4 the app can do one of two things, and the rest of this module follows these two paths.
 
 | Path | Content | In this document |
 |---|---|---|
 | Use the tokens as they are | Authorize access to downstream resources and APIs such as Amazon API Gateway | [Section 8](#8-securing-api-access) |
 | Exchange the tokens | Exchange them for **temporary AWS credentials** to access other AWS services | [Section 7](#7-identity-pools) |
 
-The documentation presents the same two branches. User pool tokens are **evidence of OIDC authentication and a means of requesting resource access**, and **the claims in the token are the user information.**
+The documentation presents the same two paths. User pool tokens are **evidence of OIDC authentication and a means of requesting resource access**, and **the claims in the token are the user information.**
 
 > — Source: [Understanding user pool JSON web tokens (JWTs)](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html)
 
@@ -1117,7 +1117,7 @@ An example payload. Values that look like real accounts use the documentation's 
 }
 ```
 
-🔄 **The payload is not encrypted.** This is the first point to keep in mind in this module.
+🔄 **The payload is not encrypted.**
 
 The documentation describes it this way.
 
@@ -1126,7 +1126,7 @@ The documentation describes it this way.
 | ID token · Access token | Amazon Cognito issues them as **base64url encoded strings**, and they **can be decoded from base64url into plaintext JSON** |
 | Refresh token | **Encrypted**, opaque to user pool users and administrators, and **readable only by the user pool** |
 
-The payload example above is itself plaintext JSON. What this difference means in practice is clear.
+The payload example above is itself plaintext JSON. This difference has the following consequences.
 
 - **Do not put secrets in the payload.** Anyone can decode and read it.
 - Integrity is guaranteed by **signature verification**, not encryption ([Section 6.8](#68-verifying-a-jwt)).
@@ -1226,7 +1226,7 @@ The documentation **recommends refresh token rotation as a security best practic
 | Grace period | **Up to 60 seconds** on the original token for retries | — |
 | JWT size | `origin_jti` and `jti` are added to access and ID tokens, so they **grow** | — |
 
-🆕 **There is a trap here.** Rotation is **not compatible with the `REFRESH_TOKEN_AUTH` authentication flow.** You must disable that flow on the app client and design the application to send refresh requests through the **`GetTokensFromRefreshToken`** API operation ([Section 4.7](#47-authentication-flows)).
+🆕 **There is something to watch for here.** Rotation is **not compatible with the `REFRESH_TOKEN_AUTH` authentication flow.** You must disable that flow on the app client and design the application to send refresh requests through the **`GetTokensFromRefreshToken`** API operation ([Section 4.7](#47-authentication-flows)).
 
 When device remembering is on in the user pool, you must provide the device key in `GetTokensFromRefreshToken` requests.
 
@@ -1320,9 +1320,9 @@ There are four ways to revoke.
 | `GlobalSignOut` | **All** refresh, ID, and access tokens for the requesting user | A self-service operation the user authorizes with **their own access token** |
 | `AdminUserGlobalSignOut` | **All** refresh, ID, and access tokens for the target user | A server-side operation an administrator authorizes with **IAM credentials** |
 
-🆕 **This is the point that affects API authorization design directly.** A user pool JWT is a **self-contained token** carrying the signature and expiration time assigned at creation. Therefore **a revoked token cannot be used for Amazon Cognito API calls that require a token, but it still appears valid when verified with a JWT library that only checks the signature and expiration.**
+🆕 **This behavior affects API authorization design directly.** A user pool JWT is a **self-contained token** carrying the signature and expiration time assigned at creation. Therefore **a revoked token cannot be used for Amazon Cognito API calls that require a token, but it still appears valid when verified with a JWT library that only checks the signature and expiration.**
 
-In other words, "signing out means that token can no longer be used" does not hold automatically. Turning revocation into actual access denial requires additional checks on the verifying side.
+"Signing out means that token can no longer be used" does not hold automatically. Turning revocation into actual access denial requires additional checks on the verifying side.
 
 Three things about configuration:
 
@@ -1704,7 +1704,7 @@ The shape of the policy:
 }
 ```
 
-🆕 **This is the one line that matters most.** For the IAM policy to take effect you must **enable IAM authentication by setting the API method's `authorizationType` property to `AWS_IAM`. If you do not, that API method becomes publicly accessible.** Writing the policy and forgetting the method setting leaves the API open with the policy doing nothing.
+🆕 **You turn IAM authentication on at the method.** For the IAM policy to take effect you must **enable IAM authentication by setting the API method's `authorizationType` property to `AWS_IAM`. If you do not, that API method becomes publicly accessible.** Writing the policy and forgetting the method setting leaves the API open with the policy doing nothing.
 
 For private APIs you combine **API Gateway resource policies and VPC endpoint policies.**
 
@@ -1823,7 +1823,7 @@ This section collects only the items the official documentation **explicitly des
 
 ## 10. The Application and Lab 6
 
-This is where this module fits the last piece of the whole course into place, and it leads straight into the capstone lab.
+This module is the last part of the whole course, and it leads straight into the capstone lab.
 
 ### 10.1 Application Architecture
 
@@ -1900,7 +1900,7 @@ For a sample app, see [Amazon Cognito developer resources](https://aws.amazon.co
 
 ## 11. Changes from the Courseware
 
-Since learners may have the official courseware in front of them, this section gathers in one place where this material diverges from it. The evidence behind every item marked new or corrected in the sections above is here.
+Since learners may have the official courseware in front of them, this section gathers in one place where this material differs from it. The evidence behind every item marked new or corrected in the sections above is here.
 
 ### 11.1 Differences from the Courseware
 
@@ -1949,7 +1949,7 @@ The first ten items were verified against external documentation. The last ten a
 | Feature plans | Lite, Essentials (the new default), and Plus. Set with the `UserPoolTier` parameter. Applies per user pool and cannot differ per app client | Which features you can use is tied to the plan, so you must pick a plan before designing | [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) |
 | Choice-based sign-in (`USER_AUTH`) | Specify `PASSWORD`, `EMAIL_OTP`, `SMS_OTP`, and `WEB_AUTHN` in `SignInPolicy.AllowedFirstAuthFactors`. Include `PREFERRED_CHALLENGE` or omit it to receive an `AvailableChallenges` list and proceed with `SELECT_CHALLENGE`. The `PASSWORD` value includes both the plaintext password and SRP variants | It is a sign-in flow that combines factors beyond passwords, and you meet it when you choose the app client's `ExplicitAuthFlows` | [Authentication flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html) |
 | Passwordless sign-in and passkeys | OTP sign-in marks email and phone number attributes verified at authentication and moves the user from `UNCONFIRMED` to `CONFIRMED`. **Mutually exclusive with MFA required.** OTP sign-in requires Essentials or higher. Passkeys are based on WebAuthn and CTAP2 from the W3C and FIDO Alliance, available on all plans except Lite, recognize `ES256` (-7) and `RS256` (-257), do not support enforcing attestation, allow up to 20 per user, and require an RP ID not on the public suffix list, with re-registration required if it changes | OTP and passkeys work only through choice-based sign-in, and constraints like mutual exclusivity with required MFA bite in practice | [Authentication flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html) |
-| Token revocation | `RevokeToken` / `/oauth2/revoke` / `GlobalSignOut` / `AdminUserGlobalSignOut` — four methods. `origin_jti` is the revocation identifier. **Enabled by default** on new app clients. **A revoked token still appears valid to a library that only checks the signature and expiration.** With session tracking on, `GlobalSignOut` and `AdminUserGlobalSignOut` also revoke token sessions and SSO sessions | You need to know what sign-out actually invalidates and what a verification library can miss | [Ending user sessions with token revocation](https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html) |
+| Token revocation | `RevokeToken` / `/oauth2/revoke` / `GlobalSignOut` / `AdminUserGlobalSignOut`: four methods. `origin_jti` is the revocation identifier. **Enabled by default** on new app clients. **A revoked token still appears valid to a library that only checks the signature and expiration.** With session tracking on, `GlobalSignOut` and `AdminUserGlobalSignOut` also revoke token sessions and SSO sessions | You need to know what sign-out actually invalidates and what a verification library can miss | [Ending user sessions with token revocation](https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html) |
 | Refresh token rotation | Recommended by the documentation as a security best practice. Essentials and Plus plans. Each refresh invalidates the original token, the new token is valid for the original's remaining duration (the fixed validity window is not extended), and the grace period is up to 60 seconds. **Not compatible with `REFRESH_TOKEN_AUTH`**, so use `GetTokensFromRefreshToken` | It is a recommended security practice but is incompatible with the `REFRESH_TOKEN_AUTH` flow, requiring a separate API | [Refresh tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html) |
 | JWKS-based JWT verification | `jwks_uri` is `https://cognito-idp.<Region>.amazonaws.com/<userPoolId>/.well-known/jwks.json`. The JWK fields are `kid`, `alg`, `kty`, `e`, `n`, and `use`. Check `exp`, `aud`/`client_id`, `iss`, and `token_use`; signature and expiration checks cannot detect revocation. Cache and refresh public keys using `kid` as the cache key. For Node.js the documentation recommends `aws-jwt-verify` | Actually verifying a token in your backend requires knowing the JWKS lookup and the checks | [Verifying JSON web tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html) |
 | Access and ID tokens use different signing keys | Two RSA key pairs per user pool, each signing one token type with a different private key. The `kid` values do not match between the two tokens of the same session, so they must be **verified independently** | Verifying both tokens with one key is a common failure | [Understanding the access token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html) |
@@ -1961,7 +1961,7 @@ The first ten items were verified against external documentation. The last ten a
 | Three remembered-device options | `Don't remember` / `Always remember` / `User opt-in`. A remembered device can replace MFA **only in a user pool where MFA is enabled.** The device key format is `Region_UUID`. **Trust period expiration is implemented by the application** | You need the conditions under which a remembered device replaces MFA and who implements trust expiry | [Working with user devices in your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html) |
 | The full Lambda trigger list | Three custom authentication triggers (Define/Create/Verify Auth Challenge), three authentication event triggers (Pre/Post authentication, Pre token generation), inbound federation, three sign-up triggers (Pre sign-up, Post confirmation, Migrate user), Custom message, and Custom sender. **Except for Custom sender the invocation is synchronous and the function must respond within 5 seconds, and this value cannot be changed** | You need to know where you can insert logic and the 5-second synchronous response constraint | [Customizing user pool workflows with Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html) |
 | The 18 standard attributes and custom attribute constraints | 18 standard attributes, of which only `email` and `phone_number` can be verified. Custom attributes are limited to 50, up to 2048 characters, cannot be changed after being added, cannot be required, carry the `custom:` prefix, and are recorded as strings in the ID token. Required attributes and the alias and username attribute choices **cannot be changed after the user pool is created** | Many attributes cannot be changed after creation, so you must know them at design time | [Working with user attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html) |
-| Group precedence ties and limitations | With equal precedence and different role ARNs, **`cognito:preferred_role` is not set.** Automatic per-IdP groups named `[user pool ID]_[IdP name]`. No nesting, no searching users within a group, no searching groups by name. No additional charge | The tie case where no role is chosen and the group-search limits bite in practice | [Adding groups to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html) |
+| Group precedence ties and limitations | With equal precedence and different role ARNs, **`cognito:preferred_role` is not set.** Automatic per-IdP groups named `[user pool ID]_[IdP name]`. No nesting, no searching users within a group, no searching groups by name. No additional charge | The tie case where no role is chosen and the group-search limits come up in practice | [Adding groups to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html) |
 | Three scope kinds and resource servers | The reserved `aws.cognito.signin.user.admin`, custom scopes (`identifier/scopeName`), and OIDC scopes (`openid`, `profile`, `email`, `phone`). The token endpoint and OAuth flows through managed login **require a domain** (an M2M access token can be obtained without a domain through `GetClientToken`). **An access token from `InitiateAuth` carries only the reserved scope, so it cannot be used for custom-scope-based API authorization.** Deleted scopes remain as inactive | You may try custom-scope API authorization but hit the trap that InitiateAuth tokens omit them | [Scopes, M2M, and resource servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html) |
 | The enhanced versus basic flow distinction | Enhanced is `GetId` → `GetCredentialsForIdentity` (credentials valid one hour); basic is `GetId` → `GetOpenIdToken` → `AssumeRoleWithWebIdentity`. Per-provider artifacts (ID token for user pools and OIDC, an assertion for SAML, an access token for social). Enhanced allows only same-account roles while basic can request cross-account roles | The two identity-pool flows differ in the APIs called and whether cross-account roles are possible | [Identity pools authentication flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) |
 | Four ways an identity pool role is chosen | Default role / token based (`cognito:preferred_role`, `cognito:roles`) / rule-based mapping (`Equals`, `NotEqual`, `StartsWith`, `Contains`, first matching rule applies) / ABAC. The **`CustomRoleArn`** of `GetCredentialsForIdentity` takes priority and access is denied if it does not match `cognito:roles`. `iam:PassRole` is required in some cases | Without the precedence, you cannot find the cause of an access-denied error | [Using role-based access control](https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html) |
@@ -1993,7 +1993,7 @@ The first ten items were verified against external documentation. The last ten a
 
 ### 11.5 Items We Could Not Verify
 
-We record these honestly. Confirm them before stating them definitively in class.
+These items could not be confirmed. Confirm them before stating them definitively in class.
 
 | Item | Status |
 |---|---|
