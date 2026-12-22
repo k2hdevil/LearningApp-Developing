@@ -139,14 +139,14 @@
     },
     {
       "id": "lambda-python38-python39-deprecated",
-      "claim": "Lambda 런타임 폐기(Runtime deprecation) 문서의 Deprecated runtimes 표에 python3.8(Python 3.8, Amazon Linux 2)의 지원 종료일(Deprecation date)이 2024년 10월 14일, 함수 생성 차단(Block function create)이 2027년 7월 29일, 함수 업데이트 차단(Block function update)이 2027년 8월 31일로 기재되어 있다. 같은 표에 python3.9(Amazon Linux 2)의 지원 종료일이 2025년 12월 15일, 함수 생성 차단이 2027년 7월 29일, 함수 업데이트 차단이 2027년 8월 31일로, python3.10(Amazon Linux 2)의 지원 종료일이 2026년 10월 31일, 함수 생성 차단이 2027년 7월 29일, 함수 업데이트 차단이 2027년 8월 31일로 기재되어 있다. 문서는 런타임이 폐기되면 보안 패치나 업데이트를 더 이상 적용하지 않을 수 있고 기술 지원 대상에서 빠진다고 설명한다.",
+      "claim": "Lambda 런타임 폐기(Runtime deprecation) 문서의 Deprecated runtimes 표에 python3.8(Python 3.8, Amazon Linux 2)의 지원 종료일(Deprecation date)이 2024년 10월 14일, 함수 생성 차단(Block function create)이 2027년 7월 29일, 함수 업데이트 차단(Block function update)이 2027년 8월 31일로 기재되어 있다. 같은 표에 python3.9(Amazon Linux 2)의 지원 종료일이 2025년 12월 15일, 함수 생성 차단이 2027년 7월 29일, 함수 업데이트 차단이 2027년 8월 31일로, python3.10(Amazon Linux 2)의 지원 종료일이 2026년 10월 31일, 함수 생성 차단이 2027년 7월 29일, 함수 업데이트 차단이 2027년 8월 31일로 기재되어 있다. 문서는 런타임이 폐기되면 보안 패치나 업데이트를 더 이상 적용하지 않을 수 있고 기술 지원 대상에서 빠진다고 설명한다. 같은 페이지의 폐기 단계 표(Deprecation 단계)는 폐기 뒤 Lambda 콘솔에서는 폐기된 런타임으로 함수를 만들거나 업데이트할 수 없고 AWS CLI·AWS SAM·CloudFormation 으로는 계속 만들고 업데이트할 수 있으며(생성 차단은 폐기 후 최소 30일, 업데이트 차단은 최소 60일 뒤), Deprecated runtimes 표에는 python 외에 dotnet8(2026-11-10)·nodejs20.x(2026-04-30) 등도 올라 있다고 기술한다.",
       "corrects_courseware": "교재는 슬라이드 14·15 의 SAM 템플릿과 슬라이드 22 의 sam init --runtime 예시에서 python3.8 을, 슬라이드 21 의 sam build 출력에서 python3.9 를 쓴다. 두 런타임 모두 현재 Deprecated runtimes 표에 있다. 실습이나 데모를 그대로 재현하면 지원 종료된 런타임을 쓰게 된다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
       "fetched_with": "mcp",
       "section": "Deprecated runtimes (표에서 python3.8·python3.9·python3.10 행 조회)",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "폐기 런타임 표가 lambda-runtimes.html 에서 runtime-support-policy.html(제목 Runtime deprecation)로 옮겨졌다(옛 위치 lambda-runtimes.html). python3.8·python3.9 의 지원 종료일(2024-10-14, 2025-12-15)은 그대로이고 함수 생성 차단이 2027-02-01에서 2027-07-29로, 업데이트 차단이 2027-03-03에서 2027-08-31로 늦춰졌다. python3.10 은 2026-10-31 에 폐기되어 지원되는 런타임이 아니고, python3.15 에는 지원 종료 예정일 2029-06-30 이 생겼다. 본문 1.1·11.3절을 고쳤다. 예정일은 계획용 예측이므로 2027-06 에 다시 볼 것."
+      "recheck_note": "폐기 런타임 표가 lambda-runtimes.html 에서 runtime-support-policy.html(제목 Runtime deprecation)로 옮겨졌다(옛 위치 lambda-runtimes.html). python3.8·python3.9 의 지원 종료일(2024-10-14, 2025-12-15)은 그대로이고 함수 생성 차단이 2027-02-01에서 2027-07-29로, 업데이트 차단이 2027-03-03에서 2027-08-31로 늦춰졌다. python3.10 은 2026-10-31 에 폐기되어 지원되는 런타임이 아니고, python3.15 에는 지원 종료 예정일 2029-06-30 이 생겼다. 본문 1.1·11.3절을 고쳤다. 예정일은 계획용 예측이므로 2027-06 에 다시 볼 것. 2026-12-22 검증 지적 수정(1차). 본문 11.3 도입의 '폐기 뒤에도 차단일까지 만들고 업데이트할 수 있음'을 콘솔과 CLI·SAM·CloudFormation 으로 나눠 고쳤고 8.4절 `--runtime` 허용 값 문장에 다른 계열(dotnet8·nodejs20.x)의 폐기 사실을 더했다."
     },
     {
       "id": "sam-controlling-access-to-apis",
@@ -202,22 +202,22 @@
       "section": "AWS SAM prerequisites / Step 1: Install the AWS CLI / Step 2: Use the AWS CLI to configure AWS credentials / Step 3: (Optional) Install AWS Toolkit for VS Code",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "사전 요구 사항이 \"AWS 계정, IAM 자격 증명, AWS CLI\"로 정리되었고 IAM 액세스 키 페어를 필수로 적지 않는다. 2단계에 콘솔 로그인(`aws login`, AWS CLI 2.32.0 이상)이 추가되었고 문서는 콘솔 로그인이나 IAM Identity Center 같은 임시 자격 증명을 쓰라고 권장한다(We recommend that you use temporary credentials). 본문 8.1절·11.2절을 고쳤다. Homebrew 2023-09, macOS 13.x, Toolkit 서술은 그대로다."
+      "recheck_note": "사전 요구 사항이 \"AWS 계정, IAM 자격 증명, AWS CLI\"로 정리되었고 IAM 액세스 키 페어를 필수로 적지 않는다. 2단계에 콘솔 로그인(`aws login`, AWS CLI 2.32.0 이상)이 추가되었고 문서는 콘솔 로그인이나 IAM Identity Center 같은 임시 자격 증명을 쓰라고 권장한다(We recommend that you use temporary credentials). 본문 8.1절·11.2절을 고쳤다. Homebrew 2023-09, macOS 13.x, Toolkit 서술은 그대로다. 2026-12-22 검증 지적 수정(1차). 11.5절 'SAM CLI에 필요한 최소 IAM 권한 목록' 행의 옛 서술(IAM 액세스 키 페어)도 계정·IAM 자격 증명·AWS CLI 로 고쳤다."
     },
     {
       "id": "courseware-url-sam-cli-install",
-      "claim": "교재 슬라이드 19 강사 노트가 인용한 URL(https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html)은 HTTP 301 뒤 200 으로 'Install the AWS SAM CLI' 페이지(install-sam-cli.html)에 도착한다. 현재 문서 안에서 이 페이지를 가리키는 정식 경로도 install-sam-cli.html 이다(사전 요구 사항 페이지와 sam deploy·sam local 페이지의 링크가 모두 install-sam-cli.html 을 가리킨다).",
+      "claim": "교재 슬라이드 19 강사 노트가 인용한 URL(https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html)은 HTTP 301 뒤 200 으로 'Install the AWS SAM CLI' 페이지(install-sam-cli.html)에 도착한다. 현재 문서 안에서 이 페이지를 가리키는 정식 경로도 install-sam-cli.html 이다(사전 요구 사항 페이지와 sam deploy·sam local 페이지의 링크가 모두 install-sam-cli.html 을 가리킨다). 이 페이지는 Linux(x86_64·arm64 명령줄 설치 관리자), macOS(패키지 설치 관리자), Windows(Windows Installer(MSI) 파일, 64비트 다운로드, 새 명령 프롬프트 또는 PowerShell 에서 sam --version 으로 확인) 설치 절을 담고 있다.",
       "supports_courseware": "교재가 제시한 참조 링크가 그대로 살아 있다.",
       "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html",
       "fetched_with": "mcp",
       "section": "Install the AWS SAM CLI / Installing the AWS SAM CLI",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "serverless-sam-cli-install.html 은 HTTP 301 뒤 200으로 install-sam-cli.html 에 도착한다(2026-12-22 curl 과 MCP 모두 install-sam-cli.html 을 반환). url 을 새 주소로 바꾸고 본문 8.2절 출처 줄과 설명을 고쳤다. 옛 주소: serverless-sam-cli-install.html. Homebrew 2023-09, macOS 13.x 서술은 그대로다."
+      "recheck_note": "serverless-sam-cli-install.html 은 HTTP 301 뒤 200으로 install-sam-cli.html 에 도착한다(2026-12-22 curl 과 MCP 모두 install-sam-cli.html 을 반환). url 을 새 주소로 바꾸고 본문 8.2절 출처 줄과 설명을 고쳤다. 옛 주소: serverless-sam-cli-install.html. Homebrew 2023-09, macOS 13.x 서술은 그대로다. 2026-12-22 검증 지적 수정(1차). 본문 8.2절 운영 체제별 설치 표에 Windows 행(MSI 파일, 64비트)을 더했다."
     },
     {
       "id": "sam-local-invoke-docker",
-      "claim": "sam local invoke 하위 명령은 AWS Lambda 함수를 로컬에서 한 번 호출한다. 실행하면 AWS SAM CLI 는 현재 작업 디렉터리를 프로젝트 루트로 가정하고 먼저 .aws-sam 하위 폴더의 template.[yaml|yml] 을, 없으면 현재 작업 디렉터리의 template.[yaml|yml] 을 찾는다. 애플리케이션에 함수가 둘 이상이면 함수의 논리 ID 를 준다(예: sam local invoke HelloWorldFunction). 문서는 'AWS SAM CLI 가 도커를 사용해 로컬 컨테이너에서 함수를 빌드한 다음 함수를 호출하고 응답을 출력한다(The AWS SAM CLI builds your function in a local container using Docker)'고 명시하고, 출력 예시는 public.ecr.aws/lambda/python:3.9-rapid-x86_64 같은 런타임 이미지를 내려받아 .aws-sam/build/<함수> 를 컨테이너 안 /var/task 에 마운트하는 과정을 보여 준다. Lambda 함수 런타임 출력(로그)은 stderr, 함수 결과는 stdout 으로 나간다. 이벤트를 전달하려면 --event 옵션을 쓰고(예: sam local invoke --event events/s3.json S3JsonLoggerFunction) 이벤트는 sam local generate-event 로 만들 수 있으며, 환경 변수는 --env-vars 옵션으로 전달한다. 문서는 신뢰할 수 없는 코드에 SAM CLI 의 로컬 호출 기능을 쓰지 않도록 권고하고 완전한 격리가 필요하면 Lambda 서비스에서 직접 실행하라고 안내한다. 로컬 테스트 명령 소개 페이지는 sam local 의 하위 명령으로 generate-event(로컬 테스트용 AWS 서비스 이벤트 생성), invoke(Lambda 함수를 로컬에서 한 번 호출), start-api(로컬 HTTP 서버로 Lambda 함수 실행), start-lambda(AWS CLI·SDK 와 함께 쓸 로컬 HTTP 서버로 Lambda 함수 실행)를 안내한다.",
+      "claim": "sam local invoke 하위 명령은 AWS Lambda 함수를 로컬에서 한 번 호출한다. 실행하면 AWS SAM CLI 는 현재 작업 디렉터리를 프로젝트 루트로 가정하고 먼저 .aws-sam 하위 폴더의 template.[yaml|yml] 을, 없으면 현재 작업 디렉터리의 template.[yaml|yml] 을 찾는다. 애플리케이션에 함수가 둘 이상이면 함수의 논리 ID 를 준다(예: sam local invoke HelloWorldFunction). 문서는 'AWS SAM CLI 가 도커를 사용해 로컬 컨테이너에서 함수를 빌드한 다음 함수를 호출하고 응답을 출력한다(The AWS SAM CLI builds your function in a local container using Docker)'고 명시하고, 출력 예시는 public.ecr.aws/lambda/python:3.9-rapid-x86_64 같은 런타임 이미지를 내려받아 .aws-sam/build/<함수> 를 컨테이너 안 /var/task 에 마운트하는 과정을 보여 준다. Lambda 함수 런타임 출력(로그)은 stderr, 함수 결과는 stdout 으로 나간다. 이벤트를 전달하려면 --event 옵션을 쓰고(예: sam local invoke --event events/s3.json S3JsonLoggerFunction) 이벤트는 sam local generate-event 로 만들 수 있으며, 환경 변수는 --env-vars 옵션으로 전달한다. 문서는 신뢰할 수 없는 코드에 SAM CLI 의 로컬 호출 기능을 쓰지 않도록 권고하고 완전한 격리가 필요하면 Lambda 서비스에서 직접 실행하라고 안내한다. sam local 하위 명령 네 개의 소개는 sam-local-command-intro 항목에 있다.",
       "supports_courseware": "교재 슬라이드 20 의 세 명령 설명(sam local invoke = 도커 컨테이너에서 로컬 실행, sam local start-api = API Gateway 엔드포인트 로컬 복제, sam local generate-event = 샘플 페이로드 생성)이 문서와 일치한다. 슬라이드 21 의 sam local invoke \"HelloWorldFunction\" -e event.json 도 함수 논리 ID + 이벤트 파일을 주는 현재 사용법과 같다.",
       "corrects_courseware": "① 교재 슬라이드 19 는 도커를 '선택 사항'으로 표시하는데 sam local invoke 는 도커로 로컬 컨테이너를 만들어 함수를 빌드·호출한다. 로컬 테스트를 하려면 도커가 사실상 필수다. ② 교재는 sam local start-lambda(AWS CLI·SDK 와 함께 쓰는 로컬 HTTP 서버)를 다루지 않는다. ③ 신뢰할 수 없는 코드에 로컬 호출을 쓰지 말라는 문서의 주의가 교재에 없다.",
       "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html",
@@ -225,7 +225,27 @@
       "section": "Introduction to testing with sam local invoke / Invoke a Lambda function locally / Managing logs / Options",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "2026-12-22 재조회. 출력 예시의 런타임 이미지는 python3.9 이지만 본문은 지원 종료 런타임 표기를 피하려고 `<버전>` 으로 일반화했다. 신뢰할 수 없는 코드 경고(Important)가 그대로다."
+      "recheck_note": "2026-12-22 재조회. 출력 예시의 런타임 이미지는 python3.9 이지만 본문은 지원 종료 런타임 표기를 피하려고 `<버전>` 으로 일반화했다. 신뢰할 수 없는 코드 경고(Important)가 그대로다. 2026-12-22 검증 지적 수정(1차). 하위 명령 소개 문장은 sam-local-command-intro 항목으로 옮겼다."
+    },
+    {
+      "id": "sam-local-command-intro",
+      "claim": "sam local 명령 소개 페이지(Introduction to testing with the sam local command)는 sam local 의 하위 명령으로 generate-event(로컬 테스트용 AWS 서비스 이벤트 생성), invoke(Lambda 함수를 로컬에서 한 번 호출), start-api(로컬 HTTP 서버로 Lambda 함수 실행), start-lambda(AWS CLI·SDK 와 함께 쓸 로컬 HTTP 서버로 Lambda 함수 실행)를 안내한다. start-lambda 소개 페이지는 이 명령이 Lambda 를 에뮬레이트하는 로컬 엔드포인트를 시작하고 AWS CLI·SDK 로 Lambda 함수를 호출하게 한다고 설명한다.",
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html",
+      "fetched_with": "mcp",
+      "section": "Introduction to testing with the sam local command / Using the sam local command (및 using-sam-cli-local-start-lambda.html 도입부)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정(1차). sam-local-invoke-docker 항목의 claim 이 가리키던 '로컬 테스트 명령 소개 페이지'의 URL 이 citations 에 없어 별도 항목으로 만들고 본문 8.3·8.6절 출처 줄에 더했다."
+    },
+    {
+      "id": "sam-remote-test-event",
+      "claim": "sam remote test-event 명령 참조 페이지는 이 명령이 Amazon EventBridge 스키마 레지스트리의 공유 가능한 테스트 이벤트(shareable test events)와 상호 작용한다고 기술한다. 하위 명령은 delete(레지스트리에서 공유 테스트 이벤트 삭제), get(가져오기), list(Lambda 함수의 기존 공유 테스트 이벤트 목록), put(로컬 파일의 이벤트를 레지스트리에 저장)이다.",
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-remote-test-event.html",
+      "fetched_with": "mcp",
+      "section": "sam remote test-event / Subcommands",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정(1차). 본문 8.3·8.9절의 `sam remote test-event` 설명을 '원격 테스트 이벤트 관리'에서 문서 표현(EventBridge 스키마 레지스트리의 공유 테스트 이벤트)으로 고쳤다."
     },
     {
       "id": "sam-local-generate-event-services",
@@ -290,7 +310,7 @@
       "section": "What is DevOps? / DevOps Cultural Philosophy / DevOps Practices Explained",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "2026-12-22 web_fetch 로 다시 읽음. 페이지에 DevOps Cultural Philosophy 와 DevOps Practices Explained 두 절이 있고 본문 2.2·2.5절의 대응 서술과 일치한다."
+      "recheck_note": "2026-12-22 web_fetch 로 다시 읽음. 페이지에 DevOps Cultural Philosophy 와 DevOps Practices Explained 두 절이 있고 본문 2.2·2.5절의 대응 서술과 일치한다. 2026-12-22 검증 지적 수정(1차). 이 페이지는 방식의 이름과 역할만 언급하고 2.5절 첫 표의 정의 문장(예: 중앙 리포지토리에 정기적으로 병합)이나 코드형 인프라의 정의는 싣지 않는다. 본문 2.5절에 이 범위를 밝히고 구성 관리는 '제시'가 아니라 '언급'으로 고쳤으며 N.5 에 행을 남겼다."
     },
     {
       "id": "sam-what-is_reuse_m01_m02",
@@ -404,14 +424,37 @@
     },
     {
       "id": "codepipeline-what-is",
-      "claim": "AWS CodePipeline 은 소프트웨어를 릴리스하는 데 필요한 단계를 모델링·시각화·자동화하는 데 쓰는 지속적 전달(continuous delivery) 서비스다. 소프트웨어 릴리스 프로세스의 여러 단계를 빠르게 모델링·구성할 수 있고 CodePipeline 이 소프트웨어 변경을 지속적으로 릴리스하는 데 필요한 단계를 자동화한다. 문서의 DevOps 파이프라인 예시는 소스 스테이지(Source)와 두 번째 스테이지(Prod)로 구성된 2단계 파이프라인이며, 소스는 GitHub 리포지토리를 GitHub 소스 작업으로 구성하고, 개발자가 커밋을 푸시하면 CodePipeline 이 변경을 감지해 파이프라인 실행이 시작되고, 소스 작업의 출력 아티팩트가 다음 스테이지 작업의 입력 아티팩트가 된다. Prod 스테이지의 첫 작업은 CodeBuild 에서 만든 빌드 프로젝트를 빌드 작업으로 구성한 것이고, 다음 작업은 CodeBuild 에서 만든 단위 테스트 프로젝트를 테스트 작업으로 구성한 것이며, 그다음 배포 작업이 애플리케이션을 프로덕션 환경에 배포하고 마지막으로 CodeBuild 에서 만든 통합 테스트 프로젝트가 테스트 작업으로 실행된다.",
-      "supports_courseware": "교재 슬라이드 10 강사 노트의 'AWS CodePipeline - 지속적 전달 파이프라인을 자동화합니다'가 문서의 서비스 정의와 일치한다. 슬라이드 30 지식 확인 3번('AWS CodePipeline은 AWS CodeBuild와 AWS CodeDeploy를 오케스트레이션할 수 있습니다' — 참) 중 CodeBuild 를 빌드·테스트 작업으로 파이프라인 스테이지에 넣는 부분이 이 예시로 확인된다.",
-      "corrects_courseware": "교재 슬라이드 10 의 DevOps 도구 목록에는 소스 리포지토리 서비스가 하나도 없다. 슬라이드 9 강사 노트는 지속적 통합을 '코드 변경 사항을 중앙 리포지토리에 정기적으로 병합'으로 정의하지만 그 리포지토리를 무엇으로 두는지 답하지 않는다. 현재 CodePipeline 문서의 DevOps 파이프라인 예시는 소스로 GitHub 리포지토리를 쓴다.",
+      "claim": "AWS CodePipeline 은 소프트웨어를 릴리스하는 데 필요한 단계를 모델링·시각화·자동화하는 데 쓰는 지속적 전달(continuous delivery) 서비스다. 소프트웨어 릴리스 프로세스의 여러 단계를 빠르게 모델링·구성할 수 있고 CodePipeline 이 소프트웨어 변경을 지속적으로 릴리스하는 데 필요한 단계를 자동화한다. 이 페이지는 서비스 정의 한 문단과 목차이고 DevOps 파이프라인 예시는 담지 않는다(예시는 codepipeline-devops-pipeline-example 항목).",
+      "supports_courseware": "교재 슬라이드 10 강사 노트의 'AWS CodePipeline - 지속적 전달 파이프라인을 자동화합니다'가 문서의 서비스 정의와 일치한다.",
       "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
       "fetched_with": "mcp",
-      "section": "What is AWS CodePipeline? / DevOps pipeline example",
+      "section": "What is AWS CodePipeline?",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정(1차). DevOps 파이프라인 예시는 welcome.html 이 아니라 concepts-devops-example.html 에 있어 별도 항목(codepipeline-devops-pipeline-example)으로 나누고 본문 3.2·3.4절 출처 줄을 고쳤다."
+    },
+    {
+      "id": "codepipeline-devops-pipeline-example",
+      "claim": "CodePipeline 문서의 DevOps pipeline example 은 소스 스테이지 Source 와 두 번째 스테이지 Prod 로 구성된 2단계 파이프라인이다. 개발자 그룹이 GitHub 리포지토리 MyRepository 에 인프라 템플릿과 웹 애플리케이션 소스 코드를 두었고, 소스 코드는 파이프라인의 GitHub 소스 작업으로 구성된 리포지토리에서 관리되며 개발자가 커밋을 푸시하면 CodePipeline 이 변경을 감지해 Source 스테이지부터 파이프라인 실행이 시작된다. GitHub 소스 작업의 출력 아티팩트(리포지토리의 애플리케이션 파일)가 다음 스테이지 작업의 입력 아티팩트가 된다. Prod 스테이지의 첫 작업은 CodeBuild 에서 만든 빌드 프로젝트를 빌드 작업으로 구성한 것이고, 다음은 CodeBuild 에서 만든 단위 테스트 프로젝트를 테스트 작업으로 구성한 것이며, 그다음 배포 작업이 애플리케이션을 프로덕션 환경에 배포하고 마지막으로 CodeBuild 에서 만든 통합 테스트 프로젝트가 테스트 작업으로 실행된다. 이 예시는 배포 작업이 어떤 서비스를 쓰는지(CodeDeploy 포함)를 언급하지 않는다. 문서는 파이프라인에 배포나 추가 테스트를 위한 작업을 더할 수 있다고 한다.",
+      "supports_courseware": "교재 슬라이드 30 지식 확인 3번('AWS CodePipeline은 AWS CodeBuild와 AWS CodeDeploy를 오케스트레이션할 수 있습니다' — 참) 중 CodeBuild 를 빌드·테스트 작업으로 파이프라인 스테이지에 넣는 부분이 이 예시로 확인된다. CodeDeploy 부분은 이 예시로 확인되지 않고 codepipeline-codedeploy-deploy-action 항목으로 확인한다.",
+      "corrects_courseware": "교재 슬라이드 10 의 DevOps 도구 목록에는 소스 리포지토리 서비스가 하나도 없다. 슬라이드 9 강사 노트는 지속적 통합을 '코드 변경 사항을 중앙 리포지토리에 정기적으로 병합'으로 정의하지만 그 리포지토리를 무엇으로 두는지 답하지 않는다. 현재 CodePipeline 문서의 DevOps 파이프라인 예시는 소스로 GitHub 리포지토리를 쓴다.",
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-devops-example.html",
+      "fetched_with": "mcp",
+      "section": "DevOps pipeline example",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정(1차). 2026-12-22 새로 조회. 본문 3.2절(예시 문단과 스테이지 표)·3.4절 출처 줄에 이 페이지를 더했고 CodeDeploy 오케스트레이션 서술은 이 예시가 아니라 codepipeline-codedeploy-deploy-action 으로 근거를 세웠다."
+    },
+    {
+      "id": "codepipeline-codedeploy-deploy-action",
+      "claim": "CodePipeline 의 AWS CodeDeploy 배포 작업(AWS CodeDeploy deploy action reference)은 애플리케이션 코드를 EC2 인스턴스·온프레미스 인스턴스 또는 둘 모두로 이루어진 배포 플릿에 배포하는 데 쓴다. 작업 유형은 Category `Deploy`, Owner `AWS`, Provider `CodeDeploy`, Version `1` 이고 구성 파라미터로 CodeDeploy 에서 만든 애플리케이션 이름(ApplicationName)과 배포 그룹 이름(DeploymentGroupName)이 필수다. 이 참조 페이지는 배포 플랫폼이 Amazon EC2 인 CodeDeploy 배포 작업을 설명하고, Amazon ECS 블루/그린 배포 작업은 별도 참조를 안내한다.",
+      "supports_courseware": "교재 슬라이드 30 지식 확인 3번('AWS CodePipeline은 AWS CodeBuild와 AWS CodeDeploy를 오케스트레이션할 수 있습니다' — 참) 중 CodeDeploy 를 CodePipeline 배포 작업의 공급자로 쓸 수 있다는 부분이 이 페이지로 확인된다. CodeBuild 부분은 codepipeline-devops-pipeline-example 으로 확인된다.",
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeDeploy.html",
+      "fetched_with": "mcp",
+      "section": "AWS CodeDeploy deploy action reference / Action type / Configuration parameters",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정(1차). 본문 3.2절 예시 문단의 'CodeDeploy 는 CodePipeline 배포(Deploy) 작업 공급자로 쓸 수 있음' 근거로 새로 조회했다."
     },
     {
       "id": "ci-vs-continuous-delivery",
@@ -423,6 +466,16 @@
       "section": "Continuous delivery and continuous integration",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed"
+    },
+    {
+      "id": "devops-whitepaper-iac",
+      "claim": "Introduction to DevOps on AWS 백서의 Infrastructure as code 절은 DevOps 의 기본 원칙이 개발자가 코드를 다루듯 인프라를 다루는 것이라고 설명한다. 코드형 인프라를 실천한다는 것은 애플리케이션 코드 개발과 같은 엄격함을 인프라 프로비저닝에 적용하는 것이며, 모든 구성을 선언적 방식으로 정의하고 애플리케이션 코드와 같이 소스 제어 시스템에 저장해야 하고, 인프라 프로비저닝·오케스트레이션·배포도 코드형 인프라의 사용을 지원해야 한다고 기술한다. AWS 가 코드형 인프라를 정의하는 서비스로 CloudFormation, AWS SAM, AWS CDK 등을 든다.",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/infrastructure-as-code.html",
+      "fetched_with": "mcp",
+      "section": "Infrastructure as code",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 검증 지적 수정(1차). 본문 1.2·3.1절의 코드형 인프라 정의를 이 페이지 서술로 바꿨다(앞서는 '버전 제어나 지속적 통합 같은 기법'이라고 적고 What is DevOps? 페이지를 근거로 두었으나 조회한 그 페이지 본문에는 이 정의가 없었다)."
     },
     {
       "id": "codebuild-what-is",
@@ -455,7 +508,7 @@
       "section": "AWS::Serverless::Function / Properties (Runtime, PackageType, ImageUri)",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "PackageType 이 Image 일 때 문서가 무시된다고 하는 속성은 CodeUri 와 InlineCode 이고 Runtime 은 \"PackageType 이 Zip 일 때만 필요\"할 뿐 무시된다고 적지 않았다. 본문 5.6절 표를 고쳤다."
+      "recheck_note": "PackageType 이 Image 일 때 문서가 무시된다고 하는 속성은 CodeUri 와 InlineCode 이고 Runtime 은 \"PackageType 이 Zip 일 때만 필요\"할 뿐 무시된다고 적지 않았다. 본문 5.6절 표를 고쳤다. 2026-12-22 검증 지적 수정(1차). 11.4절 `AWS::Serverless::Function` 행에도 같은 판정을 반영했다(Image 면 ImageUri 만 적용, CodeUri·InlineCode 무시, Runtime 은 Zip 일 때만 필요)."
     },
     {
       "id": "sam-init-interactive-flow",
