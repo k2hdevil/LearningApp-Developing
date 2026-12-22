@@ -227,12 +227,10 @@ Security is a **shared responsibility** between AWS and you. The shared responsi
 
 On the request side API Gateway performs **authorization, configuration, instrumentation, transformation, and mapping**; on the response side it performs **configuration, transformation, and mapping**. This configuration is the developer's responsibility.
 
-```text
-                      request direction ─────────────▶
-  client ─▶ [authorization · config · instrumentation · transform · map] ─▶ backend (integration endpoint)
-  client ◀─ [               config · transform · map                   ] ◀─ backend
-                      ◀───────────────── response direction
-```
+![A client request goes through Amazon API Gateway to the backend (integration endpoint), and the response returns along the same path](/diagrams/m10-apigw-request-response.en.png)
+
+1. **Request direction**: client → API Gateway → backend (integration endpoint). API Gateway performs authorization, configuration, instrumentation, transformation, and mapping.
+2. **Response direction**: backend → API Gateway → client. API Gateway performs configuration, transformation, and mapping.
 
 When you create an API method you must integrate the method with an endpoint in the backend. The backend endpoint is also called the **integration endpoint** and can be a Lambda function, an HTTP webpage, or an AWS service action.
 
