@@ -35,11 +35,11 @@
 ### Why It Exists
 
 The courseware is an instructor deck. This material could not establish the point in time it is based on.
-Anyone taking this course now has to do two things at once: learn what the courseware teaches, and work out which parts of it no longer hold. The second task is
-scattered across the per-module documents, which makes it hard to survey.
+Anyone taking this course now has to learn what the courseware teaches and also work out which parts of it no longer hold.
+Those differences are scattered across the per-module documents, which makes them hard to survey.
 
 This document gathers those scattered items so you can **scan the whole set on one screen**. It is
-for answering "so what actually changed" once, at the end of the course.
+meant for checking in one pass what changed, once the course is over.
 
 ### How It Was Built
 
@@ -150,7 +150,7 @@ Entries currently in the `End-of-Support` phase in the AWS SDKs and Tools versio
 > an AWS Developer Tools Blog announcement. **This table changes over time, so check the original
 > before adopting anything.**
 
-Why this matters for the courseware.
+Where this causes problems in the courseware.
 
 | Courseware location | Problem | Module |
 |---|---|---|
@@ -231,7 +231,7 @@ The tooling for this course's final lab (Lab 7).
 | Maintenance mode | February 25, 2026 onward | **Security-fix releases only.** No new feature enhancements |
 
 The support timeline lists the end date of maintenance mode as N/A, so **the SDKs have not stopped
-working.** The courseware's instrumentation code still runs. It just receives no new capability,
+working.** The courseware's instrumentation code still runs. It gains no new capability, though,
 and the documentation guides you to move to OpenTelemetry ([Section 4.4](#44-instrumentation-and-tracing)). [M14]
 
 > — Source: [X-Ray SDK and Daemon Support timeline](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html)
@@ -324,7 +324,6 @@ profiles and credentials.
 ### 4.2 Credentials
 
 **The courseware's default procedure runs in the opposite direction from current best practice.**
-This is the most important item here.
 
 | Courseware | Current recommendation | Module |
 |---|---|---|
@@ -342,8 +341,8 @@ The AWS CLI credential recommendation order. **IAM user long-term credentials ar
 | 5 | Assume role |
 
 Long-term access keys are **limited to exception use cases such as workloads that cannot use IAM
-roles**. The JetBrains toolkit documentation also states plainly not to authenticate as an IAM user
-when developing purposeful software or handling real data.
+roles**. The JetBrains toolkit documentation also states not to authenticate as an IAM user
+when developing purpose-built software or handling real data.
 
 **Root user access keys are strongly discouraged.** The root user has complete access to every
 service and resource in the account, including billing information. The courseware puts the root
@@ -457,7 +456,7 @@ a public client app is to enable only the authorization code grant and implement
 | **DLQ as the async best practice** | "The best practice for asynchronous invocation is to create and use a DLQ" | The documentation presents a DLQ as an **alternative to an on-failure destination.** On-failure destinations support more targets, include function response details in the invocation record, and can be configured per function, version, or alias | [M09] |
 | **Relying on the runtime's bundled SDK** | "The Python and Node.js runtimes include the SDK, so you do not need to bundle them" | The documentation recommends **always including the SDK modules your code uses, and their dependencies, in the deployment package or a Lambda layer** to fully control dependencies and maximize backward compatibility during automatic runtime updates | [M09] |
 
-**There is a hidden trap in the bundled-SDK item.** Recursive loop detection requires a minimum SDK
+**The bundled-SDK item has a point to watch.** Recursive loop detection requires a minimum SDK
 version, so if the runtime's bundled version is lower, detection does not work. The documentation
 says to use the runtime's bundled SDK only when you cannot include extra packages in the deployment
 (the Lambda console code editor, CloudFormation inline code).
@@ -526,7 +525,7 @@ Cases where the wording changed to state the same fact more precisely.
 
 ## 6. What Defaults Changed
 
-**This is the category that trips people up most quietly.** This chapter has only the items a module classifies as **changed behavior or defaults**. Items where the courseware statement is still correct are in [Section 8.6](#86-still-correct-in-the-courseware-but-worth-knowing). If you followed the courseware and the
+This chapter has only the items a module classifies as **changed behavior or defaults**. Items where the courseware statement is still correct are in [Section 8.6](#86-still-correct-in-the-courseware-but-worth-knowing). If you followed the courseware and the
 screen looks different or a command fails, the cause is usually here.
 
 ### 6.1 S3
@@ -660,7 +659,7 @@ date means the date was not confirmed.
 
 | Item | Content | Module |
 |---|---|---|
-| **Three Lambda compute primitives** | The documentation presents three primitives designed for different workload patterns. **Lambda Event Functions** (formerly Lambda functions; respond to events and API calls, each invocation runs independently, scales horizontally with demand, up to 30 minutes per invocation), **Lambda Web Functions** (run web applications and API backends as an HTTP server, up to 15 minutes per HTTP request), and **Lambda MicroVMs** (start almost instantly and hold state for up to 8 hours per session, counting running and paused time together, in an isolated compute environment). All three share no server management, usage-based billing, managed networking, and Firecracker virtualization. The API operations (`CreateFunction`, `Invoke`) and the `AWS::Lambda::Function` resource type still use `function`. The Lambda document history lists Web Functions on September 23, 2026 (deployment and quotas) and October 12, 2026 (feature documentation). **This course's labs are on the Event Functions path**, so the lab content does not change, but you need to know the three are distinguished when you go to the documentation | [M01] [M02] [M09] |
+| **Three Lambda compute primitives** | The documentation presents three primitives designed for different workload patterns. **Lambda Event Functions** (formerly Lambda functions; respond to events and API calls, each invocation runs independently, scales horizontally with demand, up to 30 minutes per invocation), **Lambda Web Functions** (run web applications and API backends as an HTTP server, up to 15 minutes per HTTP request), and **Lambda MicroVMs** (start almost instantly and hold state for up to 8 hours per session, counting running and paused time together, in an isolated compute environment). All three share these traits: no server management, usage-based billing, managed networking, and Firecracker virtualization. The API operations (`CreateFunction`, `Invoke`) and the `AWS::Lambda::Function` resource type still use `function`. The Lambda document history lists Web Functions on September 23, 2026 (deployment and quotas) and October 12, 2026 (feature documentation). **This course's labs are on the Event Functions path**, so the lab content does not change, but you need to know the three are distinguished when you go to the documentation | [M01] [M02] [M09] |
 | **Lambda recursive loop detection** | On by default, free, no X-Ray active tracing required. Behavior and limits are in [Section 8.6](#86-still-correct-in-the-courseware-but-worth-knowing) | [M09] [M14] |
 | **The OS-only runtime `provided.al2023`** | The path for running Go, Rust, and others | [M09] |
 
@@ -670,7 +669,7 @@ date means the date was not confirmed.
 
 ### 8.2 Observability
 
-The courseware covers only CloudWatch and X-Ray. Here is what is in this space as of December 22, 2026.
+The courseware covers only CloudWatch and X-Ray. The table lists what exists in this area as of December 22, 2026.
 
 | Item | Content | Module |
 |---|---|---|
@@ -938,8 +937,8 @@ generation.**
 
 ## 10. If You Are Writing Code Now
 
-What to check, in order, when moving a courseware example into production code. **Follow this table
-and you avoid most of the traps in this document.**
+What to check, in order, when moving a courseware example into production code.
+The tables below cover most of the traps in this document.
 
 ### 10.1 Pre-Start Checklist
 
