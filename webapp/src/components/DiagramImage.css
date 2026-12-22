@@ -1,0 +1,64 @@
+/* 아키텍처 다이어그램 그림 상자. 색은 문서 변수(--doa-*)를 쓰되
+   그림 바탕은 다크 모드에서도 흰색으로 고정합니다(그림의 선·글자가 어두운 색입니다). */
+.diagram-figure {
+  display: block;
+  margin: 16px 0;
+}
+.diagram-frame {
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--doa-divider);
+  border-radius: 8px;
+  padding: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  cursor: zoom-in;
+}
+.diagram-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.diagram-caption {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--doa-text-secondary);
+}
+.diagram-error {
+  display: block;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--doa-text-body);
+  background: var(--doa-quote-bg);
+}
+.diagram-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: zoom-out;
+}
+.diagram-modal {
+  display: block;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+.diagram-modal-image {
+  display: block;
+  max-width: none;
+  width: auto;
+  height: auto;
+}

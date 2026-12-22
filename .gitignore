@@ -66,3 +66,7 @@ webapp/.npm/
 
 # 윤문 스킬의 중간 산출물(.kiro/skills/humanize-korean)
 _workspace/
+
+# 다른 프로젝트에서 가져온 다이어그램 키트 원본 폴더(자체 .git 이 있음).
+# 이 저장소에서는 pipeline/diagrams/ 에 복사한 사본을 씁니다.
+aws-diagram-kit/

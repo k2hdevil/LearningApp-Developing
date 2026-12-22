@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import CodeBlockWrapper from './CodeBlockWrapper';
 import D2Renderer from './D2Renderer';
+import DiagramImage from './DiagramImage';
 import './MarkdownRenderer.css';
 
 /**
@@ -77,6 +78,15 @@ const components = {
     );
   },
 
+  // 아키텍처 다이어그램: ![설명](/diagrams/<이름>.<ko|en>.png) 는 그림 상자로 렌더합니다.
+  // 그 밖의 이미지는 일반 img 로 둡니다.
+  img({ src, alt, node, ...props }) {
+    void node;
+    if (src?.startsWith('/diagrams/')) {
+      return <DiagramImage src={src} alt={alt ?? ''} />;
+    }
+    return <img src={src} alt={alt ?? ''} {...props} />;
+  },
   code({ className, children, node, ...props }) {
     void node;
     const language = /language-(\w+)/.exec(className || '')?.[1];

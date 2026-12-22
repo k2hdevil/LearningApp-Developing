@@ -1,0 +1,25 @@
+"""$name: 한 줄 제목 (이 줄은 `list`에 표시됩니다).
+
+그림의 의도: 이 그림이 독자에게 전달할 한 가지를 적습니다.
+배치 결정: 방향(LR/TB), 그룹 순서, 보이지 않는 간선을 쓴 이유를 적습니다.
+예시값: 이름·CIDR·계정은 모두 예시라고 밝힙니다. 공식 문서에 있는 사실만 그립니다.
+"""
+from diagrams.aws.compute import EC2Instance
+from diagrams.aws.general import User
+from diagrams.aws.network import ElbApplicationLoadBalancer
+
+from aws_diagram_kit import style as s
+from aws_diagram_kit.labels import bi
+
+# 출력 파일 이름은 스크립트 이름을 따릅니다: $name.png (both), $name.ko.png, $name.en.png
+with s.diagram(direction="LR"):
+    user = s.node(User, "사용자", "User")
+    with s.aws_cloud():
+        with s.vpc(cidr="10.0.0.0/16"):
+            with s.public_subnet(bi("퍼블릭 서브넷", "Public subnet"), cidr="10.0.0.0/24"):
+                lb = s.node(ElbApplicationLoadBalancer, "로드 밸런서", "Load balancer")
+            with s.private_subnet(bi("프라이빗 서브넷", "Private subnet"), cidr="10.0.1.0/24"):
+                app = s.node(EC2Instance, "애플리케이션 서버", "Application server")
+
+    user >> s.request(bi("① 요청", "① Request")) >> lb
+    lb >> s.request(bi("② tcp 8080", "② tcp 8080")) >> app

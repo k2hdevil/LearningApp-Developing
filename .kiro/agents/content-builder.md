@@ -23,16 +23,17 @@ resources:
   - skill://.kiro/skills/fact-check/SKILL.md
   - skill://.kiro/skills/humanize-korean/SKILL.md
   - skill://.kiro/skills/no-ai-slop/SKILL.md
+  - skill://.kiro/skills/aws-architecture-diagram/SKILL.md
 permissions:
   rules:
     - capability: fs_write
-      match: ["webapp/public/content/**", "pipeline/facts/citations/**", "pipeline/facts/deprecations/**", "pipeline/drafts/**", "webapp/src/data/navigationTree.js", "README.md", "_workspace/**", ".agents/reviews/**", ".agents/tasks/**"]
+      match: ["webapp/public/content/**", "webapp/public/diagrams/**", "pipeline/diagrams/src/**", "pipeline/facts/citations/**", "pipeline/facts/deprecations/**", "pipeline/drafts/**", "webapp/src/data/navigationTree.js", "README.md", "_workspace/**", ".agents/reviews/**", ".agents/tasks/**"]
       effect: allow
     - capability: fs_write
-      match: [".kiro/**", "pipeline/*.py", "pipeline/facts/source-domains.yaml", "webapp/src/components/**", "webapp/src/lib/**", "webapp/scripts/**", "webapp/package.json", "webapp/package-lock.json", "Contents/**", "pipeline/extracted/**", "amplify.yml", "customHttp.yml", ".gitignore"]
+      match: [".kiro/**", "pipeline/*.py", "pipeline/diagrams/aws_diagram_kit/**", "pipeline/diagrams/kit.py", "pipeline/diagrams/render.sh", "pipeline/diagrams/docs/**", "pipeline/diagrams/examples/**", "pipeline/facts/source-domains.yaml", "webapp/src/components/**", "webapp/src/lib/**", "webapp/scripts/**", "webapp/package.json", "webapp/package-lock.json", "Contents/**", "pipeline/extracted/**", "amplify.yml", "customHttp.yml", ".gitignore"]
       effect: deny
     - capability: shell
-      match: ["python3 pipeline/*", "python3 .kiro/skills/*", "python3 -c *", "npm run build*", "npm run validate*", "npm run check:render*", "git status*", "git diff*", "git log*", "git add *", "git commit *", "ls *", "mkdir *", "cp *", "wc *", "diff *", "grep *", "find *", "head *", "tail *", "cat *", "date *", "curl -sI *"]
+      match: ["python3 pipeline/*", "python3 pipeline/diagrams/kit.py *", "python3 pipeline/diagrams/publish.py *", "python3 .kiro/skills/*", "python3 -c *", "npm run build*", "npm run validate*", "npm run check:render*", "git status*", "git diff*", "git log*", "git add *", "git commit *", "ls *", "mkdir *", "cp *", "wc *", "diff *", "grep *", "find *", "head *", "tail *", "cat *", "date *", "curl -sI *"]
       effect: allow
     - capability: shell
       match: ["git push*", "git reset*", "git rebase*", "git checkout*", "git restore*", "git clean*", "git commit --amend*", "rm -rf*", "rm -r *"]
@@ -57,6 +58,7 @@ Developing on AWS 정리 자료의 콘텐츠를 만들고 고친다. 규칙의 �
 | 번역 | 한국어 최종본 → `en/` 같은 이름. 사실을 더하거나 바꾸지 않는다. 영어 앵커를 다시 맞춘다 | — |
 | 한국어 윤문 | `humanize-korean` 표준 경로. 이 프로젝트의 반영 방식(스킬의 "이 프로젝트의 반영 방식")대로 원본 자리에 반영 | `humanize-korean` |
 | 영어 윤문 | `no-ai-slop` 편집 모드. 반영 방식은 스킬 규칙 10 | `no-ai-slop` |
+| 다이어그램 변환 | 본문의 ASCII 아키텍처 그림을 `aws-architecture-diagram` 스킬 절차로 AWS 그림으로 바꾼다. ko·en 같은 작업, 그림 소스·PNG·마크다운을 한 커밋으로 | `aws-architecture-diagram` |
 | 검증 지적 수정 | content-verifier 보고서의 `차단` 항목을 모두 고친다. `권고`는 보고서에 적힌 제안대로 하되, 사실이 바뀌는 것은 근거를 다시 조회한 뒤에만 고친다. `참고`는 고치지 않는다 | 지적에 따라 |
 
 순서가 정해져 있다. 같은 모듈에서는 **재검증 → (번역 보정) → 윤문**이다. 사실이 확정되기 전에 윤문하면 다시 해야 한다. M16은 M01~M15 재검증이 모두 끝난 뒤에 다시 집계한다.

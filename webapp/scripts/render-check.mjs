@@ -124,6 +124,12 @@ const PROBE = `(() => {
     inlineCode: md.querySelectorAll('code').length,
     sources: (text.match(/(?:출처|Source):/g) ?? []).length,
     verifyMarkers: (md.innerHTML.match(/VERIFY:/g) ?? []).length,
+    // 아키텍처 다이어그램(/diagrams/*.png). 로드에 실패하면 DiagramImage 가 .diagram-error 로
+    // 바꾸므로 그 수를 세고, 이미 로드가 끝났는데 폭이 0인 이미지도 깨진 것으로 봅니다.
+    diagramImages: md.querySelectorAll('img.diagram-image').length,
+    diagramBroken:
+      md.querySelectorAll('.diagram-error').length +
+      [...md.querySelectorAll('img.diagram-image')].filter((i) => i.complete && i.naturalWidth === 0).length,
     brokenAnchors: [...md.querySelectorAll('a[href^="#"]')]
       .map((a) => decodeURIComponent(a.getAttribute('href').slice(1)))
       .filter((id) => id && !document.getElementById(id)).length,
@@ -298,6 +304,7 @@ async function main() {
         bad.push(`코드블록은 0개인데 복사버튼이 ${m.copyButtons}개`);
       }
       if (m.verifyMarkers > 0) bad.push(`VERIFY 마커 ${m.verifyMarkers}개 잔존`);
+      if (m.diagramBroken > 0) bad.push(`다이어그램 이미지 ${m.diagramBroken}개 로드 실패`);
       if (m.brokenAnchors > 0) bad.push(`깨진 앵커 ${m.brokenAnchors}개`);
 
       // 페이지 목차. 헤딩이 h2 3개 이상인 문서라면 목차도 나와야 합니다.

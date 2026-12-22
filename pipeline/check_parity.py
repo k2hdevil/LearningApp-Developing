@@ -13,6 +13,7 @@ content-rules 1장 3단계(번역)는 "사실을 추가하거나 바꾸지 않�
   출처     출처 줄(`> — 출처:` / `> — Source:`)의 URL 목록(순서 포함)
   링크     본문 http(s) 링크 URL 다중 집합
   표기     🆕 / 🔄 기호 총개수
+  그림     `![설명](/diagrams/<이름>.<ko|en>.png)` 의 순서별 이름(언어 접미사 제외)
 
 사용:
   python3 pipeline/check_parity.py                       # 영어본이 있는 모든 모듈
@@ -37,6 +38,9 @@ NUMBER_RE = re.compile(r"^(\d+(?:\.\d+)*)\.?\s")
 FENCE_RE = re.compile(r"^```(.*)$")
 SOURCE_RE = re.compile(r"^>\s*—\s*(?:출처|Source)\s*:.*?\((https?://[^)\s]+)\)")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\((https?://[^)\s]+)\)")
+# 다이어그램 이미지: ![설명](/diagrams/<이름>.<ko|en>.png)
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\((/diagrams/[^)\s]+)\)")
+IMAGE_LOCALE_RE = re.compile(r"\.(ko|en)\.png$")
 
 
 def structure(path: Path) -> dict:
@@ -49,6 +53,7 @@ def structure(path: Path) -> dict:
     sources: list[tuple[str, int]] = []
     links: Counter[str] = Counter()
     marks: Counter[str] = Counter()
+    images: list[tuple[str, int]] = []
 
     for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), start=1):
         fence = FENCE_RE.match(line)
@@ -82,6 +87,8 @@ def structure(path: Path) -> dict:
         if source:
             sources.append((source.group(1), number))
         links.update(LINK_RE.findall(line))
+        for image in IMAGE_RE.finditer(line):
+            images.append((image.group(2), number))
         marks["🆕"] += line.count("🆕")
         marks["🔄"] += line.count("🔄")
 
@@ -92,6 +99,7 @@ def structure(path: Path) -> dict:
         "sources": sources,
         "links": links,
         "marks": marks,
+        "images": images,
     }
 
 
@@ -158,6 +166,18 @@ def compare(ko_path: Path, en_path: Path) -> list[str]:
             problems.append(f"본문 링크가 ko 에 {count}번 더 있습니다: {url}")
         for url, count in sorted((en["links"] - ko["links"]).items()):
             problems.append(f"본문 링크가 en 에 {count}번 더 있습니다: {url}")
+
+    # 그림: 개수와 순서별 이름이 같아야 합니다. 이름은 언어 접미사(.ko.png / .en.png)를 뺀 값입니다.
+    ko_img = [IMAGE_LOCALE_RE.sub("", src) for src, _ in ko["images"]]
+    en_img = [IMAGE_LOCALE_RE.sub("", src) for src, _ in en["images"]]
+    if ko_img != en_img:
+        problems.append(f"그림이 다릅니다: ko {ko_img} / en {en_img}")
+    for src, number in ko["images"]:
+        if not src.endswith(".ko.png"):
+            problems.append(f"ko L{number}: 그림 {src} 는 .ko.png 여야 합니다")
+    for src, number in en["images"]:
+        if not src.endswith(".en.png"):
+            problems.append(f"en L{number}: 그림 {src} 는 .en.png 여야 합니다")
 
     for mark in ("🆕", "🔄"):
         if ko["marks"][mark] != en["marks"][mark]:

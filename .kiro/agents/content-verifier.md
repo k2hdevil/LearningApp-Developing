@@ -25,6 +25,7 @@ resources:
   - skill://.kiro/skills/module-consistency-review/SKILL.md
   - skill://.kiro/skills/humanize-korean/SKILL.md
   - skill://.kiro/skills/no-ai-slop/SKILL.md
+  - skill://.kiro/skills/aws-architecture-diagram/SKILL.md
 permissions:
   rules:
     - capability: fs_write
@@ -34,7 +35,7 @@ permissions:
       match: ["webapp/**", "pipeline/**", "README.md", ".kiro/**", "Contents/**", ".agents/tasks/**", "amplify.yml", "customHttp.yml", ".gitignore"]
       effect: deny
     - capability: shell
-      match: ["python3 pipeline/validate.py*", "python3 pipeline/check_parity.py*", "python3 pipeline/check_consistency.py*", "python3 .kiro/skills/humanize-korean/scripts/*", "python3 -c *", "git status*", "git diff*", "git log*", "git show*", "ls *", "mkdir *", "cp *", "wc *", "diff *", "grep *", "find *", "head *", "tail *", "cat *", "date *", "curl -sI *"]
+      match: ["python3 pipeline/validate.py*", "python3 pipeline/check_parity.py*", "python3 pipeline/check_consistency.py*", "python3 pipeline/diagrams/kit.py check*", "python3 .kiro/skills/humanize-korean/scripts/*", "python3 -c *", "git status*", "git diff*", "git log*", "git show*", "ls *", "mkdir *", "cp *", "wc *", "diff *", "grep *", "find *", "head *", "tail *", "cat *", "date *", "curl -sI *"]
       effect: allow
     - capability: shell
       match: ["git add*", "git commit*", "git push*", "git reset*", "git checkout*", "git restore*", "git rebase*", "git clean*", "rm *", "mv *", "npm *"]
@@ -66,7 +67,7 @@ content-builder가 만든 콘텐츠를 검증한다. **파일을 고치지 않�
    python3 pipeline/check_consistency.py
    ```
 
-2. **거짓 탐지.** `fact-check` 모드 3(감사). L1~L7을 본다. 대상 섹션의 출처 URL은 표본으로 고르지 않고 전부 다시 읽는다. tier1은 `@aws-docs` MCP, tier2는 `web_fetch`로 읽는다.
+2. **거짓 탐지.** 그림을 바꾼 모듈이면 `aws-architecture-diagram` 스킬의 검증 절(L8·L9·R9)도 한다(PNG는 `read`로 열어 본다). `fact-check` 모드 3(감사). L1~L7을 본다. 대상 섹션의 출처 URL은 표본으로 고르지 않고 전부 다시 읽는다. tier1은 `@aws-docs` MCP, tier2는 `web_fetch`로 읽는다.
 3. **불필요한 내용 탐지.** `content-relevance-review`. R1~R8을 본다.
 4. **일관성.** `module-consistency-review`. C1~C8을 본다.
 5. **문체 잔존.** 윤문을 마친 모듈이면 한다. 한국어는 `humanize-korean`의 점수만 본다(`protect_markup.py mask` → `prepare_monolith_input.py`의 `risk_score`·`route_hint`, 윤문은 하지 않는다). 영어는 `no-ai-slop` detect 모드다. 이 단계의 발견은 `참고`다.

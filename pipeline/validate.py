@@ -17,7 +17,8 @@
                              path_prefix 가 있는 항목은 그 경로 아래만 허용합니다
   8. 근거 대장             - facts/citations/*.json 의 fetched_with·url 도메인,
                              재검증 필드(verdict·rechecked_on·recheck_note) 검사. 한 번만 실행
-  9. ko/en 구조 대응       - check_parity.py 로 헤딩·표·코드·출처·링크·표기 기호 비교(실패)
+  9. ko/en 구조 대응       - check_parity.py 로 헤딩·표·코드·출처·링크·표기 기호·그림 비교(실패)
+ 10. 다이어그램 이미지     - ![설명](/diagrams/…png) 의 파일 존재, 설명(alt) 유무, 언어 접미사(실패)
 
 사용법
   python3 pipeline/validate.py                       # app/public/content/*.md 전부
@@ -87,6 +88,9 @@ HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 # 목차만 검사하면 "([3.7절](#37-기본-암호화-))" 같은 본문 참조의 오타를 놓친다.
 ANCHOR_RE = re.compile(r"\]\(#([^)\s]+)\)")
 FENCE_RE = re.compile(r"^```(.*)$")
+# 다이어그램 이미지(아키텍처 그림). 파일은 webapp/public/diagrams/ 에 있습니다.
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\((/diagrams/[^)\s]+)\)")
+PUBLIC_DIR = ROOT / "webapp" / "public"
 # 출처 인용 관례: '> — 출처: [제목](url)' 또는 '> — Source: [title](url)'
 # 키워드만 보지 않고 실제 링크가 붙어 있는지까지 확인합니다.
 SOURCE_RE = re.compile(
@@ -347,6 +351,18 @@ def validate(
                 f"  L{number}: 미해결 VERIFY 마커 '{marker.group(1)}' "
                 f"(2단계 검증을 마쳐야 게시할 수 있습니다)"
             )
+
+    # ── 10. 다이어그램 이미지 ──
+    locale = "en" if path.parent.name == "en" else "ko"
+    for number, line in prose:
+        for image in IMAGE_RE.finditer(line):
+            alt, src = image.group(1).strip(), image.group(2)
+            if not (PUBLIC_DIR / src.lstrip("/")).is_file():
+                errors.append(f"  L{number}: 그림 파일이 없습니다: {src}")
+            if not alt:
+                errors.append(f"  L{number}: 그림 설명(alt)이 비어 있습니다: {src}")
+            if not src.endswith(f".{locale}.png"):
+                errors.append(f"  L{number}: {locale} 문서의 그림은 .{locale}.png 여야 합니다: {src}")
 
     # ── 3. 목차 앵커 ──
     headings = {
