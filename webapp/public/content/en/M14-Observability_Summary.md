@@ -159,11 +159,7 @@ Observability does not come from collecting the three separately. It requires **
 them. When a metric spikes you have to be able to move straight to the logs and traces from the
 same moment, or you will not find the cause.
 
-```text
-     Metrics ──┐   CloudWatch metrics
-     Logs    ──┼──▶  Observability  ──▶  See that a problem exists and why
-     Traces  ──┘   CloudWatch Logs / AWS X-Ray
-```
+![Metrics (CloudWatch metrics), logs (CloudWatch Logs), and traces (AWS X-Ray) together make up observability, which lets you see that a problem exists and why](/diagrams/m14-three-pillars.en.png)
 
 The three pillars are **metrics / logs / traces**. Monitoring is not one of the three. It is an activity
 that makes up observability ([Section 2.2](#22-four-activities)). An AWS reference architecture
@@ -1206,14 +1202,13 @@ directly.
 
 A trace of `listFunction` shows the structure.
 
-```text
-End user
-  └─ API/PROD                     segment     (Stage: Prod  GET  invoke: listFunction)
-       └─ AWS::Lambda
-            └─ listFunction       segment     (initialization / invocation)
-                 └─ List          subsegment
-                      └─ Notes table   query: Notes
-```
+![An end user's request passes through the API/PROD segment, AWS::Lambda, the listFunction segment, and the List subsegment to a query on the Notes table in the trace structure](/diagrams/m14-trace-structure.en.png)
+
+1. `API/PROD` segment. It carries Stage: Prod, GET, invoke: listFunction.
+2. `AWS::Lambda`.
+3. `listFunction` segment. It covers initialization and invocation.
+4. `List` subsegment.
+5. `Notes table`. The query is Notes.
 
 | Concept | Definition |
 |---|---|

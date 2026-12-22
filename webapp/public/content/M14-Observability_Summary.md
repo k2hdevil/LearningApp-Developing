@@ -157,11 +157,7 @@ Amazon CloudWatch와 AWS X-Ray가 더해집니다.
 관측가능성은 세 가지를 각각 수집하는 데 그치지 않고 **서로 상관 관계를 파악**해야 성립합니다.
 어떤 지표가 튀었을 때 같은 시각의 로그와 트레이스로 곧바로 넘어갈 수 있어야 원인을 찾습니다.
 
-```text
-     지표 (Metrics)   ──┐   CloudWatch 지표
-     로그 (Logs)      ──┼──▶  관측가능성  ──▶  문제의 존재와 이유를 파악
-     트레이스 (Traces) ──┘   CloudWatch Logs / AWS X-Ray
-```
+![지표(CloudWatch 지표), 로그(CloudWatch Logs), 트레이스(AWS X-Ray)가 함께 관측가능성을 이루어 문제의 존재와 이유를 파악하게 하는 구성](/diagrams/m14-three-pillars.ko.png)
 
 3대 요소는 **지표 / 로그 / 트레이스**입니다. 모니터링은 세 요소 중 하나가 아니라 관측가능성을 이루는
 활동입니다([2.2절](#22-네-가지-활동)). AWS 참조 아키텍처 문서도 애플리케이션과 서비스, 컨테이너가 로그,
@@ -1162,14 +1158,13 @@ Transaction Search 를 켜면 CloudWatch 가 그 스팬으로 Application Signal
 
 `listFunction` 의 트레이스를 예로 구조를 보면 다음과 같습니다.
 
-```text
-최종 사용자
-  └─ API/PROD                     세그먼트  (Stage: Prod  GET  invoke: listFunction)
-       └─ AWS::Lambda
-            └─ listFunction       세그먼트  (초기화 / 호출)
-                 └─ List          하위 세그먼트
-                      └─ Notes 테이블   쿼리: Notes
-```
+![최종 사용자의 요청이 API/PROD 세그먼트, AWS::Lambda, listFunction 세그먼트, List 하위 세그먼트를 거쳐 Notes 테이블 쿼리로 이어지는 트레이스 구조](/diagrams/m14-trace-structure.ko.png)
+
+1. `API/PROD` 세그먼트입니다. Stage: Prod, GET, invoke: listFunction 정보가 붙습니다.
+2. `AWS::Lambda` 입니다.
+3. `listFunction` 세그먼트입니다. 초기화와 호출을 담습니다.
+4. `List` 하위 세그먼트입니다.
+5. `Notes 테이블` 입니다. 쿼리는 Notes 입니다.
 
 | 개념 | 정의 |
 |---|---|
