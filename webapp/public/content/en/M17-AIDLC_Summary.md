@@ -32,7 +32,7 @@
 
 ### 1.1 What AI-DLC Is
 
-AI-DLC (AI-Driven Development Life Cycle) is a methodology that structures AI-assisted software development into repeatable, traceable phases. It originated from the AWS AI-DLC methodology, and the `awslabs/aidlc-workflows` repository implements it. The repository keeps one harness-neutral core and runs it inside the AI coding tool a developer already uses. The supported tools are Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, and GitHub Copilot. This document calls the AI coding tool that runs AI-DLC the **harness**.
+AI-DLC (AI-Driven Development Life Cycle) is a methodology that structures AI-assisted software development into repeatable, traceable phases. The `awslabs/aidlc-workflows` repository implements the AWS AI-DLC methodology. The repository keeps one harness-neutral core and runs it inside the AI coding tool a developer already uses. The supported tools are Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, and GitHub Copilot. This document calls the AI coding tool that runs AI-DLC the **harness**.
 
 The AWS DevOps Blog describes the problem AI-DLC addresses as the limits of two existing approaches.
 
@@ -41,7 +41,7 @@ The AWS DevOps Blog describes the problem AI-DLC addresses as the limits of two 
 | AI-assisted development | AI helps with individual tasks such as documentation, code completion, and testing |
 | AI-autonomous development | AI is expected to generate an entire application from requirements with no human involvement |
 
-The blog states that both approaches produced unsatisfactory results in speed and quality, and that AI-DLC targets this gap. The core principle works like this.
+The blog states that both approaches produced unsatisfactory results in speed and quality, and that AI-DLC targets this gap. The core principle is as follows.
 
 1. AI creates a plan, asks questions to gain context, and implements only after a human validates.
 2. This pattern repeats for every development activity.
@@ -385,7 +385,7 @@ Codex CLI uses `$aidlc` instead of `/aidlc`. AI-DLC picks a workflow from the re
 
 The harness owns model-provider setup. The shipped project configuration keeps the provider and model the user already selected. `aidlc config providers` can apply Amazon Bedrock settings on supported project surfaces, and for other harnesses it records a manual setup. Kiro CLI and Kiro IDE need no provider answer because model access comes with Kiro. The methodology itself is independent of the provider.
 
-The model that the README recommends is Claude Opus 5.5 (as of v2.12.0, consulted December 22, 2026). The README says AI-DLC works best with capable reasoning models. If Amazon Bedrock access fails, enable the configured models and check your AWS credentials and Region.
+The model that the README recommends is Claude Opus 5.5 (as of v2.12.0, consulted December 22, 2026). The README says AI-DLC works best with capable reasoning models.
 
 ### 5.6 Updating
 
@@ -405,7 +405,7 @@ After an update, each project catches up to the new release the next time you op
 
 ### 6.1 What Kiro Is
 
-Kiro is an agentic development system from AWS. It manages intent, completes long-running tasks across large codebases, and validates code correctness with advanced agents that learn from every session. It is available as an IDE, a CLI, and an autonomous web agent.
+Kiro is an agentic development system from AWS, available as an IDE, a CLI, and an autonomous web agent. For a fuller introduction, see section 6.5 of Module 3.
 
 > — Source: [AWS Overview: Kiro](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html)
 
@@ -414,7 +414,7 @@ Kiro is an agentic development system from AWS. It manages intent, completes lon
 | Item | Details |
 |---|---|
 | Version | Kiro IDE 1.1.70 or later (signed in) or Kiro CLI 2.24.1 or later (`kiro-cli --version`, signed in). These are the oldest builds on which this distribution has been checked |
-| Chat model | Claude Opus 5.5. The documentation warns that weaker models skip optional steps such as the reviewer pass and the learnings ritual, and may rush gates. It says to set the chat model to Opus 5.5 before you start a workflow |
+| Chat model | Claude Opus 5.5. The documentation says to set the chat model to Opus 5.5 before you start a workflow. [Chapter 8](#8-cautions-and-limits) covers the problems weaker models cause |
 | Bun | Needed only to use the `dist/` projection generated from source or the versioned manual-copy runtime. The native install does not need it |
 
 ### 6.3 From Installation to First Run
@@ -431,7 +431,7 @@ If Kiro was open during installation, including when you installed from Kiro's o
 | Item | Details |
 |---|---|
 | Approval gates and questions | Kiro shows numbered prose options. When a gate fires, what it asks, and the fact that you stay in control are the same on every harness |
-| Harness names | Releases 2.11.3 and earlier, and the 2.11.4 previews (2026-11-04 and 2026-11-05), read the two Kiro names the other way. On those releases Kiro was `--harness kiro-ide` and Kiro CLI (V2) was `--harness kiro`, and they do not know `kiro-v2`. `--harness kiro-ide` names Kiro on those releases and on v2.12.0 |
+| Harness names | Releases 2.11.3 and earlier use `--harness kiro-ide` for Kiro. `kiro-ide` still names Kiro on v2.12.0 |
 | `.kiro/` cannot be shared | The Kiro and Kiro CLI (V2) distributions cannot share `.kiro/`. Running `aidlc config --harness kiro` in a Kiro CLI (V2) project switches `.kiro/` to this distribution. At a terminal it asks first, and with `--yes` it switches right away |
 | Manual copy | Use it only when you cannot install the native `aidlc`. For Kiro it copies `runtime/kiro-ide/` |
 
@@ -443,18 +443,18 @@ If Kiro was open during installation, including when you installed from Kiro's o
 
 ## 7. Stages That Touch AWS Work
 
-AI-DLC is not a methodology only for AWS services. Still, some stages that the repository defines deal directly with AWS infrastructure and operations. This chapter copies only what the repository records as each stage's artifacts and responsible agents. The repository documentation does not map this course's modules to AI-DLC stages. The last column is a pointer added by this material.
+AI-DLC is not a methodology only for AWS services. Still, some stages that the repository defines deal directly with AWS infrastructure and operations. This chapter reports only what the repository records as each stage's responsible agents. Stage artifacts are in [section 2.2](#22-ideation-and-inception-stages) and [section 2.3](#23-construction-and-operation-stages). The repository documentation does not map this course's modules to AI-DLC stages. The last column is a pointer added by this material.
 
-| Stage | Responsible | Artifacts the documentation lists | Related module in this material |
-|---|---|---|---|
-| 1.3 Feasibility & Constraints | `aidlc-architect-agent` (support: `aidlc-aws-platform-agent`, `aidlc-compliance-agent`) | Feasibility assessment, constraint register, RAID log | None |
-| 3.4 Infrastructure Design | `aidlc-aws-platform-agent` (support: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | Infrastructure specifications, IaC designs | None |
-| 4.1 Deployment Pipeline | `aidlc-pipeline-deploy-agent` | CD configuration, deployment strategy, rollback runbook | Module 13 |
-| 4.2 Environment Provisioning | `aidlc-aws-platform-agent` (support: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | Environment inventory, validation report | Module 13 |
-| 4.3 Deployment Execution | `aidlc-pipeline-deploy-agent` (support: `aidlc-developer-agent`) | Deployment log, smoke tests, health checks | Module 13 |
-| 4.4 Observability Setup | `aidlc-operations-agent` | Dashboards, alarms, SLO configuration | Module 14 |
-| 4.5 Incident Response | `aidlc-operations-agent` | SSM runbooks, incident plan, escalation matrix | None |
-| 4.7 Feedback & Optimization | `aidlc-operations-agent` (support: `aidlc-aws-platform-agent`) | SLO report, cost analysis, feedback loop document | None |
+| Stage | Responsible | Related module in this material |
+|---|---|---|
+| 1.3 Feasibility & Constraints | `aidlc-architect-agent` (support: `aidlc-aws-platform-agent`, `aidlc-compliance-agent`) | None |
+| 3.4 Infrastructure Design | `aidlc-aws-platform-agent` (support: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | None |
+| 4.1 Deployment Pipeline | `aidlc-pipeline-deploy-agent` | Module 13 |
+| 4.2 Environment Provisioning | `aidlc-aws-platform-agent` (support: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | Module 13 |
+| 4.3 Deployment Execution | `aidlc-pipeline-deploy-agent` (support: `aidlc-developer-agent`) | Module 13 |
+| 4.4 Observability Setup | `aidlc-operations-agent` | Module 14 |
+| 4.5 Incident Response | `aidlc-operations-agent` | None |
+| 4.7 Feedback & Optimization | `aidlc-operations-agent` (support: `aidlc-aws-platform-agent`) | None |
 
 The `Infrastructure` profile is the route built for this kind of work. It runs 12 stages at Standard depth, removes user-facing product ceremony, and concentrates on requirements, non-functional requirements, infrastructure design, CI/CD, deployment, and observability. Code Generation writes the IaC under Plan Approval, and Build and Test runs checks such as `terraform validate` or `cdk synth` before Environment Provisioning applies that IaC.
 
@@ -472,10 +472,9 @@ The `Infrastructure` profile is the route built for this kind of work. It runs 1
 | The ritual shrinks with weaker models | The Kiro guide says that models weaker than Opus 5.5 can skip the reviewer pass and the learnings ritual and rush gates |
 | It does not replace human approval | A gate passes only with a real message from a person. Automation that runs without a person must set `AIDLC_UNATTENDED=1`, and then approval gates keep waiting. A setting that lowers this check exists (`AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1`), and AI-DLC tells you while it is on |
 | Code you edit by hand is not tracked | Editing application code by hand after Code Generation raises no warning. To have it checked again, go back to the earliest affected stage with `/aidlc --stage <name>`. Work without Units (for example bugfix and refactor) has no source manifest, so you must check hand-edited code yourself before you approve |
-| Trusting a folder runs hooks | In Kiro, trusting a folder lets its `.kiro` hooks run commands. Trust only folders you have checked |
+| Trusting a folder runs hooks | Follow the guidance in [section 6.3](#63-from-installation-to-first-run) |
 | Many stages are skipped in some profiles | Express skips Ideation, design, Unit decomposition, delivery planning, and CI. PoC runs only 5 stages. A skipped stage has no gate either |
 | Teams must match versions | According to the v2.12.0 release notes, if team work across a remote or several repositories was set up on 2.12, every computer and CI job that takes a Unit of that work or opens it needs AI-DLC 2.12 or later. The release is marked as breaking for scripts |
-| It changes with each release | The figures and commands in this document are for v2.12.0 |
 
 If something goes wrong, run `aidlc doctor` from the project root first. These are the typical symptoms that the README troubleshooting table covers.
 
@@ -504,14 +503,10 @@ If something goes wrong, run `aidlc doctor` from the project root first. These a
 | Item | Where in this document |
 |---|---|
 | The definition of AI-DLC, its terms, and the benefits AWS describes | [Chapter 1](#1-overview-of-ai-dlc) |
-| Five phases with 33 stages, responsible agents, artifacts, and verification gates | [Section 2.1](#21-the-five-phases-at-a-glance) · [Section 2.2](#22-ideation-and-inception-stages) · [Section 2.3](#23-construction-and-operation-stages) |
-| Approval gates, question modes, and where records live | [Section 2.4](#24-approval-gates) · [Section 2.5](#25-three-ways-to-answer-questions) · [Section 2.6](#26-where-the-records-live) |
-| The 11 workflow profiles and how to choose one | [Chapter 3](#3-workflow-profiles) |
-| The 14 agents | [Chapter 4](#4-agents) |
-| Installation, project setup, invocation by harness, and updates | [Chapter 5](#5-installing-and-starting) |
-| How to use Kiro | [Chapter 6](#6-using-ai-dlc-with-kiro) |
-| Stages for AWS infrastructure and operations | [Chapter 7](#7-stages-that-touch-aws-work) |
-| Cautions and troubleshooting | [Chapter 8](#8-cautions-and-limits) |
+| Five phases with 33 stages, responsible agents, artifacts, verification gates, approval gates, question modes, and where records live | [Section 2.1](#21-the-five-phases-at-a-glance) · [Section 2.2](#22-ideation-and-inception-stages) · [Section 2.3](#23-construction-and-operation-stages) · [Section 2.4](#24-approval-gates) · [Section 2.5](#25-three-ways-to-answer-questions) · [Section 2.6](#26-where-the-records-live) |
+| The 11 workflow profiles and how to choose one, and the 14 agents | [Chapter 3](#3-workflow-profiles) · [Chapter 4](#4-agents) |
+| Installation, project setup, invocation by harness, updates, and how to use Kiro | [Chapter 5](#5-installing-and-starting) · [Chapter 6](#6-using-ai-dlc-with-kiro) |
+| Stages for AWS infrastructure and operations, and cautions and troubleshooting | [Chapter 7](#7-stages-that-touch-aws-work) · [Chapter 8](#8-cautions-and-limits) |
 
 ### 9.5 Items We Could Not Verify
 
@@ -525,7 +520,3 @@ If something goes wrong, run `aidlc doctor` from the project root first. These a
 | Cost of agent and model use | The README only says to review costs, and gives no cost figures or estimation method |
 | Measured speed and quality gains that the blog describes | The two articles we consulted contain no measured figures |
 | Releases after this document | The repository may have changed after December 22, 2026. The commands and figures above are for v2.12.0 |
-
----
-
-Well done.
