@@ -249,15 +249,15 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 
 지원이 **종료**된 항목은 이 모듈에 없습니다.
 
-### 5.4 교재 이후 추가된 항목
+### 5.4 이 자료에서 더한 점
 
 | 항목 | 요약 | 근거 |
 |---|---|---|
-| CloudWatch Application Signals | 애플리케이션 서비스·클라이언트·Synthetics canary·서비스 종속성을 검색·모니터링하고, SLO 기반 상태 지표에서 상관된 X-Ray 추적으로 내려갈 수 있습니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| CloudWatch Application Signals | 애플리케이션 서비스·클라이언트·Synthetics canary·서비스 종속성을 검색·모니터링하고, SLO 기반 상태 지표에서 상관된 X-Ray 추적으로 내려갈 수 있습니다. CloudWatch 문서 이력에 정식 제공 2024년 6월 10일로 올라 있습니다 | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) · [Document history (Amazon CloudWatch)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html) |
 | Lambda MicroVMs | 거의 즉시 시작하고 실행·일시 중지 시간을 합쳐 최대 8시간까지 유지되는 격리된 컴퓨팅 환경. 개별 사용자·작업마다 전용 컴퓨팅 환경이 필요한 워크로드용입니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | Lambda Web Functions | 웹 애플리케이션과 API 백엔드를 HTTP 서버로 실행합니다. Node.js 코드가 포트를 열고 HTTP 요청을 직접 처리하며, Lambda가 HTTPS 엔드포인트를 제공합니다. 문서 이력에 2026년 9월 23일(배포·할당량)과 2026년 10월 12일(기능 문서)이 올라 있습니다 | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Document history (AWS Lambda)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html) |
-| AWS SAM 커넥터·`sam sync` | AWS SAM 템플릿에서 리소스 간 권한을 정의하는 커넥터, 로컬 변경을 클라우드에 계속 동기화하는 `sam sync`, Terraform 서버리스 애플리케이션 지원 | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
-| AWS Builder Labs의 Learning Assistant | 실습 문맥 안에서 질문에 답하고 코드를 설명하는 AI 기반 도우미. 같은 페이지에 Lab Maker, AWS SimuLearn, AWS Jam, Microcredentials 등도 함께 제시됩니다 | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
+| AWS SAM 커넥터·`sam sync` | AWS SAM 템플릿에서 리소스 간 권한을 정의하는 커넥터, 로컬 변경을 클라우드에 계속 동기화하는 `sam sync`, Terraform 서버리스 애플리케이션 지원. SAM 문서 이력에 커넥터 정식 제공 2022년 10월 6일, 임베디드 커넥터 구문 2023년 2월 8일이 올라 있습니다. `sam sync`와 Terraform 지원은 도입 날짜를 확인하지 못했습니다 | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) · [Document history (AWS SAM)](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/doc-history.html) |
+| AWS Builder Labs의 Learning Assistant | 실습 문맥 안에서 질문에 답하고 코드를 설명하는 AI 기반 도우미. 같은 페이지에 Lab Maker, AWS SimuLearn, AWS Jam, Microcredentials 등도 함께 제시됩니다. 도입 날짜는 확인하지 못했습니다 | [Immersive learning (AWS Skill Builder)](https://aws.amazon.com/training/digital/immersive-learning/) |
 | AWS Builder Labs 무료 학습 계획 | `Introduction to AWS Cloud – AWS Builder Labs` 학습 계획에서 기초 수준 실습 10개를 무료로 제공합니다. 구독하면 200개 Builder Labs, 200개 SimuLearn, 17개 Jam Journey 전체 카탈로그를 이용할 수 있습니다 | [Begin your AWS journey with new free AWS Builder Labs learning plan on AWS Skill Builder](https://aws.amazon.com/blogs/training-and-certification/begin-your-aws-journey-with-new-free-aws-builder-labs-learning-plan-on-aws-skill-builder/) |
 
 ### 5.5 검증하지 못한 항목

@@ -1,7 +1,7 @@
 {
-  "_note": "M16(교재 이후 신규 기능)은 원본 강사용 덱이 없는 종합 모듈입니다. 근거는 M01~M15 작업 중 실제로 조회해 기록한 페이지를 이어받았고, primary_record 에 그 원 기록이 있는 파일을 적었습니다. reread_on_2026_08_25 가 true 인 세 페이지는 M16 작성 시점에 다시 읽어 값을 갱신했습니다. 그 밖의 URL 은 2026-08-25 에 HTTP 200 응답과 리디렉션 대상을 재확인했습니다.",
+  "_note": "M16(교재 이후 신규 기능)은 원본 강사용 덱이 없는 종합 모듈입니다. 근거는 M01~M15 작업 중 실제로 조회해 기록한 페이지를 이어받았습니다. 2026-12-22 재집계에서 38개 URL 을 각 모듈의 같은 날 재검증 기록과 대조했고(reread_on_2026_12_22=false), 시간에 따라 값이 바뀌는 페이지와 값이 어긋난 페이지는 직접 다시 읽었습니다(reread_on_2026_12_22=true). 이 문서에서 새로 조회한 6건(runtime-support-policy, xray-sdk-daemon-timeline, iam-access-policies-types, dotnet-v3-end-of-support, cloudwatch-document-history-dates, sam-connectors-ga)을 더했습니다.",
   "module": "M16-NewFeatures_Summary",
-  "verified_on": "2026-08-25",
+  "verified_on": "2026-12-22",
   "synthesized_from": [
     "facts/deprecations/M01.yaml",
     "facts/deprecations/M02.yaml",
@@ -22,12 +22,15 @@
   "citations": [
     {
       "id": "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/",
-      "claim": "AWS CLI v1은 2026년 7월 15일 유지 관리 모드(maintenance mode)에 진입하고 2027년 7월 15일 지원이 종료된다. 유지 관리 모드 기간에는 중요 버그 수정과 보안 업데이트만 제공되고, AWS CLI v1 자체 변경·신규 서비스·기존 서비스 API 업데이트·리전 및 엔드포인트 확장은 추가되지 않는다. AWS는 v2로 마이그레이션할 것을 권장한다. v2는 Python을 내장하므로 시스템 전역 Python을 요구하지 않고, 서버 측 명령 완성·자동 프롬프트·위저드 같은 대화형 기능, aws login, AWS IAM Identity Center 인증, aws configure 하위의 프로파일·자격 증명 관리 명령을 제공한다. v1으로 백포트되지 않은 v2 기능으로는 고수준 DynamoDB 명령, SSH 클라이언트를 사용하는 EC2 Instance Connect, CloudWatch Logs Live Tail 대화형 모드가 있다.",
+      "claim": "AWS CLI v1은 2026년 7월 15일 유지 관리 모드(maintenance mode)에 진입하고 2027년 7월 15일 지원이 종료된다. 유지 관리 모드 기간에는 중요 버그 수정과 보안 업데이트만 제공되고, AWS CLI v1 자체 변경·신규 서비스·기존 서비스 API 업데이트·리전 및 엔드포인트 확장은 추가되지 않는다. AWS는 v2로 마이그레이션할 것을 권장한다. v2는 Python을 내장하므로 시스템 전역 Python을 요구하지 않고, 서버 측 명령 완성·자동 프롬프트·위저드 같은 대화형 기능, aws login, AWS IAM Identity Center 인증, aws configure 하위의 프로파일·자격 증명 관리 명령을 제공한다. v1으로 백포트되지 않은 v2 기능으로는 고수준 DynamoDB 명령, SSH 클라이언트를 사용하는 EC2 Instance Connect, CloudWatch Logs Live Tail 대화형 모드가 있다. 2026-12-22 재확인: 공지의 단계 표는 일반 제공 2015-11-19~2026-07-14, 유지 관리 모드 2026-07-15~2027-07-14, 지원 종료 2027-07-15~(업데이트·릴리스 없음, 기존 릴리스는 패키지 관리자에 남음)이다. SDK 수명 주기 표는 같은 날 AWS CLI 1.x 의 현재 단계를 Maintenance Announcement 로 표시했다.",
       "url": "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/",
       "fetched_with": "web_fetch",
       "section": "CLI v1 Maintenance Mode Announcement / Additional features of AWS CLI v2",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": true
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "web_fetch 로 공지를 다시 읽어 날짜(유지 관리 모드 2026-07-15, 지원 종료 2027-07-15)를 확인했다. 같은 날 SDK 수명 주기 표는 AWS CLI 1.x 의 현재 단계를 Maintenance Announcement 로 표시해 공지와 어긋난다. 본문 4.1절은 공지의 날짜를 따르고 어긋남을 밝혔다. 2027-07-15 이후 지원 종료 상태를 다시 볼 것.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "API_ListObjects",
@@ -36,16 +39,22 @@
       "fetched_with": "mcp",
       "section": "ListObjects",
       "primary_record": "facts/citations/M06.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M06:list-objects-v1-legacy=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "VirtualHosting",
-      "claim": "Amazon S3는 현재 모든 AWS 리전에서 가상 호스팅 스타일과 경로 스타일(path-style) URL 액세스를 모두 지원한다. 그러나 경로 스타일 URL은 향후 중단될 예정이다. 2020년 9월 23일 업데이트로 경로 스타일 URL 폐기 시점이 연기되었다. 웹 브라우저에서 접근하는 웹사이트 콘텐츠를 호스팅할 때는 브라우저 동일 출처 보안 모델과 충돌할 수 있으므로 경로 스타일 URL 사용을 피하고 S3 웹사이트 엔드포인트 또는 CloudFront 배포를 사용하도록 권장한다.",
+      "claim": "Amazon S3는 현재 모든 AWS 리전에서 가상 호스팅 스타일과 경로 스타일(path-style) URL 액세스를 모두 지원한다. 2020년 9월 23일 업데이트로 경로 스타일 URL 폐기 시점이 연기되었고 문서는 새 일정을 밝히지 않는다. 웹 브라우저에서 접근하는 웹사이트 콘텐츠를 호스팅할 때는 브라우저 동일 출처 보안 모델과 충돌할 수 있으므로 경로 스타일 URL 사용을 피하고 S3 웹사이트 엔드포인트 또는 CloudFront 배포를 사용하도록 권장한다.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html",
       "fetched_with": "mcp",
       "section": "Path-style requests",
       "primary_record": "facts/citations/M05.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M05:virtual-hosted-style=confirmed, M05:path-style-deprecation=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "amazons3-ol-change",
@@ -54,16 +63,22 @@
       "fetched_with": "mcp",
       "section": "Amazon S3 Object Lambda availability change",
       "primary_record": "facts/citations/M06.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M06:object-lambda-availability=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "storage-class-intro",
-      "claim": "설계 기준 내구성은 모든 클래스가 99.999999999%. 설계 기준 가용성과 AZ 수는 다르다. S3 Standard 99.99%/AZ>=3, S3 Standard-IA 99.9%/AZ>=3, S3 Intelligent-Tiering 99.9%/AZ>=3, S3 One Zone-IA 99.5%/AZ 1, S3 Express One Zone 99.95%/AZ 1, S3 Glacier Instant Retrieval 99.9%/AZ>=3, S3 Glacier Flexible Retrieval 99.99%(복원 후)/AZ>=3, S3 Glacier Deep Archive 99.99%(복원 후)/AZ>=3. 최소 스토리지 기간: Standard·Intelligent-Tiering·Express One Zone 없음, Standard-IA·One Zone-IA 30일, Glacier IR·Glacier Flexible 90일, Deep Archive 180일. 최소 과금 객체 크기: Standard-IA·One Zone-IA·Glacier IR 128KB.",
+      "claim": "설계 기준 내구성은 Reduced Redundancy Storage(99.99%)를 제외한 클래스가 99.999999999%. 설계 기준 가용성과 AZ 수는 다르다. S3 Standard 99.99%/AZ>=3, S3 Standard-IA 99.9%/AZ>=3, S3 Intelligent-Tiering 99.9%/AZ>=3, S3 One Zone-IA 99.5%/AZ 1, S3 Express One Zone 99.95%/AZ 1, S3 Glacier Instant Retrieval 99.9%/AZ>=3, S3 Glacier Flexible Retrieval 99.99%(복원 후)/AZ>=3, S3 Glacier Deep Archive 99.99%(복원 후)/AZ>=3. 최소 스토리지 기간: Standard·Intelligent-Tiering·Express One Zone 없음, Standard-IA·One Zone-IA 30일, Glacier IR·Glacier Flexible 90일, Deep Archive 180일. 최소 과금 객체 크기: Standard-IA·One Zone-IA·Glacier IR 128KB.",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "fetched_with": "mcp",
       "section": "Comparing the Amazon S3 storage classes",
       "primary_record": "facts/citations/M05.json, facts/citations/M06.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M05:storage-classes=confirmed, M05:storage-class-comparison=partial, M06:rrs-not-recommended=partial, M06:docs-dev-path-redirects=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "best-practices",
@@ -72,16 +87,22 @@
       "fetched_with": "mcp",
       "section": "Security best practices in IAM",
       "primary_record": "facts/citations/M04.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M04:iam-best-practices=confirmed, M05:iam-best-practices-temporary-credentials=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "root-user-best-practices",
-      "claim": "루트 사용자는 특권 작업을 수행할 수 있으므로 이메일·암호에 더해 MFA를 두 번째 인증 요소로 추가하는 것이 중요하다. 루트 사용자에 지원되는 MFA 유형을 조합해 최대 8개 디바이스를 등록할 수 있다. 모든 AWS 계정 유형(독립 실행형, 관리 계정, 멤버 계정)이 루트 사용자에 MFA를 구성해야 하며, MFA가 이미 활성화되어 있지 않으면 사용자는 AWS Management Console 접근을 위한 첫 로그인 시도로부터 35일 이내에 MFA를 등록해야 한다. MFA 유형은 FIDO 인증 하드웨어 보안 키, 하드웨어 TOTP 토큰, 가상 MFA 애플리케이션이다. 루트 사용자의 액세스 키는 만들지 않도록 강력히 권장되며, 프로그래밍 방식 액세스가 필요하면 루트 자격 증명으로 aws login 명령을 사용한다. AWS Organizations로 관리하는 여러 계정에서는 멤버 계정의 루트 자격 증명(암호, 액세스 키, 서명 인증서, MFA)을 제거하도록 권장하며, 제거된 멤버 계정은 루트로 로그인하거나 루트 암호를 복구할 수 없다. 루트 암호 요구 사항은 8~128자이며 대문자·소문자·숫자·기호 중 세 종류 이상을 포함해야 한다.",
+      "claim": "루트 사용자는 특권 작업을 수행할 수 있으므로 이메일·암호에 더해 MFA를 두 번째 인증 요소로 추가하는 것이 중요하다. 루트 사용자에 지원되는 MFA 유형을 조합해 최대 8개 디바이스를 등록할 수 있다. 모든 AWS 계정 유형(독립 실행형, 관리 계정, 멤버 계정)이 루트 사용자에 MFA를 구성해야 하며, MFA가 이미 활성화되어 있지 않으면 사용자는 AWS Management Console 접근을 위한 첫 로그인 시도로부터 14일 이내에 MFA를 등록해야 한다. MFA 유형은 FIDO 인증 하드웨어 보안 키, 하드웨어 TOTP 토큰, 가상 MFA 애플리케이션이다. 루트 사용자의 액세스 키는 만들지 않도록 강력히 권장되며, 프로그래밍 방식 액세스가 필요하면 루트 자격 증명으로 aws login 명령을 사용한다. AWS Organizations로 관리하는 여러 계정에서는 멤버 계정의 루트 자격 증명(암호, 액세스 키, 서명 인증서, MFA)을 제거하도록 권장하며, 제거된 멤버 계정은 루트로 로그인하거나 루트 암호를 복구할 수 없다. 루트 암호 요구 사항은 8~128자이며 대문자·소문자·숫자·기호 중 세 종류 이상을 포함해야 한다.",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
       "fetched_with": "mcp",
       "section": "Secure your root user sign-in with multi-factor authentication (MFA)",
       "primary_record": "facts/citations/M04.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "MCP 로 다시 읽었다. MFA 등록 기한이 35일이 아니라 첫 로그인 시도로부터 14일 이내다(최대 8개 디바이스는 같음). 본문 4.2절(ko·en)을 고쳤다.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "LegacyConditionalParameters",
@@ -90,7 +111,10 @@
       "fetched_with": "mcp",
       "section": "Legacy DynamoDB conditional parameters",
       "primary_record": "facts/citations/M08.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M08:legacy-conditional-parameters=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "ProgrammingWithJava",
@@ -99,7 +123,10 @@
       "fetched_with": "mcp",
       "section": "About the AWS SDK for Java 2.x",
       "primary_record": "facts/citations/M08.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M08:java-sdk-v1-eos=partial, M08:java-v2-interfaces=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "q-developer-ide-end-of-support",
@@ -108,7 +135,10 @@
       "fetched_with": "mcp",
       "section": "Amazon Q Developer IDE plugins end of support / Migrating from Amazon Q Developer to Kiro",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "MCP 로 다시 읽어 2027-04-30 지원 중단과 Kiro 안내를 확인했다. 2027-04-30 이전에 다시 볼 것.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "api-gateway-api-usage-plans",
@@ -117,7 +147,10 @@
       "fetched_with": "mcp",
       "section": "What are usage plans and API keys? / Best practices for API keys and usage plans",
       "primary_record": "facts/citations/M10.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:usage-plans-api-keys=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "apigateway-use-lambda-authorizer",
@@ -126,7 +159,10 @@
       "fetched_with": "mcp",
       "section": "Use API Gateway Lambda authorizers / Lambda authorizer authorization workflow / Choosing a type of Lambda authorizer",
       "primary_record": "facts/citations/M10.json, facts/citations/M12.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:lambda-authorizer-renamed=partial, M12:lambda-authorizer-types_reuse_m10=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "rest-api-data-transformations",
@@ -135,7 +171,10 @@
       "fetched_with": "mcp",
       "section": "Data transformations for REST APIs in API Gateway / Choose between parameter mapping and mapping template transformations",
       "primary_record": "facts/citations/M10.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:data-transformations-two-features=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "set-up-logging",
@@ -144,7 +183,10 @@
       "fetched_with": "mcp",
       "section": "CloudWatch log formats for API Gateway / Permissions for CloudWatch logging / Set up CloudWatch API logging using the API Gateway console",
       "primary_record": "facts/citations/M10.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:logging-execution-vs-access=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "stage-variables",
@@ -153,16 +195,22 @@
       "fetched_with": "mcp",
       "section": "Use stage variables for a REST API in API Gateway / Use cases for stage variables",
       "primary_record": "facts/citations/M10.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:stage-variables-usage=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "resources",
-      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 최신 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다. 리소스 인스턴스는 스레드 안전하지 않으므로 스레드·프로세스 간에 공유하면 안 되고 각 스레드마다 새 세션과 리소스를 만들어야 한다.",
+      "claim": "AWS Python SDK 팀은 boto3의 리소스(resources) 인터페이스에 새 기능을 추가할 계획이 없다. 기존 인터페이스는 boto3의 수명 주기 동안 계속 동작한다. 새 서비스 기능은 클라이언트(client) 인터페이스를 통해 사용할 수 있다. 리소스 인스턴스는 스레드 안전하지 않으므로 스레드·프로세스 간에 공유하면 안 되고 각 스레드마다 새 세션과 리소스를 만들어야 한다.",
       "url": "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
       "fetched_with": "mcp",
       "section": "Overview / Multithreading or multiprocessing with resources",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:boto3-resource-interface=confirmed, M05:boto3-resource-interface=confirmed, M06:boto3-resource-interface=partial, M07:boto3-resource-interface=confirmed, M08:boto3-resources=confirmed, M09:boto3-resource-interface=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "cli-chap-authentication",
@@ -171,7 +219,10 @@
       "fetched_with": "mcp",
       "section": "Authentication and access credentials for the AWS CLI / Configuration and credential precedence",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:cli-authentication-order=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "welcome",
@@ -180,7 +231,10 @@
       "fetched_with": "mcp",
       "section": "What is AWS Cloud9?",
       "primary_record": "facts/citations/M03.json, facts/citations/M04.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "MCP 로 다시 읽었다. 신규 고객에게 제공되지 않고 기존 고객은 계속 사용한다는 문구가 그대로다.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "API_PasswordPolicyType",
@@ -189,7 +243,10 @@
       "fetched_with": "mcp",
       "section": "PasswordPolicyType / Contents",
       "primary_record": "facts/citations/M12.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:password-policy-api-defaults=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "authentication-flow",
@@ -198,7 +255,10 @@
       "fetched_with": "mcp",
       "section": "Identity pools authentication flow (provider artifacts table) / The enhanced (simplified) authentication flow",
       "primary_record": "facts/citations/M12.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:enhanced-vs-basic-flow=confirmed, M12:getopenidtoken-assumerole=confirmed, M12:combined-flow-token-exchange=confirmed, M12:identity-pool-getid-cache=confirmed, M12:developer-auth-shortcut-warning=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "cognito-sync-availability-change",
@@ -207,7 +267,10 @@
       "fetched_with": "mcp",
       "section": "Amazon Cognito Sync availability change / Frequently asked questions",
       "primary_record": "facts/citations/M12.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:cognito-sync-status=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "federation-endpoints-oauth-grants",
@@ -216,7 +279,10 @@
       "fetched_with": "mcp",
       "section": "OAuth 2.0 grants / Authorization code grant / Implicit grant / Client credentials / Refresh token",
       "primary_record": "facts/citations/M12.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:oauth-grants-implicit=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "user-pool-settings-attributes",
@@ -225,7 +291,10 @@
       "fetched_with": "mcp",
       "section": "Standard attribute details and format restrictions / View required attributes / Customizing sign-in attributes / How to choose between alias attributes and username attributes",
       "primary_record": "facts/citations/M12.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:standard-attributes=confirmed, M12:required-attributes-verification=confirmed, M12:scim-custom-attribute-names=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "invocation-async-retain-records",
@@ -234,16 +303,22 @@
       "fetched_with": "mcp",
       "section": "Capturing records of Lambda asynchronous invocations / Adding a destination / Adding a dead-letter queue",
       "primary_record": "facts/citations/M09.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M09:async-destinations=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "lambda-runtimes",
-      "claim": "지원 런타임 표(25행)에는 Node.js 26(nodejs26.x, 퍼블릭 프리뷰)·Node.js 24·Node.js 22, Python 3.15(퍼블릭 프리뷰)·3.14·3.13·3.12·3.11·3.10, Java 25·21·17(java17.al2023)·11(java11.al2023)·8(java8.al2023)·17(java17)·11(java11)·8(java8.al22), .NET 10·.NET 9(컨테이너 전용)·.NET 8, Ruby 4.0·3.4·3.3, OS 전용 런타임(provided.al2023)이 있다. 각 언어의 주요 버전마다 별도 런타임 식별자를 가지며(예: nodejs24.x, python3.14) 주요 버전 변경은 고객이 직접 런타임 식별자를 바꿔야 한다. 지원 런타임은 모두 x86_64 와 arm64 아키텍처를 지원한다. Lambda 는 언어가 LTS(장기 지원) 단계에 도달한 뒤에만 관리형 런타임을 제공한다. Amazon Linux 2 는 2026년 6월 30일 EOL 예정이며 AL2 기반 런타임(java8.al2·java11·java17·python3.10·python3.11·provided.al2)은 표의 지원 종료일까지만 패치된다.",
+      "claim": "지원 런타임 표(21행, 2026-12-22 조회)에는 Node.js 26(nodejs26.x, 폐기 예정일 2029-04-30)·24(2028-04-30)·22(2027-05-30), Python 3.15(2029-06-30)·3.14(2029-06-30)·3.13(2029-06-30)·3.12(2028-10-31)·3.11(2027-06-30), .NET 10(dotnet10, 2028-11-14), Java·Ruby, OS 전용 런타임(provided.al2023)이 있다. 표의 날짜는 계획 목적이며 변경될 수 있다. 각 언어의 주요 버전마다 별도 런타임 식별자를 가진다. Lambda 는 Go 1.x 런타임 폐기 뒤에도 Go 언어를 계속 지원하며 provided.al2023 같은 OS 전용 런타임을 쓰라고 안내한다. 폐기 런타임 표(runtime-support-policy.html)에는 nodejs18.x(2025-09-01)·nodejs20.x(2026-04-30)·python3.8(2024-10-14)·python3.9(2025-12-15)·python3.10(2026-10-31)·dotnet8·dotnet9(2026-11-10)가 있고 이들의 함수 생성 차단일은 2027-07-29(dotnet9 는 컨테이너 전용이라 N/A), 업데이트 차단일은 2027-08-31 이다. go1.x 는 폐기 2024-01-08, 생성 차단 2024-02-08, 업데이트 차단 2027-08-31 이고 nodejs12.x 는 2023-03-31·2023-03-31·2023-04-30 이다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
       "fetched_with": "mcp",
       "section": "Deprecated runtimes",
       "primary_record": "facts/citations/M03.json, facts/citations/M09.json, facts/citations/M13.json",
-      "reread_on_2026_08_25": true
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "MCP 로 다시 읽었다. 지원 런타임 표는 21행이고 nodejs26.x(2029-04-30)·python3.15(2029-06-30)에 폐기 예정일이 생겼으며 nodejs22.x 는 2027-05-30, python3.10 은 폐기 표로 옮겨졌다. 폐기 런타임 표는 runtime-support-policy.html 에 있다. 본문 3.2절(ko·en)의 표와 날짜를 고쳤다.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "tools-to-develop-deploy-manage",
@@ -252,7 +327,10 @@
       "fetched_with": "mcp",
       "section": "Development tools for Lambda / Local development tools / Powertools for AWS Lambda",
       "primary_record": "facts/citations/M09.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M09:current-dev-tools=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "welcome",
@@ -261,7 +339,10 @@
       "fetched_with": "mcp",
       "section": "What is the AWS SDK for Go (end-of-support 안내 배너)",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:go-sdk-v1-eos=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "getting-started",
@@ -270,7 +351,10 @@
       "fetched_with": "mcp",
       "section": "AWS SDK for Java 1.x end-of-support",
       "primary_record": "facts/citations/M04.json, facts/citations/M05.json, facts/citations/M06.json, facts/citations/M07.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "MCP 로 다시 읽었다. Java 1.x 지원 종료일 2025-12-31 이 그대로다(같은 안내가 welcome.html 에도 있다).",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "welcome",
@@ -279,7 +363,10 @@
       "fetched_with": "mcp",
       "section": "Developer Guide - AWS SDK for Java 1.x (end-of-support 안내 배너)",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "MCP 로 다시 읽었다. 2025년 12월 31일 지원 종료 문구가 그대로다.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "migrate",
@@ -288,7 +375,10 @@
       "fetched_with": "mcp",
       "section": "Migrate to v3 of the AWS SDK for JavaScript (end-of-support 안내 배너)",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:js-sdk-v2-eos=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "feature-retry-behavior",
@@ -297,16 +387,22 @@
       "fetched_with": "mcp",
       "section": "Configuring retries",
       "primary_record": "facts/citations/M04.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "MCP 로 다시 읽었다. legacy 가 있는 SDK 목록(Java·Python·Ruby·PHP·C++·CLI)은 그대로다. 문서가 기술한 동작은 AWS_NEW_RETRIES_2026=true 옵트인이 있어야 적용된다. 옵트인이 기본값이 되는 시점에 다시 볼 것.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "version-support-matrix",
-      "claim": "AWS SDK·도구 메이저 버전의 현재 수명 주기 단계. General Availability: AWS CLI 2.x(2020-02-10), SDK for C++ 1.x, SDK for Go V2 1.x, SDK for Java 2.x, SDK for JavaScript 3.x, SDK for Kotlin 1.x, SDK for .NET 4.x(2025-04-28), SDK for PHP 3.x, SDK for Python(Boto3) 1.x, SDK for Python(Botocore) 1.x, SDK for Ruby 3.x, SDK for Rust 1.x, SDK for Swift 1.x, Tools for PowerShell 5.x. Maintenance Announcement: AWS CLI 1.x. End-of-Support: SDK for Go 1.x, SDK for Java 1.x, SDK for JavaScript 1.x·2.x, SDK for .NET 1.x·2.x·3.x, SDK for PHP 2.x, SDK for Python(Boto2) 1.x, SDK for Ruby 1.x·2.x, Tools for PowerShell 2.x·3.x·4.x. 이 문서에 등재된 공식 SDK 언어는 C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, Swift 이다.",
+      "claim": "AWS SDK·도구 메이저 버전의 현재 수명 주기 단계. General Availability: AWS CLI 2.x(2020-02-10), SDK for C++ 1.x, SDK for Go V2 1.x, SDK for Java 2.x, SDK for JavaScript 3.x, SDK for Kotlin 1.x, SDK for .NET 4.x(2025-04-28), SDK for PHP 3.x, SDK for Python(Boto3) 1.x, SDK for Python(Botocore) 1.x, SDK for Ruby 3.x, SDK for Rust 1.x, SDK for Swift 1.x, Tools for PowerShell 5.x. Maintenance Announcement: AWS CLI 1.x. End-of-Support: SDK for Go 1.x, SDK for Java 1.x, SDK for JavaScript 1.x·2.x, SDK for .NET 1.x·2.x·3.x, SDK for PHP 2.x, SDK for Python(Boto2) 1.x, SDK for Ruby 1.x·2.x, Tools for PowerShell 2.x·3.x·4.x. 이 문서에 등재된 공식 SDK 언어는 C++, Go, Java, JavaScript, Kotlin, .NET, PHP, Python, Ruby, Rust, Swift 이다. 2026-12-22 재확인: SDK for .NET 3.x 와 Tools for PowerShell 4.x 행의 날짜 칸에 2026년 6월 1일이 적혀 있고 단계는 End-of-Support 이다. AWS CLI 1.x 단계는 Maintenance Announcement 이다.",
       "url": "https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html",
       "fetched_with": "mcp",
       "section": "AWS SDKs and Tools version lifecycle",
       "primary_record": "facts/citations/M03.json",
-      "reread_on_2026_08_25": true
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "MCP 와 search_table 로 다시 읽었다. End-of-Support 목록이 그대로이고 .NET 3.x·PowerShell 4.x 행에 2026년 6월 1일이 적혀 있다. AWS CLI 1.x 의 단계는 Maintenance Announcement 로 표시된다. 새 메이저 버전이나 단계 변경 때 다시 볼 것.",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "sam-cli-command-reference-sam-package",
@@ -315,7 +411,10 @@
       "fetched_with": "mcp",
       "section": "sam package / Note (sam deploy now implicitly performs the functionality of sam package) / Options / Example",
       "primary_record": "facts/citations/M13.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M13:sam-package-implicit=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "serverless-policy-templates",
@@ -324,7 +423,10 @@
       "fetched_with": "mcp",
       "section": "AWS SAM policy templates / Syntax / Examples / Policy template table (DynamoDB 항목 조회) / Troubleshooting",
       "primary_record": "facts/citations/M13.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M13:sam-policy-templates=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "state-map-inline",
@@ -333,7 +435,10 @@
       "fetched_with": "mcp",
       "section": "Using Map state in Inline mode / Key concepts / Inline Map state fields",
       "primary_record": "facts/citations/M11.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M11:inline-map-and-deprecated-fields=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "test-and-debug",
@@ -342,7 +447,10 @@
       "fetched_with": "mcp",
       "section": "Testing and debugging Step Functions state machines / Test with Test State in console and API / Data flow simulator (unsupported) / Step Functions Local (unsupported)",
       "primary_record": "facts/citations/M11.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M11:testing-workflows=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "welcome",
@@ -351,7 +459,10 @@
       "fetched_with": "mcp",
       "section": "What the AWS Toolkit for JetBrains includes / Working with the AWS Toolkit for JetBrains",
       "primary_record": "facts/citations/M03.json, facts/citations/M04.json, facts/citations/M09.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:jetbrains-toolkit-ides=confirmed, M04:eclipse-toolkit-doc-redirect=partial, M09:jetbrains-toolkit=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "reread_on_2026_12_22": false
     },
     {
       "id": "aws-xray-interface-console",
@@ -360,7 +471,76 @@
       "fetched_with": "mcp",
       "section": "Explore the X-Ray console",
       "primary_record": "facts/citations/M01.json, facts/citations/M02.json, facts/citations/M14.json",
-      "reread_on_2026_08_25": false
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M01:xray-console-status=confirmed, M02:xray-console-status=confirmed, M14:xray-console-not-developed=confirmed, M14:xray-servicemap-merged=confirmed, M14:xray-cloudwatch-console-features=confirmed)과 대조해 확인.",
+      "reread_on_2026_12_22": false
+    },
+    {
+      "id": "runtime-support-policy",
+      "claim": "Lambda 폐기(deprecated) 런타임 표(33행)의 python3.8·3.9·3.10 폐기일은 2024-10-14·2025-12-15·2026-10-31, 함수 생성 차단일은 모두 2027-07-29, 업데이트 차단일은 2027-08-31 이다. nodejs18.x(2025-09-01)·nodejs20.x(2026-04-30)는 같은 차단일이고 dotnet8 은 2026-11-10 폐기에 같은 차단일, dotnet9(컨테이너 전용)는 2026-11-10 폐기에 차단일 N/A 이다. go1.x 는 2024-01-08 폐기, 2024-02-08 생성 차단, 2027-08-31 업데이트 차단이다. nodejs12.x 는 2023-03-31 폐기·생성 차단, 2023-04-30 업데이트 차단이고 dotnetcore3.1 은 2023-04-03 폐기·생성 차단, 2023-05-03 업데이트 차단이다. 폐기 뒤에도 문서가 정한 차단일까지는 함수를 만들고 업데이트할 수 있다.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "fetched_with": "mcp",
+      "section": "Deprecated runtimes",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "reread_on_2026_12_22": true,
+      "primary_record": "이 문서(M16)에서 새로 조회"
+    },
+    {
+      "id": "xray-sdk-daemon-timeline",
+      "claim": "X-Ray SDK 와 데몬은 2026년 2월 25일까지 일반 제공(완전 지원), 2026년 2월 25일부터 유지 관리 모드(보안 문제 해결 릴리스만, 새 기능 개선 없음)이며 유지 관리 모드 종료일은 N/A 이다. 문서는 OpenTelemetry 솔루션으로 마이그레이션하라고 권장한다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html",
+      "fetched_with": "mcp",
+      "section": "X-Ray SDK and Daemon Support timeline",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "reread_on_2026_12_22": true,
+      "primary_record": "이 문서(M16)에서 새로 조회"
+    },
+    {
+      "id": "iam-access-policies-types",
+      "claim": "IAM 문서가 AWS 에서 쓸 수 있는 정책 유형으로 나열하는 것은 자격 증명 기반, 리소스 기반, VPC 엔드포인트, 권한 경계, AWS Organizations SCP, AWS Organizations RCP, ACL, AWS RAM 리소스 공유, 세션, 범위 축소(scope down) 정책 10가지다. SCP 는 멤버 계정의 루트 사용자를 포함해 권한을 제한하고 RCP 는 루트 사용자를 포함한 자격 증명의 유효 권한에 영향을 줄 수 있다.",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+      "fetched_with": "mcp",
+      "section": "Policy types",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "reread_on_2026_12_22": true,
+      "primary_record": "이 문서(M16)에서 새로 조회"
+    },
+    {
+      "id": "dotnet-v3-end-of-support",
+      "claim": "AWS SDK for .NET V3 는 2026년 3월 1일 유지 관리 모드에 들어갔고 2026년 6월 1일 지원이 종료되었다. 이후 V3 에는 보안 수정을 포함한 업데이트·릴리스 계획이 없고 기존 릴리스는 NuGet 에 남는다. V4 로 마이그레이션하라고 강력히 권장한다.",
+      "url": "https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/",
+      "fetched_with": "web_fetch",
+      "section": "AWS SDK for .NET V3 end-of-support announcement",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "reread_on_2026_12_22": true,
+      "primary_record": "이 문서(M16)에서 새로 조회"
+    },
+    {
+      "id": "cloudwatch-document-history-dates",
+      "claim": "CloudWatch 문서 이력에 CloudWatch Application Signals 정식 제공이 2024년 6월 10일, CloudWatch Transaction Search 정식 제공이 2024년 11월 21일로 올라 있다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html",
+      "fetched_with": "mcp",
+      "section": "Document history",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "reread_on_2026_12_22": true,
+      "primary_record": "이 문서(M16)에서 새로 조회"
+    },
+    {
+      "id": "sam-connectors-ga",
+      "claim": "AWS SAM 문서 이력에 AWS SAM 커넥터(AWS::Serverless::Connector) 정식 제공이 2022년 10월 6일, 임베디드 커넥터 구문이 2023년 2월 8일로 올라 있다.",
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/doc-history.html",
+      "fetched_with": "mcp",
+      "section": "Document history for AWS SAM",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "reread_on_2026_12_22": true,
+      "primary_record": "이 문서(M16)에서 새로 조회"
     }
   ]
 }
