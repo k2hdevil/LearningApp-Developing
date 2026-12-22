@@ -21,7 +21,7 @@
 >
 > - 🆕 Material the class did not cover, added after verifying it against official AWS documentation.
 > - 🔄 Material that has changed since the class and has been corrected here. See [Section 10](#10-changes-from-the-courseware) for what changed and how.
-> - Verified on: August 31, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
+> - Verified on: December 22, 2026. Documentation may change after this date, so check the linked sources before relying on this for exams or production work.
 
 ---
 
@@ -70,19 +70,23 @@ This module covers seven topics. This document follows the same order.
 
 The scope of this module is the benefits of modern application development with a focus on microservices, plus additional considerations including orchestration. The development agility and observability of modern applications are covered in other modules.
 
-### 1.1 The Biggest Changes in This Module 🆕
+### 1.1 Step Functions Features to Know First in This Module 🆕
 
-A great deal has been added to Step Functions since the class. Five things you will run into first in class are listed up front. The source for each item is in the corresponding section.
+Here are the five things you will run into first when you create and run a state machine. The source for each item is in the corresponding section.
 
-| What changed | Before | Current |
-|---|---|---|
-| Workflow type | Not mentioned | You **must choose** Standard or Express when you create a state machine, and you cannot change it afterward ([Section 6.4](#64-workflow-types-standard-and-express)) |
-| Query language | JSONPath and `$` notation only | JSONata has been added and **JSONata is recommended for new state machines** ([Section 7.4](#74-jsonata-and-variables)) |
-| Integration targets | 9 services + "and many more" | Optimized integrations + **AWS SDK integrations (over 200 services)** + HTTP Task ([Section 8.2](#82-optimized-integrations-and-aws-sdk-integrations)) |
-| Map state | No processing modes | Inline (up to 40 concurrent iterations) and **Distributed** (large-scale parallel) ([Section 7.6](#76-the-map-state-inline-and-distributed)) |
-| Deployment and recovery units | Not mentioned | State machine **versions and aliases**, and **redrive** for failed executions ([Section 9.3](#93-versions-and-aliases) · [Section 9.4](#94-restarting-a-failed-execution-with-redrive)) |
+| Item | Content |
+|---|---|
+| Workflow type | You **must choose** Standard or Express when you create a state machine, and you cannot change it afterward ([Section 6.4](#64-workflow-types-standard-and-express)) |
+| Query language | There are two, JSONPath and JSONata, and **JSONata is recommended for new state machines** ([Section 7.4](#74-jsonata-and-variables)) |
+| Integration targets | Optimized integrations + **AWS SDK integrations (over 400 services)** + HTTP Task ([Section 8.2](#82-optimized-integrations-and-aws-sdk-integrations)) |
+| Map state | Two processing modes: Inline (up to 40 concurrent iterations) and **Distributed** (large-scale parallel) ([Section 7.6](#76-the-map-state-inline-and-distributed)) |
+| Deployment and recovery units | State machine **versions and aliases**, and **redrive** for failed executions ([Section 9.3](#93-versions-and-aliases) · [Section 9.4](#94-restarting-a-failed-execution-with-redrive)) |
 
 > — Source: [Choosing workflow type in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)
+
+> — Source: [Transforming data with JSONata in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html)
+
+> — Source: [Integrating services with Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html)
 
 ---
 
@@ -225,7 +229,7 @@ The ways to start new development are as follows:
 - Use microservices to compose the application into individual pieces — well-defined interfaces through APIs / each microservice optimized for a single function / each service separate from the others
 - For example: domain-driven design — a microservice's function lives inside a domain context / define the integration points with other domains
 
-Domain-driven design can easily stay a one-line example, but AWS Well-Architected reliability pillar **REL03-BP02** turns it into actionable guidance. Microservices use domain models and **bounded contexts** to draw service boundaries along business context boundaries. A bounded context isolates and encapsulates business logic so teams can better judge how to handle failures.
+The **REL03-BP02** best practice in the AWS Well-Architected Framework turns domain-driven design into actionable guidance. When you align service boundaries to business domains instead of technical layers such as the user interface or the database, each team owns a coherent slice of functionality and can set its own reliability requirements. The central concept of domain-driven design (DDD) is the **bounded context**, a boundary within which a domain model and its language stay consistent and self-contained. When a service maps to one bounded context, the team that owns it can reason about failures and deploy changes without negotiating with other domains.
 
 The anti-patterns the documentation lists overlap exactly with the monolith's "organized around technical layers" seen earlier.
 
@@ -238,9 +242,9 @@ The anti-patterns the documentation lists overlap exactly with the monolith's "o
 | Implementation step | Divide domains into services using bounded contexts |
 | Implementation step | For an existing monolith, apply tactical techniques such as a bubble context or an anti-corruption layer |
 
-For decomposing a monolith, the **decompose by business capability, by subdomain, and by transaction** patterns align well with a domain-driven approach.
+When you decompose an existing monolith, the documentation advises refactoring along **business capability, subdomain, or transaction** boundaries instead of splitting it arbitrarily.
 
-> — Source: [REL03-BP02 Build services focused on specific business domains and functionality](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_business_domains.html)
+> — Source: [REL03-BP02 Build services focused on specific business domains and functionality](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp02.html)
 
 ### 3.5 Integration Patterns: API Driven and Event Driven
 
@@ -258,18 +262,13 @@ The four considerations are worth carrying over verbatim.
 - Event-driven communication is nearly infinitely scalable and can also scale to zero, which gives a cost benefit.
 - Event-driven applications enable decoupling between services and between the teams that built them. That decoupling improves team agility.
 
-The AWS Serverless Developer Guide presents event-driven architecture (EDA) as the **first step of the serverless learning path** and states that understanding how services interact through events is essential to successful serverless development. An event represents a change or update in state (an item added to a cart, a file uploaded to storage, an order ready to ship). An event can carry state such as quantity, price, and currency, or it can carry only identifiers such as `customerId` and `orderId` that are used to look up the related information.
+The AWS serverless service selection guide explains that serverless services communicate through **events**. An event represents a change or update in state (an item added to a shopping cart, a file uploaded to storage, an order ready to ship). **Event producers do not need to know which downstream services will respond**, and the guide says this decoupling lets each component scale, deploy, and evolve independently. The same document also states that with a serverless architecture and DynamoDB, **no connection pool is needed**.
 
-The way the same document contrasts the request/response cycle with an event-driven implementation is useful in class.
+> — Source: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 
-| Category | What the application handles itself |
-|---|---|
-| Traditional request/response | Accept the inbound request · route it · create global data and utility services · implement web hooks · process the request · serialize the response · add metadata · send the response — eight steps |
-| Event driven | API Gateway extracts the inbound URL, parameters, query strings, and headers to create an event, and Lambda processes that event. DynamoDB is also serverless and is built to respond with low latency, so **no connection pool is needed** |
+The Lambda documentation describes the scalability of an event-driven design this way. When microservices publish events to messaging services such as SNS and SQS and EventBridge routes them by event content, other teams can add features without affecting the order processing and payment processing services. **Because event producers have no knowledge of event consumers**, the microservice logic can stay simpler. On the other hand, event-driven applications communicate across networks, which introduces variable latency, and the documentation says workloads that need consistently low latency, such as high-frequency trading, are not good candidates.
 
-Event-driven applications communicate with events that other services and systems can also observe, and because **event producers do not know which consumers are listening**, it is easier to extend without disrupting existing workflows.
-
-> — Source: [Transitioning to event-driven architecture](https://docs.aws.amazon.com/serverless/latest/devguide/serverless-transition.html)
+> — Source: [Creating event-driven architectures with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html)
 
 🆕 The whitepaper adds a third pattern here. Beyond the two categories (API driven and event driven), the whitepaper covers three microservices patterns: **API driven, event driven, and data streaming.**
 
@@ -293,9 +292,11 @@ Pipes and event buses are often used together. For example, a pipe whose source 
 
 > — Source: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
 
-🔄 There is no need to be confused if you run into **Amazon CloudWatch Events** in older material or existing code. Amazon EventBridge was previously called Amazon CloudWatch Events. The default event bus and the rules created in CloudWatch Events also appear in the EventBridge console, and because EventBridge **uses the same CloudWatch Events API**, code that uses the CloudWatch Events API continues to work. However, new features added to EventBridge (partner events, the schema registry, EventBridge Pipes, and so on) are not added to CloudWatch Events.
+🆕 EventBridge now has two kinds of event bus. The **Custom Event Bus** delivers events to subscribers that consumers create, retains events for a period you set on the bus (1 to 365 days), delivers them in order (FIFO) within an event group, and lets a subscriber read retained events from a point in the past. The existing approach that routes with rules and targets is called **Custom Event Bus - Classic**, and it remains available. The documentation says to start with the Custom Event Bus for new applications.
 
-> — Source: [EventBridge is the evolution of Amazon CloudWatch Events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html)
+> — Source: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
+
+> — Source: [What is the EventBridge Custom Event Bus?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.html)
 
 #### Choosing an SQS Queue Type
 
@@ -411,11 +412,9 @@ The whitepaper characterizes serverless with five principles.
 
 > — Source: [Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
 
-### 4.2 What Goes Away with Serverless 🔄
+### 4.2 What Goes Away with Serverless
 
-Moving to serverless makes some operational tasks go away while others stay. Some source material places "traditional deployment and operations" and "serverless deployment and operations" in two side-by-side lists but distinguishes the tasks that go away only with strikethrough on the serverless side, so when carried into text the two lists look identical.
-
-The table below separates the two lists based on the definition that "in a serverless application you do not need to provision, scale, or manage servers." Because this is not the kind of fact external documentation can settle, no source is attached ([Section 10.1](#101-differences-from-the-courseware)).
+Moving to serverless makes some operational tasks go away while others stay. The AWS serverless product page states that serverless technologies remove infrastructure management tasks such as capacity provisioning and patching so you can focus on writing code. The table below divides the traditional deployment and operations tasks based on the definition of serverless computing ("you do not need to provision, scale, or manage servers"). The task-by-task classification is this material's own summary, not something the documentation states for each item ([Section 10.1](#101-differences-from-the-courseware)).
 
 | What you used to do in traditional deployment and operations | With serverless |
 |---|---|
@@ -428,6 +427,8 @@ The table below separates the two lists based on the definition that "in a serve
 | Application monitoring and maintenance | **Stays.** The scope narrows from servers to the application |
 
 The result: with that overhead reduced, developers can invest more time and effort in building scalable, reliable products.
+
+> — Source: [Serverless on AWS](https://aws.amazon.com/serverless/)
 
 ### 4.3 Benefits of Serverless Computing
 
@@ -446,7 +447,7 @@ The scaling portion of the supplementary explanation is especially important.
 > You can scale your application automatically. Or you can scale your application by adjusting capacity — turning units of consumption (for example throughput, memory) on and off — rather than by individual server units.
 > Serverless applications have availability and fault tolerance built in. You do not need to design these capabilities, because the services running your application provide them by default.
 
-### 4.4 The Serverless Application Stack 🔄
+### 4.4 The Serverless Application Stack
 
 The serverless application stack places services into nine layers.
 
@@ -462,7 +463,11 @@ The serverless application stack places services into nine layers.
 | Developer tools | AWS tools and SDKs |
 | Observability | Amazon CloudWatch, AWS X-Ray |
 
-🔄 There is a point where the material disagrees with itself here. Some source material says **"the three layers of your stack"** and lists only compute, application integration, and data storage, yet it both places AWS Step Functions under "application integration" and gives it a separate "orchestration" layer, which conflict. This document organizes around the nine layers and treats the three layers as the core three pillars among them. Because this is not the kind of fact external documentation can settle, no source is attached ([Section 10.1](#101-differences-from-the-courseware)).
+The AWS serverless service selection guide also introduces serverless services in the categories of compute, API layer, application integration, orchestration, data storage, deployment and IaC, and observability.
+
+> — Source: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
+
+Narrowing this stack to its core three pillars gives the table below. AWS Step Functions can be grouped under application integration or kept as a separate orchestration layer, so the table shows it across both layers. This grouping is this material's own summary, not a division the documentation makes ([Section 10.1](#101-differences-from-the-courseware)).
 
 | The core three layers | Services listed | Corresponding layers among the nine |
 |---|---|---|
@@ -500,13 +505,19 @@ The compute layer places Lambda and Fargate side by side. The AWS decision guide
 |---|---|---|
 | What it is | A serverless compute engine **for containers**, used mainly with Amazon ECS | Runs code as **functions** in response to events |
 | Suitable workloads | Long-running applications, microservices, batch processing | Event-driven processing |
-| Execution time limit | **No hard limit** | **15 minutes** per invocation |
+| Execution time limit | **No hard limit** | Up to **30 minutes** per invocation (Lambda documentation). The comparison guide says 15 minutes |
 | State management | A container can **maintain in-memory state** during execution | **Stateless** by design, so external storage is required |
 | Concurrency limit | Based on cluster capacity | 1,000 by default (can be raised) |
 
-The Serverless Developer Guide offers the same criterion. If a microservice is used mainly for **batch data processing**, deploying it as a container application on Fargate may be more appropriate, while for applications that need **on-demand data processing**, deploying and maintaining a Lambda function is far simpler.
+**The documents disagree on this number.** The Fargate and Lambda comparison guide that this table draws from (updated August 21, 2026) gives Lambda's execution time limit as 15 minutes per invocation, and the serverless service selection guide (updated September 4, 2026) also gives the maximum per invocation for Event Functions as 15 minutes. The Lambda documentation, on the other hand, says an Event Function can run for up to 30 minutes. This material follows the Lambda documentation's 30 minutes and could not confirm which document's update accounts for the difference ([Section 10.5](#105-items-we-could-not-verify)).
+
+The serverless service selection guide offers the same criterion. If a microservice mainly handles **batch data processing**, Fargate is the better fit, while for **on-demand data processing**, Lambda is simpler to deploy and maintain.
 
 > — Source: [AWS Fargate or AWS Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html)
+
+> — Source: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
+
+> — Source: [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html)
 
 ---
 
@@ -577,7 +588,9 @@ The theme of this section, in one sentence: AWS Step Functions provides serverle
 
 The API Gateway that receives the client POST in this flow is the same service covered in module 10. API Gateway is also an optimized integration target for Step Functions, and it can serve as the entry point that invokes a synchronous Express workflow ([Section 6.4](#64-workflow-types-standard-and-express) · [Section 8.2](#82-optimized-integrations-and-aws-sdk-integrations)).
 
-> — Source: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
+> — Source: [Choosing workflow type in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)
+
+> — Source: [Discover service integration patterns in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html)
 
 ### 6.2 Business Logic Orchestration Patterns
 
@@ -650,15 +663,15 @@ Express has two kinds of execution: synchronous (`StartSyncExecution`) and async
 
 Defining a workflow is a three-step process.
 
-| Step | Notation |
+| Step | Tool |
 |---|---|
-| Define | JSON - Amazon States language |
-| Visualize | State Function Workflow Studio |
+| Define | Amazon States Language (JSON-based) |
+| Visualize | Workflow Studio |
 | Run and monitor | — |
 
-🔄 Two corrections.
+🔄 Two points to note: the tool name and the ASL reference documentation.
 
-**First, the tool name.** Some source material writes this tool as "State Function Workflow Studio," but the official name is **Workflow Studio**. It is also easily assumed to be console-only, yet it is now available in **AWS Infrastructure Composer** and through the **AWS Toolkit for VS Code** in addition to the Step Functions console, and in VS Code you can also test individual states.
+**First, the tool name.** The official name is **Workflow Studio** (not "State Function Workflow Studio"). Besides the Step Functions console, you can use it inside **AWS Infrastructure Composer** and through the **AWS Toolkit for VS Code**, and in VS Code you can also test individual states.
 
 | Workflow Studio | Content |
 |---|---|
@@ -672,7 +685,7 @@ Defining a workflow is a three-step process.
 
 > — Source: [Developing workflows in Step Functions Workflow Studio](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html)
 
-**Second, the ASL reference documentation.** Only `states-language.net`, which is not an AWS domain, is commonly cited as the ASL link. There is an ASL page in the official AWS documentation as well, and that page references both the Amazon States Language Specification and `Statelint`, a tool that validates ASL code.
+**Second, the ASL reference documentation.** The ASL specification is also published at `states-language.net`, which is not an AWS domain, but the official AWS documentation has an ASL page as well, and that page references both the Amazon States Language Specification and `Statelint`, a tool that validates ASL code.
 
 | Amazon States Language | Content |
 |---|---|
@@ -734,7 +747,7 @@ New AWS accounts start with a reduced state transition quota that is raised auto
 
 ### 7.1 The Eight State Types 🔄
 
-Some material counts seven items and **groups Succeed and Fail into one**, but the official workflow state reference list has **eight**, and Workflow Studio classifies the seven other than `Task` as Flow states. The description of each state itself matches the documentation.
+The official workflow state reference list names **eight** state types. Workflow Studio classifies the seven other than `Task` (Actions) as Flow states.
 
 | State | Description | Workflow Studio category |
 |---|---|---|
@@ -744,8 +757,8 @@ Some material counts seven items and **groups Succeed and Fail into one**, but t
 | `Map` | Runs the same steps for multiple items of an array in the state input | Flow |
 | `Pass` | Passes its input to its output as is, or combined with some modified data | Flow |
 | `Wait` | Delays the flow for a specified duration | Flow |
-| `Succeed` | Sometimes described together with Fail as "stops the flow based on pass/fail" | Flow |
-| `Fail` | Same | Flow |
+| `Succeed` | Stops the workflow with a success | Flow |
+| `Fail` | Stops the workflow with a failure | Flow |
 
 Rules that apply to every state:
 
@@ -760,7 +773,7 @@ Rules that apply to every state:
 
 The difference between `Map` and `Parallel` is easy to confuse. `Parallel` runs different branches at the same time, while `Map` runs **the same steps for multiple items of an array in the state input.**
 
-> — Source: [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-states.html)
+> — Source: [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-states.html)
 
 ### 7.2 Inside a Task State
 
@@ -782,24 +795,14 @@ One point deserves to be stated precisely here. **In a state machine all work is
 
 ### 7.3 The Five JSONPath Data Flow Fields 🔄
 
-This field list is prone to disagreeing with itself. **Some source material shows four fields in a diagram and lists three manipulation fields in the body, and the two lists disagree.**
-
-| Field | Diagram | Body |
-|---|---|---|
-| `InputPath` | Present | Present |
-| `Parameters` | Present | Present |
-| `ResultSelector` | **Absent** | Present |
-| `ResultPath` | Present | **Absent** |
-| `OutputPath` | Present | **Absent** |
-
-The accurate list has **five** fields, and **they are applied in the order below.**
+The fields that control the flow of data from state to state in a state machine that uses JSONPath are **five**, and **they are applied in the order below.**
 
 | Order | Field | What it does | Description |
 |---|---|---|---|
 | 1 | `InputPath` | Selects the part of the JSON input to pass to the task | "Determines the part of the JSON input to pass to the task" |
 | 2 | `Parameters` | Adjusts the data to send to the action | "Passes information to the API action of the connected resource" |
 | 3 | (resource invocation) | The task actually runs | — |
-| 4 | `ResultSelector` | Selects the part of the action result to carry forward | Absent from the diagram |
+| 4 | `ResultSelector` | Selects the part of the action result to carry forward | — |
 | 5 | `ResultPath` | Passes the combination of the state input and the task result to the output | "Determines the information to pass to the output" |
 | 6 | `OutputPath` | Filters the output JSON to limit the information passed to the next state | "Filters the data that is passed on" |
 
@@ -809,7 +812,7 @@ There is one more constraint to know. **By default, state output is passed only 
 
 ### 7.4 JSONata and Variables 🆕
 
-It is easy to cover only JSONPath-based fields and `$` notation, but Step Functions now supports **JSONata** as a query and transformation language, and **JSONata is recommended for new state machines.** The reason existing JSONPath examples still work is that a state machine that does not specify a query language **defaults to JSONPath for backward compatibility.**
+Step Functions supports two query languages, JSONPath and **JSONata**, and **JSONata is recommended for new state machines.** A state machine that does not specify a query language **defaults to JSONPath for backward compatibility**, so an existing state machine that does not specify one runs with JSONPath.
 
 #### JSONata
 
@@ -863,7 +866,7 @@ The form of a Choice Rule depends on the query language.
 
 ### 7.6 The Map State: Inline and Distributed 🆕
 
-The `Map` state is often described without distinguishing processing modes. It now has **two processing modes**, and which one you use changes concurrency, input source, and billing.
+The `Map` state has **two processing modes**, and which one you use changes concurrency, input source, and billing.
 
 | Item | Inline mode (default) | Distributed mode |
 |---|---|---|
@@ -872,7 +875,7 @@ The `Map` state is often described without distinguishing processing modes. It n
 | Execution history | Iteration history is **added to the parent workflow execution history** | Each iteration has its own history |
 | Concurrent iterations | Up to **40** | **10,000** parallel child workflow executions if not specified |
 | Workflow type | Standard · Express | **Standard only** |
-| Failure propagation | If any single iteration fails, **the Map state fails and all iterations stop** | Managed through a `Map Run` resource |
+| Failure propagation | If any single iteration fails, **the Map state fails and all iterations stop** | If the tolerated failure threshold (a percentage or a count, 0% by default) is exceeded, **the Map Run fails** with a `States.ExceedToleratedFailureThreshold` error |
 | Billing | There is **no** state transition for the start of each iteration | **One state transition per iteration** is billed |
 
 You should use Distributed mode if any one of these conditions applies.
@@ -900,16 +903,13 @@ Note: the `Iterator` in [Section 7.7](#77-example-iterating-a-loop-with-lambda) 
 
 ### 7.7 Example: Iterating a Loop with Lambda 🔄
 
-The ASL definition of the iteration pattern. Two things have been corrected from the original.
+The ASL definition of the iteration pattern. The `Resource` of the `Iterator` state uses the example account ID `123456789012`.
 
-| What was corrected | Original | This document |
-|---|---|---|
-| Closing quotation marks | In `"Next": "Iterator“` and similar, the closing mark is a **left double quotation mark** rather than a straight quote, so it does not parse as JSON | Corrected to straight quotes |
-| Account ID | `arn:aws:lambda:us-east-1:12342:function:Iterate` — the account ID field has only **five digits** | The 12-digit example value `123456789012` |
-
-The general ARN format is `arn:partition:service:region:account-id:resource-id`, and `account-id` is the AWS account ID that owns the resource, written **without hyphens as 12 digits** (the documentation example is `123456789012`). The supported partitions are `aws` (AWS Regions), `aws-cn` (China Regions), and `aws-us-gov` (AWS GovCloud (US) Regions). The ARNs of some resources omit the Region, the account ID, or both.
+The general ARN format is `arn:partition:service:region:account-id:resource-id`, and `account-id` is the ID of the AWS account that owns the resource, written without hyphens (the documentation example is `123456789012`). An AWS account ID is a 12-digit number. The supported partitions are `aws` (AWS Regions), `aws-cn` (China Regions), and `aws-us-gov` (AWS GovCloud (US) Regions). The ARNs of some resources omit the Region, the account ID, or both.
 
 > — Source: [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)
+
+> — Source: [View AWS account identifiers](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html)
 
 ```json
 {
@@ -964,31 +964,31 @@ The role of each state matches the official tutorial.
 | `ExampleWork` | A **stub** for the work you want to perform during the execution. In this example it is a `Pass` state; **in a real implementation it would be a `Task` state** |
 | `Done` | The final state of the execution |
 
-This tutorial URL is still valid. The documentation also explains when to use this pattern. It is used **when you need to track the number of loops in a state machine**, and it helps break a large task or a long-running execution into smaller pieces, or end an execution after a certain number of events. A similar implementation can periodically end and restart a long-running execution to **avoid exceeding service quotas** for Step Functions, Lambda, and other AWS services. The Lambda runtime selected in the current documentation is Node.js.
+The documentation explains when to use this pattern. It is used **when you need to track the number of loops in a state machine**, and it helps break a large task or a long-running execution into smaller pieces, or end an execution after a certain number of events. A similar implementation can periodically end and restart a long-running execution to **avoid exceeding service quotas** for Step Functions, Lambda, and other AWS services. The Lambda runtime selected in the current documentation is Node.js.
 
 > — Source: [Iterate a loop with a Lambda function in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-create-iterate-pattern-section.html)
 
-Here is the role of the Lambda function that the `Iterator` state invokes, in code. It expresses only the input/output contract the documentation describes (receive `count`, `index`, and `step`, increase `index`, and return `continue`).
+Here is the Lambda function that the `Iterator` state invokes, taken from the documentation tutorial. Because `ConfigureCount` and `Iterator` store their values in `$.iterator`, the function reads `count`, `index`, and `step` from `event.iterator`, increases `index` by `step`, and returns the result along with `continue`.
 
 ```javascript
-// The Lambda handler invoked by the Iterator state.
-// It receives count (total iterations), index (current position), and step (increment).
-exports.handler = async function (event) {
-  let index = event.index;
-  const step = event.step;
-  const count = event.count;
+// The Lambda handler invoked by the Iterator state (the documentation tutorial's code).
+// It reads count (total iterations), index (current position), and step (increment) from the iterator object in the input.
+export const handler = function (event, context, callback) {
+  let index = event.iterator.index
+  let step = event.iterator.step
+  let count = event.iterator.count
 
   // Increase the index by the step
-  index = index + step;
+  index = index + step
 
-  return {
+  callback(null, {
     index,
     step,
     count,
     // Return true to indicate the loop should continue while the index is less than the count
-    continue: index < count,
-  };
-};
+    continue: index < count
+  })
+}
 ```
 
 ### 7.8 Error Handling: Retry and Catch 🆕
@@ -1028,8 +1028,8 @@ The other built-in errors are as follows.
 | `IntervalSeconds` | Optional | **1** | Up to 99,999,999 |
 | `MaxAttempts` | Optional | **3** | Up to 99,999,999. **0 means no retry** |
 | `BackoffRate` | Optional | **2.0** | — |
-| `MaxDelaySeconds` | Optional | — | Greater than 0 and less than 31622401 |
-| `JitterStrategy` | Optional | — | — |
+| `MaxDelaySeconds` | Optional | No limit | Greater than 0 and less than 31622401 |
+| `JitterStrategy` | Optional | `NONE` | `FULL` or `NONE` |
 
 The documentation explicitly states that **production code must handle Lambda service exceptions such as `Lambda.ServiceException` and `Lambda.SdkClientException`.** The `Retry` block in [Section 8.3](#83-example-from-dynamodb-getitem-to-lambda-invoke) is exactly that form.
 
@@ -1067,19 +1067,19 @@ An ASL `Resource` value is a unique name that follows the ARN format, but **it o
 
 ### 8.2 Optimized Integrations and AWS SDK Integrations 🆕
 
-It is easy to see integration targets only as nine services (AWS Lambda, AWS Batch, AWS Fargate, Amazon ECS, Amazon DynamoDB, Amazon SNS, Amazon SQS, AWS Glue, Amazon SageMaker) plus "and many more." There are now **two distinct integration types.**
+Step Functions integrations come in **two distinct types.**
 
 | Item | Optimized integrations | AWS SDK integrations |
 |---|---|---|
 | What it is | Provides **customized options** for using specific services in a state machine | Calls **almost any AWS service API action** directly from a state machine |
-| Scale | The integration table lists **21 services** (API Gateway, Athena, AWS Batch, Bedrock, Bedrock AgentCore, and others) | Gives access to **thousands of API actions**, and the table records "Over two hundred services" (**over 200 services**) |
+| Scale | The integration table lists **21 services** (API Gateway, Athena, AWS Batch, Bedrock, Bedrock AgentCore, and others) | The integration table records "Over 400 services" (**over 400 services**), and the documentation says you can call **over 19,000 API actions** |
 | `Resource` syntax | A per-service URI (for example `arn:aws:states:::dynamodb:getItem`) | `arn:aws:states:::aws-sdk:serviceName:apiAction.[serviceIntegrationPattern]` |
 | Example | `arn:aws:states:::lambda:invoke` | `arn:aws:states:::aws-sdk:ec2:describeInstances` |
 | Parameter notation | Per service | Step Functions uses **PascalCase** even when the original service API uses camelCase |
 | Error names | Per service | The **`ServiceName.ErrorName`** format. Step Functions always appends the `Exception` suffix even when the service does not use it (for example `S3.BucketAlreadyExistsException`) |
 | IAM policies | Generated automatically | **Not generated automatically.** You must configure the role policy yourself after creating the state machine |
 
-That last row is where labs get stuck most often. With an AWS SDK integration the state machine is created, but the execution fails with a permissions error.
+That last row is where labs get stuck most often. With an AWS SDK integration the state machine is created, but the execution fails with a permissions error. The documentation also **recommends** using optimized integrations when possible.
 
 ```json
 {
@@ -1098,21 +1098,11 @@ That last row is where labs get stuck most often. With an AWS SDK integration th
 
 > — Source: [Learning to use AWS service SDK integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html)
 
+> — Source: [Integrating services with Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html)
+
 ### 8.3 Example: From DynamoDB GetItem to Lambda Invoke 🔄
 
-The second ASL definition. In some source material several problems overlap in this example, so it needs cleanup.
-
-| The problem in the original | How this document handles it |
-|---|---|
-| The title is the same as the iteration pattern example, "Example: Iterating a loop with Lamda," but the content is not loop iteration — it is a **sequential workflow** of DynamoDB `GetItem` → Lambda `invoke`. The title appears to have been copied from the iteration example | Changed to a title that matches the content |
-| The `Comment` value is `"Example of the Amazon States Language using a Pass state"`, but **there is no `Pass` state** in this definition | The `Comment` was corrected to match the content |
-| Some material writes the state name as `DynamoDBGetItem` (no space), while the state name in the code is `DynamoDB GetItem` (with a space) | Standardized **on the code** |
-| Some material writes the parameter name as `tableName` (lowercase t), while the code uses `TableName` | Standardized **on the code** |
-| The `Next` target of `Catch` is `"Fail"`, but the text is truncated so we cannot confirm that state was defined | The `Fail` state has been **included** in the definition |
-| The `FunctionName` ARN contains a 12-digit number that looks like a real account | Replaced with the example value `123456789012` |
-| The title of the iteration pattern example also misspells "Lamda" | — |
-
-The original is truncated after `MaxAttempts`. The definition below fills in `BackoffRate` with the default of **2.0** stated in the documentation ([Section 7.8](#78-error-handling-retry-and-catch)).
+The second ASL definition of a sequential workflow. It reads a value with DynamoDB `GetItem` and passes it to a Lambda `invoke`, sends a read error to the `Fail` state with `Catch`, and retries Lambda service exceptions with `Retry`. `BackoffRate` uses the default of **2.0** stated in the documentation ([Section 7.8](#78-error-handling-retry-and-catch)).
 
 ```json
 {
@@ -1164,12 +1154,9 @@ The original is truncated after `MaxAttempts`. The definition below fills in `Ba
 }
 ```
 
-The behavior of this definition, explained:
+The behavior of this definition: the state machine starts at the `DynamoDB GetItem` state. The task is performed by a resource identified by an ARN, and the `TableName: NoteInventory` and `Key` parameters pull values from the input with `.$` notation. The retrieved item is added to `ResultPath` (`$.DynamoDB`). If an error occurs, `Catch` catches it and sends the flow to the `Fail` state; on success the flow continues to the `Lambda Invoke` state, which has a `Retry` block.
 
-> The state machine starts at the DynamoDBGetItem state. (…) This task is performed by a resource using an Amazon Resource Name (ARN). The tableName: NoteInventory parameter and the key parameter use the '$' notation to pull values from the input. ResultPath is updated with the retrieved value of the item. If an error occurs, the error is caught and the flow is sent to the fail state. On success, the flow continues to the Lambda Invoke state.
-> In the Lambda Invoke state, note the retry statement.
-
-Verified against the documentation, the `Retry` block (`Lambda.ServiceException`, `Lambda.AWSLambdaException`, `Lambda.SdkClientException`, `IntervalSeconds` 2, `MaxAttempts` 6) and `Catch` block (`ErrorEquals: States.ALL`) **match the actual field structure.** In other words it is a well-chosen example.
+The `Retry` block (`Lambda.ServiceException`, `Lambda.AWSLambdaException`, `Lambda.SdkClientException`, `IntervalSeconds` 2, `MaxAttempts` 6) and the `Catch` block (`ErrorEquals: States.ALL`) match the field structure the documentation describes.
 
 > — Source: [Handling errors in Step Functions workflows](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)
 
@@ -1242,10 +1229,10 @@ Seeing integration targets only as AWS services leaves out **how to call an HTTP
 | Authentication and connectivity | An **EventBridge connection** is required. A connection supports **Basic, OAuth, and API Key** authentication schemes |
 | Secrets | EventBridge creates an **encrypted secret in AWS Secrets Manager** to store the authentication parameters, so you do not have to hardcode secrets in the state machine definition |
 | `Resource` | **`arn:aws:states:::http:invoke`** |
-| Required parameters | **`ApiEndpoint`**, **`Method`**, and the connection ARN through `Authentication` or `InvocationConfig` |
+| Required parameters | **`ApiEndpoint`**, **`Method`**, and `InvocationConfig` (or `Authentication`) to specify the connection ARN. The documentation **recommends** `InvocationConfig` for both public and private API calls, and keeps the existing `Authentication` for backward compatibility |
 | Optional parameters | `Headers`, `QueryParameters` |
 | Timeout | A request **times out after 60 seconds**, and this is a **hard quota**. On timeout a **`States.Http.Socket`** error occurs |
-| Not supported | **mTLS (mutual TLS) is not supported** |
+| Not supported | **mTLS (mutual TLS) is not supported.** For private APIs, only HTTPS endpoints with public domain names and publicly trusted certificates are supported |
 | Throughput limit | Limited by a token bucket with a bucket size of **300** and a refill rate of **300** per second |
 | IAM | If you build a state machine containing an HTTP Task with Workflow Studio, an execution role including the HTTP Task IAM policy is **generated automatically** |
 
@@ -1260,7 +1247,7 @@ Seeing integration targets only as AWS services leaves out **how to call an HTTP
       "Parameters": {
         "ApiEndpoint": "https://api.example.com/v1/notes",
         "Method": "POST",
-        "Authentication": {
+        "InvocationConfig": {
           "ConnectionArn": "arn:aws:events:us-east-1:123456789012:connection/example-connection/00000000-0000-0000-0000-000000000000"
         },
         "Headers": {
@@ -1301,6 +1288,7 @@ There is a way to check a single state without running the whole state machine.
 | **Test State** in the console | Provide a state definition and an input, and Step Functions runs that state and shows you the output. **You do not have to create a state machine** |
 | The **`TestState`** API | Tests an individual state. `inspectionLevel` is **`INFO` (default), `DEBUG`, or `TRACE`.** `TRACE` is available **only for HTTP Task** and shows the raw HTTP request and response |
 | AWS Toolkit for VS Code | Inside Workflow Studio you can visualize and build workflows and **test individual states** ([Section 6.5](#65-how-to-define-a-workflow)) |
+| `TestState` API enhancements (from November 2025) | You can mock service integrations and HTTP Tasks to test state logic without calling the actual service, test `Map`, `Parallel`, and `Activity` states with mocked responses, and set execution context such as the retry attempt or the `Map` iteration position. Available through the AWS CLI and SDKs |
 
 #### Two Unsupported Tools
 
@@ -1315,26 +1303,28 @@ The documentation directs you to **unit test state machine logic before deployme
 
 > — Source: [Testing and debugging Step Functions state machines](https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html)
 
+> — Source: [Testing state machines with TestState API](https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html)
+
 ### 9.2 Logging and Monitoring 🆕
 
-The logging and monitoring path is often summarized as "Amazon CloudWatch metrics, CloudWatch Logs, AWS X-Ray, and other tools." Filling in those "other tools" gives six.
+The Step Functions documentation lists six logging and monitoring tools: CloudWatch metrics, automated event delivery, CloudTrail, CloudWatch Logs, X-Ray, and User Notifications.
 
 | Tool | What you see |
 |---|---|
 | CloudWatch **metrics** | Workflow execution metrics |
 | **Automate event delivery** | Delivers state change events through the EventBridge integration |
 | **CloudTrail** | API call auditing |
-| CloudWatch **Logs** | Execution logs. **Required for Express workflows** ([Section 6.4](#64-workflow-types-standard-and-express)) |
+| CloudWatch **Logs** | Execution logs. Express workflows do not have their execution history stored by Step Functions, so you must turn on logging to see it ([Section 6.4](#64-workflow-types-standard-and-express)) |
 | **X-Ray** | Tracing data |
 | **User Notifications** | Event notifications |
 
-What tends to get lumped into "other tools" is CloudTrail (API call auditing), EventBridge event delivery, and User Notifications.
+CloudTrail audits API calls, EventBridge event delivery passes state change events on to other targets, and User Notifications sends event notifications.
 
 > — Source: [Logging and monitoring AWS Step Functions service performance](https://docs.aws.amazon.com/step-functions/latest/dg/monitoring-logging.html)
 
 ### 9.3 Versions and Aliases 🆕
 
-State machine versions and aliases are the **Step Functions deployment unit** corresponding to Lambda versions and aliases in module 9 and API Gateway stages in module 10, so this is an easy gap to leave in the course flow.
+State machine versions and aliases are the **Step Functions deployment unit** corresponding to Lambda versions and aliases in module 9 and API Gateway stages in module 10.
 
 | Item | Content |
 |---|---|
@@ -1388,8 +1378,8 @@ The first four items were verified against external documentation. The last four
 | Item | Courseware statement | Verified content | Source |
 |---|---|---|---|
 | Name of the visualization tool | Some source material says `State Function Workflow Studio`; elsewhere it says `Workflow Studio` | The official name is **Workflow Studio**. It is the visual tool for editing workflows in the Step Functions console and offers the Design, Code, and Config modes. In addition to the console it is available in **AWS Infrastructure Composer** and the **AWS Toolkit for VS Code** | [Workflow Studio](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html) |
-| Account ID in a `Resource` ARN | `arn:aws:lambda:us-east-1:12342:function:Iterate` — the account ID field has only **five digits** | The general ARN format is `arn:partition:service:region:account-id:resource-id`, and `account-id` is a **12-digit** AWS account ID without hyphens (documentation example `123456789012`). The courseware value is not a valid ARN. Conversely, the `FunctionName` ARN in the sequential workflow example contains a 12-digit number that looks like a real account, so this document replaced both with example values | [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) |
-| Number of state types | Some source material groups `Succeed or Fail` into one item and presents **7** | The official workflow state reference list has **8**: `Task`, `Choice`, `Parallel`, `Map`, `Pass`, `Wait`, `Succeed`, `Fail`. Workflow Studio classifies the 7 other than `Task` (Actions) as Flow states. The description of each state itself matches the documentation | [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-states.html) |
+| Account ID in a `Resource` ARN | `arn:aws:lambda:us-east-1:12342:function:Iterate` — the account ID field has only **five digits** | The general ARN format is `arn:partition:service:region:account-id:resource-id`, and `account-id` is a **12-digit** AWS account ID without hyphens (documentation example `123456789012`). The courseware value is not a valid ARN. Conversely, the `FunctionName` ARN in the sequential workflow example contains a 12-digit number that looks like a real account, so this document replaced both with example values | [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) · [View AWS account identifiers](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html) |
+| Number of state types | Some source material groups `Succeed or Fail` into one item and presents **7** | The official workflow state reference list has **8**: `Task`, `Choice`, `Parallel`, `Map`, `Pass`, `Wait`, `Succeed`, `Fail`. Workflow Studio classifies the 7 other than `Task` (Actions) as Flow states. The description of each state itself matches the documentation | [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-states.html) |
 | Input/output processing fields | The original shows **4** (`InputPath`, `Parameters`, `ResultPath`, `OutputPath`) in a diagram and lists **3** (`InputPath`, `Parameters`, `ResultSelector`) in the body — **they disagree** | The accurate list for a state machine using JSONPath has **5** fields, applied in the order `InputPath` → `Parameters` → `ResultSelector` → `ResultPath` → `OutputPath` | [Processing input and output](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-input-output-filtering.html) |
 | Lost strikethrough in the serverless list | The seven items in the "traditional deployment and operations" and "serverless deployment and operations" lists were **extracted as identical text** | The original appears to have used strikethrough on the serverless side to show which tasks go away, but that cannot be distinguished from the text alone. This document separated what goes away in a table, based on the serverless definition ([Section 4.2](#42-what-goes-away-with-serverless)) | — (see [Section 10.5](#105-items-we-could-not-verify)) |
 | "Three layers" versus nine layers | The original says "the three layers of your stack" and lists compute, application integration, and data storage, yet presents **nine layers** in the body | The same material also places Step Functions under "application integration" while giving it its own "orchestration" layer. This document organizes around the nine layers and marks the three layers as the core three pillars among them ([Section 4.4](#44-the-serverless-application-stack)) | — (see [Section 10.5](#105-items-we-could-not-verify)) |
@@ -1398,22 +1388,11 @@ The first four items were verified against external documentation. The last four
 
 ### 10.2 Changed Behavior and Defaults
 
-| Item | Courseware statement | Current | Source |
-|---|---|---|---|
-| Workflow type selection | The courseware introduces Step Functions and presents the define-visualize-run flow but **never mentions workflow types** | You **must choose Standard (the default) or Express** when you create a state machine, and you cannot change it after creation. Standard is up to 1 year, exactly-once, and billed by state transitions; Express is up to 5 minutes, at-least-once (asynchronous) or at-most-once (synchronous), and billed by number of executions and duration. Express does not support the `.sync` or `.waitForTaskToken` patterns, Distributed Map, Activities, or redrive | [Choosing workflow type](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html) |
-| How data is passed and transformed | The courseware's ASL definitions explain it **only with JSONPath-based fields and `$` notation** | **JSONata** has been added as a query and transformation language, and **JSONata is recommended for new state machines.** Selecting JSONata reduces the five JSONPath fields to just `Arguments` and `Output`, and `.$` is not used in JSON key names. In addition, the `Assign` field of **variables** lets you reference data stored in one step from any later step. A state machine that does not specify a query language defaults to JSONPath for backward compatibility, so **the courseware examples still work** | [Transforming data with JSONata](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html) |
-| Scope of integration targets | The courseware presents nine services plus "and many more" | There are now two integration types. **Optimized integrations** provide customized options for specific services and the table lists 21 services, while **AWS SDK integrations** call the API actions of over 200 services directly in the form `arn:aws:states:::aws-sdk:service:API`. In addition, an **HTTP Task** using the `arn:aws:states:::http:invoke` resource can call HTTPS APIs outside AWS | [AWS SDK service integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html) |
-| Processing modes of the `Map` state | The courseware describes it only as "runs the same steps for multiple items of an array in the state input," so **processing modes are not distinguished** | **Inline** (the default) takes only a JSON array as input, supports up to **40** concurrent iterations, and adds iteration history to the parent execution history. **Distributed** runs each iteration as a child workflow execution with its own execution history (**10,000 parallel** if not specified), can read input from large-scale data sources in Amazon S3, and is **Standard only** | [Map state in Distributed mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html) |
-| Amazon CloudWatch Events | The courseware lists only the EventBridge name and **does not cover the former name** | Amazon EventBridge was previously called **Amazon CloudWatch Events**. The default event bus and the rules created in CloudWatch Events also appear in the EventBridge console, and because it **uses the same API, existing code continues to work.** However, new features added to EventBridge (partner events, the schema registry, EventBridge Pipes, and so on) are not added to CloudWatch Events | [EventBridge is the evolution of CloudWatch Events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html) |
+This module has no items where a courseware statement differs from the current documentation. Features the courseware does not cover are collected in [Section 10.4](#104-what-this-material-adds).
 
 ### 10.3 Discouraged and Unsupported Items
 
-| Item | Status | Replacement | Source |
-|---|---|---|---|
-| The `Iterator` field of the `Map` state and the `Parameters` field inside `Map` | **Deprecated.** Existing definitions continue to work, but the documentation strongly recommends changing them | `Iterator` → **`ItemProcessor`**, `Parameters` inside `Map` → **`ItemSelector`**. The `Iterator` in the iteration pattern example is **the name of a Task state**, not a field of the Map state, so it is unrelated to this deprecation | [Map state in Inline mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html) |
-| **AWS Step Functions Local** and the data flow simulator | **Unsupported.** Step Functions Local does not provide feature parity and does not support optimized service integrations, cross-account access, or Distributed Map | Test individual states with **Test State** in the console or the **`TestState` API**. You can also test individual states inside Workflow Studio in the AWS Toolkit for VS Code | [Testing and debugging state machines](https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html) |
-
-The courseware does not mention either tool. They are left here because they are the first path learners take when looking for a local testing method.
+This module has no courseware items that are discouraged or no longer supported. The support status of tools the courseware does not mention (Step Functions Local and the data flow simulator) and the deprecated `Map` fields are in [Section 10.4](#104-what-this-material-adds).
 
 ### 10.4 What This Material Adds
 
@@ -1423,8 +1402,8 @@ The courseware does not mention either tool. They are left here because they are
 | The JSONata query language | Implements the JSONata 2.0.6 specification (no `$eval`, uses `$parse`). The `QueryLanguage` field can be set at the state machine top level and on individual states. Expression syntax `"{% ... %}"`, and leading or trailing whitespace is a validation error. Reserved variable `$states` (`input`, `result`, `errorOutput`, `context`) | It is the recommended query language for new state machines, so you meet it by default in the lab console and need to read it alongside the courseware's JSONPath examples | [Transforming data with JSONata](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html) |
 | Workflow variables | Declared and assigned with `Assign`. Up to 256 KiB per state, names up to 80 characters, Unicode Identifier rules. Available on `Pass`, `Task`, `Map`, `Parallel`, `Choice`, and `Wait`. Workflow-local scope, with the inside of `Parallel` and `Map` states forming a separate scope | They are what you reach for once state output passed only to the next step is not enough, which real designs routinely require | [Passing data between states with variables](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-variables.html) |
 | Official names and ASL notation of the three integration patterns | **Request Response** (no suffix) / **Run a Job** (`.sync`) / **Wait for a Callback with Task Token** (`.waitForTaskToken`). A callback resumes with `SendTaskSuccess` or `SendTaskFailure` and can wait up to the one-year quota. The `arn:aws:states:` prefix is the integration namespace and `:::` means the Region and account are empty | You need these names the moment you add a suffix to a resource URI, so they come up at the very first step of the lab | [Service integration patterns](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html) |
-| AWS SDK integrations | Call the API actions of over 200 services in the form `arn:aws:states:::aws-sdk:serviceName:apiAction`. Parameters are PascalCase, and error names are `ServiceName.ErrorName` always with the `Exception` suffix. **IAM policies are not generated automatically**, so the role policy must be configured manually | IAM policies are not generated automatically, and without knowing this the state machine is created but the execution fails with a permissions error | [AWS SDK service integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html) |
-| HTTP Task | `arn:aws:states:::http:invoke`. Calls third-party SaaS public APIs and private APIs inside a VPC. EventBridge connection (Basic, OAuth, API Key) and a Secrets Manager secret. `ApiEndpoint` and `Method` required. 60-second hard timeout, `States.Http.Socket` error, no mTLS, token bucket 300/300 | It is the only built-in way to call SaaS and private APIs outside AWS, which the courseware does not cover but real scenarios need | [Call HTTPS APIs](https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html) |
+| AWS SDK integrations | Call the API actions of over 400 services (the documentation says over 19,000 API actions) in the form `arn:aws:states:::aws-sdk:serviceName:apiAction`. Parameters are PascalCase, and error names are `ServiceName.ErrorName` always with the `Exception` suffix. **IAM policies are not generated automatically**, so the role policy must be configured manually. The documentation recommends optimized integrations when possible | IAM policies are not generated automatically, and without knowing this the state machine is created but the execution fails with a permissions error | [AWS SDK service integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html) · [Integrating services with Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html) |
+| HTTP Task | `arn:aws:states:::http:invoke`. Calls third-party SaaS public APIs and private APIs inside a VPC. EventBridge connection (Basic, OAuth, API Key) and a Secrets Manager secret. `ApiEndpoint` and `Method` required, and the connection is recommended to be specified with `InvocationConfig` (`Authentication` is kept for backward compatibility). 60-second hard timeout, `States.Http.Socket` error, no mTLS, token bucket 300/300 | It is the only built-in way to call SaaS and private APIs outside AWS, which the courseware does not cover but real scenarios need | [Call HTTPS APIs](https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html) |
 | Distributed Map and `Map Run` | A child workflow execution per iteration. 10,000 parallel if not specified. Input from a single JSON or CSV file or a set of objects in S3. The `Map Run` resource and the `DescribeMapRun` API. The `ItemReader`, `ItemProcessor`, `Label`, and `ResultWriter` fields, and the `states:StartExecution` and `states:DescribeExecution` permissions | It is the only option for large-scale processing beyond the 256 KiB, 25,000-event, and 40-iteration limits, which you inevitably hit as scale grows | [Map state in Distributed mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html) |
 | Constraints of the `Choice` state | `Choices` is required (at least one rule) and `Default` is recommended. **If there is no `Default` and no rule evaluates to `true`, the state machine throws an error.** `Choice` does not support `End`. A JSONPath rule uses `Variable` plus an operator (with a `Path` suffix on the operator to compare against another value); a JSONata rule uses `Condition` plus a per-rule `Assign` | A single missing `Default` halts the state machine with a runtime error, so this guards the spot that breaks most often in practice | [Choice workflow state](https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html) |
 | Default values and constraints of the error handling fields | Every state except `Pass` and `Wait` can raise an error. A catcher is available only on `Task`, `Parallel`, and `Map`. `States.ALL` must appear alone and cannot catch `States.DataLimitExceeded` or `States.Runtime`. Retrier defaults are `IntervalSeconds` 1, `MaxAttempts` 3, and `BackoffRate` 2.0, with `MaxDelaySeconds` and `JitterStrategy` supported | Without the retry and exception defaults and the `States.ALL` constraints, resilience design does not behave as intended | [Handling errors](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) |
@@ -1439,15 +1418,19 @@ The courseware does not mention either tool. They are left here because they are
 | The Step Functions pricing model | Standard is billed by number of state transitions (including retries); Express by number of requests and duration (rounded up to 100 ms) and memory (in 64 MB increments). The free tier of 4,000 state transitions per month is indefinite. Express console testing also counts as a request. Distributed Map is billed one state transition per iteration; Inline Map is not | Design choices translate straight into cost (retries billed as state transitions, for example), which the decision to adopt Step Functions depends on | [AWS Step Functions Pricing](https://aws.amazon.com/step-functions/pricing/) |
 | Six logging and monitoring tools | CloudWatch metrics, EventBridge event delivery, CloudTrail API calls, CloudWatch Logs, X-Ray tracing, User Notifications | It fills in what the courseware lumped into 'other tools,' giving the full picture of how to observe the workflow in operation | [Logging and monitoring](https://docs.aws.amazon.com/step-functions/latest/dg/monitoring-logging.html) |
 | The saga orchestration pattern | When 2PC cannot be used in a distributed system, a central orchestrator and compensatory transactions maintain data integrity. Considerations are complexity, eventual consistency, idempotency, lack of transaction isolation (semantic locks), observability, latency, and single point of failure. Implemented with a Step Functions Standard workflow | The courseware's workflow example does not address rolling back a transaction spanning several services that fails partway through | [Saga orchestration pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) |
-| Bounded contexts and domain-driven design | REL03-BP02. Set service boundaries with domain models and bounded contexts. Anti-patterns are organizing teams around technical domains, applications spanning multiple domain responsibilities, and sharing domain dependencies. Event storming, bubble context, anti-corruption layer. Monolith decomposition by business capability, by subdomain, and by transaction | It turns the domain-driven design the courseware gave as a one-line example into actionable guidance for setting service boundaries | [REL03-BP02](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_business_domains.html) |
+| Bounded contexts and domain-driven design | REL03-BP02. Set service boundaries with domain models and bounded contexts. Anti-patterns are organizing teams around technical domains, applications spanning multiple domain responsibilities, and sharing domain dependencies. Event storming, bubble context, anti-corruption layer. Monolith decomposition by business capability, by subdomain, and by transaction | It turns the domain-driven design the courseware gave as a one-line example into actionable guidance for setting service boundaries | [REL03-BP02](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp02.html) |
 | Three microservices patterns and a caveat | The whitepaper presents API driven, event driven, and **data streaming**. It also adds the caveat to "consider the scale, complexity, and specific use case and decide case by case, because in some cases a monolithic architecture or another approach may be more appropriate" | It supplements the courseware's two-pattern, benefits-only presentation with a third pattern and the 'not always the answer' caveat | [Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html) |
 | The three ways EventBridge processes events | **Event buses** (many sources to many targets with optional transformation before delivery), **Pipes** (point-to-point from a single source to a single target with advanced transformation and enrichment), and **Scheduler** (recurring cron and rate schedules, one-time invocations, flexible delivery time windows, retry limits, and maximum retention time) | It distinguishes when to use each part of EventBridge, which the courseware only listed by name, to support design decisions | [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) |
+| EventBridge Custom Event Bus | Delivers events to subscribers that consumers create, retains events for 1 to 365 days, delivers in order (FIFO) within an event group, replays from a point in the past, and lets a subscriber pause and resume. The rules-and-targets approach remains available as Custom Event Bus - Classic. The documentation says to start with the Custom Event Bus for new applications | Knowing that there are two kinds of event bus keeps the design decision accurate | [What is the EventBridge Custom Event Bus?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.html) |
 | SQS standard and FIFO queues | Standard offers nearly unlimited API calls per second, at-least-once delivery, and best-effort ordering. FIFO offers 3,000 messages per second with batching (30,000 transactions in high throughput mode), exactly-once processing, ordering within a message group, and `MessageDeduplicationId` | Placing a queue between microservices forces a real choice of one type, so this provides the criteria | [Amazon SQS queue types](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html) |
 | The Lambda concurrency limit | Concurrency = average requests per second × average processing time in seconds. 1,000 by default per Region (can be raised). Reserved concurrency has no additional charge; provisioned concurrency does | Knowing that 'scales automatically' happens within an account limit rather than infinitely makes scaling design accurate | [Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
-| Criteria for choosing between Fargate and Lambda | Execution time: no hard limit on Fargate / 15 minutes per invocation on Lambda. State: Fargate can hold memory state / Lambda is stateless. Concurrency: Fargate by cluster capacity / Lambda 1,000 by default. Long-running and batch work suits Fargate; event-driven work suits Lambda | It splits the two compute options the courseware only placed side by side, by execution time, state, and concurrency, to guide workload choice | [AWS Fargate or AWS Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
-| Transitioning to event-driven architecture | The first step of the serverless learning path. An event represents a change or update in state and can carry state or only identifiers. The eight request/response steps are divided among API Gateway, Lambda, and DynamoDB. Producers do not know their consumers, which makes extension easier | It is the first step of the serverless learning path, so understanding how services interact through events unlocks later design | [Transitioning to event-driven architecture](https://docs.aws.amazon.com/serverless/latest/devguide/serverless-transition.html) |
+| Criteria for choosing between Fargate and Lambda | Execution time: no hard limit on Fargate / up to 30 minutes per invocation on Lambda (Lambda documentation; the two comparison guides say 15 minutes). State: Fargate can hold memory state / Lambda is stateless. Concurrency: Fargate by cluster capacity / Lambda 1,000 by default. Long-running and batch work suits Fargate; event-driven work suits Lambda | It splits the two compute options the courseware only placed side by side, by execution time, state, and concurrency, to guide workload choice | [AWS Fargate or AWS Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) · [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| Benefits and limits of event-driven architecture | An event represents a change or update in state. Producers do not need to know which downstream services will respond, so components scale, deploy, and evolve independently. With a serverless architecture and DynamoDB no connection pool is needed. Other teams can add features without affecting existing services, but latency is variable, so workloads that need consistently low latency are poor candidates | Weighing the benefits and the limits together before choosing event-driven integration keeps design judgments accurate | [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html) · [Creating event-driven architectures with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html) |
 | The strangler fig pattern procedure and best practices | Proxy → pass-through → move the implementation to a new service → repeat → retire the legacy system. Best practices are components with good test coverage and low technical debt, components with scalability requirements, and components that change and deploy often | It makes the decoupling procedure the courseware only linked to concrete, with steps and selection criteria, so monolith decomposition is actionable | [The strangler fig pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-aspnet-web-services/fig-pattern.html) |
 | The purpose of the loop iteration tutorial | For tracking the number of loops in a state machine. Breaks a large task or long-running execution into smaller pieces, or ends an execution after a certain number of events. Also used to periodically end and restart a long-running execution to avoid exceeding service quotas. The runtime selected in the current documentation is Node.js | Knowing when to use this pattern (tracking loop counts, avoiding quota limits) is what lets you carry the example into practice | [Iterate a loop with a Lambda function](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-create-iterate-pattern-section.html) |
+| Deprecated `Iterator` and `Parameters` fields of the `Map` state | `Iterator` is replaced by `ItemProcessor`, and `Parameters` inside `Map` by `ItemSelector`. Existing definitions continue to work, but the documentation strongly recommends changing them. The `Iterator` in the iteration pattern example is the name of a `Task` state, not a `Map` field, so this deprecation does not apply to it | Learners who run into older definitions need to write the new fields | [Map state in Inline mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html) |
+| Step Functions Local and the data flow simulator | The documentation marks both as unsupported. Step Functions Local does not provide feature parity and does not support optimized service integrations, cross-account access, or Distributed Map. The documentation directs you to unit test state machine logic before deployment with the `TestState` API | They are the first path learners take when looking for a local testing method, so their support status is shown | [Testing and debugging state machines](https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html) |
+| `TestState` API enhancements | The documentation says they start in November 2025. Mock service integrations and HTTP Tasks, test `Map`, `Parallel`, and `Activity` states with mocked responses, and set execution context such as the retry attempt or the `Map` iteration position. Available through the AWS CLI and SDKs | It extends testing an individual state into automated unit tests | [Testing state machines with TestState API](https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html) |
 
 ### 10.5 Items We Could Not Verify
 
@@ -1456,7 +1439,10 @@ We record these honestly. Confirm them before stating them definitively in class
 | Item | Status |
 |---|---|
 | An AWS documentation definition of "modern application" | **We could not find an AWS documentation page carrying the same wording** as the definition in the courseware (a cloud-native application developed from a combination of modern technology, architecture, software delivery practices, and operational processes). What we did confirm is that the `Implementing Microservices on AWS` whitepaper describes microservices, serverless, and event-driven architecture in the same direction. This document carries the courseware definition over **explicitly attributed to the courseware** |
-| The full list of services with optimized integrations | We confirmed that integrations are divided into optimized integrations and AWS SDK integrations, that the optimized integration table **lists 21 services**, and that AWS SDK integrations support over 200 services. **We did not retrieve the full list of names of those 21 services.** This document lists only the five the documentation gives as examples: API Gateway, Athena, AWS Batch, Bedrock, and Bedrock AgentCore. If you need to know whether a specific service has an optimized integration for a lab, check the integration table directly |
+| The relationship between Amazon CloudWatch Events and EventBridge | The earlier version said EventBridge was previously called Amazon CloudWatch Events and that both use the same API. The page it relied on, `eb-cwe-now-eb.html`, moved on December 22, 2026 with an HTTP 302 to the first page of the EventBridge User Guide, which has no such content, and we found no other official page with the same statement. **We could not confirm the rename or the identical API, so we removed it from the body** |
+| Event-driven architecture in the Serverless Developer Guide | The address the earlier version cited for the Serverless Developer Guide (`serverless/latest/devguide/serverless-transition.html`) now redirects (HTTP 301) to the serverless service selection guide, and the moved page has no "first step of the serverless learning path," no eight-step comparison of the traditional request/response cycle, and no statement that an event can carry only identifiers. **We could not confirm those statements, so we removed them from the body** |
+| The per-invocation time limit of Lambda | The Lambda documentation says an Event Function can run for up to 30 minutes, while the Fargate and Lambda comparison guide (updated August 21, 2026) and the serverless service selection guide (updated September 4, 2026) say 15 minutes per invocation. **This material follows the Lambda documentation's 30 minutes and could not confirm which document's update accounts for the difference** |
+| The full list of services with optimized integrations | We confirmed that integrations are divided into optimized integrations and AWS SDK integrations, that the optimized integration table **lists 21 services**, and that AWS SDK integrations support over 400 services. **We did not retrieve the full list of names of those 21 services.** This document lists only the five the documentation gives as examples: API Gateway, Athena, AWS Batch, Bedrock, and Bedrock AgentCore. If you need to know whether a specific service has an optimized integration for a lab, check the integration table directly |
 | Whether the current documentation recommends replacing the loop iteration pattern with the `Map` state | We confirmed that the tutorial referenced by the courseware is still valid and that the documentation explains the purpose of the pattern. **We did not find a statement that the documentation recommends using the `Map` state instead of this pattern.** Because the two features solve different problems (tracking loop counts versus processing array items in parallel), we did not state it definitively |
 | Whether the `Fail` state that `Catch` targets in the sequential workflow example was defined in the courseware original | The extracted text is truncated after `MaxAttempts`, so **we cannot confirm it.** This document added a `Fail` state to produce a parseable definition. For the same reason we cannot know the courseware original's `BackoffRate` value and filled it in with the documented default of 2.0 |
 | Four courseware notation errors | The lost strikethrough in the serverless list, the "three layers" versus nine layers, the title and `Comment` mismatch of the sequential workflow example, and the left double quotation marks in the iteration pattern example are all cases where **the courseware disagrees with itself, or the notation broke during extraction.** They are not the kind of fact AWS documentation can verify, so we corrected only the notation without attaching a source citation |

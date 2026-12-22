@@ -21,7 +21,7 @@
 >
 > - 🆕 강의에서 다루지 않은 내용. AWS 공식 문서로 확인해 더한 항목입니다.
 > - 🔄 강의 당시와 달라져 교정한 항목입니다. 무엇이 어떻게 달라졌는지는 [10장](#10-교재-대비-변경-사항)에 모아 두었습니다.
-> - 검증일: 2026년 8월 31일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
+> - 검증일: 2026년 12월 22일. 이후 문서가 갱신될 수 있으니 시험·실무 적용 전에는 링크된 원문을 확인하세요.
 
 ---
 
@@ -70,19 +70,23 @@
 
 이 모듈의 범위는 마이크로서비스를 중심으로 한 모던 애플리케이션 개발의 이점과 오케스트레이션을 비롯한 추가 고려 사항입니다. 모던 애플리케이션의 개발 민첩성과 관찰 기능은 다른 모듈에서 다룹니다.
 
-### 1.1 이 모듈에서 가장 크게 달라진 것 🆕
+### 1.1 이 모듈에서 먼저 알아 둘 Step Functions 기능 🆕
 
-강의 이후 Step Functions에 추가된 기능이 많습니다. 강의에서 가장 먼저 마주칠 다섯 가지를 미리 짚어 둡니다. 각 항목의 근거는 해당 절에 있습니다.
+상태 머신을 만들고 실행할 때 가장 먼저 마주칠 다섯 가지를 미리 짚어 둡니다. 각 항목의 근거는 해당 절에 있습니다.
 
-| 달라진 것 | 이전 | 현재 |
-|---|---|---|
-| 워크플로 유형 | 언급 없음 | 상태 머신을 만들 때 Standard 또는 Express를 **반드시 선택**하고, 생성 후에는 변경할 수 없습니다 ([6.4절](#64-워크플로-유형-standard-와-express)) |
-| 쿼리 언어 | JSONPath와 `$` 표기법만 | JSONata가 추가되었고 **새 상태 머신에는 JSONata를 권장**합니다 ([7.4절](#74-jsonata-와-변수)) |
-| 통합 대상 | 9개 서비스 + "그 외 다수" | 최적화 통합 + **AWS SDK 통합(200개 이상 서비스)** + HTTP Task ([8.2절](#82-최적화-통합과-aws-sdk-통합)) |
-| Map 상태 | 처리 모드 구분 없음 | Inline(최대 40 동시 반복)과 **Distributed**(대규모 병렬) ([7.6절](#76-map-상태-inline-과-distributed)) |
-| 배포·복구 단위 | 언급 없음 | 상태 머신 **버전·별칭**과 실패한 실행의 **redrive** ([9.3절](#93-버전과-별칭) · [9.4절](#94-실패한-실행-다시-시작하기-redrive)) |
+| 항목 | 내용 |
+|---|---|
+| 워크플로 유형 | 상태 머신을 만들 때 Standard 또는 Express를 **반드시 선택**하고, 생성 후에는 변경할 수 없습니다 ([6.4절](#64-워크플로-유형-standard-와-express)) |
+| 쿼리 언어 | JSONPath와 JSONata 두 가지가 있고 **새 상태 머신에는 JSONata를 권장**합니다 ([7.4절](#74-jsonata-와-변수)) |
+| 통합 대상 | 최적화 통합 + **AWS SDK 통합(400개 이상 서비스)** + HTTP Task ([8.2절](#82-최적화-통합과-aws-sdk-통합)) |
+| Map 상태 | Inline(최대 40 동시 반복)과 **Distributed**(대규모 병렬) 두 처리 모드 ([7.6절](#76-map-상태-inline-과-distributed)) |
+| 배포·복구 단위 | 상태 머신 **버전·별칭**과 실패한 실행의 **redrive** ([9.3절](#93-버전과-별칭) · [9.4절](#94-실패한-실행-다시-시작하기-redrive)) |
 
 > — 출처: [Choosing workflow type in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)
+
+> — 출처: [Transforming data with JSONata in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html)
+
+> — 출처: [Integrating services with Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html)
 
 ---
 
@@ -225,7 +229,7 @@ AWS 백서 `Implementing Microservices on AWS`(2023년 7월 31일 발행)도 같
 - 마이크로서비스를 사용하여 애플리케이션을 개별화 구성 — API를 통해 제대로 정의된 인터페이스 / 각 마이크로서비스는 단일 기능에 맞게 최적화됨 / 각 서비스는 다른 서비스와는 별개임
 - 예: 도메인 주도 설계 — 마이크로서비스의 기능은 도메인 컨텍스트 내에 존재 / 다른 도메인과의 통합 지점 정의
 
-도메인 주도 설계는 한 줄 예시에 그치기 쉽지만, AWS Well-Architected 신뢰성 원칙 **REL03-BP02**는 이를 실행 가능한 지침으로 풀어냅니다. 마이크로서비스는 도메인 모델과 **바운디드 컨텍스트(bounded context)** 를 써서 비즈니스 컨텍스트 경계에 맞춰 서비스 경계를 그립니다. 바운디드 컨텍스트는 비즈니스 로직을 격리·캡슐화해 팀이 장애 처리 방법을 더 잘 판단하게 합니다.
+AWS Well-Architected Framework의 **REL03-BP02**는 도메인 주도 설계를 실행 가능한 지침으로 풀어냅니다. 서비스 경계를 UI나 데이터베이스 같은 기술 계층이 아니라 비즈니스 도메인에 맞추면 각 팀이 일관된 기능 단위를 맡아 자체 안정성 요구 사항을 정할 수 있습니다. 도메인 주도 설계(DDD)의 중심 개념은 **바운디드 컨텍스트(bounded context)** 로, 도메인 모델과 용어가 일관되고 독립적으로 유지되는 경계입니다. 서비스 하나가 바운디드 컨텍스트 하나에 대응하면 팀이 다른 도메인과 협의하지 않고 장애 처리 방법을 판단하고 변경을 배포할 수 있습니다.
 
 문서가 제시하는 안티 패턴은 앞서 본 모놀리스의 "기술 계층 중심으로 구성"과 정확히 겹칩니다.
 
@@ -238,9 +242,9 @@ AWS 백서 `Implementing Microservices on AWS`(2023년 7월 31일 발행)도 같
 | 구현 단계 | 바운디드 컨텍스트로 도메인을 서비스로 나누기 |
 | 구현 단계 | 기존 모놀리스에는 버블 컨텍스트나 안티 커럽션 레이어 같은 전술적 기법 적용 |
 
-모놀리스 분해에는 **비즈니스 역량별·서브도메인별·트랜잭션별** 패턴이 도메인 주도 접근과 잘 맞습니다.
+기존 모놀리스를 분해할 때는 임의로 나누지 않고 **비즈니스 역량·서브도메인·트랜잭션** 경계를 따라 리팩터링하도록 안내합니다.
 
-> — 출처: [REL03-BP02 Build services focused on specific business domains and functionality](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_business_domains.html)
+> — 출처: [REL03-BP02 Build services focused on specific business domains and functionality](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp02.html)
 
 ### 3.5 통합 패턴: API 기반과 이벤트 기반
 
@@ -258,18 +262,13 @@ AWS 백서 `Implementing Microservices on AWS`(2023년 7월 31일 발행)도 같
 - 이벤트 기반 통신은 거의 무한대로 확장 가능하며, 0으로 크기를 조절할 수도 있어 비용 상의 이점을 누릴 수 있습니다.
 - 이벤트 기반 애플리케이션은 서비스와 서비스를 구축한 팀 간의 디커플링을 활성화합니다. 이러한 디커플링은 팀의 민첩성을 개선합니다.
 
-AWS Serverless Developer Guide는 이벤트 기반 아키텍처(EDA)를 **서버리스 학습 경로의 첫 단계**로 제시하며, 서비스가 이벤트를 통해 상호 작용하는 방식을 이해하는 것이 성공적인 서버리스 개발에 필수라고 기술합니다. 이벤트는 상태의 변화 또는 업데이트를 나타냅니다(장바구니에 담긴 항목, 스토리지에 업로드된 파일, 배송 준비가 된 주문). 이벤트는 수량·가격·통화처럼 상태를 담을 수도 있고 `customerId`·`orderId`처럼 관련 정보를 조회할 식별자만 담을 수도 있습니다.
+AWS 서버리스 서비스 선택 안내서는 서버리스 서비스가 **이벤트**로 통신한다고 설명합니다. 이벤트는 상태의 변화 또는 업데이트를 나타냅니다(장바구니에 담긴 항목, 스토리지에 업로드된 파일, 배송 준비가 된 주문). **이벤트 생산자는 어떤 다운스트림 서비스가 응답할지 알 필요가 없고**, 이 디커플링 덕분에 각 구성 요소가 독립적으로 확장·배포·발전할 수 있다고 안내합니다. 같은 문서는 서버리스 아키텍처에서 DynamoDB를 쓰면 **연결 풀이 필요 없다**고도 기술합니다.
 
-같은 문서가 요청/응답 주기와 이벤트 기반 구현을 대비하는 방식은 강의에서 쓸 만합니다.
+> — 출처: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 
-| 구분 | 애플리케이션이 직접 다루는 일 |
-|---|---|
-| 전통적인 요청/응답 | 인바운드 요청 수락 · 라우팅 · 전역 데이터와 유틸리티 서비스 생성 · 웹 훅 구현 · 요청 처리 · 응답 직렬화 · 메타데이터 추가 · 응답 전송 — 여덟 단계 |
-| 이벤트 기반 | API Gateway가 인바운드 URL·파라미터·쿼리 문자열·헤더를 추출해 이벤트를 만들고, Lambda가 그 이벤트를 처리합니다. DynamoDB도 서버리스이고 낮은 지연 시간으로 응답하도록 만들어져 **연결 풀이 필요 없습니다** |
+Lambda 문서는 이벤트 기반 구성의 확장성을 이렇게 설명합니다. 마이크로서비스가 이벤트를 SNS·SQS 같은 메시징 서비스에 게시하고 EventBridge가 이벤트 내용에 따라 라우팅하면, 다른 팀이 주문 처리·결제 처리 서비스에 영향을 주지 않고 기능을 추가할 수 있습니다. **이벤트 생산자는 이벤트 소비자를 알지 못하므로** 마이크로서비스 로직이 단순해질 수 있습니다. 반면 이벤트 기반 애플리케이션은 네트워크로 통신하므로 지연 시간이 일정하지 않고, 고빈도 거래처럼 일관되게 낮은 지연 시간이 필요한 워크로드는 적합하지 않다고 문서가 안내합니다.
 
-이벤트 기반 애플리케이션은 다른 서비스·시스템도 관찰할 수 있는 이벤트로 통신하고 **이벤트 생산자는 어떤 소비자가 수신 중인지 알지 못하므로**, 기존 워크플로를 방해하지 않고 확장하기가 더 쉽습니다.
-
-> — 출처: [Transitioning to event-driven architecture](https://docs.aws.amazon.com/serverless/latest/devguide/serverless-transition.html)
+> — 출처: [Creating event-driven architectures with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html)
 
 🆕 백서는 여기에 세 번째 패턴을 더합니다. API 기반·이벤트 기반 두 범주에 더해, 백서는 **API 기반(API driven) · 이벤트 기반(event driven) · 데이터 스트리밍(data streaming)** 세 가지 마이크로서비스 패턴을 다룹니다.
 
@@ -293,9 +292,11 @@ EventBridge는 이벤트를 사용해 애플리케이션 구성 요소를 연결
 
 > — 출처: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
 
-🔄 오래된 자료나 기존 코드에서 **Amazon CloudWatch Events**를 만나면 당황할 필요가 없습니다. Amazon EventBridge는 이전에 Amazon CloudWatch Events라고 불렸습니다. CloudWatch Events에서 만든 기본 이벤트 버스와 규칙이 EventBridge 콘솔에도 표시되고, EventBridge가 **동일한 CloudWatch Events API를 사용**하므로 CloudWatch Events API를 쓰는 코드는 그대로 동작합니다. 다만 EventBridge에 추가되는 새 기능(파트너 이벤트, 스키마 레지스트리, EventBridge Pipes 등)은 CloudWatch Events에 추가되지 않습니다.
+🆕 이벤트 버스는 현재 두 종류입니다. **Custom Event Bus**는 소비자가 만든 구독자(subscriber)에게 이벤트를 전달하고, 이벤트를 버스에 설정한 기간(1~365일) 동안 보존하며, 이벤트 그룹 안에서 순서대로(FIFO) 전달하고, 보존된 이벤트를 과거 시점부터 다시 읽을 수 있습니다. 규칙(rule)과 대상(target)으로 라우팅하는 기존 방식은 **Custom Event Bus - Classic**이라 부르며 계속 사용할 수 있습니다. 문서는 새 애플리케이션에는 Custom Event Bus로 시작하라고 안내합니다.
 
-> — 출처: [EventBridge is the evolution of Amazon CloudWatch Events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html)
+> — 출처: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
+
+> — 출처: [What is the EventBridge Custom Event Bus?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.html)
 
 #### SQS 큐 유형 선택
 
@@ -411,11 +412,9 @@ AWS 서버리스 제품 페이지도 같은 세 가지를 서버리스 기술의
 
 > — 출처: [Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
 
-### 4.2 서버리스에서 없어지는 작업 🔄
+### 4.2 서버리스에서 없어지는 작업
 
-서버리스로 넘어가면 없어지는 운영 작업과 그대로 남는 작업이 있습니다. 일부 원본 자료는 "기존 배포 및 운영"과 "서버리스 배포 및 운영"을 두 목록으로 나란히 놓으면서 서버리스 쪽에서 없어지는 작업을 취소선으로만 구분해, 텍스트로 옮기면 두 목록이 같아 보이는 문제가 있습니다.
-
-아래 표는 "서버리스 애플리케이션에서는 사용자가 서버를 프로비저닝, 크기 조정, 관리할 필요가 없다"는 정의를 근거로 두 목록을 구분한 것입니다. 외부 문서로 판별할 성질의 사실이 아니므로 별도 근거는 붙이지 않았습니다([10.1절](#101-교재와-다른-점)).
+서버리스로 넘어가면 없어지는 운영 작업과 그대로 남는 작업이 있습니다. AWS 서버리스 제품 페이지는 서버리스 기술이 용량 프로비저닝·패치 같은 인프라 관리 작업을 없애 주므로 코드 작성에 집중할 수 있다고 기술합니다. 아래 표는 서버리스 컴퓨팅의 정의("서버를 프로비저닝, 크기 조정, 관리할 필요가 없다")를 기준으로 기존 배포·운영 작업을 나눈 것입니다. 작업별 분류는 이 자료가 정리한 것이고 문서가 항목마다 명시한 내용은 아닙니다([10.1절](#101-교재와-다른-점)).
 
 | 기존 배포·운영에서 하던 일 | 서버리스에서는 |
 |---|---|
@@ -428,6 +427,8 @@ AWS 서버리스 제품 페이지도 같은 세 가지를 서버리스 기술의
 | 애플리케이션 모니터링 및 유지 관리 | **남습니다.** 대상이 서버가 아니라 애플리케이션으로 좁아집니다 |
 
 이렇게 얻는 결과는 이렇습니다. 이러한 오버헤드가 줄어들면 개발자는 확장 가능하고 신뢰할 수 있는 제품 개발에 더 많은 시간과 노력을 투자할 수 있습니다.
+
+> — 출처: [Serverless on AWS](https://aws.amazon.com/serverless/)
 
 ### 4.3 서버리스 컴퓨팅의 이점
 
@@ -446,7 +447,7 @@ AWS 서버리스 제품 페이지도 같은 세 가지를 서버리스 기술의
 > 애플리케이션 크기를 자동으로 조정할 수 있습니다. 또는 개별 서버 단위가 아니라 사용 단위(예: 처리량, 메모리)를 설정/해제하여 용량을 조정함으로써 애플리케이션을 크기 조정할 수도 있습니다.
 > 서버리스 애플리케이션은 가용성과 내결함성이 내장되어 있습니다. 애플리케이션을 실행하는 서비스가 기본적으로 대신 제공하므로 이러한 기능을 설계할 필요가 없습니다.
 
-### 4.4 서버리스 애플리케이션 스택 🔄
+### 4.4 서버리스 애플리케이션 스택
 
 서버리스 애플리케이션 스택은 아홉 개 계층에 서비스를 배치합니다.
 
@@ -462,7 +463,11 @@ AWS 서버리스 제품 페이지도 같은 세 가지를 서버리스 기술의
 | 개발자 도구 | AWS 도구 및 SDK |
 | 가시성 | Amazon CloudWatch, AWS X-Ray |
 
-🔄 여기에는 자료 안에서 어긋나는 지점이 하나 있습니다. 일부 원본 자료는 **"사용자 스택의 3가지 계층"** 이라며 컴퓨팅 · 애플리케이션 통합 · 데이터 저장 세 가지만 나열하는데, AWS Step Functions를 "애플리케이션 통합"에 넣기도 하고 "오케스트레이션"으로 따로 두기도 해 서로 어긋납니다. 이 문서는 9개 계층을 기준으로 정리하고, 3계층은 그중 핵심 세 축으로 봅니다. 외부 문서로 판별할 성질의 사실이 아니므로 별도 근거는 붙이지 않았습니다([10.1절](#101-교재와-다른-점)).
+서버리스 서비스 선택 안내서도 서버리스 서비스를 컴퓨팅, API 계층, 애플리케이션 통합, 오케스트레이션, 데이터 저장, 배포와 IaC, 관측 범주로 나눠 소개합니다.
+
+> — 출처: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
+
+이 스택을 핵심 세 축으로 줄이면 아래와 같습니다. AWS Step Functions는 애플리케이션 통합에 묶을 수도 있고 오케스트레이션 계층으로 따로 둘 수도 있어, 표에서는 두 계층에 걸쳐 표시했습니다. 이 분류는 이 자료가 정리한 것이며 문서가 이렇게 나누는 것은 아닙니다([10.1절](#101-교재와-다른-점)).
 
 | 핵심 3계층 | 나열되는 서비스 | 9계층에서의 대응 계층 |
 |---|---|---|
@@ -500,13 +505,19 @@ AWS 서버리스 제품 페이지도 같은 세 가지를 서버리스 기술의
 |---|---|---|
 | 무엇인가 | **컨테이너용** 서버리스 컴퓨팅 엔진. 주로 Amazon ECS와 함께 씁니다 | 이벤트에 응답해 코드를 **함수**로 실행합니다 |
 | 적합한 워크로드 | 장기 실행 애플리케이션, 마이크로서비스, 배치 처리 | 이벤트 기반 처리 |
-| 실행 시간 제한 | **하드 제한이 없습니다** | 호출당 **15분** |
+| 실행 시간 제한 | **하드 제한이 없습니다** | 호출당 최대 **30분**(Lambda 문서). 비교 안내서는 15분이라고 적습니다 |
 | 상태 관리 | 컨테이너가 실행 중 **메모리 상태를 유지**할 수 있습니다 | 설계상 **스테이트리스**여서 외부 저장소가 필요합니다 |
 | 동시성 한도 | 클러스터 용량 기반 | 기본 1,000(증액 가능) |
 
-Serverless Developer Guide도 같은 판단 기준을 제시합니다. 마이크로서비스가 주로 **배치 데이터 처리**에 쓰인다면 Fargate에 컨테이너 애플리케이션으로 배포하는 것이 더 적절할 수 있고, **온디맨드 데이터 처리**가 필요한 애플리케이션에는 Lambda 함수를 배포·유지하는 것이 훨씬 간단합니다.
+**문서마다 수치가 다릅니다.** 이 비교표의 출처인 Fargate와 Lambda 비교 안내서(2026년 8월 21일 갱신)는 Lambda의 호출당 실행 시간 제한을 15분이라고 적고, 서버리스 서비스 선택 안내서(2026년 9월 4일 갱신)도 Event Functions의 호출당 최대 시간을 15분이라고 적습니다. 반면 Lambda 문서는 Event Function이 최대 30분까지 실행될 수 있다고 적습니다. 이 자료는 Lambda 문서의 30분을 따랐고, 두 문서의 차이가 어느 쪽 갱신 때문인지는 확인하지 못했습니다([10.5절](#105-검증하지-못한-항목)).
+
+서버리스 서비스 선택 안내서도 같은 판단 기준을 제시합니다. 마이크로서비스가 주로 **배치 데이터 처리**를 맡는다면 Fargate가 알맞고, **온디맨드 데이터 처리**에는 Lambda가 배포·유지하기 더 간단하다고 안내합니다.
 
 > — 출처: [AWS Fargate or AWS Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html)
+
+> — 출처: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
+
+> — 출처: [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html)
 
 ---
 
@@ -577,7 +588,9 @@ Serverless Developer Guide도 같은 판단 기준을 제시합니다. 마이크
 
 이 흐름에서 클라이언트의 POST를 받는 API Gateway는 모듈 10에서 다룬 그 서비스입니다. API Gateway는 Step Functions의 최적화 통합 대상이기도 하고, 동기 Express 워크플로를 호출하는 진입점으로도 쓸 수 있습니다([6.4절](#64-워크플로-유형-standard-와-express) · [8.2절](#82-최적화-통합과-aws-sdk-통합)).
 
-> — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
+> — 출처: [Choosing workflow type in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)
+
+> — 출처: [Discover service integration patterns in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html)
 
 ### 6.2 비즈니스 로직 오케스트레이션 패턴
 
@@ -650,15 +663,15 @@ Express에는 동기(`StartSyncExecution`)와 비동기(`StartExecution`) 두 �
 
 워크플로를 정의하는 과정은 세 단계입니다.
 
-| 단계 | 표기 |
+| 단계 | 도구 |
 |---|---|
-| 정의 | JSON - Amazon States 언어 |
-| 시각화 | State Function Workflow Studio |
+| 정의 | Amazon States Language(JSON 기반) |
+| 시각화 | Workflow Studio |
 | 실행 및 모니터링 | — |
 
-🔄 두 가지를 교정합니다.
+🔄 도구 이름과 ASL 참조 문서, 두 가지를 짚어 둡니다.
 
-**첫째, 도구 이름.** 일부 원본 자료는 이 도구를 "State Function Workflow Studio"로 적기도 하지만 공식 이름은 **Workflow Studio**입니다. 또 콘솔 전용으로 알려지기 쉽지만, 현재는 Step Functions 콘솔 외에 **AWS Infrastructure Composer** 안에서와 **VS Code용 AWS Toolkit**을 통해서도 쓸 수 있고, VS Code에서는 개별 상태를 테스트할 수도 있습니다.
+**첫째, 도구 이름.** 공식 이름은 **Workflow Studio**입니다("State Function Workflow Studio"가 아닙니다). 이 도구는 Step Functions 콘솔 외에 **AWS Infrastructure Composer** 안에서와 **VS Code용 AWS Toolkit**을 통해서도 쓸 수 있고, VS Code에서는 개별 상태를 테스트할 수도 있습니다.
 
 | Workflow Studio | 내용 |
 |---|---|
@@ -672,7 +685,7 @@ Express에는 동기(`StartSyncExecution`)와 비동기(`StartExecution`) 두 �
 
 > — 출처: [Developing workflows in Step Functions Workflow Studio](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html)
 
-**둘째, ASL 참조 문서.** ASL 링크로 AWS 도메인이 아닌 `states-language.net`만 알려지기 쉽습니다. AWS 공식 문서에도 ASL 페이지가 있고, 그 페이지가 Amazon States Language Specification과 ASL 코드를 검증하는 `Statelint` 도구를 함께 참조합니다.
+**둘째, ASL 참조 문서.** ASL 명세는 AWS 도메인이 아닌 `states-language.net`에도 있지만, AWS 공식 문서에도 ASL 페이지가 있고 그 페이지가 Amazon States Language Specification과 ASL 코드를 검증하는 `Statelint` 도구를 함께 참조합니다.
 
 | Amazon States Language | 내용 |
 |---|---|
@@ -734,7 +747,7 @@ Step Functions 할당량은 [7.7절](#77-예제-lambda-로-루프-반복하기)�
 
 ### 7.1 상태 타입 여덟 개 🔄
 
-상태를 일곱 항목으로 세면서 **Succeed와 Fail을 한 항목으로 묶는** 경우가 있는데, 공식 워크플로 상태 참조 목록은 **여덟 개**이고, Workflow Studio는 `Task`(Actions)를 제외한 일곱 개를 Flow 상태로 분류합니다. 각 상태의 설명 자체는 문서와 일치합니다.
+공식 워크플로 상태 참조 목록은 상태 유형을 **여덟 개**로 나열합니다. Workflow Studio는 `Task`(Actions)를 제외한 일곱 개를 Flow 상태로 분류합니다.
 
 | 상태 | 설명 | Workflow Studio 분류 |
 |---|---|---|
@@ -744,8 +757,8 @@ Step Functions 할당량은 [7.7절](#77-예제-lambda-로-루프-반복하기)�
 | `Map` | 상태 입력에서 어레이의 여러 항목에 대해 동일한 단계를 실행합니다 | Flow |
 | `Pass` | 입력을 원 상태 그대로 또는 일부 수정된 데이터와 결합하여 출력으로 전달합니다 | Flow |
 | `Wait` | 지정된 기간 동안 흐름을 지연합니다 | Flow |
-| `Succeed` | Fail과 묶어 "통과/실패를 기준으로 흐름을 중단합니다"로 설명되기도 합니다 | Flow |
-| `Fail` | 같음 | Flow |
+| `Succeed` | 성공으로 워크플로를 중단합니다 | Flow |
+| `Fail` | 실패로 워크플로를 중단합니다 | Flow |
 
 모든 상태에 공통으로 적용되는 규칙입니다.
 
@@ -760,7 +773,7 @@ Step Functions 할당량은 [7.7절](#77-예제-lambda-로-루프-반복하기)�
 
 `Map`과 `Parallel`의 차이를 헷갈리기 쉽습니다. `Parallel`은 서로 다른 분기를 동시에 실행하고, `Map`은 **상태 입력 배열의 여러 항목에 같은 단계**를 실행합니다.
 
-> — 출처: [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-states.html)
+> — 출처: [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-states.html)
 
 ### 7.2 태스크 상태의 내부 구조
 
@@ -782,24 +795,14 @@ Step Functions 할당량은 [7.7절](#77-예제-lambda-로-루프-반복하기)�
 
 ### 7.3 JSONPath 데이터 흐름 필드 다섯 개 🔄
 
-이 필드 목록은 자료 안에서 어긋나기 쉽습니다. **일부 원본 자료는 다이어그램에 네 필드를 표기하고 본문에서는 조작 필드로 세 개를 나열하는데, 두 목록이 서로 다릅니다.**
-
-| 필드 | 다이어그램 표기 | 본문 나열 |
-|---|---|---|
-| `InputPath` | 있음 | 있음 |
-| `Parameters` | 있음 | 있음 |
-| `ResultSelector` | **없음** | 있음 |
-| `ResultPath` | 있음 | **없음** |
-| `OutputPath` | 있음 | **없음** |
-
-정확한 목록은 **다섯 개**이고, **적용 순서도 아래 순서**입니다.
+JSONPath를 쓰는 상태 머신에서 상태 간 데이터 흐름을 제어하는 필드는 **다섯 개**이고, **적용 순서도 아래 순서**입니다.
 
 | 순서 | 필드 | 하는 일 | 설명 |
 |---|---|---|---|
 | 1 | `InputPath` | 태스크에 전달할 JSON 입력 부분을 선택 | "태스크에 전달할 JSON 입력 부분을 결정합니다" |
 | 2 | `Parameters` | 액션에 보낼 데이터를 조정 | "정보를 연결된 리소스의 API 작업으로 전달합니다" |
 | 3 | (리소스 호출) | 태스크가 실제로 실행됩니다 | — |
-| 4 | `ResultSelector` | 액션 결과에서 이어 나갈 부분을 선택 | 다이어그램에 없음 |
+| 4 | `ResultSelector` | 액션 결과에서 이어 나갈 부분을 선택 | — |
 | 5 | `ResultPath` | 상태 입력과 태스크 결과의 조합을 출력으로 전달 | "출력으로 전달할 정보를 결정합니다" |
 | 6 | `OutputPath` | 출력 JSON을 걸러 다음 상태로 전달할 정보를 제한 | "전달된 데이터를 필터링합니다" |
 
@@ -809,7 +812,7 @@ Step Functions 할당량은 [7.7절](#77-예제-lambda-로-루프-반복하기)�
 
 ### 7.4 JSONata 와 변수 🆕
 
-JSONPath 기반 필드와 `$` 표기법만 다루기 쉽지만, 현재 Step Functions는 **JSONata**를 쿼리·변환 언어로 지원하고, **새 상태 머신에는 JSONata를 권장**합니다. 기존 JSONPath 예제가 지금도 동작하는 이유는 쿼리 언어를 지정하지 않은 상태 머신이 **하위 호환을 위해 JSONPath로 기본 설정**되기 때문입니다.
+Step Functions는 JSONPath와 **JSONata** 두 쿼리 언어를 지원하고, **새 상태 머신에는 JSONata를 권장**합니다. 쿼리 언어를 지정하지 않은 상태 머신은 **하위 호환을 위해 JSONPath로 기본 설정**되므로, 쿼리 언어를 지정하지 않은 기존 상태 머신은 JSONPath로 동작합니다.
 
 #### JSONata
 
@@ -863,7 +866,7 @@ Choice Rule의 형태는 쿼리 언어에 따라 다릅니다.
 
 ### 7.6 Map 상태: Inline 과 Distributed 🆕
 
-`Map` 상태는 처리 모드를 구분하지 않고 설명되기 쉽습니다. 현재 `Map` 상태에는 **두 처리 모드**가 있고, 어느 쪽을 쓰는지에 따라 동시성·입력 소스·과금이 모두 달라집니다.
+`Map` 상태에는 **두 처리 모드**가 있고, 어느 쪽을 쓰는지에 따라 동시성·입력 소스·과금이 모두 달라집니다.
 
 | 항목 | Inline 모드(기본) | Distributed 모드 |
 |---|---|---|
@@ -872,7 +875,7 @@ Choice Rule의 형태는 쿼리 언어에 따라 다릅니다.
 | 실행 이력 | 반복 이력이 **부모 워크플로 실행 이력에 추가**됩니다 | 반복마다 별도 이력을 가집니다 |
 | 동시 반복 | 최대 **40개** | 지정하지 않으면 **10,000개** 병렬 하위 워크플로 실행 |
 | 워크플로 유형 | Standard · Express | **Standard 전용** |
-| 실패 전파 | 어느 한 반복이 실패하면 **Map 상태가 실패하고 모든 반복이 중지**됩니다 | `Map Run` 리소스로 관리됩니다 |
+| 실패 전파 | 어느 한 반복이 실패하면 **Map 상태가 실패하고 모든 반복이 중지**됩니다 | 허용 실패 임계값(비율 또는 개수, 기본 0%)을 넘으면 **Map Run이 실패**하고 `States.ExceedToleratedFailureThreshold` 오류가 납니다 |
 | 과금 | 각 반복 시작에 대한 상태 전환이 **없습니다** | **반복마다 상태 전환 하나**가 과금됩니다 |
 
 Distributed 모드를 써야 하는 조건은 셋 중 하나라도 해당할 때입니다.
@@ -900,16 +903,13 @@ Distributed 모드로 실행하면 Step Functions가 **`Map Run`** 리소스를 
 
 ### 7.7 예제: Lambda 로 루프 반복하기 🔄
 
-반복 패턴의 ASL 정의입니다. 원본에서 두 가지를 교정했습니다.
+반복 패턴의 ASL 정의입니다. `Iterator` 상태의 `Resource`에는 예시용 계정 ID `123456789012`를 씁니다.
 
-| 교정한 것 | 원본 | 이 문서 |
-|---|---|---|
-| 닫는 인용부호 | `"Next": "Iterator“` 처럼 곧은 인용부호가 아니라 **왼쪽 큰따옴표**여서 JSON으로 파싱되지 않습니다 | 곧은 인용부호로 교정 |
-| 계정 ID | `arn:aws:lambda:us-east-1:12342:function:Iterate` — 계정 ID 자리가 **5자리**입니다 | 12자리 예시 값 `123456789012` |
-
-ARN의 일반 형식은 `arn:partition:service:region:account-id:resource-id`이고 `account-id`는 리소스를 소유한 AWS 계정 ID로 **하이픈 없이 12자리**로 표기합니다(문서 예시 `123456789012`). 지원되는 `partition`은 `aws`(AWS 리전), `aws-cn`(중국 리전), `aws-us-gov`(AWS GovCloud (US) 리전)입니다. 일부 리소스의 ARN은 리전이나 계정 ID 또는 둘 다를 생략합니다.
+ARN의 일반 형식은 `arn:partition:service:region:account-id:resource-id`이고 `account-id`는 리소스를 소유한 AWS 계정 ID로 하이픈 없이 표기합니다(문서 예시 `123456789012`). AWS 계정 ID는 12자리 숫자입니다. 지원되는 `partition`은 `aws`(AWS 리전), `aws-cn`(중국 리전), `aws-us-gov`(AWS GovCloud (US) 리전)입니다. 일부 리소스의 ARN은 리전이나 계정 ID 또는 둘 다를 생략합니다.
 
 > — 출처: [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)
+
+> — 출처: [View AWS account identifiers](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html)
 
 ```json
 {
@@ -964,31 +964,31 @@ ARN의 일반 형식은 `arn:partition:service:region:account-id:resource-id`이
 | `ExampleWork` | 실행 중에 수행하고자 하는 작업의 **스텁**입니다. 이 예시에서는 `Pass` 상태이고 **실제 구현에서는 `Task` 상태**가 됩니다 |
 | `Done` | 실행의 마지막 상태입니다 |
 
-이 튜토리얼 URL은 그대로 유효합니다. 문서는 이 패턴을 언제 쓰는지도 설명합니다. **상태 머신의 루프 횟수를 추적해야 할 때** 쓰며, 큰 태스크나 장기 실행을 작은 조각으로 나누거나 특정 이벤트 수 이후 실행을 끝내는 데 도움이 됩니다. 비슷한 구현으로 장기 실행을 주기적으로 종료·재시작해 Step Functions·Lambda·다른 AWS 서비스의 **서비스 할당량 초과를 피할** 수 있습니다. 현재 문서의 Lambda 런타임 선택은 Node.js입니다.
+문서는 이 패턴을 언제 쓰는지도 설명합니다. **상태 머신의 루프 횟수를 추적해야 할 때** 쓰며, 큰 태스크나 장기 실행을 작은 조각으로 나누거나 특정 이벤트 수 이후 실행을 끝내는 데 도움이 됩니다. 비슷한 구현으로 장기 실행을 주기적으로 종료·재시작해 Step Functions·Lambda·다른 AWS 서비스의 **서비스 할당량 초과를 피할** 수 있습니다. 현재 문서의 Lambda 런타임 선택은 Node.js입니다.
 
 > — 출처: [Iterate a loop with a Lambda function in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-create-iterate-pattern-section.html)
 
-`Iterator` 상태가 호출하는 Lambda 함수의 역할을 코드로 보면 이렇습니다. 문서가 기술하는 입력·출력 계약(`count`·`index`·`step`을 받아 `index`를 올리고 `continue`를 반환)만 표현한 것입니다.
+`Iterator` 상태가 호출하는 Lambda 함수는 문서 튜토리얼의 코드를 옮기면 이렇습니다. `ConfigureCount`와 `Iterator`가 값을 `$.iterator`에 담으므로, 함수는 입력의 `event.iterator`에서 `count`·`index`·`step`을 읽고 `index`를 `step`만큼 올려 `continue`와 함께 반환합니다.
 
 ```javascript
-// Iterator 상태가 호출하는 Lambda 핸들러.
-// 입력으로 count(총 횟수) · index(현재 위치) · step(증가폭)을 받는다.
-exports.handler = async function (event) {
-  let index = event.index;
-  const step = event.step;
-  const count = event.count;
+// Iterator 상태가 호출하는 Lambda 핸들러(문서 튜토리얼의 코드).
+// 입력의 iterator 객체에서 count(총 횟수) · index(현재 위치) · step(증가폭)을 읽는다.
+export const handler = function (event, context, callback) {
+  let index = event.iterator.index
+  let step = event.iterator.step
+  let count = event.iterator.count
 
   // 인덱스를 단계만큼 증가시킨다
-  index = index + step;
+  index = index + step
 
-  return {
+  callback(null, {
     index,
     step,
     count,
     // 인덱스가 개수보다 작으면 계속 반복한다는 뜻으로 true 를 반환한다
-    continue: index < count,
-  };
-};
+    continue: index < count
+  })
+}
 ```
 
 ### 7.8 오류 처리: Retry 와 Catch 🆕
@@ -1028,8 +1028,8 @@ exports.handler = async function (event) {
 | `IntervalSeconds` | 선택 | **1** | 최대 99,999,999 |
 | `MaxAttempts` | 선택 | **3** | 최대 99,999,999. **0은 재시도 안 함** |
 | `BackoffRate` | 선택 | **2.0** | — |
-| `MaxDelaySeconds` | 선택 | — | 0 초과 31622401 미만 |
-| `JitterStrategy` | 선택 | — | — |
+| `MaxDelaySeconds` | 선택 | 제한 없음 | 0 초과 31622401 미만 |
+| `JitterStrategy` | 선택 | `NONE` | `FULL` 또는 `NONE` |
 
 문서는 **프로덕션 코드가 `Lambda.ServiceException`과 `Lambda.SdkClientException` 같은 Lambda 서비스 예외를 처리해야 한다**고 명시합니다. [8.3절](#83-예제-dynamodb-getitem-에서-lambda-invoke-로)의 `Retry` 문이 바로 그 형태입니다.
 
@@ -1067,19 +1067,19 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 
 ### 8.2 최적화 통합과 AWS SDK 통합 🆕
 
-통합 대상을 아홉 개 서비스(AWS Lambda, AWS Batch, AWS Fargate, Amazon ECS, Amazon DynamoDB, Amazon SNS, Amazon SQS, AWS Glue, Amazon SageMaker)와 "그 외 다수"로만 보기 쉽습니다. 현재는 통합 유형이 **두 가지로 구분**됩니다.
+Step Functions의 통합 유형은 **두 가지**로 구분됩니다.
 
 | 항목 | 최적화 통합(Optimized integrations) | AWS SDK 통합 |
 |---|---|---|
 | 무엇인가 | 특정 서비스를 상태 머신에서 쓰기 위한 **사용자 지정 옵션**을 제공합니다 | 상태 머신에서 **거의 모든 AWS 서비스 API 작업**을 직접 호출합니다 |
-| 규모 | 통합 표에 **21개 서비스**가 나열됩니다(API Gateway, Athena, AWS Batch, Bedrock, Bedrock AgentCore 등) | **수천 개의 API 작업**에 접근할 수 있고, 표에는 "Over two hundred services"(**200개 이상 서비스**)로 기재되어 있습니다 |
+| 규모 | 통합 표에 **21개 서비스**가 나열됩니다(API Gateway, Athena, AWS Batch, Bedrock, Bedrock AgentCore 등) | 통합 표에는 "Over 400 services"(**400개 이상 서비스**)로 기재되어 있고, 문서는 **19,000개 이상의 API 작업**을 호출할 수 있다고 안내합니다 |
 | `Resource` 구문 | 서비스별 URI(예: `arn:aws:states:::dynamodb:getItem`) | `arn:aws:states:::aws-sdk:serviceName:apiAction.[serviceIntegrationPattern]` |
 | 예 | `arn:aws:states:::lambda:invoke` | `arn:aws:states:::aws-sdk:ec2:describeInstances` |
 | 파라미터 표기 | 서비스별 | 원 서비스 API가 camelCase여도 Step Functions에서는 **PascalCase**로 표기합니다 |
 | 오류 이름 | 서비스별 | **`ServiceName.ErrorName`** 형식. 서비스가 `Exception` 접미사를 쓰지 않아도 Step Functions에서는 항상 붙여 참조합니다(예: `S3.BucketAlreadyExistsException`) |
 | IAM 정책 | 자동 생성됩니다 | **자동 생성되지 않습니다.** 상태 머신 생성 후 역할 정책을 직접 구성해야 합니다 |
 
-마지막 줄이 실습에서 가장 자주 막히는 지점입니다. AWS SDK 통합을 쓰면 상태 머신은 만들어지지만 실행이 권한 오류로 실패합니다.
+마지막 줄이 실습에서 가장 자주 막히는 지점입니다. AWS SDK 통합을 쓰면 상태 머신은 만들어지지만 실행이 권한 오류로 실패합니다. 한편 문서는 가능하면 최적화 통합을 쓰도록 **권장**합니다.
 
 ```json
 {
@@ -1098,21 +1098,11 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 
 > — 출처: [Learning to use AWS service SDK integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html)
 
+> — 출처: [Integrating services with Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html)
+
 ### 8.3 예제: DynamoDB GetItem 에서 Lambda Invoke 로 🔄
 
-두 번째 ASL 정의입니다. 일부 원본 자료에는 이 예제에 여러 문제가 겹쳐 있어 정리가 필요합니다.
-
-| 원본의 문제 | 이 문서의 처리 |
-|---|---|
-| 제목이 반복 패턴 예제와 같은 "예: Lamda를 사용한 루프 반복"인데 내용은 루프 반복이 아니라 DynamoDB `GetItem` → Lambda `invoke` **순차 워크플로**입니다. 제목이 반복 패턴 예제에서 복사된 것으로 보입니다 | 내용에 맞는 제목으로 고쳤습니다 |
-| `Comment` 값이 `"Example of the Amazon States Language using a Pass state"`인데 이 정의에는 **`Pass` 상태가 없습니다** | `Comment`를 내용에 맞게 고쳤습니다 |
-| 상태 이름을 `DynamoDBGetItem`(공백 없음)으로 적은 자료가 있지만 코드의 상태 이름은 `DynamoDB GetItem`(공백 있음)입니다 | **코드 기준**으로 통일했습니다 |
-| 파라미터 이름을 `tableName`(소문자 t)으로 적은 자료가 있지만 코드는 `TableName`입니다 | **코드 기준**으로 통일했습니다 |
-| `Catch`의 `Next` 대상이 `"Fail"`인데 텍스트가 잘려 그 상태가 정의되어 있는지 확인할 수 없습니다 | `Fail` 상태를 정의에 **포함**했습니다 |
-| `FunctionName` ARN에 실제 계정처럼 보이는 12자리 숫자가 들어 있습니다 | 예시용 값 `123456789012`로 바꿨습니다 |
-| 반복 패턴 예제의 제목도 "Lamda"로 오타입니다 | — |
-
-원본은 `MaxAttempts` 뒤에서 잘려 있습니다. 아래 정의는 `BackoffRate`를 문서가 명시한 기본값 **2.0**으로 채운 것입니다([7.8절](#78-오류-처리-retry-와-catch)).
+순차 워크플로의 두 번째 ASL 정의입니다. DynamoDB `GetItem`으로 읽은 값을 Lambda `invoke`에 넘기고, 읽기 오류는 `Catch`로 `Fail` 상태에 보내고, Lambda 서비스 예외는 `Retry`로 다시 시도합니다. `BackoffRate`는 문서가 명시한 기본값 **2.0**을 씁니다([7.8절](#78-오류-처리-retry-와-catch)).
 
 ```json
 {
@@ -1164,12 +1154,9 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 }
 ```
 
-이 정의의 동작을 풀어 설명하면 이렇습니다.
+이 정의의 동작은 이렇습니다. 상태 머신은 `DynamoDB GetItem` 상태에서 시작합니다. 이 태스크는 ARN으로 지정한 리소스에서 수행되고, `TableName: NoteInventory`와 `Key` 파라미터는 `.$` 표기법으로 입력에서 값을 끌어옵니다. 읽은 항목은 `ResultPath`(`$.DynamoDB`)에 더해집니다. 오류가 나면 `Catch`가 잡아 `Fail` 상태로 보내고, 성공하면 `Lambda Invoke` 상태로 이어집니다. `Lambda Invoke` 상태에는 `Retry` 문이 있습니다.
 
-> 상태 머신은 DynamoDBGetItem 상태에서 시작합니다. (…) 이 태스크는 Amazon 리소스 이름(ARN)을 사용하는 리소스에서 수행합니다. tableName: NoteInventory 파라미터와 키 파라미터는 '$' 표기법을 사용하여 해당 입력에서 값을 끌어옵니다. ResultPath는 항목의 검색한 값을 사용하여 업데이트됩니다. 오류가 발생하면 오류를 포착한 다음 흐름을 실패 상태로 전송합니다. 성공한다면 흐름은 Lambda Invoke 상태로 계속 진행됩니다.
-> Lambda Invoke 상태에서는 재시도 문에 주목해야 합니다.
-
-문서로 확인한 결과, `Retry` 문(`Lambda.ServiceException`·`Lambda.AWSLambdaException`·`Lambda.SdkClientException`, `IntervalSeconds` 2, `MaxAttempts` 6)과 `Catch` 문(`ErrorEquals: States.ALL`)은 **실제 필드 구조와 일치**합니다. 잘 고른 예제라는 뜻입니다.
+`Retry` 문(`Lambda.ServiceException`·`Lambda.AWSLambdaException`·`Lambda.SdkClientException`, `IntervalSeconds` 2, `MaxAttempts` 6)과 `Catch` 문(`ErrorEquals: States.ALL`)은 문서가 설명하는 필드 구조와 맞습니다.
 
 > — 출처: [Handling errors in Step Functions workflows](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)
 
@@ -1242,10 +1229,10 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 | 인증·연결 | **EventBridge connection**이 필요합니다. connection은 **Basic·OAuth·API Key** 인증 체계를 지원합니다 |
 | 시크릿 | EventBridge가 **AWS Secrets Manager에 암호화된 시크릿**을 만들어 인증 파라미터를 저장하므로 상태 머신 정의에 시크릿을 하드코딩하지 않아도 됩니다 |
 | `Resource` | **`arn:aws:states:::http:invoke`** |
-| 필수 파라미터 | **`ApiEndpoint`**, **`Method`**, 그리고 `Authentication` 또는 `InvocationConfig`로 connection ARN |
+| 필수 파라미터 | **`ApiEndpoint`**, **`Method`**, 그리고 connection ARN을 지정하는 `InvocationConfig`(또는 `Authentication`). 문서는 공개·프라이빗 API 모두 `InvocationConfig`를 쓰도록 **권장**하고, 기존 `Authentication`은 하위 호환을 위해 유지합니다 |
 | 선택 파라미터 | `Headers`, `QueryParameters` |
 | 시간 초과 | 요청은 **60초 후 시간 초과**되며 이는 **하드 할당량**입니다. 시간 초과 시 **`States.Http.Socket`** 오류가 발생합니다 |
-| 미지원 | **mTLS(상호 TLS)를 지원하지 않습니다** |
+| 미지원 | **mTLS(상호 TLS)를 지원하지 않습니다.** 프라이빗 API에는 공개 도메인 이름과 공개적으로 신뢰되는 인증서를 쓰는 HTTPS 엔드포인트만 지원합니다 |
 | 처리량 제한 | 버킷 크기 **300**, 초당 리필 **300** 의 토큰 버킷으로 제한됩니다 |
 | IAM | Workflow Studio로 HTTP Task를 포함한 상태 머신을 만들면 HTTP Task용 IAM 정책이 포함된 실행 역할이 **자동 생성**됩니다 |
 
@@ -1260,7 +1247,7 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
       "Parameters": {
         "ApiEndpoint": "https://api.example.com/v1/notes",
         "Method": "POST",
-        "Authentication": {
+        "InvocationConfig": {
           "ConnectionArn": "arn:aws:events:us-east-1:123456789012:connection/example-connection/00000000-0000-0000-0000-000000000000"
         },
         "Headers": {
@@ -1301,6 +1288,7 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 | 콘솔의 **Test State** | 상태 정의와 입력을 제공하면 Step Functions가 그 상태를 실행하고 출력을 보여 줍니다. **상태 머신을 만들지 않아도 됩니다** |
 | **`TestState`** API | 개별 상태를 테스트합니다. `inspectionLevel`은 **`INFO`(기본) · `DEBUG` · `TRACE`** 입니다. `TRACE`는 **HTTP Task에만** 제공되며 원시 HTTP 요청·응답을 보여 줍니다 |
 | VS Code용 AWS Toolkit | Workflow Studio 안에서 워크플로를 시각화·구축하고 **개별 상태를 테스트**할 수 있습니다 ([6.5절](#65-워크플로를-정의하는-방법)) |
+| `TestState` API 개선(2025년 11월부터) | 서비스 통합과 HTTP Task를 모의(mock)해 실제 서비스를 호출하지 않고 상태 로직을 테스트하고, `Map`·`Parallel`·`Activity` 상태를 모의 응답으로 테스트하며, 재시도 횟수·`Map` 반복 위치 같은 실행 컨텍스트를 지정할 수 있습니다. AWS CLI와 SDK로 제공됩니다 |
 
 #### 지원되지 않는 두 도구
 
@@ -1315,26 +1303,28 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 
 > — 출처: [Testing and debugging Step Functions state machines](https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html)
 
+> — 출처: [Testing state machines with TestState API](https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html)
+
 ### 9.2 로깅과 모니터링 🆕
 
-로깅·모니터링 경로는 흔히 "Amazon CloudWatch 지표, CloudWatch Logs, AWS X-Ray 및 기타 도구"로 요약됩니다. 그 "기타 도구"를 채우면 여섯 가지입니다.
+Step Functions 문서가 소개하는 로깅·모니터링 도구는 CloudWatch 지표, 이벤트 전달 자동화, CloudTrail, CloudWatch Logs, X-Ray, User Notifications 여섯 가지입니다.
 
 | 도구 | 무엇을 보는가 |
 |---|---|
 | CloudWatch **지표** | 워크플로 실행 지표 |
 | **이벤트 전달 자동화** | EventBridge 통합으로 상태 변경 이벤트를 전달 |
 | **CloudTrail** | API 호출 감사 |
-| CloudWatch **Logs** | 실행 로그. **Express 워크플로에서는 필수**입니다([6.4절](#64-워크플로-유형-standard-와-express)) |
+| CloudWatch **Logs** | 실행 로그. Express 워크플로는 Step Functions가 실행 이력을 저장하지 않으므로 이력을 보려면 로깅을 켜야 합니다([6.4절](#64-워크플로-유형-standard-와-express)) |
 | **X-Ray** | 추적 데이터 |
 | **User Notifications** | 이벤트 알림 |
 
-"기타 도구"로 뭉개지기 쉬운 부분에 CloudTrail(API 호출 감사), EventBridge 이벤트 전달, User Notifications가 들어갑니다.
+CloudTrail은 API 호출을 감사하고, EventBridge 이벤트 전달은 상태 변경 이벤트를 다른 대상으로 넘기며, User Notifications는 이벤트 알림을 보냅니다.
 
 > — 출처: [Logging and monitoring AWS Step Functions service performance](https://docs.aws.amazon.com/step-functions/latest/dg/monitoring-logging.html)
 
 ### 9.3 버전과 별칭 🆕
 
-상태 머신의 버전·별칭은 모듈 9의 Lambda 버전·별칭, 모듈 10의 API Gateway 스테이지에 대응하는 **Step Functions 쪽 배포 단위**여서 강의 흐름상 비어 있기 쉬운 지점입니다.
+상태 머신의 버전·별칭은 모듈 9의 Lambda 버전·별칭, 모듈 10의 API Gateway 스테이지에 대응하는 **Step Functions 쪽 배포 단위**입니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -1388,8 +1378,8 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 | 항목 | 교재의 서술 | 확인된 내용 | 근거 |
 |---|---|---|---|
 | 시각화 도구 이름 | 일부 원본 자료는 `State Function Workflow Studio`, 다른 곳에서는 `Workflow Studio`로 적음 | 공식 이름은 **Workflow Studio**입니다. Step Functions 콘솔에서 워크플로를 편집하는 시각적 도구이며 Design·Code·Config 세 모드를 제공합니다. 콘솔 외에 **AWS Infrastructure Composer**와 **VS Code용 AWS Toolkit**에서도 쓸 수 있습니다 | [Workflow Studio](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html) |
-| `Resource` ARN의 계정 ID | `arn:aws:lambda:us-east-1:12342:function:Iterate` — 계정 ID 자리가 **5자리** | ARN의 일반 형식은 `arn:partition:service:region:account-id:resource-id`이고 `account-id`는 하이픈 없는 **12자리** AWS 계정 ID입니다(문서 예시 `123456789012`). 교재의 값은 유효한 ARN이 아닙니다. 순차 워크플로 예제의 `FunctionName` ARN에는 반대로 실제 계정처럼 보이는 12자리 숫자가 들어 있어, 이 문서는 양쪽 모두 예시용 값으로 바꿨습니다 | [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) |
-| 상태 타입 개수 | 원본 자료가 `Succeed or Fail`을 한 항목으로 묶어 **7개**로 제시 | 공식 워크플로 상태 참조 목록은 `Task`·`Choice`·`Parallel`·`Map`·`Pass`·`Wait`·`Succeed`·`Fail` **8개**입니다. Workflow Studio는 `Task`(Actions)를 제외한 7개를 Flow 상태로 분류합니다. 각 설명 자체는 문서와 일치합니다 | [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-states.html) |
+| `Resource` ARN의 계정 ID | `arn:aws:lambda:us-east-1:12342:function:Iterate` — 계정 ID 자리가 **5자리** | ARN의 일반 형식은 `arn:partition:service:region:account-id:resource-id`이고 `account-id`는 하이픈 없는 **12자리** AWS 계정 ID입니다(문서 예시 `123456789012`). 교재의 값은 유효한 ARN이 아닙니다. 순차 워크플로 예제의 `FunctionName` ARN에는 반대로 실제 계정처럼 보이는 12자리 숫자가 들어 있어, 이 문서는 양쪽 모두 예시용 값으로 바꿨습니다 | [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) · [View AWS account identifiers](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html) |
+| 상태 타입 개수 | 원본 자료가 `Succeed or Fail`을 한 항목으로 묶어 **7개**로 제시 | 공식 워크플로 상태 참조 목록은 `Task`·`Choice`·`Parallel`·`Map`·`Pass`·`Wait`·`Succeed`·`Fail` **8개**입니다. Workflow Studio는 `Task`(Actions)를 제외한 7개를 Flow 상태로 분류합니다. 각 설명 자체는 문서와 일치합니다 | [Discovering workflow states](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-states.html) |
 | 입력·출력 처리 필드 | 원본 자료의 다이어그램은 `InputPath`·`Parameters`·`ResultPath`·`OutputPath` **4개**, 본문은 `InputPath`·`Parameters`·`ResultSelector` **3개**로 **서로 다름** | JSONPath를 쓰는 상태 머신의 정확한 목록은 **5개**이고 적용 순서는 `InputPath` → `Parameters` → `ResultSelector` → `ResultPath` → `OutputPath`입니다 | [Processing input and output](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-input-output-filtering.html) |
 | 서버리스 목록의 취소선 소실 | "기존 배포 및 운영"과 "서버리스 배포 및 운영" 두 목록의 **7개 항목이 완전히 같은 텍스트**로 추출됨 | 원본 자료는 서버리스 쪽 항목에 취소선을 넣어 없어지는 작업을 표현한 것으로 보이나 텍스트만으로는 구분되지 않습니다. 이 문서는 서버리스 정의를 근거로 무엇이 없어지는지를 표로 구분했습니다([4.2절](#42-서버리스에서-없어지는-작업)) | — ([10.5절](#105-검증하지-못한-항목)) |
 | "3가지 계층"과 9개 계층 | 원본 자료는 "사용자 스택의 3가지 계층"이라며 컴퓨팅·애플리케이션 통합·데이터 저장 3개를 나열하면서도 본문에서는 **9개 계층**을 제시 | 또 같은 자료가 Step Functions를 "애플리케이션 통합"에 넣기도 하고 "오케스트레이션"으로 따로 두기도 합니다. 이 문서는 9개 계층을 기준으로 정리하고 3계층을 그중 핵심 세 축으로 표시했습니다([4.4절](#44-서버리스-애플리케이션-스택)) | — ([10.5절](#105-검증하지-못한-항목)) |
@@ -1398,22 +1388,11 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 
 ### 10.2 동작·기본값이 변경된 항목
 
-| 항목 | 교재의 서술 | 현재 | 근거 |
-|---|---|---|---|
-| 워크플로 유형 선택 | 교재는 Step Functions를 소개하고 정의·시각화·실행 흐름을 제시하지만 **워크플로 유형을 전혀 언급하지 않습니다** | 상태 머신을 만들 때 **Standard(기본값) 또는 Express를 반드시 선택**하고 생성 후에는 변경할 수 없습니다. Standard는 최대 1년·exactly-once·상태 전환 과금이고, Express는 최대 5분·at-least-once(비동기) 또는 at-most-once(동기)·실행 수와 지속 시간 과금입니다. Express는 `.sync`·`.waitForTaskToken` 패턴, Distributed Map, 활동, redrive를 지원하지 않습니다 | [Choosing workflow type](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html) |
-| 데이터 전달·변환 방식 | 교재의 ASL 정의가 **JSONPath 기반 필드와 `$` 표기법으로만** 설명 | **JSONata**가 쿼리·변환 언어로 추가되었고 **새 상태 머신에는 JSONata를 권장**합니다. JSONata를 선택하면 다섯 개의 JSONPath 필드가 `Arguments`와 `Output` 두 필드로 줄고 JSON 키 이름에 `.$`를 쓰지 않습니다. 또 **변수(Variables)** 의 `Assign` 필드로 한 단계에서 저장한 데이터를 이후 어느 단계에서든 참조할 수 있습니다. 쿼리 언어를 지정하지 않은 상태 머신은 하위 호환을 위해 JSONPath로 기본 설정되므로 **교재 예제는 지금도 동작합니다** | [Transforming data with JSONata](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html) |
-| 통합 대상의 범위 | 교재는 9개 서비스와 "그 외 다수"로 제시 | 통합 유형이 두 가지로 구분됩니다. **최적화 통합**은 특정 서비스용 사용자 지정 옵션을 제공하며 표에 21개 서비스가 나열되고, **AWS SDK 통합**은 200개 이상 서비스의 API 작업을 `arn:aws:states:::aws-sdk:서비스:API` 형식으로 직접 호출합니다. 또 `arn:aws:states:::http:invoke`를 쓰는 **HTTP Task**로 AWS 외부 HTTPS API도 호출할 수 있습니다 | [AWS SDK service integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html) |
-| `Map` 상태의 처리 모드 | 교재는 "상태 입력에서 어레이의 여러 항목에 대해 동일한 단계를 실행합니다"로만 설명해 **처리 모드를 구분하지 않습니다** | **Inline**(기본)은 JSON 배열만 입력으로 받고 최대 **40개** 동시 반복을 지원하며 반복 이력이 부모 실행 이력에 추가됩니다. **Distributed**는 각 반복을 자체 실행 이력을 가진 하위 워크플로 실행으로 돌려(지정하지 않으면 **10,000 병렬**) Amazon S3의 대규모 데이터 소스에서 입력을 읽을 수 있으며 **Standard 전용**입니다 | [Map state in Distributed mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html) |
-| Amazon CloudWatch Events | 교재는 EventBridge 이름만 나열하고 **이전 이름을 다루지 않습니다** | Amazon EventBridge는 이전에 **Amazon CloudWatch Events**라고 불렸습니다. CloudWatch Events에서 만든 기본 이벤트 버스와 규칙이 EventBridge 콘솔에도 나타나고 **동일한 API를 쓰므로 기존 코드는 그대로 동작**합니다. 다만 EventBridge에 추가되는 새 기능(파트너 이벤트, 스키마 레지스트리, EventBridge Pipes 등)은 CloudWatch Events에 추가되지 않습니다 | [EventBridge is the evolution of CloudWatch Events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html) |
+이 모듈에는 교재의 서술이 현재와 달라진 항목이 없습니다. 교재가 다루지 않은 기능은 [10.4절](#104-이-자료에서-더한-점)에 모았습니다.
 
 ### 10.3 비권장·지원 종료된 항목
 
-| 항목 | 상태 | 대체 | 근거 |
-|---|---|---|---|
-| `Map` 상태의 `Iterator` 필드와 `Map` 안의 `Parameters` 필드 | **비권장**(deprecated). 기존 정의는 계속 동작하지만 문서가 바꾸도록 강력히 권장 | `Iterator` → **`ItemProcessor`**, `Map` 안의 `Parameters` → **`ItemSelector`**. 반복 패턴 예제의 `Iterator`는 Map 상태의 필드가 아니라 **Task 상태의 이름**이므로 이 사용 중단과 무관합니다 | [Map state in Inline mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html) |
-| **AWS Step Functions Local**과 데이터 흐름 시뮬레이터 | **지원되지 않음**(unsupported). Step Functions Local은 기능 동등성을 제공하지 않으며 최적화 서비스 통합·크로스 계정 액세스·분산 맵을 지원하지 않습니다 | 콘솔의 **Test State** 또는 **`TestState` API**로 개별 상태를 테스트합니다. VS Code용 AWS Toolkit의 Workflow Studio 안에서도 개별 상태를 테스트할 수 있습니다 | [Testing and debugging state machines](https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html) |
-
-교재는 두 도구를 언급하지 않습니다. 로컬 테스트 방법을 찾는 수강생이 가장 먼저 마주치는 경로여서 남겨 둡니다.
+이 모듈에는 교재에 있던 항목 중 비권장이거나 지원이 종료된 것이 없습니다. 교재에 없던 도구의 지원 상태(Step Functions Local, 데이터 흐름 시뮬레이터)와 사용이 중단된 `Map` 필드는 [10.4절](#104-이-자료에서-더한-점)에 있습니다.
 
 ### 10.4 이 자료에서 더한 점
 
@@ -1423,8 +1402,8 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 | JSONata 쿼리 언어 | JSONata 2.0.6 명세 구현(`$eval` 없음, `$parse` 사용). `QueryLanguage` 필드를 상태 머신 최상위와 개별 상태에 지정. 표현식 구문 `"{% ... %}"`, 선행·후행 공백은 검증 오류. 예약 변수 `$states`(`input`·`result`·`errorOutput`·`context`) | 새 상태 머신의 권장 쿼리 언어여서, 실습 콘솔에서 기본으로 마주치며 교재의 JSONPath 예제와 나란히 이해해야 합니다 | [Transforming data with JSONata](https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html) |
 | 워크플로 변수 | `Assign`으로 선언·할당. 상태당 최대 256KiB, 이름 최대 80자, Unicode Identifier 규칙. `Pass`·`Task`·`Map`·`Parallel`·`Choice`·`Wait`에서 사용. 워크플로 로컬 범위이며 `Parallel`·`Map` 내부는 별도 범위 | 상태 출력이 바로 다음 단계에만 전달되는 제약을 넘어야 할 때 반드시 쓰게 되는 기능이라 실무 설계에 필요합니다 | [Passing data between states with variables](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-variables.html) |
 | 세 통합 패턴의 공식 이름과 ASL 표기 | **Request Response**(접미사 없음) / **Run a Job**(`.sync`) / **Wait for a Callback with Task Token**(`.waitForTaskToken`). 콜백은 `SendTaskSuccess`·`SendTaskFailure`로 재개하고 1년 할당량까지 대기 가능. `arn:aws:states:` 접두사는 통합용 네임스페이스이고 `:::` 는 리전·계정이 비어 있음을 뜻함 | 리소스 URI에 접미사를 붙이는 순간 이 이름을 알아야 하므로 실습 첫걸음에서 바로 쓰입니다 | [Service integration patterns](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html) |
-| AWS SDK 통합 | `arn:aws:states:::aws-sdk:serviceName:apiAction` 형식으로 200개 이상 서비스의 API 작업 호출. 파라미터는 PascalCase, 오류 이름은 `ServiceName.ErrorName`에 항상 `Exception` 접미사. **IAM 정책이 자동 생성되지 않아** 역할 정책을 직접 구성해야 함 | IAM 정책이 자동 생성되지 않아 이를 모르면 상태 머신은 만들어져도 실행이 권한 오류로 실패하기 때문입니다 | [AWS SDK service integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html) |
-| HTTP Task | `arn:aws:states:::http:invoke`. 서드 파티 SaaS 퍼블릭 API와 VPC 내 프라이빗 API 호출. EventBridge connection(Basic·OAuth·API Key)과 Secrets Manager 시크릿. `ApiEndpoint`·`Method` 필수. 60초 하드 시간 초과, `States.Http.Socket` 오류, mTLS 미지원, 토큰 버킷 300/300 | AWS 외부 SaaS·프라이빗 API를 호출하는 유일한 내장 방법이라, 교재가 다루지 않는 실무 시나리오에 필요합니다 | [Call HTTPS APIs](https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html) |
+| AWS SDK 통합 | `arn:aws:states:::aws-sdk:serviceName:apiAction` 형식으로 400개 이상 서비스의 API 작업(문서 안내: 19,000개 이상) 호출. 파라미터는 PascalCase, 오류 이름은 `ServiceName.ErrorName`에 항상 `Exception` 접미사. **IAM 정책이 자동 생성되지 않아** 역할 정책을 직접 구성해야 함. 문서는 가능하면 최적화 통합을 쓰도록 권장 | IAM 정책이 자동 생성되지 않아 이를 모르면 상태 머신은 만들어져도 실행이 권한 오류로 실패하기 때문입니다 | [AWS SDK service integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html) · [Integrating services with Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html) |
+| HTTP Task | `arn:aws:states:::http:invoke`. 서드 파티 SaaS 퍼블릭 API와 VPC 내 프라이빗 API 호출. EventBridge connection(Basic·OAuth·API Key)과 Secrets Manager 시크릿. `ApiEndpoint`·`Method` 필수, connection은 `InvocationConfig`로 지정하도록 권장(`Authentication`은 하위 호환). 60초 하드 시간 초과, `States.Http.Socket` 오류, mTLS 미지원, 토큰 버킷 300/300 | AWS 외부 SaaS·프라이빗 API를 호출하는 유일한 내장 방법이라, 교재가 다루지 않는 실무 시나리오에 필요합니다 | [Call HTTPS APIs](https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html) |
 | Distributed Map과 `Map Run` | 반복마다 하위 워크플로 실행. 미지정 시 10,000 병렬. S3 단일 JSON·CSV 파일 또는 객체 집합에서 입력. `Map Run` 리소스와 `DescribeMapRun` API. `ItemReader`·`ItemProcessor`·`Label`·`ResultWriter` 필드, `states:StartExecution`·`states:DescribeExecution` 권한 필요 | 256KiB·25,000 이벤트·40 반복 한도를 넘는 대규모 처리에서 유일한 선택지라 규모가 커지면 반드시 만납니다 | [Map state in Distributed mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html) |
 | `Choice` 상태의 제약 | `Choices` 필수(규칙 최소 1개), `Default` 권장. **`Default`가 없고 어떤 규칙도 `true`가 아니면 상태 머신이 오류를 던짐.** `Choice`는 `End`를 지원하지 않음. JSONPath 규칙은 `Variable`+연산자(연산자에 `Path` 접미사로 다른 값과 비교), JSONata 규칙은 `Condition`+규칙별 `Assign` | `Default` 누락 하나로 상태 머신이 런타임 오류로 멈추므로 실무에서 가장 자주 깨지는 지점을 막아 줍니다 | [Choice workflow state](https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html) |
 | 오류 처리 필드의 기본값과 제약 | `Pass`·`Wait`을 제외한 모든 상태가 오류 가능. `Catcher`는 `Task`·`Parallel`·`Map`에서만. `States.ALL`은 단독 사용이며 `States.DataLimitExceeded`·`States.Runtime`을 잡지 못함. retrier 기본값 `IntervalSeconds` 1 · `MaxAttempts` 3 · `BackoffRate` 2.0, `MaxDelaySeconds`·`JitterStrategy` 지원 | 재시도·예외 처리의 기본값과 `States.ALL` 제약을 모르면 복원력 설계가 의도대로 동작하지 않기 때문입니다 | [Handling errors](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) |
@@ -1439,15 +1418,19 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 | Step Functions 요금 모델 | Standard는 상태 전환 수(재시도 포함), Express는 요청 수와 지속 시간(100ms 올림)·메모리(64MB 단위). 프리 티어 월 4,000 상태 전환은 무기한. Express 콘솔 테스트도 요청으로 계산. Distributed Map은 반복마다 상태 전환 과금, Inline Map은 아님 | 재시도가 상태 전환으로 과금되는 등 설계 선택이 비용으로 직결되므로 Step Functions 채택 판단에 필요합니다 | [AWS Step Functions Pricing](https://aws.amazon.com/step-functions/pricing/) |
 | 로깅·모니터링 여섯 도구 | CloudWatch 지표, EventBridge 이벤트 전달, CloudTrail API 호출, CloudWatch Logs, X-Ray 추적, User Notifications | 교재가 '기타 도구'로 뭉갠 부분을 채워, 운영 단계에서 무엇으로 관찰할 수 있는지 전체 그림을 주기 때문입니다 | [Logging and monitoring](https://docs.aws.amazon.com/step-functions/latest/dg/monitoring-logging.html) |
 | 사가 오케스트레이션 패턴 | 분산 시스템에서 2PC를 쓸 수 없을 때 중앙 오케스트레이터와 보상 트랜잭션으로 데이터 무결성 유지. 고려 사항은 복잡성·최종 일관성·멱등성·트랜잭션 격리 부재(시맨틱 락)·관찰 가능성·지연 시간·단일 실패 지점. Step Functions Standard 워크플로로 구현 | 여러 서비스에 걸친 트랜잭션이 중간에 실패했을 때 되돌리는 방법을 교재의 워크플로 예제가 다루지 않기 때문입니다 | [Saga orchestration pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) |
-| 바운디드 컨텍스트와 도메인 주도 설계 | REL03-BP02. 도메인 모델과 바운디드 컨텍스트로 서비스 경계 설정. 안티 패턴은 기술 도메인 중심 팀 구성·여러 도메인 책임에 걸친 애플리케이션·도메인 종속성 공유. 이벤트 스토밍, 버블 컨텍스트, 안티 커럽션 레이어. 모놀리스 분해는 비즈니스 역량별·서브도메인별·트랜잭션별 패턴 | 교재가 한 줄 예시로만 든 도메인 주도 설계를 실행 가능한 서비스 경계 설정 지침으로 풀어 주기 때문입니다 | [REL03-BP02](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_business_domains.html) |
+| 바운디드 컨텍스트와 도메인 주도 설계 | REL03-BP02. 도메인 모델과 바운디드 컨텍스트로 서비스 경계 설정. 안티 패턴은 기술 도메인 중심 팀 구성·여러 도메인 책임에 걸친 애플리케이션·도메인 종속성 공유. 이벤트 스토밍, 버블 컨텍스트, 안티 커럽션 레이어. 모놀리스 분해는 비즈니스 역량별·서브도메인별·트랜잭션별 패턴 | 교재가 한 줄 예시로만 든 도메인 주도 설계를 실행 가능한 서비스 경계 설정 지침으로 풀어 주기 때문입니다 | [REL03-BP02](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp02.html) |
 | 마이크로서비스 세 패턴과 단서 | 백서는 API 기반·이벤트 기반·**데이터 스트리밍** 세 패턴을 제시. 또 "어떤 경우에는 모놀리식 아키텍처나 다른 접근이 더 적절할 수 있으므로 규모·복잡성·사용 사례를 고려해 사례별로 판단"하라는 단서를 붙임 | 교재가 두 패턴만 제시하고 이점만 나열한 부분을 세 번째 패턴과 '항상 답은 아니다'라는 단서로 보완하기 때문입니다 | [Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html) |
 | EventBridge의 세 처리 방식 | **이벤트 버스**(여러 소스 → 여러 대상 라우팅, 전달 전 변환 가능), **Pipes**(단일 소스 → 단일 대상 지점 간 통합, 고급 변환·보강), **Scheduler**(cron·rate 반복 일정, 일회성 호출, 유연한 전달 시간 창·재시도 한도·최대 보존 시간) | 교재가 이름만 나열한 EventBridge를 언제 무엇으로 쓰는지 구분해 주어 설계 결정을 돕기 때문입니다 | [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) |
+| EventBridge Custom Event Bus | 소비자가 만든 구독자에게 이벤트 전달, 이벤트를 1~365일 보존, 이벤트 그룹 안에서 순서대로(FIFO) 전달, 과거 시점부터 재생, 구독자 일시 중지·재개. 규칙·대상 방식은 Custom Event Bus - Classic으로 계속 사용 가능. 문서는 새 애플리케이션에는 Custom Event Bus로 시작하라고 안내 | 이벤트 버스를 고를 때 두 종류가 있다는 점을 알아야 설계 결정이 맞기 때문입니다 | [What is the EventBridge Custom Event Bus?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.html) |
 | SQS 표준 큐와 FIFO 큐 | 표준은 초당 거의 무제한 API 호출·at-least-once·최선 노력 순서. FIFO는 배치 시 초당 3,000 메시지(고처리량 모드 30,000 트랜잭션)·exactly-once·메시지 그룹 내 순서 보장·`MessageDeduplicationId` | 마이크로서비스 사이에 큐를 둘 때 반드시 하나를 골라야 하는 실제 결정 지점이라 기준을 제공하기 때문입니다 | [Amazon SQS queue types](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html) |
 | Lambda 동시성 한도 | 동시성 = 초당 평균 요청 수 × 평균 처리 시간(초). 리전당 기본 1,000(증액 가능). 예약된 동시성은 추가 요금 없음, 프로비저닝된 동시성은 추가 요금 발생 | '자동으로 크기 조정'이 무한이 아니라 계정 한도 안에서 일어난다는 점을 알아야 확장 설계가 정확해지기 때문입니다 | [Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
-| Fargate와 Lambda 선택 기준 | 실행 시간은 Fargate 하드 제한 없음 / Lambda 호출당 15분. 상태는 Fargate 메모리 유지 가능 / Lambda 스테이트리스. 동시성은 Fargate 클러스터 용량 / Lambda 기본 1,000. 장기 실행·배치는 Fargate, 이벤트 기반은 Lambda | 교재가 나란히 놓기만 한 두 컴퓨팅을 실행 시간·상태·동시성 기준으로 갈라 주어 워크로드별 선택을 돕기 때문입니다 | [AWS Fargate or AWS Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
-| 이벤트 기반 아키텍처로의 전환 | 서버리스 학습 경로의 첫 단계. 이벤트는 상태 변화·업데이트를 나타내고 상태를 담거나 식별자만 담을 수 있음. 요청/응답 여덟 단계를 API Gateway·Lambda·DynamoDB가 나눠 맡음. 생산자는 소비자를 알지 못하므로 확장이 쉬움 | 서버리스 학습 경로의 첫 단계여서, 서비스가 이벤트로 상호 작용하는 방식을 이해해야 이후 설계가 풀리기 때문입니다 | [Transitioning to event-driven architecture](https://docs.aws.amazon.com/serverless/latest/devguide/serverless-transition.html) |
+| Fargate와 Lambda 선택 기준 | 실행 시간은 Fargate 하드 제한 없음 / Lambda 호출당 최대 30분(Lambda 문서. 비교 안내서 두 종은 15분이라고 적음). 상태는 Fargate 메모리 유지 가능 / Lambda 스테이트리스. 동시성은 Fargate 클러스터 용량 / Lambda 기본 1,000. 장기 실행·배치는 Fargate, 이벤트 기반은 Lambda | 교재가 나란히 놓기만 한 두 컴퓨팅을 실행 시간·상태·동시성 기준으로 갈라 주어 워크로드별 선택을 돕기 때문입니다 | [AWS Fargate or AWS Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) · [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| 이벤트 기반 아키텍처의 이점과 한계 | 이벤트는 상태 변화·업데이트를 나타냄. 생산자는 어떤 다운스트림 서비스가 응답할지 알 필요가 없어 구성 요소가 독립적으로 확장·배포·발전. 서버리스 아키텍처에서 DynamoDB를 쓰면 연결 풀이 필요 없음. 다른 팀이 기존 서비스에 영향을 주지 않고 기능을 추가할 수 있으나, 지연 시간이 일정하지 않아 일관되게 낮은 지연 시간이 필요한 워크로드에는 부적합 | 이벤트 기반 통합을 고르기 전에 이점과 한계를 함께 알아야 설계 판단이 맞기 때문입니다 | [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html) · [Creating event-driven architectures with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html) |
 | 스트랭글러 피그 패턴의 절차와 모범 사례 | 프록시 → 통과 동작 → 새 서비스로 구현 이전 → 반복 → 레거시 폐기. 모범 사례는 테스트 커버리지가 좋고 기술 부채가 적은 구성 요소, 확장성 요구가 있는 구성 요소, 자주 바뀌고 자주 배포되는 구성 요소 | 교재가 링크로만 가리킨 디커플링 절차를 단계와 선정 기준으로 구체화해 모놀리스 분해를 실행 가능하게 하기 때문입니다 | [The strangler fig pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-aspnet-web-services/fig-pattern.html) |
 | 루프 반복 튜토리얼의 용도 | 상태 머신의 루프 횟수를 추적할 때. 큰 태스크나 장기 실행을 작은 조각으로 나누거나 특정 이벤트 수 이후 실행 종료. 장기 실행을 주기적으로 종료·재시작해 서비스 할당량 초과를 피하는 데도 활용. 현재 문서의 런타임 선택은 Node.js | 언제 이 패턴을 쓰는지(루프 횟수 추적·할당량 회피)를 알아야 예제를 실무에 옮길 수 있기 때문입니다 | [Iterate a loop with a Lambda function](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-create-iterate-pattern-section.html) |
+| `Map` 상태의 `Iterator`·`Parameters` 필드 사용 중단 | `Iterator`는 `ItemProcessor`로, `Map` 안의 `Parameters`는 `ItemSelector`로 대체. 기존 정의는 계속 쓸 수 있지만 문서가 바꾸도록 강력히 권장. 반복 패턴 예제의 `Iterator`는 `Map` 필드가 아니라 `Task` 상태의 이름이라 이 사용 중단과 무관 | 이전 정의를 마주친 수강생이 새 필드로 바꿔 써야 하기 때문입니다 | [Map state in Inline mode](https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html) |
+| Step Functions Local·데이터 흐름 시뮬레이터 | 문서가 둘 다 지원되지 않는다(unsupported)고 명시. Step Functions Local은 기능 동등성을 제공하지 않고 최적화 서비스 통합·크로스 계정 액세스·분산 맵을 지원하지 않음. 문서는 `TestState` API로 배포 전에 상태 머신 로직을 단위 테스트하도록 안내 | 로컬 테스트 방법을 찾는 수강생이 가장 먼저 마주치는 경로여서 지원 상태를 알려 줍니다 | [Testing and debugging state machines](https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html) |
+| `TestState` API 개선 | 문서가 2025년 11월부터라고 밝힘. 서비스 통합·HTTP Task 모의(mock), `Map`·`Parallel`·`Activity` 상태를 모의 응답으로 테스트, 재시도 횟수·`Map` 반복 위치 같은 실행 컨텍스트 지정. AWS CLI와 SDK로 제공 | 개별 상태 테스트를 자동화된 단위 테스트로 넓히는 방법이라서 더했습니다 | [Testing state machines with TestState API](https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html) |
 
 ### 10.5 검증하지 못한 항목
 
@@ -1456,7 +1439,10 @@ ASL의 `Resource` 값은 ARN 형식을 따르는 고유 이름이지만 **실제
 | 항목 | 상태 |
 |---|---|
 | AWS 공식 문서의 "모던 애플리케이션" 정의 | 교재의 정의(모던 기술·아키텍처·소프트웨어 전달 관행·운영 프로세스의 조합으로 개발된 클라우드 네이티브 애플리케이션)와 **같은 문장을 담은 AWS 문서 페이지는 조회하지 못했습니다.** 확인한 것은 `Implementing Microservices on AWS` 백서가 마이크로서비스·서버리스·이벤트 기반 아키텍처를 같은 방향으로 기술한다는 점까지입니다. 이 문서는 교재의 정의를 **교재 서술로 명시**해 옮겼습니다 |
-| 최적화 통합 대상 서비스의 전체 목록 | 통합 유형이 최적화 통합과 AWS SDK 통합으로 나뉜다는 점, 최적화 통합 표에 **21개 서비스가 나열**된다는 점, AWS SDK 통합이 200개 이상 서비스를 지원한다는 점은 확인했습니다. **21개 서비스의 전체 이름 목록은 조회하지 않았습니다.** 이 문서는 문서가 예로 든 API Gateway·Athena·AWS Batch·Bedrock·Bedrock AgentCore 다섯 개만 적었습니다. 실습에서 특정 서비스의 최적화 통합 가능 여부가 필요하면 통합 표를 직접 확인하세요 |
+| Amazon CloudWatch Events와 EventBridge의 관계 | 이전 판은 EventBridge가 이전에 Amazon CloudWatch Events로 불렸고 두 서비스가 같은 API를 쓴다고 적었습니다. 그 근거인 `eb-cwe-now-eb.html`이 2026년 12월 22일에 HTTP 302로 EventBridge 사용자 안내서 첫 페이지로 이동해 내용이 없고 같은 서술을 담은 다른 공식 페이지를 찾지 못했습니다. **이름 변경과 API 동일성은 확인하지 못해 본문에서 뺐습니다** |
+| 서버리스 개발자 안내서의 이벤트 기반 아키텍처 서술 | 이전 판이 인용한 서버리스 개발자 안내서(`serverless/latest/devguide/serverless-transition.html`) 주소는 서버리스 서비스 선택 안내서로 리다이렉트(HTTP 301)되고, 옮겨 간 페이지에는 "서버리스 학습 경로의 첫 단계", 전통적인 요청/응답 여덟 단계, 이벤트가 식별자만 담을 수 있다는 서술이 없습니다. **그 서술은 확인하지 못해 본문에서 뺐습니다** |
+| Lambda의 호출당 시간 제한 | Lambda 문서는 Event Function이 최대 30분까지 실행될 수 있다고 적고, Fargate와 Lambda 비교 안내서(2026년 8월 21일 갱신)와 서버리스 서비스 선택 안내서(2026년 9월 4일 갱신)는 호출당 15분이라고 적습니다. **이 자료는 Lambda 문서의 30분을 따랐고 두 문서의 차이가 어느 쪽 갱신 때문인지는 확인하지 못했습니다** |
+| 최적화 통합 대상 서비스의 전체 목록 | 통합 유형이 최적화 통합과 AWS SDK 통합으로 나뉜다는 점, 최적화 통합 표에 **21개 서비스가 나열**된다는 점, AWS SDK 통합이 400개 이상 서비스를 지원한다는 점은 확인했습니다. **21개 서비스의 전체 이름 목록은 조회하지 않았습니다.** 이 문서는 문서가 예로 든 API Gateway·Athena·AWS Batch·Bedrock·Bedrock AgentCore 다섯 개만 적었습니다. 실습에서 특정 서비스의 최적화 통합 가능 여부가 필요하면 통합 표를 직접 확인하세요 |
 | 루프 반복 패턴을 현재 문서가 `Map` 상태로 대체하도록 권장하는지 | 교재의 튜토리얼이 그대로 유효하고 문서가 이 패턴의 용도를 설명한다는 것은 확인했습니다. **문서가 이 패턴 대신 `Map` 상태를 쓰라고 권장한다는 서술은 찾지 못했습니다.** 두 기능이 해결하는 문제가 다르므로(루프 횟수 추적 vs 배열 항목 병렬 처리) 단정하지 않았습니다 |
 | 순차 워크플로 예제의 `Catch` 대상 `Fail` 상태가 교재 원문에 정의되어 있었는지 | 추출된 텍스트가 `MaxAttempts` 뒤에서 잘려 있어 **확인할 수 없습니다.** 이 문서는 파싱 가능한 정의를 만들기 위해 `Fail` 상태를 추가했습니다. 같은 이유로 교재 원문의 `BackoffRate` 값도 알 수 없어 문서가 명시한 기본값 2.0으로 채웠습니다 |
 | 교재 자체의 표기 오류 네 건 | 서버리스 목록의 취소선 소실, "3가지 계층"과 9개 계층, 순차 워크플로 예제의 제목·`Comment` 불일치, 반복 패턴 예제의 왼쪽 큰따옴표는 모두 **교재 안에서 서로 어긋나거나 추출 과정에서 표기가 깨진 것**입니다. AWS 문서로 확인할 성질의 사실이 아니므로 근거 인용을 붙이지 않고 표기만 교정했습니다 |

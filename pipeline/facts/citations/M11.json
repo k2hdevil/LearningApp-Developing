@@ -1,8 +1,8 @@
 {
-  "_note": "M11 2단계(최신화) 검증 근거. 각 항목은 실제로 조회한 공식 문서 페이지와 그 근거를 기록한다. verified_on 이후 문서가 바뀔 수 있으므로 재검증 시 이 파일을 기준으로 대조한다. M09(Lambda)·M10(API Gateway)에서 이미 검증한 사실은 같은 URL을 재사용했다.",
+  "_note": "M11 2단계(최신화) 검증 근거. 각 항목은 실제로 조회한 공식 문서 페이지와 그 근거를 기록한다. verified_on 이후 문서가 바뀔 수 있으므로 재검증 시 이 파일을 기준으로 대조한다. M09(Lambda)·M10(API Gateway)에서 이미 검증한 사실은 같은 URL을 재사용했다. 2026-12-22 재검증: 모든 기존 항목에 rechecked_on·verdict 를 기록했다. 서버리스 개발자 안내서(serverless/latest/devguide)는 서버리스 서비스 선택 안내서로 HTTP 301 이동해 eda-transition 의 url·claim 을 옮겨 간 페이지 기준으로 다시 썼고, EventBridge 이름 변경 페이지(eb-cwe-now-eb)는 사라져 not_found 로 기록했다.",
   "module": "M11",
-  "verified_on": "2026-08-31",
-  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) / AWS 요금·서비스 페이지 web_fetch",
+  "verified_on": "2026-12-22",
+  "verified_with": "AWS Documentation MCP (docs.aws.amazon.com) / aws.amazon.com 요금·서비스 페이지 web_fetch. 2026-12-22 재검증(기존 38건 전체 + 새 근거 6건)",
   "citations": [
     {
       "id": "stepfunctions-definition",
@@ -10,7 +10,9 @@
       "supports_courseware": "교재 슬라이드 24 강사 노트의 '단계 함수는 상태 머신과 태스크를 기반으로 합니다 / 상태 머신은 워크플로입니다 / 태스크는 다른 AWS 서비스에서 수행하는 단일 작업 단위를 나타내는 워크플로의 상태입니다 / 워크플로의 각 단계는 상태에 해당합니다'가 문서와 일치한다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
       "fetched_with": "mcp",
-      "section": "What is Step Functions? / Standard and Express workflows types / Integrating with other services"
+      "section": "What is Step Functions? / Standard and Express workflows types / Integrating with other services",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "workflow-types-standard-express",
@@ -18,16 +20,21 @@
       "corrects_courseware": "교재는 워크플로 유형(Standard / Express)을 전혀 언급하지 않는다. 상태 머신을 만들 때 반드시 선택해야 하고 이후 변경할 수 없는 값이므로 교재의 Step Functions 소개만으로는 실습에서 선택을 할 수 없다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
       "fetched_with": "mcp",
-      "section": "Choosing workflow type / Comparison of Standard and Express workflow types / Synchronous and Asynchronous Express Workflows / Execution guarantees"
+      "section": "Choosing workflow type / Comparison of Standard and Express workflow types / Synchronous and Asynchronous Express Workflows / Execution guarantees",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "state-types-eight",
       "claim": "Workflow Studio 는 상태를 Actions(=Task 상태)와 일곱 개의 Flow 상태로 나눈다. 워크플로 상태 참조 목록은 Task, Choice, Parallel, Map, Pass, Wait, Succeed, Fail 여덟 개다. 모든 상태는 상태 유형을 나타내는 Type 필드를 갖고, 선택적 Comment 필드를 가질 수 있다. Succeed·Fail 을 제외한 모든 상태는 다음 상태를 지정하는 Next 필드가 필요하고, Choice 상태는 각 Choice Rule 안에 Next 를 여러 개 가질 수 있으며, End 를 true 로 설정하면 종단 상태가 된다. 상태 이름은 문자열이고 상태 머신 전체 범위에서 고유해야 한다. Map 은 Parallel 과 달리 상태 입력 배열의 여러 항목에 같은 단계를 실행한다.",
       "supports_courseware": "교재 슬라이드 26 강사 노트의 상태 목록(Task / Choice / Succeed or Fail / Pass / Wait / Parallel / Map)과 각 설명이 문서와 일치한다.",
       "corrects_courseware": "교재는 'Succeed or Fail'을 한 항목으로 묶어 7개로 제시한다. 문서는 Succeed 와 Fail 을 별개 상태로 나열해 총 8개이며, Workflow Studio 의 Flow 상태는 Task 를 제외한 7개다.",
-      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-states.html",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/workflow-states.html",
       "fetched_with": "mcp",
-      "section": "Discovering workflow states / Reference list of workflow states"
+      "section": "Discovering workflow states / Reference list of workflow states",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "concepts-states.html 이 HTTP 301 로 workflow-states.html 로 이동. 내용(상태 8개 참조 목록, Workflow Studio 의 Flow 상태 7개, 공통 필드 규칙)은 그대로 확인. url 을 새 주소로 바꾸고 본문 출처 줄·N.1 표의 URL 도 ko·en 에서 함께 바꿈. 본문 7.1 표의 Succeed·Fail 설명은 문서 문장(\"성공/실패로 워크플로 중단\")으로 교체."
     },
     {
       "id": "jsonpath-field-order",
@@ -36,7 +43,9 @@
       "corrects_courseware": "교재 슬라이드 26 은 다이어그램에 네 필드(InputPath·Parameters·ResultPath·OutputPath)만 표기하고 강사 노트는 조작 필드로 InputPath·Parameters·ResultSelector 세 개만 나열해 본문과 노트가 서로 다르다. 정확한 목록은 다섯 개이고 순서는 InputPath → Parameters → ResultSelector → ResultPath → OutputPath 다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-input-output-filtering.html",
       "fetched_with": "mcp",
-      "section": "Processing input and output with JSONPath / Processing input and output with JSONata"
+      "section": "Processing input and output with JSONPath / Processing input and output with JSONata",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "integration-patterns-three",
@@ -45,15 +54,20 @@
       "corrects_courseware": "교재는 세 패턴의 설명만 적고 공식 이름(Request Response / Run a Job / Wait for a Callback with Task Token)과 ASL 표기(.sync, .waitForTaskToken)를 제시하지 않는다. 또 Express 워크플로가 Request Response 만 지원한다는 제약을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
       "fetched_with": "mcp",
-      "section": "Discover service integration patterns / Integration pattern support / Request Response / Run a Job (.sync) / Wait for a Callback with Task Token"
+      "section": "Discover service integration patterns / Integration pattern support / Request Response / Run a Job (.sync) / Wait for a Callback with Task Token",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "optimized-vs-sdk-integrations",
-      "claim": "Step Functions 가 다른 AWS 서비스를 호출하는 통합 유형은 두 가지다. AWS SDK 통합은 상태 머신에서 거의 모든 AWS 서비스 API 작업을 직접 호출하게 하며 수천 개의 API 작업에 접근할 수 있고, 통합 표에는 'Over two hundred services'(200개 이상 서비스)로 기재되어 있다. 최적화 통합(Optimized integrations)은 특정 서비스를 상태 머신에서 쓰기 위한 사용자 지정 옵션을 제공하며 표에 21개 서비스가 나열된다(API Gateway, Athena, AWS Batch, Bedrock, Bedrock AgentCore 등). AWS SDK 통합의 Resource 구문은 arn:aws:states:::aws-sdk:serviceName:apiAction.[serviceIntegrationPattern] 이다(예: arn:aws:states:::aws-sdk:ec2:describeInstances). 파라미터는 원 서비스 API 가 camelCase 여도 Step Functions 에서는 PascalCase 로 표기한다. AWS SDK 통합의 오류 이름은 ServiceName.ErrorName 형식이고 서비스가 Exception 접미사를 쓰지 않아도 Step Functions 에서는 항상 Exception 접미사를 붙여 참조한다(예: S3.BucketAlreadyExistsException). Step Functions 는 AWS SDK 통합에 대해 IAM 정책을 자동 생성하지 못하므로 상태 머신 생성 후 역할 정책을 직접 구성해야 한다.",
-      "corrects_courseware": "교재 슬라이드 28 은 통합 대상을 9개 서비스(Lambda, Batch, Fargate, ECS, DynamoDB, SNS, SQS, Glue, SageMaker)와 '그 외 다수'로만 제시한다. 현재는 최적화 통합과 AWS SDK 통합이 구분되고, AWS SDK 통합으로 200개 이상 서비스의 API 작업을 직접 호출할 수 있다.",
+      "claim": "Step Functions 가 다른 AWS 서비스를 호출하는 통합 유형은 두 가지다. AWS SDK 통합은 상태 머신에서 거의 모든 AWS 서비스 API 작업을 직접 호출하게 하며 수천 개의 API 작업에 접근할 수 있고, 통합 표에는 'Over 400 services'(400개 이상 서비스)로 기재되어 있다(2026-12-22 재검증. 이전에는 'Over two hundred services'). 최적화 통합(Optimized integrations)은 특정 서비스를 상태 머신에서 쓰기 위한 사용자 지정 옵션을 제공하며 표에 21개 서비스가 나열된다(API Gateway, Athena, AWS Batch, Bedrock, Bedrock AgentCore 등). AWS SDK 통합의 Resource 구문은 arn:aws:states:::aws-sdk:serviceName:apiAction.[serviceIntegrationPattern] 이다(예: arn:aws:states:::aws-sdk:ec2:describeInstances). 파라미터는 원 서비스 API 가 camelCase 여도 Step Functions 에서는 PascalCase 로 표기한다. AWS SDK 통합의 오류 이름은 ServiceName.ErrorName 형식이고 서비스가 Exception 접미사를 쓰지 않아도 Step Functions 에서는 항상 Exception 접미사를 붙여 참조한다(예: S3.BucketAlreadyExistsException). Step Functions 는 AWS SDK 통합에 대해 IAM 정책을 자동 생성하지 못하므로 상태 머신 생성 후 역할 정책을 직접 구성해야 한다.",
+      "corrects_courseware": "교재 슬라이드 28 은 통합 대상을 9개 서비스(Lambda, Batch, Fargate, ECS, DynamoDB, SNS, SQS, Glue, SageMaker)와 '그 외 다수'로만 제시한다. 현재는 최적화 통합과 AWS SDK 통합이 구분되고, AWS SDK 통합으로 400개 이상 서비스의 API 작업을 직접 호출할 수 있다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html",
       "fetched_with": "mcp",
-      "section": "Learning to use AWS service SDK integrations / Using AWS SDK service integrations / Supported AWS SDK service integrations"
+      "section": "Learning to use AWS service SDK integrations / Using AWS SDK service integrations / Supported AWS SDK service integrations",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "통합 표의 AWS SDK 통합이 \"Over two hundred services\"에서 \"Over 400 services\"(welcome.html·connect-to-resource.html 표)로 바뀌고, 통합 개요 페이지(integrate-services.html)는 19,000개 이상 API 작업·400개 이상 서비스라고 적음. 본문 1.1·8.2·N.4 의 \"200개 이상\"을 \"400개 이상\"으로 고침. Resource 구문·PascalCase·오류 이름·IAM 자동 생성 불가 서술은 그대로 확인."
     },
     {
       "id": "distributed-map",
@@ -61,7 +75,9 @@
       "corrects_courseware": "교재 슬라이드 26 의 Map 상태 설명('상태 입력에서 어레이의 여러 항목에 대해 동일한 단계를 실행합니다')은 인라인 모드만 다룬다. 현재 Map 상태에는 Inline 과 Distributed 두 처리 모드가 있고, Distributed 모드는 Standard 워크플로에서만 지원된다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
       "fetched_with": "mcp",
-      "section": "Using Map state in Distributed mode / Key terms / Distributed Map state definition / Permissions / Distributed Map state fields"
+      "section": "Using Map state in Distributed mode / Key terms / Distributed Map state definition / Permissions / Distributed Map state fields",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "inline-map-and-deprecated-fields",
@@ -69,15 +85,20 @@
       "corrects_courseware": "교재는 Map 상태의 처리 모드와 인라인 모드의 40 동시 반복 한도를 다루지 않는다. 또 Map 상태 안의 Iterator·Parameters 필드가 각각 ItemProcessor·ItemSelector 로 대체되어 사용 중단되었다는 사실을 다루지 않는다(교재 슬라이드 27 의 'Iterator' 는 필드가 아니라 상태 이름이므로 이 사용 중단과는 무관하다).",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html",
       "fetched_with": "mcp",
-      "section": "Using Map state in Inline mode / Key concepts / Inline Map state fields"
+      "section": "Using Map state in Inline mode / Key concepts / Inline Map state fields",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "http-task",
-      "claim": "HTTP Task 는 워크플로에서 HTTPS API 를 호출하는 Task 상태의 한 종류다. Stripe·Salesforce 같은 서드 파티 SaaS 애플리케이션의 퍼블릭 API 와 Amazon VPC 안의 HTTPS 기반 프라이빗 API 를 호출할 수 있다. 인증과 네트워크 연결을 위해 EventBridge connection 이 필요하며, connection 은 Basic·OAuth·API Key 인증 체계를 지원하고 EventBridge 가 AWS Secrets Manager 에 암호화된 시크릿을 만들어 인증 파라미터를 저장하므로 상태 머신 정의에 시크릿을 하드코딩하지 않아도 된다. Task 상태의 Resource 를 arn:aws:states:::http:invoke 로 지정하고 Parameters 에 ApiEndpoint(필수), Method(필수), 그리고 Authentication 또는 InvocationConfig 로 connection ARN 을 넣는다. Headers·QueryParameters 는 선택 필드다. HTTP Task 요청은 60초 후 시간 초과되며 이는 하드 할당량이고, 시간 초과 시 States.Http.Socket 오류가 발생한다. HTTP Task 는 mTLS(상호 TLS)를 지원하지 않는다. HTTP Task 는 버킷 크기 300, 초당 리필 300 의 토큰 버킷으로 제한된다. Workflow Studio 로 HTTP Task 를 포함한 상태 머신을 만들면 HTTP Task 용 IAM 정책이 포함된 실행 역할이 자동 생성된다.",
+      "claim": "HTTP Task 는 워크플로에서 HTTPS API 를 호출하는 Task 상태의 한 종류다. Stripe·Salesforce 같은 서드 파티 SaaS 애플리케이션의 퍼블릭 API 와 Amazon VPC 안의 HTTPS 기반 프라이빗 API 를 호출할 수 있다. 인증과 네트워크 연결을 위해 EventBridge connection 이 필요하며, connection 은 Basic·OAuth·API Key 인증 체계를 지원하고 EventBridge 가 AWS Secrets Manager 에 암호화된 시크릿을 만들어 인증 파라미터를 저장하므로 상태 머신 정의에 시크릿을 하드코딩하지 않아도 된다. Task 상태의 Resource 를 arn:aws:states:::http:invoke 로 지정하고 Parameters 에 ApiEndpoint(필수), Method(필수), 그리고 Authentication 또는 InvocationConfig 로 connection ARN 을 넣는다. Headers·QueryParameters 는 선택 필드다. HTTP Task 요청은 60초 후 시간 초과되며 이는 하드 할당량이고, 시간 초과 시 States.Http.Socket 오류가 발생한다. HTTP Task 는 mTLS(상호 TLS)를 지원하지 않는다. HTTP Task 는 버킷 크기 300, 초당 리필 300 의 토큰 버킷으로 제한된다. Workflow Studio 로 HTTP Task 를 포함한 상태 머신을 만들면 HTTP Task 용 IAM 정책이 포함된 실행 역할이 자동 생성된다. 문서는 connection ARN 을 지정할 때 Authentication 보다 InvocationConfig 를 쓰도록 권장하고(we recommend using InvocationConfig over Authentication) 기존 Authentication 참조는 하위 호환으로 유지한다. 프라이빗 API 를 쓸 때는 공개 도메인 이름과 공개적으로 신뢰되는 인증서를 쓰는 HTTPS 엔드포인트만 지원한다.",
       "corrects_courseware": "교재 슬라이드 28 은 통합 대상을 AWS 서비스로만 제시하고, AWS 외부의 HTTPS 엔드포인트를 호출하는 방법을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html",
       "fetched_with": "mcp",
-      "section": "Call HTTPS APIs in Step Functions workflows / Connectivity for an HTTP Task / HTTP Task definition / HTTP Task fields"
+      "section": "Call HTTPS APIs in Step Functions workflows / Connectivity for an HTTP Task / HTTP Task definition / HTTP Task fields",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "HTTP Task 문서가 connection 지정에 InvocationConfig 를 쓰도록 권장하고(기존 Authentication 은 하위 호환), 프라이빗 API 는 공개 도메인 이름과 공개적으로 신뢰되는 인증서를 쓰는 HTTPS 엔드포인트만 지원한다고 적음. 본문 8.6 표와 예제 JSON 을 InvocationConfig 로 바꾸고 mTLS 행에 단서를 더함. 60초 하드 한도·토큰 버킷 300/300·mTLS 미지원은 그대로 확인."
     },
     {
       "id": "jsonata-support",
@@ -85,7 +106,9 @@
       "corrects_courseware": "교재 슬라이드 26~27·36 은 JSONPath 기반 필드(InputPath·Parameters·ResultPath·OutputPath)와 '$' 표기법만 다룬다. 현재는 JSONata 가 추가되었고 새 상태 머신에는 JSONata 가 권장된다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html",
       "fetched_with": "mcp",
-      "section": "Transforming data with JSONata / QueryLanguage field / Writing JSONata expressions / Reserved variable : $states"
+      "section": "Transforming data with JSONata / QueryLanguage field / Writing JSONata expressions / Reserved variable : $states",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "workflow-variables",
@@ -93,7 +116,9 @@
       "corrects_courseware": "교재는 상태 간 데이터 전달을 입력·출력 경로로만 설명하고 변수(Variables)를 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/workflow-variables.html",
       "fetched_with": "mcp",
-      "section": "Passing data between states with variables / States that support variables / Variable name syntax / Variable scope"
+      "section": "Passing data between states with variables / States that support variables / Variable name syntax / Variable scope",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "workflow-studio",
@@ -102,7 +127,9 @@
       "corrects_courseware": "교재 슬라이드 25 본문은 도구 이름을 'State Function Workflow Studio'로 적었고 같은 슬라이드 강사 노트는 'Workflow Studio'로 적어 서로 다르다. 공식 이름은 Workflow Studio 다. 또 교재는 Workflow Studio 를 콘솔 전용으로 제시하지만 현재는 Infrastructure Composer 와 VS Code 용 AWS Toolkit 안에서도 쓸 수 있다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html",
       "fetched_with": "mcp",
-      "section": "Developing workflows in Step Functions Workflow Studio / Design mode / States browser"
+      "section": "Developing workflows in Step Functions Workflow Studio / Design mode / States browser",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "asl-official-doc",
@@ -111,16 +138,20 @@
       "corrects_courseware": "교재 슬라이드 25 는 ASL 참조 링크로 AWS 도메인이 아닌 states-language.net 만 제시한다. AWS 공식 문서에도 ASL 페이지가 있고, 콘솔 밖에서 정의를 저장할 때의 .asl.json 확장자 규칙은 교재에 없다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html",
       "fetched_with": "mcp",
-      "section": "Using Amazon States Language to define Step Functions workflows / Example Amazon States Language Specification (JSONata)"
+      "section": "Using Amazon States Language to define Step Functions workflows / Example Amazon States Language Specification (JSONata)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "error-handling-retry-catch",
-      "claim": "Pass 와 Wait 을 제외한 모든 상태가 런타임 오류를 만날 수 있다. 상태가 오류를 보고하면 Step Functions 는 기본적으로 상태 머신 실행 전체를 실패시킨다. Catcher 는 Task, Parallel, Map 상태에서 쓸 수 있고 최상위 상태 머신 실행 실패에는 쓸 수 없다. 오류 이름은 대소문자를 구분하는 문자열이며 ASL 이 정의한 내장 오류는 모두 States. 접두사로 시작한다. States.ALL 은 알려진 모든 오류 이름과 일치하는 와일드카드이며 Catcher 에 단독으로 나타나야 하고 States.DataLimitExceeded 종단 오류나 States.Runtime 오류는 잡을 수 없다. 그 밖의 내장 오류로 States.DataLimitExceeded, States.ExceedToleratedFailureThreshold, States.HeartbeatTimeout, States.Http.Socket, States.ItemReaderFailed, States.Permissions, States.ResultWriterFailed, States.Runtime, States.TaskFailed, States.Timeout 이 있다. Task, Parallel, Map 상태는 retrier 객체 배열인 Retry 필드를 가질 수 있고 retrier 필드는 ErrorEquals(필수), IntervalSeconds(기본 1, 최대 99,999,999), MaxAttempts(기본 3, 최대 99,999,999, 0 은 재시도 안 함), BackoffRate(기본 2.0), MaxDelaySeconds(0 초과 31622401 미만), JitterStrategy 다. 프로덕션 코드는 Lambda.ServiceException 과 Lambda.SdkClientException 같은 Lambda 서비스 예외를 처리해야 한다.",
+      "claim": "Pass 와 Wait 을 제외한 모든 상태가 런타임 오류를 만날 수 있다. 상태가 오류를 보고하면 Step Functions 는 기본적으로 상태 머신 실행 전체를 실패시킨다. Catcher 는 Task, Parallel, Map 상태에서 쓸 수 있고 최상위 상태 머신 실행 실패에는 쓸 수 없다. 오류 이름은 대소문자를 구분하는 문자열이며 ASL 이 정의한 내장 오류는 모두 States. 접두사로 시작한다. States.ALL 은 알려진 모든 오류 이름과 일치하는 와일드카드이며 Catcher 에 단독으로 나타나야 하고 States.DataLimitExceeded 종단 오류나 States.Runtime 오류는 잡을 수 없다. 그 밖의 내장 오류로 States.DataLimitExceeded, States.ExceedToleratedFailureThreshold, States.HeartbeatTimeout, States.Http.Socket, States.ItemReaderFailed, States.Permissions, States.ResultWriterFailed, States.Runtime, States.TaskFailed, States.Timeout 이 있다. Task, Parallel, Map 상태는 retrier 객체 배열인 Retry 필드를 가질 수 있고 retrier 필드는 ErrorEquals(필수), IntervalSeconds(기본 1, 최대 99,999,999), MaxAttempts(기본 3, 최대 99,999,999, 0 은 재시도 안 함), BackoffRate(기본 2.0), MaxDelaySeconds(0 초과 31622401 미만), JitterStrategy 다. 프로덕션 코드는 Lambda.ServiceException 과 Lambda.SdkClientException 같은 Lambda 서비스 예외를 처리해야 한다. MaxDelaySeconds 를 지정하지 않으면 대기 시간을 제한하지 않고, JitterStrategy 는 FULL 또는 NONE 이며 기본값은 NONE 이다. 재시도는 상태 전환으로 계산된다.",
       "supports_courseware": "교재 슬라이드 36 의 Retry 문(ErrorEquals 에 Lambda.ServiceException·Lambda.AWSLambdaException·Lambda.SdkClientException, IntervalSeconds 2, MaxAttempts 6)과 Catch 문(ErrorEquals: States.ALL)이 실제 필드 구조와 일치한다.",
       "corrects_courseware": "교재는 Retry·Catch 를 예제로만 보여 주고 필드의 기본값(IntervalSeconds 1, MaxAttempts 3, BackoffRate 2.0)이나 States.ALL 의 제약(단독 사용, States.Runtime·States.DataLimitExceeded 를 잡지 못함)을 설명하지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
       "fetched_with": "mcp",
-      "section": "Handling errors in Step Functions workflows / Error names / Retrying after an error"
+      "section": "Handling errors in Step Functions workflows / Error names / Retrying after an error",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "activities",
@@ -129,7 +160,9 @@
       "corrects_courseware": "교재는 '활동 작업자'를 다이어그램 텍스트로만 제시하고 폴링 모델(GetActivityTask → SendTaskSuccess/Failure), 태스크 토큰, 하트비트를 설명하지 않는다. 또 활동은 Standard 워크플로에서만 지원된다는 제약을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html",
       "fetched_with": "mcp",
-      "section": "Learn about Activities in Step Functions / Overview / APIs Related to Activity Tasks / Waiting for an Activity Task to Complete"
+      "section": "Learn about Activities in Step Functions / Overview / APIs Related to Activity Tasks / Waiting for an Activity Task to Complete",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "service-quotas",
@@ -137,7 +170,9 @@
       "corrects_courseware": "교재는 Step Functions 할당량을 전혀 제시하지 않는다. 특히 태스크·상태·실행 입출력 256KiB 와 Standard 실행 이력 25,000 이벤트는 교재 슬라이드 27 의 반복 패턴을 실무에 적용할 때 직접 부딪히는 한도다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/service-quotas.html",
       "fetched_with": "mcp",
-      "section": "General quotas / Quotas related to accounts / Quotas related to HTTP Task / Quotas related to state machine executions / Quotas related to task executions / Quotas related to versions and aliases"
+      "section": "General quotas / Quotas related to accounts / Quotas related to HTTP Task / Quotas related to state machine executions / Quotas related to task executions / Quotas related to versions and aliases",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "state-machine-versions",
@@ -145,7 +180,9 @@
       "corrects_courseware": "교재는 상태 머신의 버전·별칭을 다루지 않는다. Lambda 의 버전·별칭(모듈 9)과 API Gateway 의 스테이지(모듈 10)에 대응하는 Step Functions 쪽 배포 단위여서 강의 흐름상 비어 있는 지점이다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html",
       "fetched_with": "mcp",
-      "section": "State machine versions in Step Functions workflows / Publishing a state machine version"
+      "section": "State machine versions in Step Functions workflows / Publishing a state machine version",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "redrive",
@@ -153,23 +190,31 @@
       "corrects_courseware": "교재는 실패한 실행을 다시 시작하는 방법을 다루지 않는다. 교재 슬라이드 23·24 가 '실패한 태스크 Retry'와 '장애·재시도 관리'를 강조하므로 실행 단위 복구 수단인 redrive 를 함께 알아야 한다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html",
       "fetched_with": "mcp",
-      "section": "Restarting state machine executions with redrive / Redrive eligibility / Redrive behavior of individual states"
+      "section": "Restarting state machine executions with redrive / Redrive eligibility / Redrive behavior of individual states",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "testing-workflows",
-      "claim": "Step Functions 는 상태 머신을 테스트·디버깅하는 방법으로 Test State 를 제공한다. 콘솔에서 상태 정의와 입력을 제공하면 Step Functions 가 그 상태를 실행하고 출력을 보여 주며 상태 머신을 만들지 않아도 된다. TestState API 로도 개별 상태를 테스트할 수 있고 inspectionLevel 은 INFO(기본), DEBUG, TRACE 다(TRACE 는 HTTP Task 에만 제공되며 원시 HTTP 요청·응답을 보여 준다). 데이터 흐름 시뮬레이터(Data flow simulator)는 JSONPath 구문을 테스트하기 위해 만든 콘솔 도구이며 현재 지원되지 않는다(unsupported). AWS Step Functions Local(다운로드 가능한 버전)도 기능 동등성을 제공하지 않으며 지원되지 않는다(unsupported) — 최적화 서비스 통합, 크로스 계정 액세스, 분산 맵을 지원하지 않는다. 문서는 Step Functions Local 대신 TestState API 로 배포 전에 상태 머신 로직을 단위 테스트하도록 안내한다.",
+      "claim": "Step Functions 는 상태 머신을 테스트·디버깅하는 방법으로 Test State 를 제공한다. 콘솔에서 상태 정의와 입력을 제공하면 Step Functions 가 그 상태를 실행하고 출력을 보여 주며 상태 머신을 만들지 않아도 된다. TestState API 로도 개별 상태를 테스트할 수 있다(inspectionLevel 세부는 testing-teststate-api 항목). 데이터 흐름 시뮬레이터(Data flow simulator)는 JSONPath 구문을 테스트하기 위해 만든 콘솔 도구이며 현재 지원되지 않는다(unsupported). AWS Step Functions Local(다운로드 가능한 버전)도 기능 동등성을 제공하지 않으며 지원되지 않는다(unsupported) — 최적화 서비스 통합, 크로스 계정 액세스, 분산 맵을 지원하지 않는다. 문서는 Step Functions Local 대신 TestState API 로 배포 전에 상태 머신 로직을 단위 테스트하도록 안내한다.",
       "corrects_courseware": "교재 슬라이드 29~30 의 데모는 시각적 개발·실행만 다루고 테스트 방법을 언급하지 않는다. 또 로컬 테스트 수단으로 흔히 알려진 Step Functions Local 은 현재 문서에서 unsupported 로 명시되어 있어, 신규 학습자에게 권장 경로는 TestState API 다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html",
       "fetched_with": "mcp",
-      "section": "Testing and debugging Step Functions state machines / Test with Test State in console and API / Data flow simulator (unsupported) / Step Functions Local (unsupported)"
+      "section": "Testing and debugging Step Functions state machines / Test with Test State in console and API / Data flow simulator (unsupported) / Step Functions Local (unsupported)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "test-and-debug.html 에는 Test State 콘솔·TestState API, 데이터 흐름 시뮬레이터·Step Functions Local 의 unsupported 표시와 TestState API 안내만 있고 inspectionLevel(INFO·DEBUG·TRACE) 세부는 test-state-isolation.html 에 있음. 그 세부는 새 근거 testing-teststate-api 로 옮김. 2025-11 이후 TestState 개선(모의·Map/Parallel/Activity·컨텍스트)은 새 근거에 기록."
     },
     {
       "id": "iterate-tutorial",
-      "claim": "'Iterate a loop with a Lambda function in Step Functions' 튜토리얼은 상태 머신과 Lambda 함수로 루프를 특정 횟수만큼 반복하는 설계 패턴을 구현한다. 상태 머신의 루프 횟수를 추적해야 할 때 쓰며, 큰 태스크나 장기 실행을 작은 조각으로 나누거나 특정 이벤트 수 이후 실행을 끝내는 데 도움이 된다. 비슷한 구현으로 장기 실행을 주기적으로 종료·재시작해 Step Functions·Lambda·다른 AWS 서비스의 서비스 할당량 초과를 피할 수 있다. 튜토리얼의 Lambda 함수는 count, index, step 입력을 받아 index 를 step 만큼 증가시키고 index < count 인 Boolean continue 와 함께 반환한다. 상태 머신은 continue 가 true 면 애플리케이션 로직을 실행하고 false 면 종료하는 Choice 상태를 구현한다. 상태는 ConfigureCount, Iterator, IsCountReached, ExampleWork(이 예제에서는 Pass 상태이고 실제 솔루션에서는 Task 를 쓸 것), Done 다섯 개이며, 현재 문서의 Lambda 런타임 선택은 Node.js 다.",
+      "claim": "'Iterate a loop with a Lambda function in Step Functions' 튜토리얼은 상태 머신과 Lambda 함수로 루프를 특정 횟수만큼 반복하는 설계 패턴을 구현한다. 상태 머신의 루프 횟수를 추적해야 할 때 쓰며, 큰 태스크나 장기 실행을 작은 조각으로 나누거나 특정 이벤트 수 이후 실행을 끝내는 데 도움이 된다. 비슷한 구현으로 장기 실행을 주기적으로 종료·재시작해 Step Functions·Lambda·다른 AWS 서비스의 서비스 할당량 초과를 피할 수 있다. 튜토리얼의 Lambda 함수는 입력의 iterator 객체(event.iterator)에서 count, index, step 을 읽어 index 를 step 만큼 증가시키고 index < count 인 Boolean continue 와 함께 반환한다. 상태 머신은 continue 가 true 면 애플리케이션 로직을 실행하고 false 면 종료하는 Choice 상태를 구현한다. 상태는 ConfigureCount, Iterator, IsCountReached, ExampleWork(이 예제에서는 Pass 상태이고 실제 솔루션에서는 Task 를 쓸 것), Done 다섯 개이며, 현재 문서의 Lambda 런타임 선택은 Node.js 다.",
       "supports_courseware": "교재 슬라이드 27 의 ASL 정의와 강사 노트의 상태별 설명(ConfigureCount / Iterator / IsCountReached / ExampleWork / Done)이 이 튜토리얼과 일치하고, 교재가 제시한 URL 도 그대로 유효하다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-create-iterate-pattern-section.html",
       "fetched_with": "mcp",
-      "section": "Iterate a loop with a Lambda function / Step 1: Create a Lambda function to iterate a count / Step 3: Create a State Machine"
+      "section": "Iterate a loop with a Lambda function / Step 1: Create a Lambda function to iterate a count / Step 3: Create a State Machine",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "본문 7.7 의 Lambda 핸들러 예제가 입력을 event.index·event.step·event.count 로 읽었는데, 튜토리얼의 ASL(ConfigureCount 와 Iterator 가 ResultPath $.iterator 를 쓰고 Iterator 에 InputPath·Parameters 없음)에서는 함수 입력이 $.iterator 를 담은 상태 전체라 event.iterator.index 등으로 읽어야 함. 본문 코드를 튜토리얼 코드(export const handler, callback 방식, event.iterator.*)로 교체하고 설명을 고침. 튜토리얼 목적·상태 5개·Node.js 런타임 서술은 그대로 확인."
     },
     {
       "id": "lambda-optimized-integration",
@@ -177,15 +222,20 @@
       "supports_courseware": "교재 슬라이드 36 의 Lambda Invoke 상태(Resource: arn:aws:states:::lambda:invoke, OutputPath: $.Payload, Parameters 의 Payload.$ 와 FunctionName)가 최적화 통합의 실제 형태와 일치하고, 함수 출력이 Payload 에 담기므로 OutputPath 로 $.Payload 를 뽑는 이유를 설명해 준다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html",
       "fetched_with": "mcp",
-      "section": "Invoke an AWS Lambda function with Step Functions / Key features of Optimized Lambda integration / Workflow Examples / Directly specified function resource"
+      "section": "Invoke an AWS Lambda function with Step Functions / Key features of Optimized Lambda integration / Workflow Examples / Directly specified function resource",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "arn-account-id-format",
-      "claim": "ARN 의 일반 형식은 arn:partition:service:region:account-id:resource-id 이며 account-id 는 리소스를 소유한 AWS 계정 ID 로 하이픈 없이 표기한다. 문서의 예시 값은 123456789012 로 12자리다. 지원되는 partition 은 aws(AWS 리전), aws-cn(중국 리전), aws-us-gov(AWS GovCloud (US) 리전)다. 일부 리소스의 ARN 은 리전이나 계정 ID 또는 둘 다를 생략한다.",
+      "claim": "ARN 의 일반 형식은 arn:partition:service:region:account-id:resource-id 이며 account-id 는 리소스를 소유한 AWS 계정 ID 로 하이픈 없이 표기한다. 문서의 예시 값은 123456789012 다(12자리 서술은 account-id-12-digit 항목). 지원되는 partition 은 aws(AWS 리전), aws-cn(중국 리전), aws-us-gov(AWS GovCloud (US) 리전)다. 일부 리소스의 ARN 은 리전이나 계정 ID 또는 둘 다를 생략한다.",
       "corrects_courseware": "교재 슬라이드 27 의 Resource ARN 은 arn:aws:lambda:us-east-1:12342:function:Iterate 로 계정 ID 자리가 5자리(12342)다. AWS 계정 ID 는 12자리이므로 이 값은 유효한 ARN 이 아니다.",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html",
       "fetched_with": "mcp",
-      "section": "ARN format"
+      "section": "ARN format",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "ARN 문서는 account-id 를 \"하이픈 없이\" 표기한다고 적고 예시 123456789012 를 보여 줄 뿐 \"12자리\"를 직접 말하지 않음. AWS 계정 ID 가 12자리 숫자라는 서술은 계정 안내서(manage-acct-identifiers.html)에서 확인해 새 근거 account-id-12-digit 로 기록하고 본문 7.7·N.1 출처에 함께 달음."
     },
     {
       "id": "eventbridge-cwe-rename",
@@ -193,15 +243,21 @@
       "corrects_courseware": "교재 슬라이드 18 은 EventBridge 이름만 나열하고 CloudWatch Events 와의 관계를 설명하지 않는다. 오래된 자료나 기존 코드에서 CloudWatch Events 를 만나는 수강생에게 필요한 정보다.",
       "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html",
       "fetched_with": "mcp",
-      "section": "EventBridge is the evolution of Amazon CloudWatch Events"
+      "section": "EventBridge is the evolution of Amazon CloudWatch Events",
+      "rechecked_on": "2026-12-22",
+      "verdict": "not_found",
+      "recheck_note": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html 이 2026-12-22 에 HTTP 302 로 EventBridge 사용자 안내서 첫 페이지(MCP 가 읽지 못함)로 이동하고, EventBridge 사용자 안내서(eb-what-is·eb-event-bus·eb-custom-bus)·API 레퍼런스 Welcome·aws.amazon.com/eventbridge 와 FAQ 에서 \"이전에 CloudWatch Events 로 불렸다/같은 API\"를 담은 서술을 찾지 못함. 본문 3.6 의 🔄 문단과 N.2 행을 빼고 N.5 에 옮김, deprecations 항목(cloudwatch-events-renamed) 삭제."
     },
     {
       "id": "eventbridge-buses-pipes-scheduler",
-      "claim": "EventBridge 는 이벤트를 사용해 애플리케이션 구성 요소를 연결하는 서버리스 서비스다. 이벤트 기반 아키텍처는 이벤트를 내보내고 이에 응답하며 함께 동작하는 소결합 소프트웨어 시스템을 구축하는 방식이다. EventBridge 는 이벤트를 처리·전달하는 두 가지 방법을 포함한다. 이벤트 버스(Event buses)는 이벤트를 받아 0개 이상의 대상으로 전달하는 라우터이며 여러 소스에서 여러 대상으로 라우팅하는 데 적합하고 전달 전에 선택적으로 이벤트를 변환할 수 있다. 파이프(EventBridge Pipes)는 지점 간(point-to-point) 통합용이며 각 파이프가 단일 소스에서 이벤트를 받아 처리한 뒤 단일 대상으로 전달하고 고급 변환·보강을 지원한다. 파이프와 이벤트 버스는 함께 쓰는 경우가 많다(예: DynamoDB 스트림을 소스로 하는 파이프의 대상을 이벤트 버스로 두기). 이 외에 EventBridge Scheduler 는 cron·rate 표현식으로 반복 일정을 만들거나 일회성 호출을 구성할 수 있는 서버리스 스케줄러이며 유연한 전달 시간 창, 재시도 한도, 실패한 API 호출의 최대 보존 시간을 설정할 수 있다.",
+      "claim": "EventBridge 는 이벤트를 사용해 애플리케이션 구성 요소를 연결하는 서버리스 서비스다. 이벤트 기반 아키텍처는 이벤트를 내보내고 이에 응답하며 함께 동작하는 소결합 소프트웨어 시스템을 구축하는 방식이다. EventBridge 는 이벤트를 처리·전달하는 두 가지 방법을 포함한다. 이벤트 버스(Event buses)는 이벤트를 받아 0개 이상의 대상으로 전달하는 라우터이며 여러 소스에서 여러 대상으로 라우팅하는 데 적합하고 전달 전에 선택적으로 이벤트를 변환할 수 있다. 파이프(EventBridge Pipes)는 지점 간(point-to-point) 통합용이며 각 파이프가 단일 소스에서 이벤트를 받아 처리한 뒤 단일 대상으로 전달하고 고급 변환·보강을 지원한다. 파이프와 이벤트 버스는 함께 쓰는 경우가 많다(예: DynamoDB 스트림을 소스로 하는 파이프의 대상을 이벤트 버스로 두기). 이 외에 EventBridge Scheduler 는 cron·rate 표현식으로 반복 일정을 만들거나 일회성 호출을 구성할 수 있는 서버리스 스케줄러이며 유연한 전달 시간 창, 재시도 한도, 실패한 API 호출의 최대 보존 시간을 설정할 수 있다. 현재 EventBridge 는 이벤트 버스를 Custom Event Bus 와 Custom Event Bus - Classic 두 종류로 안내하며, 새 애플리케이션에는 Custom Event Bus 로 시작하라고 안내한다.",
       "corrects_courseware": "교재 슬라이드 18 은 EventBridge 를 '애플리케이션 통합' 계층의 서비스 이름으로만 나열한다. 현재 EventBridge 는 이벤트 버스·파이프·스케줄러 세 가지 처리 방식을 제공한다.",
       "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
       "fetched_with": "mcp",
-      "section": "What Is Amazon EventBridge?"
+      "section": "What Is Amazon EventBridge?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "EventBridge 소개 페이지가 이벤트 버스를 Custom Event Bus(구독자·보존·순서·재생)와 Custom Event Bus - Classic(규칙·대상) 두 종류로 안내하고 \"새 애플리케이션에는 Custom Event Bus로 시작\"하라고 함. 이벤트 버스·파이프·스케줄러 서술은 그대로 확인. 본문 3.6 에 🆕 문단과 N.4 행을 더함(새 근거 eventbridge-custom-event-bus)."
     },
     {
       "id": "strangler-fig-pattern",
@@ -209,16 +265,21 @@
       "supports_courseware": "교재 슬라이드 13 의 디커플링 지침('분리에 적합한 작은 서비스부터 소규모로 시작', '자주 변경되는 기능 분리하기')과 스트랭글러 피그 패턴 설명('단계적 접근 방식', '기존 기능을 점진적으로 마이크로서비스로 교체')이 문서의 패턴 설명·모범 사례와 일치한다. 교재가 제시한 URL 도 그대로 유효하다.",
       "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-aspnet-web-services/fig-pattern.html",
       "fetched_with": "mcp",
-      "section": "The strangler fig pattern"
+      "section": "The strangler fig pattern",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "ddd-bounded-context",
-      "claim": "AWS Well-Architected 신뢰성 원칙 REL03-BP02 는 비즈니스 도메인과 기능에 초점을 맞춘 서비스를 구축하도록 권장한다. 마이크로서비스는 도메인 모델과 바운디드 컨텍스트(bounded context)를 써서 비즈니스 컨텍스트 경계에 맞춰 서비스 경계를 그린다. 바운디드 컨텍스트는 비즈니스 로직을 격리·캡슐화해 팀이 장애 처리 방법을 더 잘 판단하게 한다. 도메인 주도 설계(DDD)는 비즈니스 도메인을 중심으로 소프트웨어를 설계·구축하는 기반 접근 방식이다. 안티 패턴은 UI·미들웨어·데이터베이스 같은 기술 도메인 중심으로 팀을 구성하는 것, 애플리케이션이 여러 도메인 책임에 걸치는 것, 도메인 엔터티 라이브러리 같은 도메인 종속성을 서비스 간에 공유하는 것이다. 구현 단계로 이벤트 스토밍 워크숍으로 이벤트·명령·애그리게이트·도메인을 식별하고, 바운디드 컨텍스트로 도메인을 서비스로 나누며, 기존 모놀리스에는 버블 컨텍스트나 안티 커럽션 레이어 같은 전술적 기법을 쓴다. 모놀리스 분해에는 비즈니스 역량별·서브도메인별·트랜잭션별 패턴이 도메인 주도 접근과 잘 맞는다.",
+      "claim": "AWS Well-Architected Framework 의 REL03-BP02 는 서비스 경계를 UI·데이터베이스 같은 기술 계층이 아니라 비즈니스 도메인에 맞추면 각 팀이 일관된 기능 단위를 맡아 자체 안정성 요구 사항을 정할 수 있다고 설명한다. 도메인 주도 설계(DDD)는 비즈니스 도메인을 중심으로 소프트웨어를 모델링하는 방식이고 중심 개념은 바운디드 컨텍스트(도메인 모델과 용어가 일관되고 독립적으로 유지되는 경계)다. 서비스가 바운디드 컨텍스트 하나에 대응하면 팀이 다른 도메인과 협의하지 않고 장애 처리 방법을 판단하고 변경을 배포할 수 있다. 안티 패턴은 UI·미들웨어·데이터베이스 같은 기술 계층 중심으로 팀을 구성하는 것, 애플리케이션이 여러 도메인에 걸치는 것, 도메인 엔터티 라이브러리 같은 도메인 종속성을 서비스 간에 공유해 한 도메인의 변경이 다른 도메인의 변경을 강제하는 것, 서비스 계약과 비즈니스 로직이 일관된 도메인 언어를 쓰지 않아 변환 계층이 생기는 것이다. 구현 단계는 이벤트 스토밍 워크숍으로 이벤트·명령·애그리게이트·도메인을 식별하고, 같은 특징·속성을 공유하는 엔터티를 바운디드 컨텍스트로 묶어 서비스로 나누며, 기존 모놀리스는 비즈니스 역량·서브도메인·트랜잭션 경계를 따라 리팩터링하고 임의로 나누지 않는다. 전면 재작성 없이 DDD 를 도입하려면 안티 커럽션 레이어로 보호되는 버블 컨텍스트를 쓴다.",
       "supports_courseware": "교재 슬라이드 11 의 '예: 도메인 주도 설계 — 마이크로서비스의 기능은 도메인 컨텍스트 내에 존재 / 다른 도메인과의 통합 지점 정의'가 문서의 바운디드 컨텍스트 서술과 일치한다.",
       "corrects_courseware": "교재는 도메인 주도 설계를 한 줄 예시로만 제시하고 바운디드 컨텍스트라는 용어, 이벤트 스토밍, 안티 패턴, 모놀리스 분해 패턴을 다루지 않는다.",
-      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_service_architecture_business_domains.html",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp02.html",
       "fetched_with": "mcp",
-      "section": "REL03-BP02 Build services focused on specific business domains and functionality / Implementation guidance / Implementation steps"
+      "section": "REL03-BP02 Build services focused on specific business domains and functionality / Implementation guidance / Implementation steps",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "옛 주소(reliability-pillar/rel_service_architecture_business_domains.html)와 같은 이름의 Framework 버전 고정 페이지(2025-02-25 등)에 \"This whitepaper is for historical reference only\"가 붙고 갱신된 지침은 Well-Architected Framework 로 옮겨 감. 현재 페이지(framework/latest/rel03-bp02.html)를 읽어 url 을 바꾸고 본문 3.4·N.4 출처를 함께 바꿈. 안티 패턴·이벤트 스토밍·바운디드 컨텍스트·버블 컨텍스트·안티 커럽션 레이어·비즈니스 역량/서브도메인/트랜잭션 분해 서술은 현재 페이지에서도 확인. 옛 문장 \"마이크로서비스는 도메인 모델과 바운디드 컨텍스트로 서비스 경계를 그린다\"는 현재 페이지에 없어 본문 문장을 현재 페이지 표현으로 고침."
     },
     {
       "id": "microservices-whitepaper",
@@ -227,7 +288,9 @@
       "corrects_courseware": "교재 슬라이드 12 는 통합을 API 기반과 이벤트 기반 두 범주로만 제시한다. 백서는 API 기반·이벤트 기반·데이터 스트리밍 세 패턴을 다룬다. 또 교재는 마이크로서비스의 이점만 나열하고 '모놀리식이 더 적절할 수 있으므로 사례별로 판단하라'는 문서의 단서를 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html",
       "fetched_with": "mcp",
-      "section": "Implementing Microservices on AWS / Introduction / Modernizing to microservices"
+      "section": "Implementing Microservices on AWS / Introduction / Modernizing to microservices",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "saga-orchestration",
@@ -235,15 +298,20 @@
       "corrects_courseware": "교재 슬라이드 22 의 '노트 게시 워크플로'는 성공 경로와 좋음·나쁨 분기만 보여 주고, 여러 서비스에 걸친 트랜잭션이 중간에 실패했을 때 이미 커밋된 변경을 되돌리는 방법(보상 트랜잭션)을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html",
       "fetched_with": "mcp",
-      "section": "Saga orchestration pattern / Intent / Motivation / Applicability / Issues and considerations / Implementation using AWS services"
+      "section": "Saga orchestration pattern / Intent / Motivation / Applicability / Issues and considerations / Implementation using AWS services",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "eda-transition",
-      "claim": "AWS Serverless Developer Guide 는 이벤트 기반 아키텍처(EDA)를 서버리스 학습 경로의 첫 단계로 제시하며, 서비스가 이벤트를 통해 상호 작용하는 방식을 이해하는 것이 성공적인 서버리스 개발에 필수라고 기술한다. 이벤트는 상태의 변화 또는 업데이트를 나타낸다(예: 장바구니에 담긴 항목, 스토리지에 업로드된 파일, 배송 준비가 된 주문). 이벤트는 수량·가격·통화처럼 상태를 담을 수도 있고 customerId·orderId 처럼 관련 정보를 조회할 식별자만 담을 수도 있다. 전통적인 요청/응답 주기는 인바운드 요청 수락·라우팅·전역 데이터와 유틸리티 서비스 생성·웹 훅 구현·요청 처리·응답 직렬화·메타데이터 추가·응답 전송 여덟 단계를 애플리케이션이 직접 다룬다. 이벤트 기반으로 구현하면 API Gateway 가 인바운드 URL·파라미터·쿼리 문자열·헤더를 추출해 이벤트를 만들고, Lambda 가 그 이벤트를 처리하며, DynamoDB 도 서버리스이고 낮은 지연 시간으로 응답하도록 만들어져 연결 풀이 필요 없다. 이벤트 기반 애플리케이션은 다른 서비스·시스템도 관찰할 수 있는 이벤트로 통신하고 이벤트 생산자는 어떤 소비자가 수신 중인지 알지 못하므로, 기존 워크플로를 방해하지 않고 확장하기가 더 쉽다. 마이크로서비스가 주로 배치 데이터 처리에 쓰인다면 Fargate 에 컨테이너 애플리케이션으로 배포하는 것이 더 적절할 수 있고, 온디맨드 데이터 처리가 필요한 애플리케이션에는 Lambda 함수 배포·유지가 훨씬 간단하다.",
+      "claim": "서버리스 서비스 선택 안내서(2026-09-04 갱신)는 서버리스 아키텍처가 이벤트로 통신하는 여러 서비스로 구성된다고 설명한다. 이벤트는 상태의 변화 또는 업데이트를 나타낸다(예: 장바구니에 담긴 항목, 스토리지 시스템에 업로드된 파일, 배송 준비가 된 주문). 이벤트 생산자는 어떤 다운스트림 서비스가 응답할지 알 필요가 없고, 이 디커플링 덕분에 각 구성 요소가 독립적으로 확장·배포·발전할 수 있다. 서버리스 아키텍처에서 DynamoDB 를 쓰면 데이터베이스에 빠르게 연결·확장하는 데 연결 풀이 필요 없다. 마이크로서비스가 주로 배치 데이터 처리를 맡으면 Fargate 가 알맞고 온디맨드 처리에는 Lambda 가 배포·유지하기 더 간단하다. 같은 안내서는 Lambda Event Functions 의 호출당 최대 시간을 15분이라고 적는다(Lambda 문서의 30분과 다름).",
       "supports_courseware": "교재 슬라이드 12 의 이벤트 기반 서술('상황이 발생했음을 알리는 메시지', '소비자가 이벤트를 구독', '공급자가 이벤트를 생성', '이벤트 기반 애플리케이션은 서비스와 팀 간의 디커플링을 활성화한다')이 문서와 일치한다.",
-      "url": "https://docs.aws.amazon.com/serverless/latest/devguide/serverless-transition.html",
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html",
       "fetched_with": "mcp",
-      "section": "Transitioning to event-driven architecture / Decoupled event-driven architecture"
+      "section": "Understand / Serverless application integration / Operational model(No connection pooling) / Compute decision(Fargate vs Lambda 배치·온디맨드)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "서버리스 개발자 안내서 주소(serverless/latest/devguide/serverless-transition.html)가 HTTP 301 로 서버리스 서비스 선택 안내서(decision-guides/choosing-aws-serverless-service.html)로 이동. 옮겨 간 페이지에는 이벤트가 상태 변화·업데이트이고 예시(장바구니 항목·업로드된 파일·배송 준비 주문), 생산자가 다운스트림 서비스를 알 필요가 없다는 서술, DynamoDB 연결 풀 불필요, Fargate=배치·Lambda=온디맨드 서술은 있으나 \"서버리스 학습 경로의 첫 단계\", 요청/응답 여덟 단계 대비, 이벤트가 customerId·orderId 식별자만 담을 수 있다는 서술, API Gateway 가 URL·파라미터를 추출해 이벤트를 만든다는 서술은 없음. 없는 서술은 본문 3.5 에서 빼고 N.5 에 기록. 확장 용이성(\"생산자는 소비자를 모름\")은 Lambda 이벤트 기반 아키텍처 문서(새 근거 lambda-eda-benefits)로 대체."
     },
     {
       "id": "choice-state-rules",
@@ -252,7 +320,9 @@
       "corrects_courseware": "교재는 Choice 상태를 '흐름의 적절한 분기를 선택합니다'로만 설명하고 Default 가 없을 때 상태 머신이 오류로 실패한다는 점, Choice 상태가 End 를 지원하지 않는다는 점을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html",
       "fetched_with": "mcp",
-      "section": "Choice workflow state / Choice Rules (JSONata) / Choice Rules (JSONPath)"
+      "section": "Choice workflow state / Choice Rules (JSONata) / Choice Rules (JSONPath)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "sqs-queue-types",
@@ -260,7 +330,9 @@
       "corrects_courseware": "교재 슬라이드 18 은 Amazon SQS 를 '애플리케이션 통합' 계층의 서비스 이름으로만 나열한다. 마이크로서비스 간 비동기 통합을 설계할 때 표준 큐의 at-least-once·순서 미보장과 FIFO 큐의 exactly-once·순서 보장 중 무엇을 쓸지가 실제 결정 지점이다.",
       "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
       "fetched_with": "mcp",
-      "section": "Amazon SQS queue types"
+      "section": "Amazon SQS queue types",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "stepfunctions-monitoring",
@@ -269,7 +341,9 @@
       "corrects_courseware": "교재는 '기타 도구'로 뭉갠 부분에 CloudTrail(API 호출 감사), EventBridge 이벤트 전달, User Notifications 가 들어간다는 것을 다루지 않는다.",
       "url": "https://docs.aws.amazon.com/step-functions/latest/dg/monitoring-logging.html",
       "fetched_with": "mcp",
-      "section": "Logging and monitoring AWS Step Functions service performance"
+      "section": "Logging and monitoring AWS Step Functions service performance",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "stepfunctions-pricing",
@@ -277,7 +351,9 @@
       "corrects_courseware": "교재는 Step Functions 의 과금 모델을 전혀 다루지 않는다. 슬라이드 23 이 '재시도 및 시간 초과를 처리하는 Lambda 함수를 통해 코드를 작성하는 대신 Step Functions 를 쓸 수 있다'고 권하지만, 재시도가 추가 상태 전환으로 과금된다는 사실은 설계 판단에 필요하다.",
       "url": "https://aws.amazon.com/step-functions/pricing/",
       "fetched_with": "web_fetch",
-      "section": "Standard Workflows pricing details / Express Workflows pricing details / Additional charges / Pricing examples (Example 5: Map state)"
+      "section": "Standard Workflows pricing details / Express Workflows pricing details / Additional charges / Pricing examples (Example 5: Map state)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "aws-serverless-page",
@@ -285,7 +361,9 @@
       "supports_courseware": "교재 슬라이드 16~18 이 제시한 서버리스 정의·이점(프로비저닝·관리할 서버 없음, 사용량에 따른 크기 조정, 고가용성·내결함성 내장)이 이 페이지의 서술과 일치하고, 교재가 슬라이드 18 에서 제시한 URL 도 그대로 유효하다.",
       "url": "https://aws.amazon.com/serverless/",
       "fetched_with": "web_fetch",
-      "section": "Serverless Computing"
+      "section": "Serverless Computing",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-concurrency-reuse-m09",
@@ -293,23 +371,31 @@
       "supports_courseware": "교재 슬라이드 17 의 '사용량에 따른 크기 조정'과 '애플리케이션 크기를 자동으로 조정할 수 있습니다'가 실제로 어떤 한도 안에서 일어나는지를 뒷받침한다. 모듈 9 에서 같은 URL 로 검증한 사실이므로 서술을 일치시켰다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
       "fetched_with": "mcp",
-      "section": "Understanding and visualizing concurrency / Calculating concurrency / Understanding reserved concurrency and provisioned concurrency"
+      "section": "Understanding and visualizing concurrency / Calculating concurrency / Understanding reserved concurrency and provisioned concurrency",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "페이지 제목이 \"Understanding Lambda Event Function scaling\"으로 바뀜(본문 출처 줄 제목을 맞춤). 동시성 정의·기본 한도 1,000·계산식·예약/프로비저닝 요금 서술은 그대로 확인."
     },
     {
       "id": "fargate-vs-lambda-reuse-m09",
-      "claim": "(M09 에서 검증한 근거를 재사용) AWS Fargate 와 AWS Lambda 는 둘 다 서버리스 컴퓨팅 옵션이며 운영 부담 감소, 사용량 기반 과금, 빠른 배포, 내장 고가용성, 단순화된 컴플라이언스, 코드 집중이라는 이점을 공유한다. Fargate 는 컨테이너용 서버리스 컴퓨팅 엔진이며 주로 Amazon ECS 와 함께 쓰고 장기 실행 애플리케이션·마이크로서비스·배치 처리에 적합하다. Lambda 는 이벤트에 응답해 코드를 함수로 실행하며 호출당 최대 실행 시간이 15분이다. 실행 시간 제한은 Fargate 에 하드 제한이 없고 Lambda 는 호출당 15분이다. 상태 관리는 Fargate 컨테이너가 실행 중 메모리 상태를 유지할 수 있고 Lambda 는 설계상 스테이트리스여서 외부 저장소가 필요하다. 동시성 한도는 Fargate 가 클러스터 용량 기반, Lambda 는 기본 1,000(증액 가능)이다.",
+      "claim": "(M09 에서 검증한 근거를 재사용) AWS Fargate 와 AWS Lambda 는 둘 다 서버리스 컴퓨팅 옵션이며 운영 부담 감소, 사용량 기반 과금, 빠른 배포, 내장 고가용성, 단순화된 컴플라이언스, 코드 집중이라는 이점을 공유한다. Fargate 는 컨테이너용 서버리스 컴퓨팅 엔진이며 주로 Amazon ECS 와 함께 쓰고 장기 실행 애플리케이션·마이크로서비스·배치 처리에 적합하다. Lambda 는 이벤트에 응답해 코드를 함수로 실행하며 이 안내서는 호출당 최대 실행 시간을 15분이라고 적는다(Lambda 문서는 Event Function 이 최대 30분). 실행 시간 제한은 Fargate 에 하드 제한이 없고 이 안내서는 Lambda 를 호출당 15분이라고 적는다. 상태 관리는 Fargate 컨테이너가 실행 중 메모리 상태를 유지할 수 있고 Lambda 는 설계상 스테이트리스여서 외부 저장소가 필요하다. 동시성 한도는 Fargate 가 클러스터 용량 기반, Lambda 는 기본 1,000(증액 가능)이다.",
       "supports_courseware": "교재 슬라이드 18 이 컴퓨팅 계층에 AWS Lambda 와 AWS Fargate 를 나란히 놓은 이유와, 슬라이드 9 의 '상태정보는 외부에 저장' 특징이 Lambda 의 스테이트리스 설계와 어떻게 연결되는지를 뒷받침한다.",
       "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html",
       "fetched_with": "mcp",
-      "section": "Introduction / 비교표 / Differences between Fargate and Lambda"
+      "section": "Introduction / 비교표 / Differences between Fargate and Lambda",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "Fargate 와 Lambda 비교 안내서(2026-08-21 갱신)는 Lambda 호출당 실행 시간 제한을 15분이라고 적지만 Lambda 문서(lambda-services.html \"An Event Function can run for up to 30 minutes\", 이벤트 기반 아키텍처 문서도 30분)는 최대 30분이라고 적어 문서 간 수치가 다름. 본문 4.6 표는 Lambda 문서의 30분을 주 수치로 쓰고 15분을 병기, 차이를 밝히고 N.4·N.5 에 반영(cross-module-notes M09-3, M09 2.4절과 같은 방식). Fargate 설명·상태 관리·동시성 서술은 그대로 확인."
     },
     {
       "id": "lambda-event-sources-reuse-m09",
-      "claim": "(M09 에서 검증한 근거를 재사용) 'Lambda 함수를 호출할 수 있는 서비스' 표에서 AWS Step Functions 는 동기 또는 비동기 호출로 분류되고, Amazon EventBridge 는 이벤트 버스·규칙이 비동기, 파이프가 동기 또는 비동기로 분류된다. 한 함수에 여러 트리거를 둘 수 있고 각 트리거는 독립적인 클라이언트처럼 동작하며 Lambda 가 함수에 전달하는 각 이벤트에는 하나의 트리거 데이터만 담긴다. 트리거는 Lambda 가 아니라 이벤트를 생성하는 서비스가 저장·관리한다.",
+      "claim": "(M09 에서 검증한 근거를 재사용) 'Lambda 함수를 호출할 수 있는 서비스' 표에서 AWS Step Functions 는 동기 또는 비동기 호출로 분류되고, Amazon EventBridge 는 이벤트 버스·규칙이 비동기, 파이프가 동기 또는 비동기로 분류된다. 한 함수에 여러 트리거를 둘 수 있고 각 트리거는 독립적인 클라이언트처럼 동작하며 Lambda 가 함수에 전달하는 각 이벤트에는 하나의 트리거 데이터만 담긴다. 트리거는 Lambda 가 아니라 이벤트를 생성하는 서비스가 저장·관리한다. 같은 페이지는 Event Function 이 최대 30분까지 실행될 수 있다고 적고, 동기 호출자의 대기 시간 표에서 Step Functions 는 함수가 반환할 때까지 기다린다고 적는다.",
       "supports_courseware": "교재 슬라이드 22·24 가 Step Functions 로 Lambda 함수를 오케스트레이션하는 구조를 제시하는데, Lambda 쪽 문서에서도 Step Functions 를 호출 경로로 명시하고 있어 양쪽 서술이 일치한다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html",
       "fetched_with": "mcp",
-      "section": "Invoking Lambda with events from other AWS services / Services that can invoke Lambda functions"
+      "section": "Invoking Lambda with events from other AWS services / Services that can invoke Lambda functions",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "apigateway-rest-vs-http-reuse-m10",
@@ -317,7 +403,64 @@
       "supports_courseware": "교재 슬라이드 22 다이어그램의 '클라이언트 → POST → API Gateway → Step Functions' 경로에서 API Gateway 쪽 서술을 모듈 10 과 일치시키기 위해 같은 URL 을 재사용했다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
       "fetched_with": "mcp",
-      "section": "Choose between REST APIs and HTTP APIs"
+      "section": "Choose between REST APIs and HTTP APIs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "본문 6.1 의 \"API Gateway 는 Step Functions 최적화 통합 대상·동기 Express 호출 진입점\" 문장의 출처 줄을 이 페이지에서 Step Functions 문서(choosing-workflow-type·connect-to-resource)로 바꿈. 이 페이지는 5.1 의 REST/HTTP API 비교 서술만 뒷받침."
+    },
+    {
+      "id": "integrations-overview",
+      "claim": "Step Functions 통합 개요 페이지는 AWS SDK 통합으로 상태 머신이 400개 이상 AWS 서비스의 19,000개 이상 API 작업을 호출할 수 있다고 적는다. 최적화 통합은 개선된 개발자 경험을 위해 Step Functions 가 사용자 지정한 통합이며(예: 최적화 Lambda Invoke 는 이스케이프된 JSON 출력을 JSON 객체로 변환, AWS Batch SubmitJob 은 작업이 끝날 때까지 실행 일시 중지 가능) 가능하면 최적화 통합을 쓰도록 권장한다(we recommend using the optimized integrations). HTTP Task 는 퍼블릭(Stripe·Salesforce 같은 서드 파티 SaaS)과 Amazon VPC 안 HTTPS 프라이빗 API 를 호출한다.",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/integrate-services.html",
+      "fetched_with": "mcp",
+      "section": "AWS SDK integrations / Optimized integrations / Call HTTPS APIs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "lambda-eda-benefits",
+      "claim": "Lambda 이벤트 기반 아키텍처 문서는 마이크로서비스가 이벤트를 SNS·SQS 같은 메시징 서비스에 게시하고 EventBridge 가 이벤트 내용에 따라 필터링·라우팅하면 이벤트 기반 애플리케이션이 모놀리식 애플리케이션보다 확장성이 높고 중복성이 크다고 설명한다. 다른 팀이 주문 처리·결제 처리 마이크로서비스에 영향을 주지 않고 기능을 확장할 수 있고, 이벤트 생산자는 이벤트 소비자를 알지 못하므로(Producers of events have no knowledge of event consumers) 마이크로서비스 로직이 단순해질 수 있다. 이벤트 기반 아키텍처는 네트워크로 통신해 지연 시간이 일정하지 않고, 고빈도 거래나 서브 밀리초 로봇 자동화처럼 일관되게 낮은 지연 시간이 필요한 워크로드는 적합하지 않다. 이벤트 기반 애플리케이션은 최종 일관성, 호출자에게 값을 반환하는 어려움, 서비스 간 디버깅의 어려움 같은 트레이드오프도 있다. 이 문서는 Lambda 함수 호출이 최대 30분까지 지속될 수 있다고도 적는다.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
+      "fetched_with": "mcp",
+      "section": "Creating event-driven architectures with Lambda / Benefits (Improving scalability and extensibility) / Trade-offs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "serverless-service-categories",
+      "claim": "서버리스 서비스 선택 안내서(2026-09-04 갱신)는 서버리스 서비스를 컴퓨팅(Lambda Event Functions·MicroVMs, Fargate), API 계층(API Gateway HTTP·REST·WebSocket, AppSync, Lambda 함수 URL), 애플리케이션 통합(SQS, SNS, EventBridge), 오케스트레이션(Step Functions Standard·Express), 데이터 저장(DynamoDB, S3, Aurora Serverless), 배포와 IaC(SAM, CDK), 관측(CloudWatch, X-Ray) 범주로 소개한다. 큐는 SQS, 이벤트 버스는 EventBridge, 발행/구독 팬아웃은 SNS, 오케스트레이션은 Step Functions, API 는 API Gateway, 이벤트 스트림은 Kinesis 로 구현하는 분산 패턴 표를 둔다.",
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html",
+      "fetched_with": "mcp",
+      "section": "Introduction / Serverless category 표 / Pattern 표",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "eventbridge-custom-event-bus",
+      "claim": "EventBridge Custom Event Bus 는 구독자에게 이벤트를 라우팅하고 버스에 설정한 기간(1~365일) 동안 이벤트를 보존하는 서버리스 이벤트 버스다. 생산자는 PutEvents 또는 PutRawEvents 로 이벤트를 게시하고, 소비자는 버스에 구독자(subscriber)를 만들어 필터로 이벤트를 고르고 하나의 대상으로 전달한다. 이벤트 그룹 안에서 구독자별 순서(FIFO) 전달, 게시 시점 중복 제거(5분 창), 구독자가 과거 시점부터 보존된 이벤트를 읽는 재생, 일시 중지·재개를 지원하고 AWS RAM 으로 다른 계정과 공유한다. 규칙과 대상을 쓰는 방식은 Custom Event Bus - Classic 이라 부르며 두 제품 모두 사용할 수 있다. EventBridge 소개와 Classic 이벤트 버스 장은 새 애플리케이션에는 Custom Event Bus 로 시작하라고 안내한다(For new applications, start with the Custom Event Bus).",
+      "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.html",
+      "fetched_with": "mcp",
+      "section": "What is the EventBridge Custom Event Bus? / Key features / How the Custom Event Bus differs from Custom Event Bus - Classic",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "testing-teststate-api",
+      "claim": "TestState API 는 상태 정의를 받아 상태 머신을 만들거나 갱신하지 않고 그 상태를 실행한다. 검사 수준은 INFO, DEBUG, TRACE 이고 지정하지 않으면 INFO 가 기본이다. 모든 수준이 status 와 nextState 를 반환한다. TRACE 는 HTTP Task 의 원시 HTTP 요청·응답을 보여 준다(call-https-apis 문서의 \"Testing an HTTP Task\"). 문서 상단 안내에 따르면 2025년 11월부터 TestState API 가 개선되어 AWS 서비스 통합과 HTTP Task 를 모의(mock)하고, Map·Parallel·Activity 상태를 모의 응답으로 테스트하고, 특정 재시도 횟수·Map 반복 위치·오류 시나리오 같은 실행 컨텍스트를 제어할 수 있으며, AWS CLI 와 SDK 로 제공된다.",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html",
+      "fetched_with": "mcp",
+      "section": "Testing state machines with TestState API / Using inspection levels in TestState API",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "account-id-12-digit",
+      "claim": "AWS 계정 ID 는 AWS 계정을 고유하게 식별하는 12자리 숫자(예: 012345678901)이며 많은 AWS 리소스의 ARN 에 포함되어 한 계정의 리소스를 다른 계정의 리소스와 구분한다.",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html",
+      "fetched_with": "mcp",
+      "section": "View AWS account identifiers / AWS account ID",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ]
 }

@@ -15,8 +15,13 @@
 #   외부 문서로 검증할 대상이 아닌 항목입니다. evidence 를 비워 둡니다.
 #
 # verified_on 은 아래 항목을 공식 문서로 확인한 날짜입니다.
+#
+# 2026-12-22 재검증: 교재가 틀렸다는 근거가 없거나 지금도 참인 서술(JSONPath 만 설명, 워크플로 유형 미언급,
+# 통합 대상 9개 + "그 외 다수", Map 설명 한 줄)은 changed 로 등재하지 않고 N.4(이 자료에서 더한 점)로 옮겼다.
+# 교재가 쓰지 않은 항목(Map 의 Iterator·Parameters 필드, Step Functions Local)은 비권장·지원 종료로 등재하지 않고 N.4 에 둔다.
+# Amazon CloudWatch Events 이름 변경은 근거 페이지가 사라져(not_found) 등재하지 않고 N.5 에 둔다.
 
-verified_on: 2026-08-31
+verified_on: 2026-12-22
 
 items:
   - id: workflow-studio-name
@@ -59,7 +64,7 @@ items:
       여덟 개이고, Workflow Studio 는 Task(Actions)를 제외한 7개를 Flow 상태로 분류합니다.
       각 설명 자체는 문서와 일치합니다.
     replacement: Task / Choice / Parallel / Map / Pass / Wait / Succeed / Fail 여덟 개
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-states.html
+    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/workflow-states.html
 
   - id: io-fields-mismatch
     module: M11
@@ -73,66 +78,6 @@ items:
       적용 순서는 InputPath → Parameters → ResultSelector → ResultPath → OutputPath 입니다.
     replacement: InputPath / Parameters / ResultSelector / ResultPath / OutputPath 다섯 개, 이 순서로 적용
     evidence: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-input-output-filtering.html
-
-  - id: jsonpath-only-fields
-    module: M11
-    state: changed
-    title: JSONPath 만으로 데이터를 전달·변환
-    courseware_location: '슬라이드 26 "태스크 상태(State)의 내부 구조" 전체와 슬라이드 27·36 의 ASL 정의'
-    detail: >-
-      교재는 상태 간 데이터 전달·변환을 JSONPath 기반 필드와 '$' 표기법으로만 설명합니다.
-      현재 Step Functions 는 JSONata 를 쿼리·변환 언어로 지원하고, 새 상태 머신에는 JSONata
-      를 권장합니다. JSONata 를 선택하면 다섯 개의 JSONPath 필드가 Arguments 와 Output 두
-      필드로 줄고 JSON 키 이름에 .$ 를 쓰지 않습니다. 또 변수(Variables)의 Assign 필드로
-      한 단계에서 저장한 데이터를 이후 어느 단계에서든 참조할 수 있습니다. 쿼리 언어를
-      지정하지 않은 상태 머신은 하위 호환을 위해 JSONPath 로 기본 설정되므로 교재 예제는
-      지금도 동작합니다.
-    replacement: 새 상태 머신은 QueryLanguage 를 JSONata 로 설정하고 Arguments·Output·Assign 을 사용. 기존 상태 머신은 상태 단위로 점진 전환
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html
-
-  - id: map-iterator-parameters-fields
-    module: M11
-    state: discouraged
-    title: Map 상태의 Iterator 필드와 Parameters 필드
-    courseware_location: '슬라이드 26 강사 노트의 Map 상태 설명("상태 입력에서 어레이의 여러 항목에 대해 동일한 단계를 실행합니다")'
-    detail: >-
-      Map 상태 안에서 반복할 단계를 정의하던 Iterator 필드는 사용이 중단되어(deprecated)
-      ItemProcessor 로 대체되었고, 배열 항목 값을 재정의하던 Parameters 필드도 사용이
-      중단되어 ItemSelector 로 대체되었습니다. 문서는 기존 정의가 계속 동작하지만 새 필드로
-      바꾸도록 강력히 권장합니다. 교재 슬라이드 27 에 등장하는 "Iterator" 는 Map 상태의
-      필드가 아니라 Task 상태의 이름이므로 이 사용 중단과는 무관합니다.
-    replacement: Iterator → ItemProcessor, Map 안의 Parameters → ItemSelector
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html
-
-  - id: stepfunctions-local-unsupported
-    module: M11
-    state: ended
-    title: AWS Step Functions Local · 데이터 흐름 시뮬레이터
-    courseware_location: '슬라이드 29~30 "데모: AWS Step Functions를 사용하여 Lambda 함수 오케스트레이션"(테스트 방법이 언급되지 않은 지점)'
-    detail: >-
-      다운로드해 로컬 개발 환경에서 실행하던 AWS Step Functions Local 은 현재 공식 문서에서
-      기능 동등성을 제공하지 않으며 지원되지 않는다(unsupported)고 명시되어 있습니다.
-      최적화 서비스 통합, 크로스 계정 액세스, 분산 맵을 지원하지 않습니다. JSONPath 구문을
-      테스트하기 위해 만든 콘솔 도구인 데이터 흐름 시뮬레이터(Data flow simulator)도
-      지원되지 않습니다. 교재는 두 도구를 언급하지 않지만, 로컬 테스트 방법을 찾는 수강생이
-      가장 먼저 마주치는 경로여서 등재했습니다.
-    replacement: TestState API 또는 콘솔의 Test State 로 개별 상태를 테스트. VS Code 용 AWS Toolkit 의 Workflow Studio 안에서도 개별 상태를 테스트할 수 있음
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.html
-
-  - id: cloudwatch-events-renamed
-    module: M11
-    state: changed
-    title: Amazon CloudWatch Events
-    courseware_location: '슬라이드 18 "서버리스 애플리케이션 스택" 애플리케이션 통합 계층의 Amazon EventBridge'
-    detail: >-
-      교재는 EventBridge 이름만 나열하고 이전 이름을 다루지 않습니다. Amazon EventBridge 는
-      이전에 Amazon CloudWatch Events 라고 불렸습니다. CloudWatch Events 에서 만든 기본
-      이벤트 버스와 규칙이 EventBridge 콘솔에도 나타나고, EventBridge 가 동일한
-      CloudWatch Events API 를 쓰므로 기존 코드는 그대로 동작합니다. 다만 EventBridge 에
-      추가되는 새 기능(파트너 이벤트, 스키마 레지스트리, EventBridge Pipes 등)은
-      CloudWatch Events 에 추가되지 않습니다.
-    replacement: Amazon EventBridge. 이벤트 버스 / EventBridge Pipes / EventBridge Scheduler 세 가지 처리 방식
-    evidence: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html
 
   - id: slide16-strikethrough-lost
     module: M11
@@ -196,50 +141,3 @@ items:
     courseware_internal: true
     evidence: ''
 
-  - id: no-workflow-type-choice
-    module: M11
-    state: changed
-    title: 워크플로 유형(Standard / Express) 선택이 교재에 없음
-    courseware_location: '슬라이드 24 "AWS Step Functions" 와 슬라이드 25 "Step Functions 시작하기"'
-    detail: >-
-      교재는 Step Functions 를 소개하고 워크플로를 정의·시각화·실행하는 흐름을 제시하지만
-      워크플로 유형을 전혀 언급하지 않습니다. 실제로는 상태 머신을 만들 때 Standard(기본값)
-      또는 Express 를 반드시 선택해야 하고 생성 후에는 변경할 수 없습니다. Standard 는
-      최대 1년·exactly-once·상태 전환 과금이고, Express 는 최대 5분·at-least-once(비동기)
-      또는 at-most-once(동기)·실행 수와 지속 시간 과금입니다. Express 는 .sync 와
-      .waitForTaskToken 패턴, Distributed Map, Activities 를 지원하지 않습니다.
-    replacement: 상태 머신 생성 시 Standard / Express 를 선택. 비멱등 작업·감사 필요는 Standard, 고빈도 이벤트 처리는 Express
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
-
-  - id: integration-targets-nine-services
-    module: M11
-    state: changed
-    title: 통합 대상을 9개 서비스와 "그 외 다수"로 제시
-    courseware_location: '슬라이드 28 "서비스 통합" 다이어그램의 서비스 목록'
-    detail: >-
-      교재는 통합 대상을 AWS Lambda, AWS Batch, AWS Fargate, Amazon ECS, Amazon DynamoDB,
-      Amazon SNS, Amazon SQS, AWS Glue, Amazon SageMaker 아홉 개와 "그 외 다수"로 제시합니다.
-      현재 Step Functions 의 통합 유형은 두 가지로 구분됩니다. 최적화 통합(Optimized
-      integrations)은 특정 서비스용 사용자 지정 옵션을 제공하며 표에 21개 서비스가 나열되고,
-      AWS SDK 통합은 200개 이상 서비스의 API 작업을 arn:aws:states:::aws-sdk:서비스:API
-      형식으로 직접 호출합니다. 또 arn:aws:states:::http:invoke 리소스를 쓰는 HTTP Task 로
-      AWS 외부의 HTTPS API 도 호출할 수 있습니다.
-    replacement: 최적화 통합 + AWS SDK 통합(200개 이상 서비스) + HTTP Task(외부 HTTPS API)
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html
-
-  - id: map-inline-only
-    module: M11
-    state: changed
-    title: Map 상태를 인라인 동작으로만 설명
-    courseware_location: '슬라이드 26 강사 노트의 "맵(Map) - 상태 입력에서 어레이의 여러 항목에 대해 동일한 단계를 실행합니다"'
-    detail: >-
-      교재의 Map 설명은 처리 모드를 구분하지 않습니다. 현재 Map 상태에는 Inline 과
-      Distributed 두 처리 모드가 있습니다. Inline(기본)은 JSON 배열만 입력으로 받고 최대
-      40개의 동시 반복을 지원하며 반복 이력이 부모 워크플로 실행 이력에 추가됩니다.
-      Distributed 는 각 반복을 자체 실행 이력을 가진 하위 워크플로 실행으로 돌려 높은
-      동시성을 내고(지정하지 않으면 10,000 병렬), Amazon S3 의 대규모 데이터 소스에서 입력을
-      읽을 수 있으며 Standard 워크플로에서만 지원됩니다. 데이터 세트가 256KiB 를 넘거나
-      실행 이벤트 이력이 25,000개를 넘거나 40개보다 많은 동시 반복이 필요하면 Distributed
-      를 씁니다.
-    replacement: Inline 모드(최대 40 동시 반복) / Distributed 모드(대규모 병렬, Standard 전용)
-    evidence: https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html
