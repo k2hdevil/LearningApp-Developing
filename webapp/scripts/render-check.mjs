@@ -127,6 +127,12 @@ const PROBE = `(() => {
     // 아키텍처 다이어그램(/diagrams/*.png). 로드에 실패하면 DiagramImage 가 .diagram-error 로
     // 바꾸므로 그 수를 세고, 이미 로드가 끝났는데 폭이 0인 이미지도 깨진 것으로 봅니다.
     diagramImages: md.querySelectorAll('img.diagram-image').length,
+    // 그림이 본문 폭에서 원본 대비 얼마나 줄어 보이는지(최소 비율, %). 글자가 읽히는지의 근거입니다.
+    diagramMinScale: (() => {
+      const imgs = [...md.querySelectorAll('img.diagram-image')].filter((i) => i.naturalWidth > 0);
+      if (!imgs.length) return null;
+      return Math.round(Math.min(...imgs.map((i) => (i.clientWidth / i.naturalWidth) * 100)));
+    })(),
     diagramBroken:
       md.querySelectorAll('.diagram-error').length +
       [...md.querySelectorAll('img.diagram-image')].filter((i) => i.complete && i.naturalWidth === 0).length,
@@ -329,7 +335,7 @@ async function main() {
           `복사=${String(m.copyButtons).padStart(2)} 하이라이트=${String(m.highlighted).padStart(4)} ` +
           `출처=${String(m.sources).padStart(2)} 앵커오류=${m.brokenAnchors} ` +
           `목차=${String(m.outline.items).padStart(2)}/${m.outline.broken}` +
-          (m.diagramImages > 0 ? ` 그림=${m.diagramImages}` : '') +
+          (m.diagramImages > 0 ? ` 그림=${m.diagramImages}(최소 축소 ${m.diagramMinScale ?? '?'}%)` : '') +
           (bad.length ? `  ← ${bad.join(', ')}` : '') +
           (!bad.length && thin.length ? `  (참고: ${thin.join(', ')})` : '')
       );
