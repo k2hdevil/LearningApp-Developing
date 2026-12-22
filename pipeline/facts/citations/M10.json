@@ -639,6 +639,16 @@
       "section": "Step 2: Create a REST API",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed"
+    },
+    {
+      "id": "apikey-not-for-authn-authz",
+      "claim": "사용량 계획과 API 키 문서의 모범 사례는 'Don't use API keys for authentication or authorization to control access to your APIs' 라고 쓴다. 한 사용량 계획에 API 가 여러 개이면 그중 한 API 의 유효한 API 키를 가진 사용자가 그 사용량 계획의 모든 API 에 액세스할 수 있고, API 액세스를 제어하려면 IAM 역할·Lambda 권한 부여자·Amazon Cognito 사용자 풀을 쓰라고 안내한다. 사용량 계획 개요 절은 사용량 계획이 API 키로 API 클라이언트를 식별한다고 쓰며, API 키를 Lambda 권한 부여자·IAM 역할·Amazon Cognito 와 함께 액세스 제어에 쓸 수 있다고도 쓴다.",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+      "fetched_with": "mcp",
+      "section": "Best practices for API keys and usage plans / What are usage plans and API keys?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "사용자 결정(2026-12-22)으로 2.3절에 'API 키는 인증·권한 부여에 쓰지 않는다' 는 문장을 더하면서 원문 표현을 다시 확인했다. 7.6절·N.4 의 기존 서술과 같은 범위다."
     }
   ]
 }

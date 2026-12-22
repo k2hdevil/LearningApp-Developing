@@ -133,7 +133,11 @@ Here is the main feature comparison.
 
 This module uses a REST API because most of what it covers, such as request validation, mapping templates, caching, canary releases, and usage plans, exists only on REST APIs.
 
+In the table, an API key is the value a usage plan uses to identify a client. The documentation says not to use API keys for authentication or authorization to control access to your APIs, and to use an IAM role, a Lambda authorizer, or an Amazon Cognito user pool for access control instead ([Section 7.6](#76-throttling-and-usage-plans)).
+
 > — Source: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
+
+> — Source: [Usage plans and API keys for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html)
 
 ### 2.4 Working with WebSocket APIs
 

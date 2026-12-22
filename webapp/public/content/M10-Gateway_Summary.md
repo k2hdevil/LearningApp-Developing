@@ -133,7 +133,11 @@ REST API와 HTTP API를 비교하는 문서가 제시하는 축은 **기능 수�
 
 이 모듈이 REST API를 쓰는 것은 요청 검증, 매핑 템플릿, 캐싱, 카나리 릴리스, 사용량 계획처럼 이 모듈이 다루는 기능이 대부분 REST API에만 있기 때문입니다.
 
+표의 API 키는 사용량 계획이 클라이언트를 식별하는 값입니다. 문서는 API 액세스를 제어하는 인증·권한 부여에 API 키를 쓰지 말라고 안내하며, 액세스 제어에는 IAM 역할, Lambda 권한 부여자, Amazon Cognito 사용자 풀을 쓰라고 합니다([7.6절](#76-요청-제한과-사용량-계획)).
+
 > — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
+
+> — 출처: [Usage plans and API keys for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html)
 
 ### 2.4 WebSocket API 작업
 

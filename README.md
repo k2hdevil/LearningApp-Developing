@@ -33,8 +33,8 @@ AWS 공인 과정 **Developing on AWS** 의 강사용 덱을 검증된 마크다
 |---|---|
 | 모듈 | 17개 (한국어 + 영어, 각 로케일 동일 구조) |
 | 콘텐츠 | 43,000줄 이상 |
-| 출처 인용 | 본문 1,952건 (로케일별 976건, 두 로케일의 인용 URL 집합이 동일) |
-| 근거 기록 | `facts/citations/*.json` 948건 |
+| 출처 인용 | 본문 1,954건 (로케일별 977건, 두 로케일의 인용 URL 집합이 동일) |
+| 근거 기록 | `facts/citations/*.json` 949건 |
 | 교재 대비 변경 사항 | `facts/deprecations/*.yaml` 238건 (교재 오류 125 · 변경 66 · 비권장 30 · 지원 종료 17) |
 | 검증일 | 2026년 12월 22일 (모듈 1~17 모두. 모듈 17 은 `deprecations` 파일이 없고 `citations` 만 있습니다) |
 
@@ -285,7 +285,7 @@ CloudFormation 으로 배포했다면 Hosting → Environment variables 에서 �
 │   ├── fix_yaml_quotes.py      YAML 인용부호 보강
 │   └── facts/
 │       ├── source-domains.yaml 인용 가능한 도메인 목록 (공용, 읽기 전용)
-│       ├── citations/MNN.json  조회한 근거 (948건)
+│       ├── citations/MNN.json  조회한 근거 (949건)
 │       └── deprecations/MNN.yaml 교재 대비 변경 사항 (238건, M01~M15)
 │
 ├── webapp/
