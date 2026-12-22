@@ -95,7 +95,7 @@ API Gateway는 **REST, HTTP, WebSocket** 세 종류의 API를 만들 수 있습�
 | HTTP | 무상태. RESTful API 제품이며 **더 낮은 가격으로 제공하기 위해 최소 기능으로 설계** |
 | WebSocket | **상태 저장.** WebSocket 프로토콜을 따라 양방향 통신을 가능하게 하고 메시지 내용에 따라 라우팅 |
 
-REST API와 HTTP API를 비교하는 현재 문서가 제시하는 축은 **기능 수와 가격**이며, 대기 시간은 비교 항목으로 나오지 않습니다. 비용이 더 낮다는 서술은 문서와 일치합니다("HTTP APIs are designed with minimal features so that they can be offered at a lower price"). "HTTP API가 REST API보다 대기 시간이 짧다"는 서술은 이 문서에서 확인하지 못했으므로 [9.5절](#95-검증하지-못한-항목)에 남겨 두었습니다.
+REST API와 HTTP API를 비교하는 문서가 제시하는 축은 **기능 수와 가격**이며, 대기 시간은 비교 항목으로 나오지 않습니다. HTTP API가 더 저렴하다는 점은 문서에 있습니다("HTTP APIs are designed with minimal features so that they can be offered at a lower price"). HTTP API가 REST API보다 대기 시간이 짧은지는 이 문서에서 확인하지 못했으므로 [9.5절](#95-검증하지-못한-항목)에 남겨 두었습니다.
 
 > — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
@@ -131,7 +131,7 @@ REST API와 HTTP API를 비교하는 현재 문서가 제시하는 축은 **기�
 | 통합 | Mock 통합, 응답 스트리밍 | 지원 | 미지원 |
 | 통합 | AWS Cloud Map 프라이빗 통합 | 미지원 | 지원 |
 
-**이 모듈이 REST API를 쓰는 데는 이유가 있습니다.** 요청 검증, 매핑 템플릿, 캐싱, 카나리 릴리스, 사용량 계획처럼 이 모듈이 다루는 기능이 대부분 REST API에만 있기 때문입니다.
+이 모듈이 REST API를 쓰는 것은 요청 검증, 매핑 템플릿, 캐싱, 카나리 릴리스, 사용량 계획처럼 이 모듈이 다루는 기능이 대부분 REST API에만 있기 때문입니다.
 
 > — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
@@ -211,7 +211,7 @@ API Gateway의 개발자 기능 여덟 가지와, 각 항목이 이 문서 어�
 
 **AWS WAF.** 웹 액세스 제어 목록(web ACL)으로 SQL 주입, 크로스 사이트 스크립팅 같은 공격을 막습니다. HTTP 헤더·메서드·쿼리 문자열·URI·요청 본문(**첫 64KB로 제한**)에서 문자열이나 정규식 패턴에 일치하는 규칙을 만들 수 있고, 속도 기반 규칙으로 이동하며 갱신되는 5분 구간의 클라이언트 IP별 허용 요청 수를 지정할 수 있습니다.
 
-🆕 중요한 우선순위: **API에서 AWS WAF를 활성화하면 리소스 정책, IAM 정책, Lambda 권한 부여자, Amazon Cognito 권한 부여자보다 먼저 AWS WAF 규칙이 평가됩니다.** 리소스 정책이 허용하는 CIDR 블록을 AWS WAF가 차단하면 AWS WAF가 우선하고 리소스 정책은 평가되지 않습니다. 웹 ACL은 **API 스테이지에** 연결합니다.
+🆕 평가 순서: **API에서 AWS WAF를 활성화하면 리소스 정책, IAM 정책, Lambda 권한 부여자, Amazon Cognito 권한 부여자보다 먼저 AWS WAF 규칙이 평가됩니다.** 리소스 정책이 허용하는 CIDR 블록을 AWS WAF가 차단하면 AWS WAF가 우선하고 리소스 정책은 평가되지 않습니다. 웹 ACL은 **API 스테이지에** 연결합니다.
 
 보안은 AWS와 고객의 **공동 책임**입니다. 공동 책임 모델은 이를 '클라우드의 보안'(AWS 책임)과 '클라우드 내부의 보안'(고객 책임)으로 나눕니다.
 
@@ -458,7 +458,7 @@ Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되�
 
 ### 4.2 데이터 변환의 세 가지 선택 🆕
 
-요청·응답 처리는 매핑 템플릿으로 하는 것이 널리 알려져 있고 매핑 템플릿은 지금도 그대로 동작합니다. 다만 **현재 문서가 제시하는 권장 순서는 다릅니다.**
+매핑 템플릿은 지금도 그대로 동작합니다. 다만 **문서가 제시하는 권장 순서에서는 매핑 템플릿이 마지막입니다.**
 
 | 순위 | 방법 | 문서의 서술 |
 |---|---|---|
@@ -744,7 +744,7 @@ paths:
             statusCode: "200"
 ```
 
-통합 유형을 정하는 `type` 속성을 빠뜨리기 쉬운데, `type`은 통합의 성격을 결정하는 속성이므로 반드시 지정합니다.
+통합 유형을 정하는 `type` 속성은 빠뜨리기 쉬우므로 반드시 지정합니다.
 
 > — 출처: [Develop REST APIs using OpenAPI in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html)
 > — 출처: [OpenAPI extensions for API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-swagger-extensions.html)
@@ -829,7 +829,7 @@ REST API를 테스트하는 방법은 호출 URL, API Gateway 콘솔, Postman �
 
 ### 6.2 API Gateway 콘솔을 사용한 테스트 🔄
 
-🔄 "Method Execution 창의 Client 상자에서 TEST를 선택한다"는 경로는 현재 문서의 절차에 나오지 않습니다. 현재 문서의 절차는 다음과 같습니다.
+🔄 현재 문서의 절차에는 Method Execution 창의 Client 상자에서 TEST를 선택하는 단계가 없습니다. 절차는 다음과 같습니다.
 
 1. API Gateway 콘솔에 로그인합니다
 2. REST API를 선택합니다
@@ -1396,7 +1396,7 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 
 ### 9.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래는 문서로 확인하지 못한 항목입니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
