@@ -1,0 +1,60 @@
+{
+  "module": "M04",
+  "scope": "바뀐 절만 (다이어그램 변환 D1: 2.3, 5.3)",
+  "commit": "c72305e",
+  "base_commit": "ba30955",
+  "sources_reread": 1,
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 3},
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m04-policy-evaluation.ko.png, webapp/public/diagrams/m04-policy-evaluation.en.png (source pipeline/diagrams/src/m04-policy-evaluation.py)",
+      "line": 22,
+      "quote": "오른쪽 분기 간선 라벨: en \"Yes\"(Explicit deny? -> Deny), \"No\"(Explicit allow? -> implicit deny), ko \"예\", \"아니요\"",
+      "evidence": "PNG 2배 확대: en 라벨은 글자가 선에 겹치고 ko 라벨은 왼쪽 끝이 선에 닿음(소스 22·25행 간선). 왼쪽 분기 라벨은 떨어져 있음",
+      "suggestion": "ranksep을 0.6보다 키우거나 오른쪽 분기 라벨 앞에 공백을 두어(bi(\"  예\", \"  Yes\")) 선에서 떨어지게 다시 렌더하고 ko·en 모두 확인. 키트 코드는 고치지 않음"
+    },
+    {
+      "severity": "note",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m04-iam-request-flow.ko.png, webapp/public/diagrams/m04-iam-request-flow.en.png",
+      "line": null,
+      "quote": "③ 화살표 끝, ④ 화살표 시작, ⑤ 화살표 끝이 아이콘에서 약 15~30px 떨어짐",
+      "evidence": "아이콘 노드 폭이 아래 라벨 폭으로 잡히는 Graphviz 배치 특성. 판독 지장 없음",
+      "suggestion": "고치지 않아도 됨"
+    },
+    {
+      "severity": "note",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m04-*.png",
+      "line": null,
+      "quote": "간선 라벨(\"① Sign in\", \"Yes\", \"No\")의 라틴 글꼴이 노드 라벨 글꼴과 다름",
+      "evidence": "키트의 간선 라벨 글꼴 설정에서 오는 차이로 보임",
+      "suggestion": "고치지 않아도 됨. 다른 모듈에도 같으면 키트 메모로 남김"
+    },
+    {
+      "severity": "note",
+      "code": "-",
+      "file": "webapp/public/content/M04-Permissions_Summary.md (en 같은 줄)",
+      "line": 91,
+      "quote": "리소스 기반 정책으로 교차 계정을 판단하는 경우도 이 단계에 포함됩니다.",
+      "evidence": "https://docs.aws.amazon.com/IAM/latest/UserGuide/intro-structure.html (\"Resource-based policies can grant cross-account access\" 및 교차 계정 요청은 상대 계정 정책과 자격 증명 기반 정책이 모두 허용해야 함). ASCII 원본 \"(3a: 리소스 기반 정책으로 교차 계정)\"과 같은 뜻이라 변환 문제는 아님",
+      "suggestion": "변환 범위 밖. 윤문·다음 재검증 때 \"리소스 기반 정책이 교차 계정 액세스를 허용하는 경우도 이 단계에서 판단합니다\"처럼 문서 표현에 맞출지 검토"
+    }
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    {
+      "item": "m04-iam-request-flow 표시 크기 판독성(L9)",
+      "reason": "가로 2,074px(ko)·2,091px(en). check:render 최소 축소율 값이 프롬프트에 없음",
+      "opinion": "원본 해상도에서는 선명. 축소율이 낮게 나오면 두 줄 배치 검토"
+    },
+    {
+      "item": "5.3 판단 순서도를 그림으로 바꾼 것의 적합성",
+      "reason": "서비스·컴포넌트 흐름이 아닌 판단 순서도",
+      "opinion": "변환 유지가 낫다. ASCII 정보가 모두 옮겨졌고 '바꾸지 않음' 목록에도 해당하지 않음"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "module": "M06",
+  "scope": "바뀐 절만 (4.1절 다이어그램 변환 시범)",
+  "commit": "d0322fb",
+  "changed_commits": ["6f4c4e7", "4117a7c"],
+  "ascii_base": "b68a76e",
+  "sources_reread": 1,
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 5},
+  "findings": [
+    {"severity": "note", "code": "L9", "file": "webapp/public/diagrams/m06-presigned-url-flow.ko.png",
+     "line": null, "quote": "폭 1743px(en 1811px), 라벨 글자 높이 약 22px, 위쪽 약 120px 여백",
+     "evidence": "PNG 크기와 read 확인. 본문 폭으로 줄면 라벨이 약 10~12px로 보일 수 있음(추정, 판단 보류 H1)",
+     "suggestion": "메인 에이전트 렌더 검사 때 확대 없이 읽히는지 확인. 클릭 확대가 있어 고치지 않아도 됨"},
+    {"severity": "note", "code": "L9", "file": "webapp/public/diagrams/m06-presigned-url-flow.en.png",
+     "line": null, "quote": "③ Return presigned URL / ④ GET/PUT with presigned URL 의 'URL'이 곡선에 가까움",
+     "evidence": "2배 확대 크롭에서 약 5~6px 간격, 닿지 않음",
+     "suggestion": "고칠 필요 없음. 다른 모듈에서 영어 라벨이 길면 en을 먼저 확인"},
+    {"severity": "note", "code": "R9", "file": "webapp/public/content/M06-Storage2_Summary.md",
+     "line": 689, "quote": "![…](/diagrams/m06-presigned-url-flow.ko.png) 다음 줄에 바로 '1. 클라이언트가 …'",
+     "evidence": "CommonMark상 렌더 문제 없음. 파일의 다른 목록·표는 앞에 빈 줄을 둠 (en 689도 같음)",
+     "suggestion": "원하면 그림 줄 뒤에 빈 줄 추가(ko·en). 스킬 6단계 예시에도 반영"},
+    {"severity": "note", "code": "R9", "file": "webapp/public/content/M06-Storage2_Summary.md",
+     "line": 692, "quote": "미리 서명된 URL(PUT/GET, 만기, 단일 객체)",
+     "evidence": "바로 아래 표(701~703줄)의 HTTP 메서드·객체 키·만료 시간 간격과 같은 정보. ASCII 원본 ③ 라벨에서 옮긴 것이라 새 반복은 아님 (en 692도 같음)",
+     "suggestion": "고치지 않아도 됨. 줄이려면 괄호를 빼고 표에 맡김(ko·en 함께)"},
+    {"severity": "note", "code": "C2", "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+     "line": null, "quote": "2.1 표 M06 행 문서 (26, 10, 11, 4, 1) / deprecations (24, 9, 9, 5, 1)",
+     "evidence": "python3 pipeline/check_consistency.py (불일치 28건, 이번 변경과 무관)",
+     "suggestion": "M16 재집계(묶음 6) 때 맞춤"}
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    {"id": "H1", "item": "앱 화면에서 축소된 그림의 가독성", "reason": "verifier는 dev 서버·check:render를 돌리지 않음"},
+    {"id": "H2", "item": "아이콘 이용 조건", "reason": "LICENSE-NOTES.md상 미확인, 검증 범위 밖"}
+  ],
+  "toolchain": ["T1 PNG 확대 수단 없음", "T2 간선 목록 기계 판독 불가(SVG title이 해시·역방향)", "T3 out/ SVG가 git 밖", "T4 ASCII 기준 커밋 미정", "T5 표시 크기 기준 없음", "T6 L8·L9·R9가 verifier 심각도 표에 없음", "T7 ko·en 구조 동일성 확인 규칙 없음"]
+}

@@ -1,0 +1,45 @@
+{
+  "module": "M11",
+  "commit": "4db67c6",
+  "head_at_review": "ba30955",
+  "scope": "바뀐 절만 (git diff b763459..4db67c6)",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 4},
+  "sources_reread": 13,
+  "previous": {
+    "report": ".agents/reviews/verify/20261222-1012-M11/report.md",
+    "resolved": ["block:L4 7.7", "advise:L3 2.1", "advise:L3 2.3", "advise:L3 8.2/7.5/10.4", "advise:L7 4.5 title", "advise:R2 4.5", "advise:R2 4.6", "advise:R3 2.2-2.3/2.3-3.9", "advise:R3 4.1-4.2/9.2", "advise:R6 9 head", "advise:R7 2.4"],
+    "unresolved": []
+  },
+  "findings": [
+    {"severity": "advise", "code": "L7", "file": "pipeline/facts/citations/M11.json",
+     "line": 397,
+     "quote": "본문 4.6 표는 Lambda 문서의 30분을 주 수치로 쓰고 15분을 병기, 차이를 밝히고 N.4·N.5 에 반영",
+     "evidence": "webapp/public/content/M11-Microservices_Summary.md:490-498 (4.6에 표가 없고 '문서마다 15분·30분'만 쓴 뒤 모듈 9 2.4절로 안내), 10.5 'Lambda의 호출당 시간 제한' 행",
+     "suggestion": "fargate-vs-lambda-reuse-m09 의 recheck_note 에 '검증 수정 1차(2026-12-22): 4.6의 비교 표와 문단을 지우고 용도 구분 두 문장과 모듈 9 2.4절 참조로 줄임. 본문은 문서마다 15분·30분만 쓰고 한쪽 수치를 단정하지 않음.'을 더하고 '본문 4.6 표는 …' 구절을 과거 처리로 고친다"},
+    {"severity": "note", "code": "C2", "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+     "line": null,
+     "quote": "M11: 문서 (15, 8, 5, 1, 1) / deprecations (7, 7, 0, 0, 0)",
+     "evidence": "python3 pipeline/check_consistency.py",
+     "suggestion": "M16 재집계 때 처리(cross-module-notes M11-4). ko·en 둘 다"},
+    {"severity": "note", "code": "C7", "file": ".agents/tasks/cross-module-notes.md",
+     "line": 41,
+     "quote": "M11 처리함(2026-12-22): 4.6절 표에 Lambda 호출당 최대 30분(Lambda 문서)을 주 수치로, … 15분을 병기",
+     "evidence": "webapp/public/content/M11-Microservices_Summary.md:490-498",
+     "suggestion": "다음에 M11 몫을 손볼 때 M09-3 상태 칸을 '4.6은 문서마다 15분·30분만 쓰고 M09 2.4절로 안내'로 바꾼다"},
+    {"severity": "note", "code": "L2", "file": "webapp/public/content/M11-Microservices_Summary.md",
+     "line": 494,
+     "quote": "Lambda 호출당 시간 제한(문서마다 15분·30분)은 모듈 9의 2.4절을 보세요",
+     "evidence": "30분 근거 lambda-services.html 출처 줄은 같은 H2의 4.4(482행)에만 있음. citations lambda-event-sources-reuse-m09",
+     "suggestion": "판단 보류. 그대로 둬도 게이트 기준(H2 단위)을 만족한다. 절 단위로 근거를 보이려면 4.6 끝에 Invoking Lambda with events from other AWS services 출처 줄을 되살린다(ko·en)"},
+    {"severity": "note", "code": "L3", "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+     "line": 951,
+     "quote": "from Node.js 24 asynchronous tasks must be implemented with async function handlers",
+     "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html (Callback-based function handlers: 'should be implemented using async function handlers')",
+     "suggestion": "고치지 않아도 된다. 콜백 방식이 Node.js 22까지만 지원되므로 의미는 같다. 영어 윤문 때 'should'로 맞출지 본다(ko 951·1406, en 1406 같은 표현)"}
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    {"id": "P1", "item": "4.6 의 30분 수치 출처 줄 위치", "reason": "H2 단위로는 출처가 있어 규칙 위반이 아니고, 절 단위 표시는 규칙에 정해져 있지 않음"}
+  ]
+}

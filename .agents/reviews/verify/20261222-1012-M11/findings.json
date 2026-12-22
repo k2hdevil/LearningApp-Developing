@@ -1,0 +1,383 @@
+{
+  "module": "M11",
+  "commit": "b763459",
+  "scope": "전체",
+  "verdict": "FAIL",
+  "sources_reread": 42,
+  "counts": {
+    "block": 1,
+    "advise": 10,
+    "note": 7
+  },
+  "unverifiable": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html (302, citations에만 not_found로 남음, 본문 미인용)"
+  ],
+  "holds": [
+    "H1 slide16-strikethrough-lost / slide27-smart-quotes incorrect 등재 기준",
+    "R6 흔한 오해 구조(cross-module-notes 14)"
+  ],
+  "user_decisions": [
+    {
+      "id": 1,
+      "item": "차단 L4 수정 방식",
+      "options": [
+        "async 핸들러로 교체 + 표시·출처",
+        "튜토리얼 콜백 코드 유지 + 표시만"
+      ],
+      "opinion": "async 핸들러로 교체 + 표시·출처"
+    },
+    {
+      "id": 2,
+      "item": "추출 손실 항목의 incorrect 등재",
+      "options": [
+        "유지",
+        "deprecations에서 빼고 10.5로"
+      ],
+      "opinion": "slide16은 10.5로, slide27은 원본 확인 불가면 10.5로"
+    },
+    {
+      "id": 3,
+      "item": "4.5·4.6의 모듈 9 중복",
+      "options": [
+        "참조로 축약",
+        "유지"
+      ],
+      "opinion": "4.6 축약, 4.5 두 문장"
+    },
+    {
+      "id": 4,
+      "item": "2.1 'AWS의 정의' 단정",
+      "options": [
+        "단정을 거두고 10.5 안내",
+        "10.5 문장만 수정"
+      ],
+      "opinion": "단정을 거두고 10.5 안내"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "block",
+      "code": "L4",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 973,
+      "quote": "export const handler = function (event, context, callback) { … callback(null, { index, step, count, continue: index < count }) }  // (문서 튜토리얼의 코드)",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html (\"Callback-based function handlers are only supported up to Node.js 22. Starting from Node.js 24, asynchronous tasks should be implemented using async function handlers.\"). M09 3.4 런타임 표: nodejs24.x 있음, nodejs22.x 폐기 예정 2027-05-30. 015ecc7에서는 async 핸들러였음",
+      "suggestion": "코드 앞에 '문서 튜토리얼은 콜백 방식 핸들러를 쓰지만 콜백 방식은 Node.js 22까지만 지원되고 Node.js 24부터는 async 핸들러를 써야 합니다' 표시와 출처 줄(nodejs-handler.html)을 달고, 예제를 event.iterator를 읽는 async 핸들러로 바꾼다(예: export const handler = async (event) => { let { index, step, count } = event.iterator; index = index + step; return { index, step, count, continue: index < count } }). citations에 nodejs-handler-callback(mcp) 근거 추가, iterate-tutorial recheck_note 갱신. 교재에 핸들러 코드가 없으므로 deprecations 등재는 하지 않음. ko·en 동시",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 973
+        },
+        {
+          "file": "pipeline/facts/citations/M11.json",
+          "id": "iterate-tutorial"
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 97,
+      "quote": "AWS의 모던 애플리케이션 정의는 다음과 같습니다. > AWS는 모던 애플리케이션을 … 정의합니다. / 10.5: 이 문서는 교재의 정의를 교재 서술로 명시해 옮겼습니다",
+      "evidence": "10.5(ko:1441)가 같은 문장을 담은 AWS 문서를 찾지 못했다고 적음. https://aws.amazon.com/modern-apps/ 에도 이 정의 문장 없음. 본문은 출처 없이 'AWS의 정의'로 단정하고 10.5의 처리 설명과 맞지 않음",
+      "suggestion": "본문 첫 문장을 '모던 애플리케이션은 다음과 같이 정의됩니다. 같은 문장을 담은 AWS 문서는 확인하지 못했습니다(10.5절)'처럼 단정을 거두고, 10.5 마지막 문장을 실제 처리에 맞춘다. ko·en 동시",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 97
+        },
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 1441
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 1441
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 138,
+      "quote": "이 다섯 특징은 백서의 서술과 일치합니다.",
+      "evidence": "https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html (small, loosely coupled services … well-defined APIs … autonomous teams 까지만. 캡슐화·범위 지정·독립 배포는 나열하지 않음)",
+      "suggestion": "'이 가운데 작고 소결합된 서비스라는 점은 백서의 서술과 같은 방향입니다'로 범위를 줄인다",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 1082,
+      "quote": "마지막 줄이 실습에서 가장 자주 막히는 지점입니다. AWS SDK 통합을 쓰면 상태 머신은 만들어지지만 실행이 권한 오류로 실패합니다. / 7.5 '실무에서 상태 머신을 깨뜨리는 지점' / 10.4 '실무에서 가장 자주 깨지는 지점'",
+      "evidence": "https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html (cannot autogenerate IAM policies … configure your role policies), https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html (빈도 서술 없음)",
+      "suggestion": "8.2: '역할 정책을 직접 구성하지 않으면 실행이 권한 오류로 실패할 수 있습니다'. 7.5·10.4: '가장 자주', '깨뜨리는 지점'을 빼고 '`Default`를 빠뜨리면 런타임 오류로 멈출 수 있어'로",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 1082
+        },
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 848
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 848
+        },
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 1408
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 1408
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 498,
+      "quote": "> — 출처: [Understanding Lambda function scaling](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html)",
+      "evidence": "현재 페이지 제목 'Understanding Lambda Event Function scaling'. citations lambda-concurrency-reuse-m09 recheck_note는 본문 출처 줄 제목을 맞췄다고 적음",
+      "suggestion": "ko·en 출처 줄 제목을 'Understanding Lambda Event Function scaling'으로 바꾸거나 recheck_note를 사실대로 고친다",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 498
+        },
+        {
+          "file": "pipeline/facts/citations/M11.json",
+          "id": "lambda-concurrency-reuse-m09"
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 484,
+      "quote": "### 4.5 자동 크기 조정에도 한도가 있다 🆕 — '모듈 9에서 확인한 Lambda 동시성 개념을 여기서 다시 씁니다' + 5행 표",
+      "evidence": "webapp/public/content/M09-Compute_Summary.md 4.7절(591행 근처)·10.4(1919행 근처)가 같은 내용을 자세히 다룸",
+      "suggestion": "표를 지우고 '자동 크기 조정은 계정의 리전당 동시성 한도(기본 1,000, 증액 가능) 안에서 일어나고 마이크로서비스들이 이 한도를 함께 씁니다. 세부는 모듈 9 4.7절' 두 문장으로 줄인다",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 484
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 500,
+      "quote": "### 4.6 Lambda 와 Fargate 중 무엇을 고르나 🆕 — 5행 비교 표와 '문서마다 수치가 다릅니다' 문단",
+      "evidence": "webapp/public/content/M09-Compute_Summary.md 129–140행(2.4절)이 같은 출처로 같은 표·문단을 둠",
+      "suggestion": "Fargate=장기 실행·배치, Lambda=이벤트 기반 한 줄과 서버리스 선택 안내서의 배치/온디맨드 문장만 남기고 상세 비교·시간 제한 차이는 모듈 9 2.4절 참조로. 10.4·10.5 해당 행도 참조로. 받아들이지 않으면 이유를 보고서에",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 500
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 120,
+      "quote": "2.2·2.3이 백서의 '잘 정의된 API로 통신하고 자율적인 팀이 관리하는 작고 소결합된 서비스'를 두 번, 2.3·3.9가 '팀은 서비스의 생성부터 배포·유지 관리까지 전적인 책임'을 두 번 옮김",
+      "evidence": "같은 문서 안 반복 (ko:120, 138, 385)",
+      "suggestion": "2.3의 백서 인용 문장, 3.9의 '팀은 … 전적인 책임' 구절을 지운다",
+      "also": [
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 138
+        },
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 385
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 120
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 138
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 385
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 417,
+      "quote": "4.1·4.2가 'AWS 서버리스 제품 페이지는 … 인프라 관리 작업을 없애 주므로 … 집중할 수 있다'를 두 번 씀 / 9.2 표 아래 'CloudTrail은 API 호출을 감사하고, …' 문단이 표를 되풀이",
+      "evidence": "같은 문서 안 반복 (ko:399·417, ko:1321)",
+      "suggestion": "4.2 첫 문단의 제품 페이지 문장과 9.2 표 아래 문단을 지운다",
+      "also": [
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 399
+        },
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 1321
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 417
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 1321
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R6",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 1280,
+      "quote": "데모에서 다루지 않는 것이 **테스트**입니다. 언급이 없어 이 장에서 보강합니다. / What the demonstration does not cover is testing. Because it goes unmentioned, this section fills the gap.",
+      "evidence": "본문(N장 밖)에서 과정 데모와 대조하는 문장. '교재는'·'슬라이드' 표현은 없어 권고(M10 검증의 같은 유형과 같은 등급)",
+      "suggestion": "'상태 머신을 배포하기 전에 개별 상태를 확인하는 방법은 다음과 같습니다.'로 바꾼다. 대조는 10.4 TestState 행에 이미 있음",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 1280
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R7",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 146,
+      "quote": "강의에서 이 단서를 함께 말해야 하는 이유는 두 가지입니다. / There are two reasons to state this caveat in class.",
+      "evidence": "강사 대상 메타 서술",
+      "suggestion": "'이 단서가 중요한 이유는 두 가지입니다.' / 'This caveat matters for two reasons.'",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "R6",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 674,
+      "quote": "공식 이름은 Workflow Studio입니다(\"State Function Workflow Studio\"가 아닙니다) / ko:792 \"모든 작업을 Lambda 함수로 수행한다\"가 아닙니다",
+      "evidence": "교재 문장(792는 지워진 퀴즈의 거짓 보기, pipeline/extracted/M11.txt 880행)을 인용해 부정하는 구조. cross-module-notes 14(윤문 단계)",
+      "suggestion": "윤문 단계에서 처리",
+      "also": [
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 792
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 674
+        },
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 792
+        }
+      ],
+      "hold": true
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 740,
+      "quote": "실습이나 데모에서 처음에 느리게 느껴진다면 이 때문일 수 있습니다.",
+      "evidence": "https://docs.aws.amazon.com/step-functions/latest/dg/service-quotas.html (New AWS accounts have reduced state transition quotas 까지만)",
+      "suggestion": "지우거나 '처음에 상태 전환이 스로틀링될 수 있습니다'로",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+          "line": 740
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+      "line": 84,
+      "quote": "M16 2.1 표 M11 행: 문서 (15, 8, 5, 1, 1) / deprecations (8, 8, 0, 0, 0)",
+      "evidence": "python3 pipeline/check_consistency.py",
+      "suggestion": "M16 재집계 때(cross-module-notes M11-1)"
+    },
+    {
+      "severity": "note",
+      "code": "C6",
+      "file": "README.md",
+      "line": 57,
+      "quote": "모듈 11: 모던 애플리케이션 구축",
+      "evidence": "navigationTree.js title.ko·ko H1: '모듈 11: 모던 애플리케이션(Modern Application) 구축'",
+      "suggestion": "README 갱신 때 맞출지 정함"
+    },
+    {
+      "severity": "note",
+      "code": "other-module",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 140,
+      "quote": "이 비교표의 출처인 서버리스 서비스 선택 안내서(2026년 8월 21일 갱신)는 …",
+      "evidence": "8월 21일 갱신 문서는 fargate-or-lambda.html, 서버리스 서비스 선택 안내서(choosing-aws-serverless-service.html)는 2026-09-04 갱신. cross-module-notes에 해당 행 없음(새 행 추가하지 않음)",
+      "suggestion": "메인 에이전트가 M09 몫으로 넘길지 정함"
+    },
+    {
+      "severity": "note",
+      "code": "style",
+      "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+      "line": 120,
+      "quote": "en 본문 em dash 35곳(출처 줄 제외), 예: 'several disciplines — agile software development…'",
+      "evidence": "윤문 전",
+      "suggestion": "영어 윤문 단계에서 처리"
+    },
+    {
+      "severity": "note",
+      "code": "hold",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 1384,
+      "quote": "deprecations slide16-strikethrough-lost, slide27-smart-quotes (incorrect, courseware_internal) / 10.5 '추출 과정에서 표기가 깨진 것'",
+      "evidence": "추출 손실일 수 있어 교재 오류라는 근거가 약함. N.1 행과 1:1이라 C3 위반은 아님",
+      "suggestion": "사용자 판단 표 2번",
+      "also": [
+        {
+          "file": "webapp/public/content/M11-Microservices_Summary.md",
+          "line": 1387
+        },
+        {
+          "file": "pipeline/facts/deprecations/M11.yaml",
+          "id": "slide16-strikethrough-lost"
+        },
+        {
+          "file": "pipeline/facts/deprecations/M11.yaml",
+          "id": "slide27-smart-quotes"
+        }
+      ],
+      "hold": true
+    }
+  ]
+}

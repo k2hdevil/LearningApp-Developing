@@ -1,0 +1,321 @@
+{
+  "module": "M12",
+  "commit": "f3358b2",
+  "head_at_review": "b7f27f9",
+  "verdict": "FAIL",
+  "counts": {
+    "block": 2,
+    "advise": 10,
+    "note": 6,
+    "hold": 2
+  },
+  "sources_rechecked": 52,
+  "unverifiable": [],
+  "on_hold": [
+    {
+      "item": "cognito:roles가 액세스 토큰에도 들어가는지",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 937,
+      "reason": "그룹 페이지 문장 범위가 모호하고 액세스 토큰 페이지 클레임 목록에 cognito:roles 없음"
+    },
+    {
+      "item": "간접 대조 문구 처리 시점",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 201,
+      "reason": "명시적 R6 아님, builder·cross-module-notes 14가 윤문 단계로 넘김"
+    }
+  ],
+  "user_decisions": [
+    {
+      "id": 1,
+      "item": "Cognito Sync deprecations 등재",
+      "options": [
+        "N.3 유지",
+        "deprecations에서 빼고 11.4로 이동, 3.10 표시 유지"
+      ],
+      "opinion": "이동(M11·M08·자체 UnusedAccountValidityDays 기준과 맞춤)"
+    },
+    {
+      "id": 2,
+      "item": "간접 대조 문구 처리 시점",
+      "options": [
+        "이번 수정 라운드",
+        "윤문 단계"
+      ],
+      "opinion": "차단 수정 때 권고 동시 반영 방침에 따라 이번 수정 라운드"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "block",
+      "code": "C8/L1",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 651,
+      "quote": "앱 클라이언트의 `ExplicitAuthFlows` 에 지정하는 값은 넷입니다.",
+      "evidence": "https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPoolClient.html (ExplicitAuthFlows 유효값에 ALLOW_CUSTOM_AUTH·ALLOW_REFRESH_TOKEN_AUTH 등 포함). 같은 문서 668행 코드(ALLOW_REFRESH_TOKEN_AUTH), 1026·1996행(ALLOW_CLIENT_TOKEN_AUTH)과 모순",
+      "suggestion": "'자주 쓰는 값은 다음과 같습니다'로 바꾸고 ALLOW_REFRESH_TOKEN_AUTH·ALLOW_CUSTOM_AUTH·ALLOW_CLIENT_TOKEN_AUTH가 따로 있다는 한 줄과 API 참조 출처를 ko·en에 추가. citations auth-flows claim 수정",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M12-Access_Summary.md",
+          "line": 651,
+          "quote": "There are four values you specify in the app client's `ExplicitAuthFlows`."
+        }
+      ]
+    },
+    {
+      "severity": "block",
+      "code": "L1/C8",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 1975,
+      "quote": "리소스 서버는 **도메인 필요.**",
+      "evidence": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html ; citations resource-server-custom-scopes recheck_note(문서에 없는 서술), 본문 5.4·5.5(GetClientToken은 도메인 불필요)와 모순",
+      "suggestion": "'토큰 엔드포인트·managed login OAuth 흐름에는 도메인 필요(M2M은 GetClientToken으로 도메인 없이 가능)'로 ko·en 수정",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M12-Access_Summary.md",
+          "line": 1975,
+          "quote": "A resource server **requires a domain.**"
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "DEP",
+      "file": "pipeline/facts/deprecations/M12.yaml",
+      "line": null,
+      "quote": "cognito-sync-closed (state: discouraged) — 교재에 등장하지 않음",
+      "evidence": "deprecations 머리 주석(교재에 등장하는 항목만 등재), 같은 재검증의 UnusedAccountValidityDays·개발자 속성 N.4 이동, cross-module-notes M11-1(Step Functions Local N.4 이동)",
+      "suggestion": "deprecations에서 빼고 11.4로 이동(24→23, 비권장 3→2). 본문 3.10 표시는 유지. 사용자 판단 표 1",
+      "also": [
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1953
+        },
+        {
+          "file": "webapp/public/content/en/M12-Access_Summary.md",
+          "line": 1953
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "C7",
+      "file": "webapp/public/content/en/M12-Access_Summary.md",
+      "line": 576,
+      "quote": "([Section 11.3](#113-discouraged-and-unsupported-items))",
+      "evidence": "ko:576은 #114-이-자료에서-더한-점(UnusedAccountValidityDays는 N.4로 이동)",
+      "suggestion": "[Section 11.4](#114-what-this-material-adds)로 수정"
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 1436,
+      "quote": "7.3 GetId로 새 identity ID 요청·캐시 / 7.7 개발자 인증 경고 / 7.4 계정 경계 / 4.12 소셜 IdP 앱 등록 / 6.3 2048비트 kid / 11.3 암묵적 그랜트 PKCE 비호환 / 4.10 message-customizations 출처",
+      "evidence": "authentication-flow.html(7.3·7.7), iam-roles.html(7.4), cognito-user-pools-social-idp.html은 허브 페이지로 바뀌어 해당 문장 없음(4.12), verifying-a-jwt.html(6.3), user-pool-settings-client-apps.html 'isn't compatible with PKCE'(11.3), message-customizations는 citations 항목 없음(4.10)",
+      "suggestion": "각 절에 실제 근거 페이지 출처 줄 추가(ko·en) 또는 문장 이동. citations에 근거 기록·claim/url 정정. 4.12는 공급자별 하위 페이지로 근거를 찾거나 문장 삭제",
+      "also": [
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1604
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1485
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 850
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1112
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1951
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 782
+        },
+        {
+          "file": "pipeline/facts/citations/M12.json",
+          "line": null,
+          "quote": "enhanced-vs-basic-flow, social-idp-list, identity-pool-unauthenticated, developer-authenticated-identities"
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "pipeline/facts/citations/M12.json",
+      "line": null,
+      "quote": "lambda-triggers recheck_note: '… 500~599 Invoke 오류는 재시도하지 않음. 본문 4.11 에 반영'",
+      "evidence": "본문 ko·en 4.11(809행) '동기 호출과 5초' 행에 재시도 서술 없음. https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html",
+      "suggestion": "4.11 행에 재시도·500~599 미재시도 문장을 ko·en 추가하거나 recheck_note의 '본문 반영'을 정정",
+      "also": [
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 809
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "FACT-LOSS",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 310,
+      "quote": "(3.5 UserPoolTier 문단) AdvancedSecurityMode 조건 누락",
+      "evidence": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html CLI/API/SDK: AdvancedSecurityMode가 AUDIT·ENFORCED면 tier는 PLUS여야 하고 미지정 시 PLUS 기본. 015ecc7 본문 1906행(옛 N.2)에 있었으나 N.4 이동 중 사라짐",
+      "suggestion": "3.5 UserPoolTier 문단에 한 문장으로 되살림(ko·en)"
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 664,
+      "quote": "# SRP 와 선택 기반 로그인만 허용하고 평문 암호 흐름은 켜지 않습니다.",
+      "evidence": "API_CreateUserPoolClient: ALLOW_USER_AUTH는 username-password·SRP를 다른 ExplicitAuthFlows 없이도 허용. 본문 4.7 표도 PASSWORD는 평문·SRP 모두 포함",
+      "suggestion": "'ALLOW_USER_PASSWORD_AUTH는 켜지 않음. 단 AllowedFirstAuthFactors에 PASSWORD가 있으면 USER_AUTH로 평문 암호 로그인도 됨'으로 범위 명시(ko·en)",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M12-Access_Summary.md",
+          "line": 664
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L2/L3",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 1878,
+      "quote": "OIDC 라이브러리가 필요합니다 / 노력: 중간 / 가장 많음",
+      "evidence": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.html — managed login이 lowest-effort라는 것만 있음",
+      "suggestion": "노력 열은 managed login만 '가장 적음'으로 두고 나머지 '—'. 'OIDC 라이브러리가 필요' 삭제 또는 'OpenID Connect 개발자 도구를 쓸 수 있음'으로(ko·en)",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M12-Access_Summary.md",
+          "line": 1878
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L1",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 1742,
+      "quote": "(열 제목 '캐싱 동작') 지정된 자격 증명 소스가 … 없으면 함수를 호출하지 않고 401",
+      "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html — 'whether or not authorization caching is turned on'",
+      "suggestion": "열 제목을 '자격 증명 소스 검사와 캐싱'으로, '캐싱 여부와 관계없이' 추가, 캐싱 시 캐시 키 문장 덧붙임(ko·en)",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M12-Access_Summary.md",
+          "line": 1742
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R6",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 201,
+      "quote": "이 접근은 지금도 유효합니다 / 요약 | 문서 기준으로 읽으면(225) / 이것이 이 모듈에서 가장 중요한 교정입니다(1134) / 표지 · 어젠다(54–71) / 실습 가이드가 이 자료에 없습니다(1870)",
+      "evidence": "content-rules 3장·HANDOFF-tone-rewrite 1장. 명시적 대조 문구는 없고 간접 대조만 남음. cross-module-notes 14",
+      "suggestion": "현재 사실 서술로 바꿈(ko·en). 차단 아님. 사용자 판단 표 2"
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 736,
+      "quote": "속성 권한 기본값(4.9·5.1·9.3), 공급자별 아티팩트 표(3.3·7.4), 두 풀 통합 불요구(3.2·7.1), InitiateAuth 범위 제약(5.4·6.5·8.2)",
+      "evidence": "문서 안 반복",
+      "suggestion": "한 곳에만 두고 나머지는 상호 참조 한 줄",
+      "also": [
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 899
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 261
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1464
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 230
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1391
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1205
+        },
+        {
+          "file": "webapp/public/content/M12-Access_Summary.md",
+          "line": 1677
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "pipeline/check_consistency.py",
+      "line": null,
+      "quote": "집계 불일치 28건(M16 2.1 표·README)",
+      "evidence": "지시에 따라 참고. cross-module-notes M12-1",
+      "suggestion": "M16 재집계 때"
+    },
+    {
+      "severity": "note",
+      "code": "TYPO",
+      "file": "webapp/public/content/en/M12-Access_Summary.md",
+      "line": 1945,
+      "quote": "A note in the original materialsay",
+      "evidence": "오타",
+      "suggestion": "'A note in the original material says'"
+    },
+    {
+      "severity": "note",
+      "code": "RECORD",
+      "file": "pipeline/facts/deprecations/M12.yaml",
+      "line": null,
+      "quote": "'# ended — 지원 종료' 주석 아래 state: discouraged 항목",
+      "evidence": "주석과 상태 불일치(게이트 영향 없음)",
+      "suggestion": "주석 정리"
+    },
+    {
+      "severity": "note",
+      "code": "OMISSION",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 324,
+      "quote": "(3.5 요금제 의존 표) ALLOW_USER_AUTH 요금제 조건 없음",
+      "evidence": "API_CreateUserPoolClient: ALLOW_USER_AUTH는 Essentials 이상 필요. 4.7 예제가 ALLOW_USER_AUTH 사용",
+      "suggestion": "3.5 표에 '선택 기반 로그인(ALLOW_USER_AUTH) — Essentials 이상' 행 추가 검토"
+    },
+    {
+      "severity": "note",
+      "code": "OMISSION",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 758,
+      "quote": "EmailSubject 는 자체 Amazon SES 구성일 때만",
+      "evidence": "https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_MessageTemplateType.html — EmailMessage도 DEVELOPER일 때만 허용",
+      "suggestion": "본문 행에 같은 조건 표기 검토"
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M12-Access_Summary.md",
+      "line": 1654,
+      "quote": "유예 기간을 두는 것이 모범 사례입니다",
+      "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html — 'allow a grace period'(best practice 표현 없음)",
+      "suggestion": "'유예 기간을 두라고 안내합니다'로"
+    }
+  ]
+}
