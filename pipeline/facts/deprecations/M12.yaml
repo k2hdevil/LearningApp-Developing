@@ -203,8 +203,9 @@ items:
       권한 부여 코드 그랜트와 달리 사용자가 토큰을 가로채 검사할 수 있으므로 암묵적
       그랜트를 통한 토큰 전달을 막으려면 앱 클라이언트가 권한 부여 코드 그랜트만
       지원하도록 구성하라고 안내합니다. 암묵적 그랜트는 refresh 토큰을 발급하지 않고
-      PKCE 와 호환되지 않습니다. 또 퍼블릭 클라이언트 앱의 보안 모범 사례는 권한 부여
-      코드 그랜트만 활성화하고 PKCE 를 구현하는 것입니다. 클라이언트 자격 증명 그랜트는
+      PKCE 와 호환되지 않습니다(이 서술은 App client types 문서에 있고 citations 의
+      implicit-grant-pkce-incompatible 에 기록). 또 퍼블릭 클라이언트 앱의 보안 모범
+      사례는 권한 부여 코드 그랜트만 활성화하고 PKCE 를 구현하는 것입니다. 클라이언트 자격 증명 그랜트는
       암묵적·권한 부여 코드 그랜트와 같은 앱 클라이언트에서 함께 활성화할 수 없습니다.
     replacement: '권한 부여 코드 그랜트 + PKCE. 퍼블릭 클라이언트에서는 권한 부여 코드 그랜트만 활성화'
     evidence: https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html
@@ -226,27 +227,6 @@ items:
       enhanced 흐름 역할의 신뢰 정책에 넣으면 절대 충족되지 않습니다.
     replacement: 'enhanced 흐름(GetId → GetCredentialsForIdentity). 자격 증명은 1시간 유효'
     evidence: https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html
-
-  # ---------------------------------------------------------------
-  # ended — 지원 종료
-  # ---------------------------------------------------------------
-  - id: cognito-sync-closed
-    module: M12
-    state: discouraged
-    title: Amazon Cognito Sync
-    courseware_location: '슬라이드 21 "AWS 리소스에 대한 임시 액세스용 자격 증명 풀"(자격 증명 풀 기능을 설명하는 지점. 교재에 Cognito Sync 는 등장하지 않음)'
-    detail: >-
-      Amazon Cognito Sync 는 신규 고객에게 열려 있지 않습니다(no longer open to new
-      customers). 문서는 서비스가 기존 고객에게 계속 운영되고 워크로드에 중단이 없지만
-      새 기능 개발이 없다고 밝힙니다. 지원 종료 공지는 아닙니다. 2026-06-30 에 7월 30일부터
-      닫는다고 알렸고, What's new 는 2026-07-30 항목으로, Amazon Cognito 문서 이력은 같은
-      항목을 2026-07-31 로 적습니다. 교재에는 등장하지 않지만 자격 증명 풀 문서가 IAM 역할의
-      예로 Cognito Sync 를 언급하므로 상태를 명시해 둡니다. 새 애플리케이션에는 AWS AppSync
-      또는 DynamoDB 를 쓰라고 문서가 안내합니다. (재검증 2026-12-22: 신규 고객 불가·기존
-      고객 계속 사용 범위로만 서술하도록 ended 에서 discouraged 로 낮춤. M03·M04 의 Cloud9 와
-      같은 기준)
-    replacement: 'AWS AppSync(GraphQL 기반 실시간 동기화) 또는 Amazon DynamoDB(단순 키-값 사용자 데이터)'
-    evidence: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html
 
   # ---------------------------------------------------------------
   # courseware_internal — 교재 내부 모순·표기 문제 (외부 검증 대상 아님)
