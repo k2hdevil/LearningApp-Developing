@@ -131,8 +131,8 @@ IAM 사용자에 자격 증명 기반 정책을 연결하고, API 인증에 액�
 
 🆕 로컬 개발용 대안:
 
-- **`aws login`** — AWS CLI 버전 2에서 콘솔 자격 증명으로 단기 자격 증명을 발급받아 CLI 명령을 실행합니다.
-- **AWS CloudShell** — 콘솔에서 바로 실행하는 브라우저 기반 **사전 인증** 셸입니다. 콘솔에 로그인할 때 쓴 AWS 자격 증명이 새 셸 세션에서 자동으로 사용되므로, AWS CLI 버전 2로 AWS 서비스를 다룰 때 자격 증명을 구성할 필요가 없습니다. 리전당 1GB의 영구 스토리지가 홈 디렉터리에 제공됩니다.
+- **`aws login`**: AWS CLI 버전 2에서 콘솔 자격 증명으로 단기 자격 증명을 발급받아 CLI 명령을 실행합니다.
+- **AWS CloudShell**: 콘솔에서 바로 실행하는 브라우저 기반 **사전 인증** 셸입니다. 콘솔에 로그인할 때 쓴 AWS 자격 증명이 새 셸 세션에서 자동으로 사용되므로, AWS CLI 버전 2로 AWS 서비스를 다룰 때 자격 증명을 구성할 필요가 없습니다. 리전당 1GB의 영구 스토리지가 홈 디렉터리에 제공됩니다.
 
 > — 출처: [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html), [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html), [What is AWS CloudShell?](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html)
 
@@ -388,7 +388,7 @@ IAM 역할은 교차 계정 액세스도 허용합니다.
 - 한 그룹에 연결된 사용자에게 개발 계정 내에서 역할을 전환하여 프로덕션 계정의 역할에 대한 액세스를 요청할 권한이 부여됩니다.
 - 사용자는 역할을 **전환(콘솔)** 하거나 **수임(AWS CLI)** 하고 임시 보안 인증 정보를 얻어 프로덕션 환경을 변경합니다.
 
-흐름 (개발 계정 사용자 → 프로덕션 계정의 역할):
+개발 계정 사용자가 프로덕션 계정의 역할에 접근하는 흐름:
 
 ```text
   1) 사용자 자격 증명
@@ -401,8 +401,8 @@ IAM 역할은 교차 계정 액세스도 허용합니다.
 
 | 계정 | 역할 | 필요한 것 |
 |---|---|---|
-| 신뢰받는(trusted) 계정 A — 보안 주체가 있는 쪽 | 요청자 | **자격 증명 기반 정책**이 계정 B의 리소스에 대한 요청을 허용해야 함 |
-| 신뢰하는(trusting) 계정 B — 리소스가 있는 쪽 | 리소스 소유자 | **리소스 기반 정책**이 계정 A의 보안 주체를 지정해 액세스를 허용해야 함 |
+| 신뢰받는(trusted) 계정 A(보안 주체가 있는 쪽) | 요청자 | **자격 증명 기반 정책**이 계정 B의 리소스에 대한 요청을 허용해야 함 |
+| 신뢰하는(trusting) 계정 B(리소스가 있는 쪽) | 리소스 소유자 | **리소스 기반 정책**이 계정 A의 보안 주체를 지정해 액세스를 허용해야 함 |
 
 AWS는 교차 계정 요청에 대해 **두 번 평가**하고, **두 평가 모두 `Allow`일 때만** 요청을 허용합니다.
 
@@ -573,7 +573,7 @@ IAM 사용자 또는 ID 페더레이션으로 인증한 사용자를 위한 **�
 
 이 데모는 권한 경계가 그룹 정책을 어떻게 깎는지 CLI로 확인합니다. `userwithpermissionboundary`는 개발자 그룹의 구성원이고, 이 그룹은 `PowerUserAccess`를 통해 S3 버킷 생성을 허용합니다. 하지만 이 사용자에게는 Amazon S3 액세스를 지원하지 않는 권한 경계가 연결되어 있습니다.
 
-전제 조건 — AWS CLI가 여러 프로파일로 설정되어 있어야 합니다.
+전제 조건: AWS CLI가 여러 프로파일로 설정되어 있어야 합니다.
 
 | 구분 | 값 |
 |---|---|
@@ -883,7 +883,7 @@ aws_secret_access_key=…Co8nbEXAMPLEKEY
 | 🆕 `table` | `+|-` 문자로 셀 경계를 만드는 표. 사람이 읽기 쉽지만 프로그램 처리에는 부적합 |
 | 🆕 `off` | stdout 출력을 전부 억제. 종료 코드만 확인하면 되는 자동화 스크립트·CI/CD 파이프라인에 유용 |
 
-형식을 지정하는 방법은 세 가지이고, 아래로 갈수록 우선합니다. `config` 파일의 `output` 키 → `AWS_DEFAULT_OUTPUT` 환경 변수 → 명령줄 `--output` 옵션.
+형식을 지정하는 방법은 세 가지이고, 뒤에 오는 것일수록 우선합니다. 순서는 `config` 파일의 `output` 키, `AWS_DEFAULT_OUTPUT` 환경 변수, 명령줄 `--output` 옵션입니다.
 
 🆕 출력 형식은 `--query` 동작을 바꿉니다. `--output text`는 `--query` **적용 전에** 페이지를 나누고 페이지마다 쿼리를 실행하므로, 페이지별 첫 매칭 요소가 모두 포함되어 예상 밖의 출력이 늘어날 수 있습니다. `json`·`yaml`·`yaml-stream`은 전체를 하나의 구조로 처리한 뒤 쿼리를 **한 번만** 실행합니다.
 
