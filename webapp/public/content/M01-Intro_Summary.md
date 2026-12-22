@@ -26,7 +26,7 @@
 
 ### 과정 목표
 
-이 과정을 마치면 다음 세 가지를 할 수 있게 됩니다.
+이 과정을 마치면 다음 세 가지를 할 수 있습니다.
 
 | # | 목표 |
 |---|---|
@@ -34,19 +34,19 @@
 | 2 | AWS SDK를 사용한 클라우드 네이티브 애플리케이션 설계, 다이어그램, 구축, 배포 |
 | 3 | AWS 리소스를 사용하여 애플리케이션 모니터링 및 유지 관리 |
 
-이 세 가지는 3일에 걸쳐 나뉘어 나옵니다. 1번은 모듈 4, 2번은 모듈 5~13, 3번은 모듈 14가 각각 담당합니다.
+이 세 가지는 3일에 걸쳐 나눠 다룹니다. 1번은 모듈 4, 2번은 모듈 5~13, 3번은 모듈 14가 각각 담당합니다.
 
 ---
 
 ## 2. 수강 전 권장 사항
 
-이 과정은 다음을 알고 있다고 가정하고 진행됩니다.
+이 과정은 다음을 알고 있다고 가정하고 진행합니다.
 
 | 구분 | 내용 |
 |---|---|
 | 선수 과정 | AWS Cloud Practitioner Essentials 이수 |
 | 선수 과정 | AWS Technical Essentials 이수 |
-| 언어 | 최상위 프로그래밍 언어에 대한 기본 지식 — Python, .NET, Java |
+| 언어 | 최상위 프로그래밍 언어에 대한 기본 지식: Python, .NET, Java |
 
 실습에서 쓸 언어는 **Python · .NET(C#) · Java** 중에서 고릅니다. 이 선택이 실습 IDE와 SDK를 결정하므로 첫날 오전에 정해 두는 편이 좋습니다. `.NET` 은 플랫폼이고 `C#` 은 그 플랫폼의 언어입니다([5.1절](#51-교재-기술이-사실과-다른-항목)).
 
@@ -57,13 +57,13 @@
 | 과정 | 확인한 내용 |
 |---|---|
 | AWS Cloud Practitioner Essentials | 2025년 6월 24일 게시된 AWS 블로그 글에 따르면 개편되어 클라우드 개념 중심의 **13개 모듈**로 구성됩니다(모듈 1 Introduction to the Cloud ~ 모듈 13 Well-Architected Solutions). AI·기계 학습·데이터 분석을 다루는 새 레슨이 추가되었고, 강사가 AWS Management Console로 시연하는 실습형 학습과 'Cloud in Real Life' 세그먼트가 들어갔습니다. AWS Skill Builder에서 수강하며 Coursera·edX에서도 제공됩니다 |
-| AWS Technical Essentials | 컴퓨팅·데이터베이스·스토리지·네트워킹·모니터링·보안의 기본 개념을 다룹니다. 강의실 과정은 1일 분량이고 라이브 AWS 환경에서 하는 실습 6개가 포함되며, 자습형 디지털 과정은 4시간 분량입니다. 다만 이 내용을 확인한 블로그 글은 **2021년 6월 게시물**이므로 지금 이 시점의 과정 구성을 보증하지는 않습니다 |
+| AWS Technical Essentials | 컴퓨팅·데이터베이스·스토리지·네트워킹·모니터링·보안의 기본 개념을 다룹니다. 강의실 과정은 1일 분량이고 라이브 AWS 환경에서 하는 실습 6개가 포함되며, 자습형 디지털 과정은 4시간 분량입니다. 다만 이 내용을 확인한 블로그 글은 **2021년 6월 게시물**이므로 현재 과정 구성을 보증하지는 않습니다 |
 
 > — 출처: [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/)
 
 > — 출처: [Propel your technical career with AWS Technical Essentials course](https://aws.amazon.com/blogs/training-and-certification/propel-your-technical-career-with-aws-technical-essentials-course/)
 
-**과정 페이지 위치.** `aws.amazon.com` 의 강의실 과정 페이지는 지금 **AWS Skill Builder로 이동합니다.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) 세 주소는 모두 Skill Builder의 과정 페이지로 리다이렉트(HTTP 301)되고, 그 페이지가 HTTP 200으로 응답합니다. 확인한 것은 응답 코드와 리다이렉트 대상까지이며, 이 페이지들은 클라이언트 렌더링이라 본문은 읽지 못했습니다([5.5절](#55-검증하지-못한-항목)).
+**과정 페이지 위치.** `aws.amazon.com` 의 강의실 과정 페이지는 지금 **AWS Skill Builder로 이동합니다.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) 세 주소는 모두 Skill Builder의 과정 페이지로 리다이렉트(HTTP 301)되고 그 페이지가 HTTP 200으로 응답합니다. 확인한 것은 응답 코드와 리다이렉트 대상까지이며, 이 페이지들은 클라이언트 렌더링이라 본문은 읽지 못했습니다([5.5절](#55-검증하지-못한-항목)).
 
 ---
 
@@ -76,14 +76,14 @@
 | 항목 | 내용 |
 |---|---|
 | 이름 | **Pollynotes** |
-| 성격 | 완전히 작동하는 웹 애플리케이션. 여러 AWS 서비스를 사용해 **인증된 사용자**가 텍스트 노트를 만들고 저장하고 관리한다 |
-| 특징 기능 | 선택한 노트의 **음성 버전**을 선택한 음성 모드로 재생한다 |
-| 개발 방식 | 개발자로서 **통합 개발 환경(IDE)에서 AWS SDK**를 사용해 개발한다 |
+| 성격 | 완전히 작동하는 웹 애플리케이션. 여러 AWS 서비스를 사용해 **인증된 사용자**가 텍스트 노트를 만들고 저장하고 관리합니다 |
+| 특징 기능 | 선택한 노트의 **음성 버전**을 선택한 음성 모드로 재생합니다 |
+| 개발 방식 | 개발자로서 **통합 개발 환경(IDE)에서 AWS SDK**를 사용해 개발합니다 |
 | 배우는 것 | 정적 웹 사이트 호스팅, 비즈니스 로직 구현, API 관리, 애플리케이션 액세스 제어, 사용자 데이터 저장·처리 |
 
 ### 3.2 아키텍처를 구성하는 요소
 
-전체 아키텍처 다이어그램에 등장하는 요소입니다. 과정 첫날과 마지막날 같은 그림을 다시 보게 됩니다.
+전체 아키텍처 다이어그램에 등장하는 요소입니다. 과정 첫날과 마지막 날에 같은 그림을 다시 봅니다.
 
 | 구분 | 요소 |
 |---|---|
@@ -103,7 +103,7 @@
 | Amazon Simple Storage Service(Amazon S3) | 확장성·데이터 가용성·보안·성능을 제공하는 객체 스토리지 서비스. 사용 사례별 스토리지 클래스를 제공 | [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
 | Amazon DynamoDB | 어떤 규모에서도 한 자릿수 밀리초 성능을 내는 **서버리스 완전 관리형 분산 NoSQL** 데이터베이스 | [What is Amazon DynamoDB?](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
 | AWS Identity and Access Management(IAM) | AWS 리소스 액세스를 안전하게 제어하는 웹 서비스. 문서상 약어는 `IAM` | [What is IAM?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
-| AWS Security Token Service(AWS STS) | 액세스 키 쌍과 세션 토큰이 포함된 **임시 보안 자격 증명**으로 새 세션을 만든다. 세션 권한은 역할 정책과 세션 정책의 교집합 | [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) |
+| AWS Security Token Service(AWS STS) | 액세스 키 쌍과 세션 토큰이 포함된 **임시 보안 자격 증명**으로 새 세션을 만듭니다. 세션 권한은 역할 정책과 세션 정책의 교집합 | [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) |
 | Amazon Cognito | 웹·모바일 앱을 위한 **자격 증명 플랫폼**. 사용자 풀(인증·권한 부여)과 자격 증명 풀(AWS 리소스 액세스용 임시 자격 증명)로 구성되고 서로 독립적으로도 동작 | [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) |
 | Amazon API Gateway | 어떤 규모에서도 **REST·HTTP·WebSocket API**를 생성·게시·유지 관리·모니터링·보호하는 서비스 | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
 | AWS Lambda | 서버 프로비저닝·관리 없이 코드를 실행하는 서버리스 컴퓨팅 서비스. 달라진 점은 [3.4절](#34-지금은-달라진-세-지점) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
@@ -173,7 +173,7 @@
 | 실습 3 | Amazon DynamoDB를 사용한 솔루션 개발 | 웹 애플리케이션의 데이터를 저장하도록 DynamoDB 데이터베이스 구성 |
 | 모듈 9 | 애플리케이션 로직 처리 | 사용 가능한 AWS 컴퓨팅 솔루션의 기능 세트 및 사용 사례 비교. AWS Lambda 함수를 구축하여 DynamoDB에 웹 애플리케이션의 데이터 저장 |
 
-다이어그램 조각: AWS 클라우드 안의 DynamoDB — Notes 테이블 및 글로벌 보조 인덱스, 데이터 쿼리 및 액세스.
+다이어그램 조각: AWS 클라우드 안의 DynamoDB(Notes 테이블 및 글로벌 보조 인덱스, 데이터 쿼리 및 액세스).
 
 ### 4.4 2일 차 오후
 
@@ -262,7 +262,7 @@ M01은 과정 운영 모듈이라 이 장이 얇습니다. 확인 결과 **이 �
 
 ### 5.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+확인하지 못한 항목을 그대로 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
