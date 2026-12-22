@@ -1,0 +1,103 @@
+{
+  "version": "v2.0",
+  "genre": "essay",
+  "char_count": 22148,
+  "metrics": {
+    "comma_inclusion_rate": 0.11265164644714037,
+    "comma_usage_rate": 0.2097053726169844,
+    "ending_comma_rate": 0.2441860465116279,
+    "comma_segment_length": 6.837410071942446,
+    "conclusion_pivot_count": 0,
+    "safe_balance_count": 0,
+    "hanja_nominalizer_density": 0.002536997885835095,
+    "lexical_diversity": 0.41289640591966176
+  },
+  "z_scores": {
+    "comma_inclusion_rate": -0.8666379812952744,
+    "comma_usage_rate": -1.2871253529832383,
+    "ending_comma_rate": 2.583420807522287,
+    "comma_segment_length": 1.1816674926092379,
+    "hanja_nominalizer_density": -1.9154334038054968,
+    "lexical_diversity": -4.742071881606766
+  },
+  "risk_band": "medium",
+  "risk_score": 4,
+  "evidence": {
+    "conclusion_pivots": [],
+    "safe_balances": []
+  },
+  "v2_metrics": {
+    "lexical_diversity_ttr": 0.41289640591966176,
+    "lexical_density": 0.007822410147991543,
+    "ending_diversity": 0.1111111111111111,
+    "normalisation_score": 0.0,
+    "da_streak_rate": 3,
+    "inanimate_subject_rate": 0.0,
+    "by_passive_count": 0,
+    "double_passive_count": 0,
+    "pronoun_density": 0.0016888428813711344,
+    "deul_overuse_rate": 0.0,
+    "relative_clause_nesting": 7,
+    "have_make_literal_count": 0,
+    "double_particle_count": 0,
+    "progressive_aspect_rate": 0.005199306759098787,
+    "antithesis_count": 4
+  },
+  "v2_interference_index": {
+    "components": {
+      "T1_inanimate_subject_rate": 0.0,
+      "T2a_by_passive_per_1k": 0.0,
+      "T2b_double_passive_per_1k": 0.0,
+      "T3_pronoun_density": 0.0016888428813711344,
+      "T4_deul_overuse_rate": 0.0,
+      "T5_nested_clause_count": 7,
+      "T6_have_make_per_1k": 0.0,
+      "T7_double_particle_per_1k": 0.0,
+      "T8b_progressive_rate": 0.005199306759098787
+    },
+    "weighted_total": 0.3619546782845834,
+    "n_sentences": 577,
+    "n_chars": 22148
+  },
+  "v2_z_scores": {
+    "lexical_diversity_ttr": -2.588794926004228,
+    "lexical_density": -4.173965569314405,
+    "ending_diversity": -3.657407407407408,
+    "normalisation_score": -3.3333333333333335,
+    "da_streak_rate": 4.333333333333334,
+    "inanimate_subject_rate": -1.6666666666666667,
+    "by_passive_count": -0.5,
+    "double_passive_count": -0.33333333333333337,
+    "pronoun_density": -1.0311157118628864,
+    "deul_overuse_rate": -0.625,
+    "relative_clause_nesting": 13.4,
+    "have_make_literal_count": -0.5,
+    "double_particle_count": -0.4285714285714286,
+    "progressive_aspect_rate": -1.1850086655112653,
+    "antithesis_count": null
+  },
+  "v2_baseline_warnings": [
+    "lexical_diversity_ttr",
+    "lexical_density",
+    "ending_diversity",
+    "normalisation_score",
+    "da_streak_rate",
+    "inanimate_subject_rate",
+    "by_passive_count",
+    "double_passive_count",
+    "pronoun_density",
+    "deul_overuse_rate",
+    "relative_clause_nesting",
+    "have_make_literal_count",
+    "double_particle_count",
+    "progressive_aspect_rate"
+  ],
+  "route_hint": "heavy",
+  "route_reason": "22,148자 초장문(>15,000) — 진단 + 청킹 권장",
+  "route_signals": {
+    "lexical_tell_count": 0,
+    "v26_tells": {},
+    "risk_band": "medium",
+    "char_count": 22148
+  }
+}

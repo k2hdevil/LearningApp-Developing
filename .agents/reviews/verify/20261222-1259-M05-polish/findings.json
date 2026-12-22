@@ -1,0 +1,43 @@
+{
+  "module": "M05",
+  "scope": "바뀐 절만 (윤문 검증)",
+  "base": "ad6499d",
+  "commits": ["5a3ce04", "fd2f481"],
+  "commit": "b355be4",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 5},
+  "sources_reread": [
+    "https://docs.aws.amazon.com/boto3/latest/guide/resources.html",
+    "https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3.html"
+  ],
+  "findings": [
+    {"severity": "advise", "code": "STYLE", "file": "webapp/public/content/M05-Storage1_Summary.md",
+     "line": 897, "quote": "확인하지 못한 항목입니다. 강의에서 단정하기 전에 확인하세요.",
+     "evidence": "헤딩 '8.5 검증하지 못한 항목'을 첫 문장이 되풀이하고 '확인'이 겹침",
+     "suggestion": "강의에서 단정하기 전에 아래 항목을 확인하세요."},
+    {"severity": "advise", "code": "STYLE", "file": "webapp/public/content/en/M05-Storage1_Summary.md",
+     "line": 900, "quote": "These items could not be confirmed. Check them before you state them definitively in class.",
+     "evidence": "Restates heading 'Items That Could Not Be Verified' (ko 897과 같은 지적, 1건으로 집계)",
+     "suggestion": "Check these items before you state them definitively in class."},
+    {"severity": "note", "code": "MODALITY", "file": "webapp/public/content/M05-Storage1_Summary.md",
+     "line": 542, "quote": "`aws s3 cp` 또는 `aws s3 sync`가 알맞습니다",
+     "evidence": "윤문 전 '사용하는 편이 좋습니다'/'prefer'. ko·en 같은 방향, AWS 권장 주장 아님",
+     "suggestion": "그대로 두어도 됨"},
+    {"severity": "note", "code": "PARITY_TONE", "file": "webapp/public/content/en/M05-Storage1_Summary.md",
+     "line": 696, "quote": "New code should use the **client interface.**",
+     "evidence": "ko 694 '쓰는 것이 좋습니다'보다 조금 강함. citations boto3-resource-interface 는 이 자료의 안내로 기록",
+     "suggestion": "맞추려면 'New code is better off using the **client interface.**'"},
+    {"severity": "note", "code": "PARITY_FORMAT", "file": "webapp/public/content/en/M05-Storage1_Summary.md",
+     "line": 370, "quote": "**Bucket owner enforced (default)**",
+     "evidence": "ko 368 '— 기본값'. 표기만 다르고 check_parity 일치",
+     "suggestion": ""},
+    {"severity": "note", "code": "KO_SCORE", "file": "webapp/public/content/M05-Storage1_Summary.md",
+     "line": null, "quote": "risk_band=medium risk_score=4 route_hint=heavy",
+     "evidence": "protect_markup.py mask → prepare_monolith_input.py. 윤문 전 ad6499d 도 같은 값. builder 보고서의 'low'는 재현 안 됨",
+     "suggestion": "builder 보고서에 위험도 산정 방식 명시"},
+    {"severity": "note", "code": "ARTIFACT", "file": "_workspace/2026-12-22-001-v*M05/",
+     "line": null, "quote": "점수 계산 실행 디렉터리 3개",
+     "evidence": ".gitignore 68행에서 무시됨. 권한 규칙으로 rm 불가",
+     "suggestion": "필요하면 메인 에이전트가 정리"}
+  ]
+}

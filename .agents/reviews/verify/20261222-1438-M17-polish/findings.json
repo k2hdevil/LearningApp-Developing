@@ -1,0 +1,41 @@
+{
+  "module": "M17",
+  "scope": "바뀐 절만 (윤문 검증, b355be4..50b88c9)",
+  "commit": "50b88c9",
+  "head": "057b18e",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 4, "hold": 0, "unverifiable": 0},
+  "sources_reread": 12,
+  "machine_checks": {
+    "validate": "pass 2 / fail 0 (링크 포함, 경고 없음)",
+    "check_parity": "일치",
+    "check_consistency": "불일치 0건"
+  },
+  "style_scores": {
+    "ko": {"risk_score": 1, "risk_band": "low", "route_hint": "heavy", "before_risk_score": 1},
+    "en": "no-ai-slop detect: 새 패턴 없음"
+  },
+  "findings": [
+    {"severity": "advise", "code": "S-KO", "file": "webapp/public/content/M17-AIDLC_Summary.md",
+     "line": 417, "quote": "Claude Opus 5.5. 워크플로를 시작하기 전에 채팅 모델을 Opus 5.5로 맞추라고 안내합니다.",
+     "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/harnesses/kiro.md",
+     "suggestion": "앞 문장을 지우면서 '안내합니다'의 주어('문서는')가 사라졌고 en 417('The documentation says …')과 어긋남. 'Kiro 가이드는 워크플로를 시작하기 전에 채팅 모델을 Opus 5.5로 맞추라고 안내합니다.'로 주어를 넣음. en은 그대로 두거나 'The Kiro guide'로 맞춤."},
+    {"severity": "note", "code": "R8", "file": "webapp/public/content/M17-AIDLC_Summary.md",
+     "line": 434, "quote": "2.11.3 이하 릴리스는 Kiro에 `--harness kiro-ide`를 씁니다. `kiro-ide`는 v2.12.0에서도 Kiro를 가리킵니다",
+     "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/harnesses/kiro.md",
+     "suggestion": "1차 검증 제안대로라 조치 불필요. 옛 릴리스에서 `--harness kiro`가 Kiro CLI (V2)를 가리킨다는 반대 방향 주의가 빠졌음. 필요하면 한 문장을 덧붙임. en 434 동일."},
+    {"severity": "note", "code": "S-KO", "file": "webapp/public/content/M17-AIDLC_Summary.md",
+     "line": 35, "quote": "AWS의 AI-DLC 방법론을 `awslabs/aidlc-workflows` 저장소가 구현합니다.",
+     "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/00-introduction.md",
+     "suggestion": "'`awslabs/aidlc-workflows` 저장소가 AWS의 AI-DLC 방법론을 구현합니다.'로 어순 정리(en 35와 같은 어순)."},
+    {"severity": "note", "code": "기록", "file": ".agents/tasks/builder/20261222-1434-M17-polish.md",
+     "line": null, "quote": "9.4 표 | 9행을 4행으로 합침",
+     "evidence": "git diff b355be4 50b88c9 (표 줄 196 → 191)",
+     "suggestion": "실제는 9행 → 5행. 보고서 기록만 바로잡음. 본문 영향 없음."},
+    {"severity": "note", "code": "문체", "file": "webapp/public/content/M17-AIDLC_Summary.md",
+     "line": null, "quote": "risk_score 1 (low), route_hint heavy",
+     "evidence": "humanize-korean prepare_monolith_input.py --genre report",
+     "suggestion": "조치 필요 없음. heavy는 길이에서 나온 힌트."}
+  ],
+  "carried_over_out_of_scope": ["L7 8장 출처 귀속", "L1 5.4 Kiro CLI 2.21.4 조건", "L3 6.4 수동 복사 등", "L2 판단 보류 7장 첫 문장", "C7 7장 3.4 관련 모듈"]
+}

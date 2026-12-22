@@ -1,0 +1,22 @@
+{
+  "module": "M07",
+  "scope": "바뀐 절만 (윤문 검증)",
+  "diff": "b355be4..a64c494",
+  "commit": "e94b1e6",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 4},
+  "findings": [
+    {"severity": "note", "code": "STYLE-ko-en", "file": "webapp/public/content/M07-Database1_Summary.md", "line": 157,
+     "quote": "이런 구조를 \"동적 스키마\"라고 합니다.", "evidence": "git diff b355be4 a64c494 (en 157행 'This structure is called a \"dynamic schema.\"' 동일)",
+     "suggestion": "명명 문장으로 바뀌었으나 사실 변화 없음. 원래 뉘앙스를 원하면 '\"동적 스키마\"는 이런 구조를 말합니다'. 고치지 않아도 됨"},
+    {"severity": "note", "code": "STYLE-ko-en", "file": "webapp/public/content/M07-Database1_Summary.md", "line": 1010,
+     "quote": "클라이언트 수명 관리에서 알아 둘 점은 다음과 같습니다.", "evidence": "바로 위 헤딩 '#### 클라이언트 수명 관리 🆕'; en 1010행 'Here is what to know about client lifecycle management.'; ko·en 1336행 9.5 도입문도 같은 형태",
+     "suggestion": "헤딩을 되풀이하는 도입문. 표 도입문이라 유지 가능"},
+    {"severity": "note", "code": "PARITY-punct", "file": "webapp/public/content/en/M07-Database1_Summary.md", "line": 42,
+     "quote": "**Getting started with databases**: Compare AWS database options", "evidence": "ko 42행은 '—' 유지, check_parity 일치",
+     "suggestion": "영어 em dash 규칙에 따른 구두점 차이. 조치 불필요"},
+    {"severity": "note", "code": "STYLE-en-emdash", "file": "webapp/public/content/en/M07-Database1_Summary.md", "line": 131,
+     "quote": "This is what the table's \"Querying — focuses on collection of documents\" row means in practice.", "evidence": "en 114행 표 행 'Querying | Uses SQL | Focuses on collection of documents'",
+     "suggestion": "윤문 전부터 있던 인용 라벨. 원하면 the \"Querying\" row (\"Focuses on collection of documents\")로 em dash 제거"}
+  ]
+}

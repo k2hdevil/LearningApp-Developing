@@ -1,0 +1,31 @@
+{
+  "module": "M15",
+  "scope": "바뀐 절만 (윤문 검증)",
+  "base_commit": "b355be4",
+  "polish_commits": ["e1da1c9", "0ffcb7b"],
+  "commit": "054d415",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 5},
+  "findings": [
+    {"severity": "note", "code": "S5", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 356,
+     "quote": "자격증은 유효 기간이 지나면 만료되므로 **갱신 방법**을 알아 두어야 합니다.",
+     "evidence": "같은 절 표가 재인증을 갱신(renewal)·유지(maintenance)로 나눔(ko 365~368). en:369 동일",
+     "suggestion": "'**재인증 방법**' / '**how to recertify**'로 바꾸면 '갱신'이 두 뜻으로 쓰이지 않습니다"},
+    {"severity": "note", "code": "S5", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 676,
+     "quote": "어느 쪽이 맞는지 확인하지 못했습니다",
+     "evidence": "원문 '어느 쪽이 최신인지'. 어긋남은 시점 차이(목록 페이지 Coming soon ↔ 시험 가이드). en:696 'which one is correct'",
+     "suggestion": "'어느 쪽이 현재 상태를 반영하는지' / 'which one reflects the current state'"},
+    {"severity": "note", "code": "STYLE", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": null,
+     "quote": "risk_score=4, risk_band=medium, route_hint=heavy",
+     "evidence": ".agents/reviews/verify/20261222-1422-M15-polish/_hk/00_metrics.json",
+     "suggestion": "builder 보고서의 low(1점)과 다름. 다음 윤문 때 마스크 후 입력으로 다시 측정"},
+    {"severity": "note", "code": "STYLE", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 488,
+     "quote": "**1단계 — 시험의 중점 영역과 문제 스타일을 익힙니다.** (496·504·511, 표 636 '제공 종료 —' 포함)",
+     "evidence": "en은 같은 자리를 콜론·쉼표로 바꿈",
+     "suggestion": "ko에는 em dash 규칙이 없어 유지 가능. 표기를 맞추려면 콜론"},
+    {"severity": "note", "code": "R3", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 673,
+     "quote": "PDF 표지에서 … 확인했습니다. 보관 표기는 PDF 표지에서 확인했으나",
+     "evidence": ".agents/reviews/verify/20261222-1138-M15-recheck1/findings.json (윤문 단계로 미룬 참고 항목)",
+     "suggestion": "한 번으로 합칩니다. en:693 동일"}
+  ]
+}

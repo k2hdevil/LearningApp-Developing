@@ -1,0 +1,58 @@
+{
+  "module": "M06",
+  "commit": "b355be4",
+  "compared": "ad6499d..3542c2a",
+  "verdict": "PASS",
+  "counts": {
+    "block": 0,
+    "advise": 3,
+    "note": 2
+  },
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M06-Storage2_Summary.md",
+      "line": 1032,
+      "quote": "대량 정리 작업을 배치 작업까지 쓰지 않고 처리할 때는 다중 객체 삭제 API를 씁니다.",
+      "evidence": "git diff ad6499d 3542c2a (윤문 전: 'API와 그 한도를 알아 두면 유용합니다'); https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html",
+      "suggestion": "'…다중 객체 삭제 API를 쓸 수 있습니다. 한도는 다음과 같습니다.' en 1032행도 'you can use the multi-object deletion API'로 함께 (en/M06-Storage2_Summary.md:1032 'To handle bulk cleanup …, use the multi-object deletion API.')"
+    },
+    {
+      "severity": "advise",
+      "code": "STYLE-rhythm",
+      "file": "webapp/public/content/M06-Storage2_Summary.md",
+      "line": 1327,
+      "quote": "7.4 '왜 더했는가' 열의 '알아야/알면/모르면 … 쉬움' 반복(1327, 1332, 1333, 1334, 1339, 1341, 1343, 1344행)",
+      "evidence": "ko 7.4 열에 알아야 4·알면 3·모르면 3회, en 'need to know'·'knowing'·'Without knowing'·'easy to' 13회",
+      "suggestion": "행마다 무엇이 깨지는지를 앞세워 서술을 다양화. 사실 칸은 유지. en도 같은 행"
+    },
+    {
+      "severity": "advise",
+      "code": "STYLE-translationese",
+      "file": "webapp/public/content/M06-Storage2_Summary.md",
+      "line": 189,
+      "quote": "`HeadBucketRequest`를 버킷 이름으로 구축하고 결과를 캡처한 뒤 예외를 검토합니다.",
+      "evidence": "humanize-korean 번역투(build→구축)",
+      "suggestion": "'`HeadBucketRequest`를 버킷 이름으로 만들고 결과를 받은 뒤 예외를 확인합니다.'"
+    },
+    {
+      "severity": "note",
+      "code": "STYLE-recap",
+      "file": "webapp/public/content/M06-Storage2_Summary.md",
+      "line": 705,
+      "quote": "즉 미리 서명된 URL의 기능은 그것을 만든 사용자의 권한으로 제한됩니다. (en: In other words, …)",
+      "evidence": "같은 단락 첫 문장과 같은 내용",
+      "suggestion": "그대로 두거나 '즉'/'In other words'만 삭제"
+    },
+    {
+      "severity": "note",
+      "code": "HOLD",
+      "file": "webapp/public/content/M06-Storage2_Summary.md",
+      "line": 353,
+      "quote": "| 출력 항목 | 실제 동작 | (en: | Output item | Actual behavior |)",
+      "evidence": "pipeline/facts/deprecations/M06.yaml (버전 관리 상태 \"Disabled\" 항목, 교재 슬라이드 13 출력). 위 코드 블록에는 스켈레톤 출력이 없음",
+      "suggestion": "판단 보류. 값이 예시 출력임을 밝히는 도입 문장 검토. cross-module-notes 14 기준과 함께 판단"
+    }
+  ]
+}

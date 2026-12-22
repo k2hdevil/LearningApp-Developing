@@ -1,0 +1,47 @@
+{
+  "module": "M16",
+  "scope": "바뀐 절만 (검증 지적 수정 1회차 재검증)",
+  "commit": "2239ce0",
+  "base_commit": "58ae97d",
+  "fix_commits": ["f60d679", "2239ce0"],
+  "sources_reread": 21,
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 2},
+  "previous_findings_resolved": {
+    "block": [
+      {"code": "L1", "item": "재귀 루프 감지 범위에 EventBridge 사용자 지정 이벤트 버스 추가", "status": "resolved", "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html"},
+      {"code": "R6", "item": "잘린 교재 인용 줄 삭제", "status": "resolved", "evidence": "webapp/public/content/M16-NewFeatures_Summary.md:360"}
+    ],
+    "advise": [
+      {"code": "C7", "item": "4.6 끝 문장 8.6 이유", "status": "resolved"},
+      {"code": "L7", "item": "Data tracing 출처를 rest-api-execution-logging 으로 교체", "status": "resolved"},
+      {"code": "L7", "item": "절별 출처 줄 보강 17개", "status": "resolved", "residual": "8.2 Query Studio·삭제 보호·경보 종류 (advise 1)"},
+      {"code": "L7", "item": "M16.json recheck_note 문구·중복 id 정리", "status": "resolved"},
+      {"code": "L7", "item": "M01.json cloudwatch-doc-history·sam-doc-history 추가", "status": "resolved"},
+      {"code": "L3", "item": "3.2 폐기·지원 종료 표현", "status": "resolved"},
+      {"code": "C7", "item": "10.1 표 7행 근거 절 3.1·6.2", "status": "resolved"}
+    ]
+  },
+  "readme_numbers": {"source_lines_total": 1952, "source_lines_per_locale": 976, "citations": 948, "check_consistency": "0 mismatches"},
+  "findings": [
+    {"severity": "advise", "code": "L7",
+     "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 671,
+     "also": ["webapp/public/content/M16-NewFeatures_Summary.md:672", "webapp/public/content/M16-NewFeatures_Summary.md:673", "webapp/public/content/en/M16-NewFeatures_Summary.md:682", "webapp/public/content/en/M16-NewFeatures_Summary.md:683", "webapp/public/content/en/M16-NewFeatures_Summary.md:684"],
+     "quote": "CloudWatch Query Studio 에서 다룹니다 / 로그 그룹 삭제 보호도 있습니다 / PromQL 경보, 로그 경보, 복합 경보",
+     "evidence": "8.2 출처 줄에 이 세 주장을 담은 페이지가 없음. metrics-otel-overview.html 에 Query Studio 없음, CloudWatch_Logs_Log_Classes.html 에 삭제 보호 없음. M14.json 기록: cw-otel-metric-types(https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-otel-send.html), cw-logs-deletion-protection(https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html), cw-alarm-types(https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html)",
+     "suggestion": "8.2 출처 줄에 세 URL 을 ko·en 같은 URL 로 더하고(제목은 M14 본문 출처 줄 제목), README 출처 수치를 check_consistency.py 로 다시 맞춘다. PASS 이므로 남은 권고로 기록만 해도 된다"},
+    {"severity": "note", "code": "L3",
+     "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 963,
+     "also": ["webapp/public/content/en/M16-NewFeatures_Summary.md:975"],
+     "quote": "민감한 데이터가 로깅됩니다. 문제 해결 중에만 임시로",
+     "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html 는 'This can result in logging sensitive data', 'We recommend that you don't use Data tracing for production APIs' 만 적음. 이번 수정에서 바뀌지 않은 10.2 표",
+     "suggestion": "판단 보류. 다음 수정 때 '프로덕션 API 에는 쓰지 않습니다'처럼 문서 범위로 줄이는 것을 검토"},
+    {"severity": "note", "code": "L5",
+     "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 262,
+     "quote": "제공 종료. 마지막 응시일 2026년 3월 31일",
+     "evidence": "https://aws.amazon.com/certification/certified-machine-learning-specialty/ 는 'You can still recertify … on or before March 31, 2026' 현재형이 남아 있음",
+     "suggestion": "본문은 과거 기준으로 맞게 썼다. 고치지 않음"}
+  ],
+  "unverifiable": [],
+  "deferred": ["10.2 Data tracing '문제 해결 중에만 임시로'"]
+}

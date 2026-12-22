@@ -1,0 +1,36 @@
+{
+  "module": "M16",
+  "commit": "a4daf54",
+  "content_commits": {"base": "2239ce0", "ko_polish": "d89544c", "en_polish": "516b11c"},
+  "scope": "바뀐 절만 (윤문 검증)",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 4},
+  "sources_reread": 1,
+  "findings": [
+    {"severity": "advise", "code": "STYLE-EN", "file": "webapp/public/content/en/M16-NewFeatures_Summary.md",
+     "line": 153, "quote": "Where this causes problems in the courseware.",
+     "evidence": "webapp/public/content/M16-NewFeatures_Summary.md:148 (완결 문장)",
+     "suggestion": "The courseware locations where this causes problems are listed below."},
+    {"severity": "note", "code": "STYLE-KO", "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+     "line": null, "quote": "",
+     "evidence": "humanize-korean prepare_monolith_input: risk_score 1, risk_band low, route_hint heavy(길이 사유), D-8 1건",
+     "suggestion": "조치 불필요"},
+    {"severity": "note", "code": "STYLE-KO", "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+     "line": 335, "quote": "목적이 있는 소프트웨어를 개발하거나",
+     "evidence": "https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/setup-credentials.html",
+     "suggestion": "다음 수정 때 '특정 목적으로 만든 소프트웨어를 개발하거나'로 원문(purpose-built software)에 맞추는 것을 검토"},
+    {"severity": "note", "code": "STYLE-KO", "file": "webapp/public/content/M16-NewFeatures_Summary.md",
+     "line": 449, "quote": "**런타임 내장 SDK 항목에는 주의할 점이 있습니다.**",
+     "evidence": "사용자 선호(굵은 머리말 문단은 AI 티). builder가 16개를 의도적으로 남김",
+     "suggestion": "조치 불필요"},
+    {"severity": "note", "code": "STYLE-EN", "file": "webapp/public/content/en/M16-NewFeatures_Summary.md",
+     "line": 50, "quote": "actually (50, 96, 123, 754)",
+     "evidence": "no-ai-slop detect. 모두 대비·한정 의미가 있음",
+     "suggestion": "조치 불필요"}
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "section": "10.2", "quote": "프로덕션에 Data tracing 켜기 | … 문제 해결 중에만 임시로",
+     "reason": "윤문 diff 밖의 사실 범위 문제. 다음 수정 라운드에서 출처 문구와 대조"}
+  ]
+}

@@ -1,0 +1,1109 @@
+{
+ "version": 1,
+ "count": 273,
+ "by_kind": {
+  "heading": 44,
+  "inline_code": 41,
+  "link_target": 76,
+  "notation": 6,
+  "path": 5,
+  "source_line": 49,
+  "table_rule": 52
+ },
+ "original_chars": 31080,
+ "masked_chars": 22148,
+ "placeholders": {
+  "⟦K1⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [How AWS Pricing Works](https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/)"
+  },
+  "⟦K2⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Back to Basics](https://aws.amazon.com/architecture/back-to-basics/)"
+  },
+  "⟦K3⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Classroom Training](https://aws.amazon.com/training/classroom/advanced-developing-on-aws/)"
+  },
+  "⟦K4⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)"
+  },
+  "⟦K5⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)"
+  },
+  "⟦K6⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)"
+  },
+  "⟦K7⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)"
+  },
+  "⟦K8⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Immersive learning](https://aws.amazon.com/training/digital/immersive-learning/)"
+  },
+  "⟦K9⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification](https://aws.amazon.com/certification/)"
+  },
+  "⟦K10⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Cloud Practitioner](https://aws.amazon.com/certification/certified-cloud-practitioner/)"
+  },
+  "⟦K11⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified DevOps Engineer – Professional](https://aws.amazon.com/certification/certified-devops-engineer-professional/)"
+  },
+  "⟦K12⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Advanced Networking – Specialty](https://aws.amazon.com/certification/certified-advanced-networking-specialty/)"
+  },
+  "⟦K13⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)"
+  },
+  "⟦K14⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)"
+  },
+  "⟦K15⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)"
+  },
+  "⟦K16⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)"
+  },
+  "⟦K17⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)"
+  },
+  "⟦K18⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification](https://aws.amazon.com/certification/)"
+  },
+  "⟦K19⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Generative AI Developer – Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)"
+  },
+  "⟦K20⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)"
+  },
+  "⟦K21⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)"
+  },
+  "⟦K22⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)"
+  },
+  "⟦K23⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)"
+  },
+  "⟦K24⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification](https://aws.amazon.com/certification/)"
+  },
+  "⟦K25⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification](https://aws.amazon.com/certification/)"
+  },
+  "⟦K26⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)"
+  },
+  "⟦K27⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)"
+  },
+  "⟦K28⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified CloudOps Engineer – Associate](https://aws.amazon.com/certification/certified-cloudops-engineer-associate/)"
+  },
+  "⟦K29⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)"
+  },
+  "⟦K30⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Recertification](https://aws.amazon.com/certification/recertification/)"
+  },
+  "⟦K31⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Cloud Practitioner](https://aws.amazon.com/certification/certified-cloud-practitioner/)"
+  },
+  "⟦K32⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Developer - Associate (DVA-C03) 시험 가이드](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html)"
+  },
+  "⟦K33⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Comparison of DVA-C02 and DVA-C03](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html)"
+  },
+  "⟦K34⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)"
+  },
+  "⟦K35⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification](https://aws.amazon.com/certification/)"
+  },
+  "⟦K36⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Comparison of DVA-C02 and DVA-C03](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html)"
+  },
+  "⟦K37⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [In-Scope AWS Services (DVA-C03)](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html)"
+  },
+  "⟦K38⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)"
+  },
+  "⟦K39⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)"
+  },
+  "⟦K40⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification exam preparation](https://aws.amazon.com/certification/certification-prep/)"
+  },
+  "⟦K41⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)"
+  },
+  "⟦K42⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certified Generative AI Developer – Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)"
+  },
+  "⟦K43⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)"
+  },
+  "⟦K44⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Schedule an AWS Certification Exam](https://aws.amazon.com/certification/certification-prep/testing/)"
+  },
+  "⟦K45⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Certification](https://aws.amazon.com/certification/)"
+  },
+  "⟦K46⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Immersive learning](https://aws.amazon.com/training/digital/immersive-learning/)"
+  },
+  "⟦K47⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [Online Tech Talks](https://aws.amazon.com/events/online-tech-talks/)"
+  },
+  "⟦K48⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [How AWS Pricing Works](https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/)"
+  },
+  "⟦K49⟧": {
+   "kind": "source_line",
+   "text": "> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)"
+  },
+  "⟦K50⟧": {
+   "kind": "heading",
+   "text": "# 모듈 15: 과정 마무리"
+  },
+  "⟦K51⟧": {
+   "kind": "heading",
+   "text": "## Developing on AWS (한국어)"
+  },
+  "⟦K52⟧": {
+   "kind": "heading",
+   "text": "## 목차"
+  },
+  "⟦K53⟧": {
+   "kind": "heading",
+   "text": "## 1. 과정 목표"
+  },
+  "⟦K54⟧": {
+   "kind": "heading",
+   "text": "### 이 과정에서 배운 것"
+  },
+  "⟦K55⟧": {
+   "kind": "heading",
+   "text": "## 2. 이 과정이 다룬 것"
+  },
+  "⟦K56⟧": {
+   "kind": "heading",
+   "text": "### 기초와 환경 (모듈 1~3)"
+  },
+  "⟦K57⟧": {
+   "kind": "heading",
+   "text": "### 권한 (모듈 4)"
+  },
+  "⟦K58⟧": {
+   "kind": "heading",
+   "text": "### 스토리지와 데이터베이스 (모듈 5~8)"
+  },
+  "⟦K59⟧": {
+   "kind": "heading",
+   "text": "### 컴퓨팅과 API (모듈 9~11)"
+  },
+  "⟦K60⟧": {
+   "kind": "heading",
+   "text": "### 액세스, 배포, 관찰 (모듈 12~14)"
+  },
+  "⟦K61⟧": {
+   "kind": "heading",
+   "text": "## 3. 추가 리소스"
+  },
+  "⟦K62⟧": {
+   "kind": "heading",
+   "text": "### 읽을 것"
+  },
+  "⟦K63⟧": {
+   "kind": "heading",
+   "text": "### 다음 단계 (후속 과정)"
+  },
+  "⟦K64⟧": {
+   "kind": "heading",
+   "text": "### 생성형 AI 개발 심화 과정 🆕"
+  },
+  "⟦K65⟧": {
+   "kind": "heading",
+   "text": "## 4. AWS Skill Builder"
+  },
+  "⟦K66⟧": {
+   "kind": "heading",
+   "text": "### 4.1 무엇인가"
+  },
+  "⟦K67⟧": {
+   "kind": "heading",
+   "text": "### 4.2 학습 방식 세 갈래 🆕"
+  },
+  "⟦K68⟧": {
+   "kind": "heading",
+   "text": "### 4.3 실습과 성과 표시 🆕"
+  },
+  "⟦K69⟧": {
+   "kind": "heading",
+   "text": "## 5. AWS Certification"
+  },
+  "⟦K70⟧": {
+   "kind": "heading",
+   "text": "### 5.1 네 레벨"
+  },
+  "⟦K71⟧": {
+   "kind": "heading",
+   "text": "### 5.2 시험 범위를 확인하는 방법"
+  },
+  "⟦K72⟧": {
+   "kind": "heading",
+   "text": "### 5.3 종료된 자격증 🔄"
+  },
+  "⟦K73⟧": {
+   "kind": "heading",
+   "text": "### 5.4 AI와 데이터 계열 자격증 🆕"
+  },
+  "⟦K74⟧": {
+   "kind": "heading",
+   "text": "### 5.5 마이크로크리덴셜 🆕"
+  },
+  "⟦K75⟧": {
+   "kind": "heading",
+   "text": "## 6. 이 과정과 직결되는 자격증"
+  },
+  "⟦K76⟧": {
+   "kind": "heading",
+   "text": "### 6.1 AWS Certified Developer – Associate 🆕"
+  },
+  "⟦K77⟧": {
+   "kind": "heading",
+   "text": "### 6.2 유효 기간과 재인증 🆕"
+  },
+  "⟦K78⟧": {
+   "kind": "heading",
+   "text": "### 6.3 시험 개정 일정 🆕"
+  },
+  "⟦K79⟧": {
+   "kind": "heading",
+   "text": "### 6.4 DVA-C03 에서 무엇이 바뀌나 🆕"
+  },
+  "⟦K80⟧": {
+   "kind": "heading",
+   "text": "### 6.5 시험 응시료 할인 🆕"
+  },
+  "⟦K81⟧": {
+   "kind": "heading",
+   "text": "## 7. 시험 준비 4단계"
+  },
+  "⟦K82⟧": {
+   "kind": "heading",
+   "text": "### 7.1 기본 4단계"
+  },
+  "⟦K83⟧": {
+   "kind": "heading",
+   "text": "### 7.2 현재의 Exam Prep Plan 🆕"
+  },
+  "⟦K84⟧": {
+   "kind": "heading",
+   "text": "## 8. 시험 등록과 응시"
+  },
+  "⟦K85⟧": {
+   "kind": "heading",
+   "text": "### 8.1 온라인 감독 시험 🆕"
+  },
+  "⟦K86⟧": {
+   "kind": "heading",
+   "text": "### 8.2 감독 언어와 가능 시간 🆕"
+  },
+  "⟦K87⟧": {
+   "kind": "heading",
+   "text": "### 8.3 과정 피드백"
+  },
+  "⟦K88⟧": {
+   "kind": "heading",
+   "text": "## 9. 교재 대비 변경 사항"
+  },
+  "⟦K89⟧": {
+   "kind": "heading",
+   "text": "### 9.1 교재 기술이 사실과 다른 항목"
+  },
+  "⟦K90⟧": {
+   "kind": "heading",
+   "text": "### 9.2 변경된 URL 과 이름"
+  },
+  "⟦K91⟧": {
+   "kind": "heading",
+   "text": "### 9.3 비권장 및 지원 종료된 항목"
+  },
+  "⟦K92⟧": {
+   "kind": "heading",
+   "text": "### 9.4 이 자료에서 더한 점"
+  },
+  "⟦K93⟧": {
+   "kind": "heading",
+   "text": "### 9.5 검증하지 못한 항목"
+  },
+  "⟦K94⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K95⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K96⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K97⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K98⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K99⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K100⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K101⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K102⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K103⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K104⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K105⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K106⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K107⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K108⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K109⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K110⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K111⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K112⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K113⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K114⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K115⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K116⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K117⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K118⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K119⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K120⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K121⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K122⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K123⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K124⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K125⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K126⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K127⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K128⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K129⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K130⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K131⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K132⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K133⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K134⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K135⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K136⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K137⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K138⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K139⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K140⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K141⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K142⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|---|"
+  },
+  "⟦K143⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|---|"
+  },
+  "⟦K144⟧": {
+   "kind": "table_rule",
+   "text": "|---|---|"
+  },
+  "⟦K145⟧": {
+   "kind": "table_rule",
+   "text": "---"
+  },
+  "⟦K146⟧": {
+   "kind": "inline_code",
+   "text": "`docs.aws.amazon.com`"
+  },
+  "⟦K147⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K148⟧": {
+   "kind": "inline_code",
+   "text": "`welcome.html`"
+  },
+  "⟦K149⟧": {
+   "kind": "inline_code",
+   "text": "`/on-demand`"
+  },
+  "⟦K150⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K151⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training/Details/eLearning?id=66768`"
+  },
+  "⟦K152⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K153⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training/Details/Curriculum?id=64511`"
+  },
+  "⟦K154⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K155⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training/SessionSearch?...`"
+  },
+  "⟦K156⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K157⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training`"
+  },
+  "⟦K158⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K159⟧": {
+   "kind": "inline_code",
+   "text": "`AWS Certified Generative AI Developer – Professional`"
+  },
+  "⟦K160⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/training/digital/immersive-learning/`"
+  },
+  "⟦K161⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K162⟧": {
+   "kind": "inline_code",
+   "text": "`https://www.aws.training`"
+  },
+  "⟦K163⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/certification/exams`"
+  },
+  "⟦K164⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/certification/`"
+  },
+  "⟦K165⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/training/digital/aws-builder-labs`"
+  },
+  "⟦K166⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/training/digital/immersive-learning/`"
+  },
+  "⟦K167⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/events/online-tech-talks/on-demand`"
+  },
+  "⟦K168⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/events/online-tech-talks/`"
+  },
+  "⟦K169⟧": {
+   "kind": "inline_code",
+   "text": "`docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/welcome.html`"
+  },
+  "⟦K170⟧": {
+   "kind": "inline_code",
+   "text": "`welcome.html`"
+  },
+  "⟦K171⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/training/classroom/<과정>/`"
+  },
+  "⟦K172⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training/SessionSearch`"
+  },
+  "⟦K173⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training`"
+  },
+  "⟦K174⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K175⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training`"
+  },
+  "⟦K176⟧": {
+   "kind": "inline_code",
+   "text": "`courseId=53785`"
+  },
+  "⟦K177⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws/`"
+  },
+  "⟦K178⟧": {
+   "kind": "inline_code",
+   "text": "`explore.skillbuilder.aws/learn`"
+  },
+  "⟦K179⟧": {
+   "kind": "inline_code",
+   "text": "`workshops.aws`"
+  },
+  "⟦K180⟧": {
+   "kind": "inline_code",
+   "text": "`skillbuilder.aws`"
+  },
+  "⟦K181⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com/training/digital/`"
+  },
+  "⟦K182⟧": {
+   "kind": "inline_code",
+   "text": "`aws.amazon.com`"
+  },
+  "⟦K183⟧": {
+   "kind": "inline_code",
+   "text": "`mcp`"
+  },
+  "⟦K184⟧": {
+   "kind": "inline_code",
+   "text": "`web_fetch`"
+  },
+  "⟦K185⟧": {
+   "kind": "inline_code",
+   "text": "`link_check`"
+  },
+  "⟦K186⟧": {
+   "kind": "inline_code",
+   "text": "`www.aws.training`"
+  },
+  "⟦K187⟧": {
+   "kind": "link_target",
+   "text": "#1-과정-목표"
+  },
+  "⟦K188⟧": {
+   "kind": "link_target",
+   "text": "#2-이-과정이-다룬-것"
+  },
+  "⟦K189⟧": {
+   "kind": "link_target",
+   "text": "#3-추가-리소스"
+  },
+  "⟦K190⟧": {
+   "kind": "link_target",
+   "text": "#4-aws-skill-builder"
+  },
+  "⟦K191⟧": {
+   "kind": "link_target",
+   "text": "#5-aws-certification"
+  },
+  "⟦K192⟧": {
+   "kind": "link_target",
+   "text": "#6-이-과정과-직결되는-자격증"
+  },
+  "⟦K193⟧": {
+   "kind": "link_target",
+   "text": "#7-시험-준비-4단계"
+  },
+  "⟦K194⟧": {
+   "kind": "link_target",
+   "text": "#8-시험-등록과-응시"
+  },
+  "⟦K195⟧": {
+   "kind": "link_target",
+   "text": "#9-교재-대비-변경-사항"
+  },
+  "⟦K196⟧": {
+   "kind": "link_target",
+   "text": "#9-교재-대비-변경-사항"
+  },
+  "⟦K197⟧": {
+   "kind": "link_target",
+   "text": "#63-시험-개정-일정"
+  },
+  "⟦K198⟧": {
+   "kind": "link_target",
+   "text": "#92-변경된-url-과-이름"
+  },
+  "⟦K199⟧": {
+   "kind": "link_target",
+   "text": "#2-이-과정이-다룬-것"
+  },
+  "⟦K200⟧": {
+   "kind": "link_target",
+   "text": "https://d1.awsstatic.com/whitepapers/serverless-architectures-with-aws-lambda.pdf"
+  },
+  "⟦K201⟧": {
+   "kind": "link_target",
+   "text": "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/"
+  },
+  "⟦K202⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/architecture/back-to-basics/"
+  },
+  "⟦K203⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/premiumsupport/"
+  },
+  "⟦K204⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/training/ramp-up-guides/"
+  },
+  "⟦K205⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/events/online-tech-talks/"
+  },
+  "⟦K206⟧": {
+   "kind": "link_target",
+   "text": "#92-변경된-url-과-이름"
+  },
+  "⟦K207⟧": {
+   "kind": "link_target",
+   "text": "#94-이-자료에서-더한-점"
+  },
+  "⟦K208⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/training/classroom/advanced-developing-on-aws/"
+  },
+  "⟦K209⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws/"
+  },
+  "⟦K210⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/training/digital/"
+  },
+  "⟦K211⟧": {
+   "kind": "link_target",
+   "text": "#54-ai와-데이터-계열-자격증"
+  },
+  "⟦K212⟧": {
+   "kind": "link_target",
+   "text": "#92-변경된-url-과-이름"
+  },
+  "⟦K213⟧": {
+   "kind": "link_target",
+   "text": "#61-aws-certified-developer-associate"
+  },
+  "⟦K214⟧": {
+   "kind": "link_target",
+   "text": "#53-종료된-자격증"
+  },
+  "⟦K215⟧": {
+   "kind": "link_target",
+   "text": "#54-ai와-데이터-계열-자격증"
+  },
+  "⟦K216⟧": {
+   "kind": "link_target",
+   "text": "#63-시험-개정-일정"
+  },
+  "⟦K217⟧": {
+   "kind": "link_target",
+   "text": "#95-검증하지-못한-항목"
+  },
+  "⟦K218⟧": {
+   "kind": "link_target",
+   "text": "#62-유효-기간과-재인증"
+  },
+  "⟦K219⟧": {
+   "kind": "link_target",
+   "text": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+  },
+  "⟦K220⟧": {
+   "kind": "link_target",
+   "text": "#95-검증하지-못한-항목"
+  },
+  "⟦K221⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/certification/certified-developer-associate/"
+  },
+  "⟦K222⟧": {
+   "kind": "link_target",
+   "text": "#95-검증하지-못한-항목"
+  },
+  "⟦K223⟧": {
+   "kind": "link_target",
+   "text": "#95-검증하지-못한-항목"
+  },
+  "⟦K224⟧": {
+   "kind": "link_target",
+   "text": "#83-과정-피드백"
+  },
+  "⟦K225⟧": {
+   "kind": "link_target",
+   "text": "#95-검증하지-못한-항목"
+  },
+  "⟦K226⟧": {
+   "kind": "link_target",
+   "text": "#71-기본-4단계"
+  },
+  "⟦K227⟧": {
+   "kind": "link_target",
+   "text": "#41-무엇인가"
+  },
+  "⟦K228⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/"
+  },
+  "⟦K229⟧": {
+   "kind": "link_target",
+   "text": "#53-종료된-자격증"
+  },
+  "⟦K230⟧": {
+   "kind": "link_target",
+   "text": "#61-aws-certified-developer-associate"
+  },
+  "⟦K231⟧": {
+   "kind": "link_target",
+   "text": "#62-유효-기간과-재인증"
+  },
+  "⟦K232⟧": {
+   "kind": "link_target",
+   "text": "#63-시험-개정-일정"
+  },
+  "⟦K233⟧": {
+   "kind": "link_target",
+   "text": "#64-dva-c03-에서-무엇이-바뀌나"
+  },
+  "⟦K234⟧": {
+   "kind": "link_target",
+   "text": "#65-시험-응시료-할인"
+  },
+  "⟦K235⟧": {
+   "kind": "link_target",
+   "text": "#55-마이크로크리덴셜"
+  },
+  "⟦K236⟧": {
+   "kind": "link_target",
+   "text": "#54-ai와-데이터-계열-자격증"
+  },
+  "⟦K237⟧": {
+   "kind": "link_target",
+   "text": "#53-종료된-자격증"
+  },
+  "⟦K238⟧": {
+   "kind": "link_target",
+   "text": "#61-aws-certified-developer-associate"
+  },
+  "⟦K239⟧": {
+   "kind": "link_target",
+   "text": "https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/"
+  },
+  "⟦K240⟧": {
+   "kind": "link_target",
+   "text": "#42-학습-방식-세-갈래"
+  },
+  "⟦K241⟧": {
+   "kind": "link_target",
+   "text": "#72-현재의-exam-prep-plan"
+  },
+  "⟦K242⟧": {
+   "kind": "link_target",
+   "text": "#3-추가-리소스"
+  },
+  "⟦K243⟧": {
+   "kind": "link_target",
+   "text": "#43-실습과-성과-표시"
+  },
+  "⟦K244⟧": {
+   "kind": "link_target",
+   "text": "#3-추가-리소스"
+  },
+  "⟦K245⟧": {
+   "kind": "link_target",
+   "text": "#81-온라인-감독-시험"
+  },
+  "⟦K246⟧": {
+   "kind": "link_target",
+   "text": "#82-감독-언어와-가능-시간"
+  },
+  "⟦K247⟧": {
+   "kind": "link_target",
+   "text": "#82-감독-언어와-가능-시간"
+  },
+  "⟦K248⟧": {
+   "kind": "link_target",
+   "text": "#51-네-레벨"
+  },
+  "⟦K249⟧": {
+   "kind": "link_target",
+   "text": "#2-이-과정이-다룬-것"
+  },
+  "⟦K250⟧": {
+   "kind": "link_target",
+   "text": "#3-추가-리소스"
+  },
+  "⟦K251⟧": {
+   "kind": "link_target",
+   "text": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html"
+  },
+  "⟦K252⟧": {
+   "kind": "link_target",
+   "text": "#53-종료된-자격증"
+  },
+  "⟦K253⟧": {
+   "kind": "link_target",
+   "text": "#54-ai와-데이터-계열-자격증"
+  },
+  "⟦K254⟧": {
+   "kind": "link_target",
+   "text": "#42-학습-방식-세-갈래"
+  },
+  "⟦K255⟧": {
+   "kind": "link_target",
+   "text": "#3-추가-리소스"
+  },
+  "⟦K256⟧": {
+   "kind": "link_target",
+   "text": "#53-종료된-자격증"
+  },
+  "⟦K257⟧": {
+   "kind": "link_target",
+   "text": "#63-시험-개정-일정"
+  },
+  "⟦K258⟧": {
+   "kind": "link_target",
+   "text": "#81-온라인-감독-시험"
+  },
+  "⟦K259⟧": {
+   "kind": "link_target",
+   "text": "#52-시험-범위를-확인하는-방법"
+  },
+  "⟦K260⟧": {
+   "kind": "link_target",
+   "text": "#71-기본-4단계"
+  },
+  "⟦K261⟧": {
+   "kind": "link_target",
+   "text": "#72-현재의-exam-prep-plan"
+  },
+  "⟦K262⟧": {
+   "kind": "link_target",
+   "text": "#72-현재의-exam-prep-plan"
+  },
+  "⟦K263⟧": {
+   "kind": "path",
+   "text": "aws.amazon.com/training/classroom/advanced-developing-on-aws"
+  },
+  "⟦K264⟧": {
+   "kind": "path",
+   "text": "aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws"
+  },
+  "⟦K265⟧": {
+   "kind": "path",
+   "text": "AI/ML"
+  },
+  "⟦K266⟧": {
+   "kind": "path",
+   "text": "CI/CD"
+  },
+  "⟦K267⟧": {
+   "kind": "path",
+   "text": "CI/CD"
+  },
+  "⟦K268⟧": {
+   "kind": "notation",
+   "text": "🆕"
+  },
+  "⟦K269⟧": {
+   "kind": "notation",
+   "text": "🔄"
+  },
+  "⟦K270⟧": {
+   "kind": "notation",
+   "text": "🔄"
+  },
+  "⟦K271⟧": {
+   "kind": "notation",
+   "text": "🔄"
+  },
+  "⟦K272⟧": {
+   "kind": "notation",
+   "text": "🆕"
+  },
+  "⟦K273⟧": {
+   "kind": "notation",
+   "text": "🔄"
+  }
+ }
+}

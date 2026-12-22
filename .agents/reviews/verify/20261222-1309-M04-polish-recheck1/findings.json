@@ -1,0 +1,23 @@
+{
+  "module": "M04",
+  "commit": "0ee5afe",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 2},
+  "resolved_from": ".agents/reviews/verify/20261222-1305-M04-polish/findings.json",
+  "resolved": [
+    {"severity": "block", "code": "L1", "file": "webapp/public/content/en/M04-Permissions_Summary.md", "line": 341, "status": "resolved"},
+    {"severity": "advise", "code": "polish", "file": "webapp/public/content/M04-Permissions_Summary.md", "line": 379, "status": "resolved"},
+    {"severity": "advise", "code": "polish", "file": "webapp/public/content/en/M04-Permissions_Summary.md", "line": 391, "status": "resolved"},
+    {"severity": "advise", "code": "polish", "file": "webapp/public/content/M04-Permissions_Summary.md", "line": 1202, "status": "resolved"}
+  ],
+  "findings": [
+    {"severity": "note", "code": "L7", "file": "webapp/public/content/M04-Permissions_Summary.md",
+     "line": 347, "quote": "> — 출처: [How AWS enforcement code logic evaluates requests to allow or deny access](…), [Security best practices in IAM](…)",
+     "evidence": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+     "suggestion": "3.6 RCP 루트 사용자 셀의 근거인 access_policies를 3.6 출처 줄에 ko·en 함께 추가(수정 전부터 있던 상태, 바뀐 줄 아님)"},
+    {"severity": "note", "code": "L3", "file": "webapp/public/content/M04-Permissions_Summary.md",
+     "line": 1181, "quote": "권한을 부여하지는 않고 멤버 계정 루트에도 적용됩니다",
+     "evidence": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+     "suggestion": "RCP는 문서상 'can impact'이므로 SCP·RCP를 묶은 '적용됩니다'는 RCP 쪽이 다소 넓음. 바뀐 절 밖, 윤문 전부터 있던 문구"}
+  ]
+}

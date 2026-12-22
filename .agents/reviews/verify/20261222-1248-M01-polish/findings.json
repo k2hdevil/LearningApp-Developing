@@ -1,0 +1,111 @@
+{
+  "module": "M01",
+  "scope": "바뀐 절만 (윤문 검증, eed5b97..c0f6ec1)",
+  "commit": "c654f94",
+  "commits_reviewed": [
+    "df6c4d2",
+    "c0f6ec1"
+  ],
+  "verdict": "PASS",
+  "counts": {
+    "block": 0,
+    "advise": 3,
+    "note": 6
+  },
+  "checks": {
+    "validate": "통과 2, 실패 0",
+    "check_parity": "일치 1, 불일치 0",
+    "check_consistency": "불일치 0건",
+    "fact_tokens_changed": false,
+    "en_34_anchor_refs": 4,
+    "courseware_phrases_outside_N": 0
+  },
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "P6",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 86,
+      "quote": "과정 첫날과 마지막 날에 같은 그림을 다시 봅니다. (en 86행: You see the same drawing again on the first and last days of the course.)",
+      "evidence": "pipeline/extracted/M01.txt 슬라이드 12(3일 차 오후), 본문 4.6 '마지막 반나절에 처음의 그림으로 돌아옵니다'. en은 윤문 전 'on the last afternoon of the course'가 4.6과 더 정확히 맞았음. 'again on the first day'는 논리가 맞지 않음",
+      "suggestion": "ko: 이 그림은 첫날 이 모듈에서 처음 보고, 마지막 날 오후([4.6절](#46-3일-차-오후))에 다시 봅니다. / en: You see this drawing first in this module and again on the afternoon of the last day (see [Section 4.6](#46-day-3-afternoon)). (링크는 ko·en 함께)"
+    },
+    {
+      "severity": "advise",
+      "code": "P2",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 106,
+      "quote": "…임시 보안 자격 증명으로 새 세션을 만듭니다. 세션 권한은 역할 정책과 세션 정책의 교집합",
+      "evidence": "3.3 표의 다른 행은 모두 명사형 종결. 윤문으로 이 행만 '~합니다'가 됨",
+      "suggestion": "…임시 보안 자격 증명으로 새 세션을 생성. 세션 권한은 역할 정책과 세션 정책의 교집합"
+    },
+    {
+      "severity": "advise",
+      "code": "P3",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 265,
+      "quote": "확인하지 못한 항목을 그대로 남겨 둡니다.",
+      "evidence": "헤딩 '5.5 검증하지 못한 항목'을 되풀이. en 265행 'These items are listed as unverified.'도 같음",
+      "suggestion": "ko·en 모두 첫 문장을 지우고 '강의에서 단정적으로 말하기 전에 확인하세요.' / 'Check these before stating them as fact in class.'만 남김"
+    },
+    {
+      "severity": "note",
+      "code": "P2",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 25,
+      "quote": "이 모듈은 기술 모듈이 아니라 과정 운영 모듈입니다. (en: This module is not a technical module. It is a course administration module.)",
+      "evidence": "이항 대조. builder가 주장 자체라며 유지. 판단 보류",
+      "suggestion": "줄이려면 '이 모듈은 기술 내용 대신 과정 운영을 다룹니다.' / 'This module covers course administration rather than technical content.'"
+    },
+    {
+      "severity": "note",
+      "code": "P3",
+      "file": "webapp/public/content/en/M01-Intro_Summary.md",
+      "line": 126,
+      "quote": "X-Ray itself has not been discontinued: the screen path changed",
+      "evidence": "이항 대조·콜론. 윤문 대상 아님. ko 126행도 같은 구조. 종료 여부를 밝히는 사실 문장",
+      "suggestion": "그대로 둠"
+    },
+    {
+      "severity": "note",
+      "code": "P6",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 37,
+      "quote": "이 세 가지는 3일에 걸쳐 나눠 다룹니다. / (43행) 이 과정은 다음을 알고 있다고 가정하고 진행합니다.",
+      "evidence": "피동 제거 뒤 주제어가 동작 주체처럼 읽힘. 뜻은 분명",
+      "suggestion": "이 세 가지를 3일에 걸쳐 나눠 다룹니다. / 이 과정은 수강생이 다음을 알고 있다고 가정합니다."
+    },
+    {
+      "severity": "note",
+      "code": "P3",
+      "file": "webapp/public/content/en/M01-Intro_Summary.md",
+      "line": 119,
+      "quote": "### 3.4 Three Points That Differ Now 🔄",
+      "evidence": "ko 대응·앵커 4곳 일치. 비교 대상이 헤딩만으로는 드러나지 않음",
+      "suggestion": "그대로 둠"
+    },
+    {
+      "severity": "note",
+      "code": "P2",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": null,
+      "quote": "lexical_diversity z=-3.98 (S1 트리거), risk_score 1, route_hint light",
+      "evidence": "prepare_monolith_input.py --genre report. 표의 서비스 이름 반복으로 생기는 값",
+      "suggestion": "조치 없음"
+    },
+    {
+      "severity": "note",
+      "code": "HOLD",
+      "file": "webapp/public/content/M01-Intro_Summary.md",
+      "line": 25,
+      "quote": "…실습 환경과 가이드에 어떻게 접근하는지를 다룹니다",
+      "evidence": "builder 원문 의심. 4.1 '실습 환경과 IDE', 5.5 가이드 배포처가 일부 다룸. 윤문 범위 밖",
+      "suggestion": "다음 재검증 때 1장 범위 서술을 4.1·5.5와 맞출지 판단"
+    }
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    "ko·en 25행 1장 범위 서술",
+    "ko·en 25행 이항 대조"
+  ]
+}

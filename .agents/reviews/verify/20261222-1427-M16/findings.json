@@ -1,0 +1,141 @@
+{
+  "module": "M16",
+  "scope": "전체 (M16 재집계 + README + M01 5.4)",
+  "commit": "eed5b97",
+  "base_commit": "230587c",
+  "builder_commits": ["58ae97d", "8c6d91a"],
+  "verdict": "FAIL",
+  "counts": {"block": 2, "advise": 7, "note": 6},
+  "sources_reread": 99,
+  "findings": [
+    {
+      "severity": "block", "code": "L1",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 744,
+      "also": [{"file": "webapp/public/content/en/M16-NewFeatures_Summary.md", "line": 754}],
+      "quote": "감지 대상은 Lambda 함수 자신과 Amazon SQS · S3 · SNS 사이의 루프, 그리고 Lambda 함수만으로 된 루프입니다",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html (Supported AWS services: SQS, S3, SNS, and Amazon EventBridge Custom event buses); M09-Compute_Summary.md:996,1886",
+      "suggestion": "ko·en 감지 대상에 'Amazon EventBridge 사용자 지정 이벤트 버스'(en 'Amazon EventBridge custom event buses')를 더한다"
+    },
+    {
+      "severity": "block", "code": "R6",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 358,
+      "quote": "좋다\"고 권장하기까지 합니다.",
+      "evidence": "git show 230587c:webapp/public/content/M16-NewFeatures_Summary.md 349-350행 (교재는 M03 에서 \"간편성 때문에 상위 수준 API 를 사용하는 것이 / 좋다\"고 권장하기까지 합니다.) — 첫 줄만 삭제되고 둘째 줄이 남음. en 365-366행에는 없음",
+      "suggestion": "358행을 지운다. 교재 인용을 남기려면 표로 옮기고 en도 같게 맞춘다"
+    },
+    {
+      "severity": "advise", "code": "C7",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 421,
+      "also": [{"file": "webapp/public/content/en/M16-NewFeatures_Summary.md", "line": 429}],
+      "quote": "…`TOKEN` 권한 부여자는 교재가 권한 항목이 아니라서 [8.6절]에 두었습니다 / …are not things the courseware recommends, so they are in Section 8.6",
+      "evidence": "M16-NewFeatures_Summary.md:728 (8.6 머리말: 모듈이 N.4로 둔 항목)",
+      "suggestion": "두 로케일을 '모듈이 교재 오류·변경·비권장으로 분류하지 않은 항목이라 8.6절에 두었습니다' / 'are not classified by their modules as courseware errors, changes, or discouraged items, so they are in Section 8.6'으로 맞춘다"
+    },
+    {
+      "severity": "advise", "code": "L7",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 755,
+      "also": [{"file": "webapp/public/content/en/M16-NewFeatures_Summary.md", "line": 765}, {"file": "pipeline/facts/citations/M16.json", "line": null}],
+      "quote": "Data tracing … 프로덕션 API 에는 쓰지 않도록 권장됩니다. 실행 로깅은 ERROR 또는 INFO 수준으로 씁니다 (출처 줄: set-up-logging.html)",
+      "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html 에 해당 내용 없음. https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html 에 ERROR/INFO 권장 (M10-Gateway_Summary.md:1391, M10.json 기록 있음)",
+      "suggestion": "8.6 출처 줄에 rest-api-execution-logging.html 을 더하거나 바꾸고(ko·en), M16.json set-up-logging 항목의 claim·note를 맞춘다"
+    },
+    {
+      "severity": "advise", "code": "L7",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 315,
+      "also": [
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 257},
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 425},
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 518},
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 649},
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 674},
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 685},
+        {"file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 727}
+      ],
+      "quote": "4.2 JetBrains 인용, 3.5 ML-Specialty 2026-03-31, 4.7 PKCE 비호환, 6.1 BlockPublicAcls·웹 사이트 엔드포인트 HTTPS·presign X-Amz-*, 8.2 로그 클래스·PromQL 등, 8.3 Cognito 기능 요금제·managed login, 8.4 bulk put·ExtendDB 날짜와 DynamoDB local 권장, 8.6 빈 속성 값·퍼블릭 액세스 차단 네 설정",
+      "evidence": "각 주장의 페이지가 해당 절 출처 줄에 없음. 근거는 모듈 citations(M04, M15, M12, M06, M14, M07, M08)에 있음. DynamoDB 문서 이력 다시 읽어 2026-11-05·2026-11-18 확인",
+      "suggestion": "각 절에 해당 URL 출처 줄을 더한다(새 조회 불필요, ko·en URL 집합 동일 유지)"
+    },
+    {
+      "severity": "advise", "code": "L7",
+      "file": "pipeline/facts/citations/M16.json", "line": null,
+      "quote": "recheck_note 10건 끝의 '(교재가 권한 항목이 아닌 것은 8.6절로 옮김)'; id 'welcome' 4건 중복; 첫 항목 id 가 URL",
+      "evidence": "pipeline/facts/citations/M16.json (VirtualHosting, storage-class-intro, ProgrammingWithJava, test-and-debug, jetbrains welcome 등 8.6과 무관한 항목에도 같은 문구)",
+      "suggestion": "문구를 항목별 실제 변경으로 바꾸거나 지우고, id 를 cloud9-welcome·go-v1-welcome·java-v1-welcome·jetbrains-welcome·cli-v1-maintenance 처럼 고유하게 바꾼다"
+    },
+    {
+      "severity": "advise", "code": "L7",
+      "file": "pipeline/facts/citations/M01.json", "line": null,
+      "also": [{"file": "webapp/public/content/M01-Intro_Summary.md", "line": 255}, {"file": "webapp/public/content/M01-Intro_Summary.md", "line": 257}],
+      "quote": "5.4 표의 Document history (Amazon CloudWatch), Document history (AWS SAM) 출처",
+      "evidence": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html, https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/doc-history.html (날짜 2024-06-10, 2022-10-06, 2023-02-08 확인). M01.json 에 두 URL 기록 없음",
+      "suggestion": "M01.json 에 두 항목(fetched_with mcp, rechecked_on 2026-12-22, verdict confirmed)을 더한다"
+    },
+    {
+      "severity": "advise", "code": "L3",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 179,
+      "also": [{"file": "webapp/public/content/en/M16-NewFeatures_Summary.md", "line": 181}],
+      "quote": "Lambda 문서의 용어는 지원 종료가 아니라 폐기(deprecated)입니다",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (Deprecated runtimes: 'The following runtimes have reached end of support'); 같은 문서 905행 '모두 지원 종료'",
+      "suggestion": "'Lambda 문서는 이 단계를 주로 폐기(deprecated)라고 부르고 폐기 표 머리말에는 지원 종료(end of support)라고 적습니다'처럼 범위를 줄이거나 문장을 뺀다(ko·en)"
+    },
+    {
+      "severity": "advise", "code": "C7",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 909,
+      "also": [{"file": "webapp/public/content/en/M16-NewFeatures_Summary.md", "line": 920}],
+      "quote": "7 | .NET 이라면 비동기 메서드를 쓰는가 (*Async) | [6.1] · [6.2]",
+      "evidence": "M16 6.1(S3)에 .NET 비동기 내용 없음. 3.1 표와 6.2에 있음",
+      "suggestion": "근거 절을 [3.1] · [6.2]로 바꾼다(ko·en)"
+    },
+    {
+      "severity": "note", "code": "C6",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 1,
+      "quote": "모듈 16: 교재 이후 신규 기능 / What Changed Since the Courseware",
+      "evidence": "표기 설명 28행과 8장 머리말은 '교재 이후'를 단정하지 않는다고 적음. run-log #46 제목 유지 결정",
+      "suggestion": "최종 보고 후속 항목. 고치지 않음"
+    },
+    {
+      "severity": "note", "code": "C6",
+      "file": "webapp/src/data/navigationTree.js", "line": 222,
+      "quote": "M16·M17 title 에 🆕 없음 (H1·README 에는 있음)",
+      "evidence": "판단 보류: 내비게이션 이모지 정책 확인 못 함. 기준 커밋 전부터 같은 상태",
+      "suggestion": "정책을 정한 뒤 처리"
+    },
+    {
+      "severity": "note", "code": "L6",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 303,
+      "quote": "고급 DynamoDB 명령",
+      "evidence": "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/ ('high-level DynamoDB commands'), en 309행 'High-level', M03 382행 '고수준'",
+      "suggestion": "판단 보류. 윤문 때 '고수준'으로 맞춘다"
+    },
+    {
+      "severity": "note", "code": "L1",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": 551,
+      "also": [{"file": "webapp/public/content/en/M16-NewFeatures_Summary.md", "line": 559}],
+      "quote": "저장 중 암호화는 두 경우 모두 제공됩니다",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/security-encryption-at-rest.html (자체 관리형 S3 코드 스토리지는 버킷 구성이 저장 중 암호화를 결정)",
+      "suggestion": "판단 보류. M09 서술과 함께 확인"
+    },
+    {
+      "severity": "note", "code": "R5",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 245,
+      "quote": "AWS Certified Advanced Networking – Specialty | 2026년 12월 31일 종료 예정",
+      "evidence": "https://aws.amazon.com/certification/ ('retires December 31, 2026')",
+      "suggestion": "M16 변경 불필요. 2026-12-31 이후 M15 표현을 다시 볼 것"
+    },
+    {
+      "severity": "note", "code": "STYLE",
+      "file": "webapp/public/content/M16-NewFeatures_Summary.md", "line": null,
+      "quote": "—",
+      "evidence": ".agents/reviews/humanize/ 에 M16 없음(윤문 전)",
+      "suggestion": "문체 잔존 검사는 M16 윤문 뒤에 한다"
+    }
+  ],
+  "unverifiable": [
+    {"url": "https://aws.amazon.com/training/classroom/advanced-developing-on-aws/", "reason": "301로 skillbuilder.aws(다른 origin)에 리디렉션. 대상 페이지는 열지 않음. M16 9.2 주장(리디렉션된다)은 301로 확인"}
+  ],
+  "on_hold": [
+    "navigationTree.js M16·M17 제목 🆕 누락",
+    "Lambda 코드 저장 위치 '두 경우 모두 암호화 제공'",
+    "'고급 DynamoDB 명령' 번역"
+  ]
+}
