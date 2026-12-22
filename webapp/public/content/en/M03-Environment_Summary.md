@@ -42,12 +42,12 @@ In the labs you connect to an IDE on an EC2 instance and, from that IDE, use AWS
 
 Every AWS service exposes its capabilities through a dedicated application program interface (API). To connect to an AWS service programmatically, you use an **AWS service endpoint**. An endpoint is the entry-point URL for an AWS product or service, where the API is served.
 
-```text
-client application  ──── request ────▶  AWS REST API  ──▶  run an instance
-                    ◀─── response ───                  ──▶  upload an S3 file / create a bucket
-                                                        ──▶  update a database item
-       transport layer: HTTP(S) · SigV4 · IAM access keys (ID, secret)
-```
+![A client application sends a request to the AWS REST API and receives a response, and the AWS REST API performs actions such as running an instance, uploading an S3 file or creating a bucket, and updating a database item](/diagrams/m03-rest-api-request.en.png)
+1. The client application sends a request to the AWS REST API.
+2. The AWS REST API returns a response to the client application.
+3. The AWS REST API performs actions such as running an instance, uploading an S3 file or creating a bucket, and updating a database item.
+
+Transport layer: HTTP(S) · SigV4 · IAM access keys (ID, secret)
 
 ### 2.2 Signing Requests and SigV4 🔄
 
