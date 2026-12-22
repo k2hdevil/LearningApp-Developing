@@ -243,20 +243,7 @@ In the flow for using both together, you need to know **which token goes to whic
 
 The same flow as a diagram:
 
-```text
-User
-  │  (1) sign in
-  v
-User pool ---- issues ID / Access / Refresh tokens
-  │
-  │  (2) present ID token  (GetId -> GetCredentialsForIdentity)
-  v
-Identity pool ---- issues temporary AWS credentials (valid 1 hour)
-  │
-  │  (3) call with credentials
-  v
-AWS services  (Amazon S3 / Amazon DynamoDB, etc.)
-```
+![A user signs in to the user pool, presents the ID token to the identity pool for temporary AWS credentials, and calls AWS services with them](/diagrams/m12-user-pool-identity-pool-flow.en.png)
 
 What a user pool passes to the identity pool is the **ID token, not the access token.** The authentication artifact for each provider is in [Section 7.4](#74-the-enhanced-flow-and-the-basic-classic-flow).
 

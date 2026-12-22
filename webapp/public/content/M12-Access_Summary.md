@@ -243,20 +243,7 @@ Amazon Cognito는 웹·모바일 앱을 위한 **자격 증명 플랫폼(identit
 
 같은 흐름을 그림으로 보면 이렇습니다.
 
-```text
-사용자
-  │  (1) 로그인
-  v
-사용자 풀 ---- ID / Access / Refresh 토큰 발급
-  │
-  │  (2) ID 토큰 제시  (GetId -> GetCredentialsForIdentity)
-  v
-자격 증명 풀 ---- 임시 AWS 자격 증명 발급 (1시간 유효)
-  │
-  │  (3) 자격 증명으로 호출
-  v
-AWS 서비스  (Amazon S3 / Amazon DynamoDB 등)
-```
+![사용자가 사용자 풀로 로그인해 토큰을 받고, ID 토큰을 자격 증명 풀에 제시해 임시 AWS 자격 증명을 받아 AWS 서비스를 호출하는 흐름](/diagrams/m12-user-pool-identity-pool-flow.ko.png)
 
 사용자 풀에서 자격 증명 풀에 넘기는 것은 **액세스 토큰이 아니라 ID 토큰**입니다. 공급자별 인증 아티팩트는 [7.4절](#74-enhanced-흐름과-basic-classic-흐름)에 있습니다.
 
