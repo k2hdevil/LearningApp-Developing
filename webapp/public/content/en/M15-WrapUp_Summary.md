@@ -22,7 +22,7 @@
 > - 🔄 Material that has changed since the class and has been corrected here. See [Chapter 9](#9-changes-from-the-courseware) for what changed and how.
 > - Verified on: December 22, 2026. Training and certification programs change more often than technical documentation. **Before registering for an exam, always re-check the schedule at the linked original.**
 > - This module is not technical content but a **guide to the training program**. That is why most of its sourcing lives on `aws.amazon.com` rather than `docs.aws.amazon.com`. This project only cites domains AWS operates directly.
-> - **One fact goes first.** The certification exam that matches this course, **AWS Certified Developer – Associate, was announced to be revised to DVA-C03.** The AWS blog (September 2026) gives **November 30, 2026** as the last day to take DVA-C02 and **December 1, 2026** as the start of DVA-C03 delivery. Both dates precede the verification date of this material, and this material could not confirm that the revision followed that schedule ([Section 6.3](#63-the-exam-revision-schedule)).
+> - **The most important fact goes first.** The certification exam that matches this course, **AWS Certified Developer – Associate, has been revised to DVA-C03.** The exam guide gives **November 30, 2026** as the last day to take DVA-C02 and **December 1, 2026** as the date DVA-C03 comes into use. However, the certification listing page we read the same day still placed Developer – Associate under "Coming soon", so check which exam code is currently offered before you sit the exam ([Section 6.3](#63-the-exam-revision-schedule)).
 > - Several URLs related to this course now redirect or have moved. Which one went where is tabulated in [Section 9.2](#92-changed-urls-and-names).
 
 ---
@@ -37,11 +37,7 @@ The three objectives of this course.
 - Design, diagram, build, and deploy cloud-native applications using AWS SDKs
 - Monitor and maintain applications using AWS resources
 
-### Three Lines Are Not Enough
-
-Three lines are too short to represent 14 modules. A map you can use when you need to
-explain "so what am I now able to do" is attached in
-[Chapter 2](#2-what-this-course-covered).
+The module-by-module table is in [Chapter 2](#2-what-this-course-covered).
 
 ---
 
@@ -56,7 +52,7 @@ is in that module's document on this site.
 |---|---|
 | 1. Course Overview | Understand the scope of the course and the structure of the lab application |
 | 2. Building a Web Application on AWS | Explain the components of a cloud-native application and the request flow |
-| 3. Getting Started with Development | Install the SDKs and developer tools and set up credentials safely |
+| 3. Getting Started with Development on AWS | Install the SDKs and developer tools and set up credentials safely |
 
 ### Permissions (Module 4)
 
@@ -71,23 +67,23 @@ This maps to course objective 1 (configure IAM permissions to support a developm
 | Module | What you can now do |
 |---|---|
 | 5. Getting Started with Storage | Work with the Amazon S3 bucket and object model and its basic operations |
-| 6. Processing Your Storage Application | Use the SDK against S3 and apply presigned URLs, encryption, and lifecycle rules |
+| 6. Processing Your Storage Operations | Use the SDK against S3 and apply presigned URLs, encryption, and lifecycle rules |
 | 7. Getting Started with Databases | Work with Amazon DynamoDB key design and its basic operations |
-| 8. Processing Your Database Application | Use the SDK against DynamoDB and apply queries, scans, indexes, and transactions |
+| 8. Processing Your Database Operations | Use the SDK against DynamoDB and apply queries, scans, indexes, and transactions |
 
 ### Compute and APIs (Modules 9–11)
 
 | Module | What you can now do |
 |---|---|
-| 9. Processing Your Compute Service | Create AWS Lambda functions and handle events, permissions, and configuration |
-| 10. Refactoring with API Gateway | Create a REST API, wire it to Lambda, and manage stages |
-| 11. Microservice Architecture | Separate services and reduce coupling with asynchronous, event-driven patterns |
+| 9. Processing Your Application Logic | Create AWS Lambda functions and handle events, permissions, and configuration |
+| 10. Managing the APIs | Create a REST API, wire it to Lambda, and manage stages |
+| 11. Building a Modern Application | Separate services and reduce coupling with asynchronous, event-driven patterns |
 
 ### Access, Deployment, and Observability (Modules 12–14)
 
 | Module | What you can now do |
 |---|---|
-| 12. Granting Access to Your Users | Configure authentication and authorization with Amazon Cognito and validate tokens |
+| 12. Granting Access to Your Application Users | Configure authentication and authorization with Amazon Cognito and validate tokens |
 | 13. Deploying Your Application | Write AWS SAM templates and apply build, deploy, and deployment strategies |
 | 14. Observing Your Application | Collect metrics, logs, and traces with CloudWatch and X-Ray and find problems |
 
@@ -102,7 +98,7 @@ maintain).
 
 | Resource | Link |
 |---|---|
-| Serverless Architectures with AWS Lambda (whitepaper) | [PDF](https://d1.awsstatic.com/whitepapers/serverless-architectures-with-aws-lambda.pdf) |
+| Serverless Architectures with AWS Lambda (whitepaper, November 2017 edition, archived by AWS) | [PDF](https://d1.awsstatic.com/whitepapers/serverless-architectures-with-aws-lambda.pdf) |
 | How AWS Pricing Works (whitepaper) 🔄 | [Document](https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/) |
 | Back to Basics (video series) | [Page](https://aws.amazon.com/architecture/back-to-basics/) |
 | AWS Support | [Page](https://aws.amazon.com/premiumsupport/) |
@@ -137,9 +133,9 @@ course name on [AWS Skill Builder](https://aws.amazon.com/training/digital/).
 
 > — Source: [AWS Classroom Training](https://aws.amazon.com/training/classroom/advanced-developing-on-aws/)
 
-### A Generative AI Follow-on Course 🆕
+### An Advanced Generative AI Development Course 🆕
 
-There is one more follow-on course for a developer who has finished this course.
+There is an instructor-led course that goes deeper into generative AI development skills.
 
 | Course | Content |
 |---|---|
@@ -174,7 +170,7 @@ Skill Builder offers three ways to learn.
 |---|---|---|
 | Digital Courses (self-paced) | Over 900 free self-paced courses covering every AWS service and skill level, with knowledge assessments | Free |
 | Digital Classroom (self-paced) | Instructor-delivered videos, hands-on labs, comprehension checks, and course assessments for focused topic areas | **Individual Annual or Team subscription** |
-| AWS Classroom Training (live) | AWS-accredited instructors teaching through presentations, discussions, and hands-on labs. Ask questions, work through solutions in real time, and get personalized feedback. In person or virtual, public or private sessions | Paid |
+| AWS Classroom Training (live) | AWS-accredited instructors teaching through presentations, discussions, and hands-on labs. Ask questions, work through solutions in real time, and get personalized feedback | In person or virtual, public or private sessions |
 
 To access the full suite of immersive learning experiences you have to upgrade to a **Skill
 Builder Individual or Team subscription**.
@@ -214,19 +210,16 @@ The four levels described on the AWS Certification listing page.
 The same page also lists a Business certifications category separate from these four levels and
 announces the AWS Certified AI Business Strategist beta exam under it. It describes that category as needing no technical experience.
 
-Recommended experience for individual certifications, per each certification page.
+Recommended experience for individual certifications, per each certification page. Developer – Associate is in [Section 6.1](#61-aws-certified-developer-associate).
 
 | Certification | Verified recommended experience |
 |---|---|
 | AWS Certified Cloud Practitioner (Foundational) | Assumes **up to 6 months** of exposure to the AWS Cloud, **but this is not required**. Aimed at newcomers who may not have an IT background and at line-of-business roles such as sales, marketing, product, and project management |
-| AWS Certified Developer – Associate | **One or more years** of hands-on experience developing and maintaining applications using AWS services |
 | AWS Certified DevOps Engineer – Professional | **2 or more years** of provisioning, operating, and managing AWS environments. Software development lifecycle and programming or scripting experience are also recommended |
 
 > — Source: [AWS Certification](https://aws.amazon.com/certification/)
 
 > — Source: [AWS Certified Cloud Practitioner](https://aws.amazon.com/certification/certified-cloud-practitioner/)
-
-> — Source: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)
 
 > — Source: [AWS Certified DevOps Engineer – Professional](https://aws.amazon.com/certification/certified-devops-engineer-professional/)
 
@@ -265,7 +258,7 @@ Three things you have to know.
 
 - **A certification you already earned stays.** For the three certifications retired in 2024 and for Machine Learning – Specialty, it remains active for three years from the date you earned it and you can still display your Credly digital badge.
 - **You cannot recertify after the last day.** The exam is no longer offered. Machine Learning – Specialty could be recertified by retaking the exam through March 31, 2026.
-- **The exam prep materials for the three certifications retired in 2024 retired too.** That includes Official Practice Question Sets, Official Practice Exams, and the Exam Prep courses, with last access dates of April 8 and April 29.
+- **The exam prep materials for the three certifications retired in 2024 retired too.**
 
 > — Source: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)
 
@@ -302,6 +295,8 @@ open-source technologies, general AI/ML or data engineering experience, and 1 ye
 experience implementing generative AI solutions. The AWS blog, edited on March 17, 2026, says registration for the standard version is open and the last day for the beta version was March 31, 2026.
 
 > — Source: [AWS Certified Generative AI Developer – Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)
+
+> — Source: [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)
 
 > — Source: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)
 
@@ -360,7 +355,7 @@ This is the certification that matches this course.
 | Certification | Which role it leads toward |
 |---|---|
 | AWS Certified SysOps Administrator – Associate (AWS Certified CloudOps Engineer – Associate from the SOA-C03 exam) | Cloud DevOps engineer, software development engineer |
-| AWS Certified DevOps Engineer – Professional | The same direction. **Earning it automatically recertifies Developer – Associate** |
+| AWS Certified DevOps Engineer – Professional | The same direction. The recertification effect is in [Section 6.2](#62-validity-and-recertification) |
 | AWS Certified Data Engineer – Associate | Toward machine learning engineer |
 
 The CloudOps Engineer page says the new name applies only to people who pass the SOA-C03 exam and is not retroactively applied to holders of AWS Certified SysOps Administrator – Associate. The Developer – Associate page still uses the SysOps Administrator name.
@@ -401,28 +396,32 @@ and completing it extends validity by 3 years.
 
 ### 6.3 The Exam Revision Schedule 🆕
 
-**Exams are revised by code.** The AWS Training and Certification blog (September 2026) announced the following revision schedule for Developer – Associate.
+**Exams are revised by code.** The revision schedule for Developer – Associate. The [exam guide](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html) and the AWS Training and Certification blog (September 2026) give the same dates.
 
 | Date | Announced event |
 |---|---|
-| October 27, 2026 | DVA-C03 **registration opens** (all languages) |
+| October 27, 2026 | DVA-C03 **registration opens** (the blog says "all languages") |
 | November 30, 2026 | DVA-C02 **last day to take it** |
-| December 1, 2026 | DVA-C03 **GA delivery begins** |
+| December 1, 2026 | DVA-C03 **delivery begins** |
 
-All three dates precede the verification date of this material (December 22, 2026). The blog wrote the schedule as future events, and this material did not find an AWS page confirming that it went ahead as announced. The certification listing page we read the same day placed Developer – Associate under "Coming soon" ([Section 9.5](#95-items-we-could-not-verify)). Before you register, check which exam code is currently offered on the [AWS Certified Developer – Associate page](https://aws.amazon.com/certification/certified-developer-associate/).
+All three dates precede the verification date of this material (December 22, 2026). The exam guide says in the past tense that registration opened, and the comparison page describes DVA-C03 as in use beginning December 1, 2026. The certification listing page on `aws.amazon.com` that we read the same day placed Developer – Associate under "Coming soon", which conflicts with the exam guide ([Section 9.5](#95-items-we-could-not-verify)). Before you register, check which exam code is currently offered on the [AWS Certified Developer – Associate page](https://aws.amazon.com/certification/certified-developer-associate/).
 
-**DVA-C03 GA exam information** as announced in the blog.
+**DVA-C03 exam information.** We verified the number of questions and the passing score in the exam guide, and the rest in the blog. The exam guide does not give the duration, cost, languages, or delivery.
 
 | Item | Value |
 |---|---|
-| Duration | 130 minutes |
-| Questions | 65 (50 scored, **15 unscored**) |
-| Cost | 150 USD |
-| Passing score | **720** out of 1,000 |
-| Languages | All currently supported languages at launch |
-| Delivery | Pearson VUE (test center or online proctoring) |
+| Duration | 130 minutes (blog) |
+| Questions | 65 (50 scored, **15 unscored**) (exam guide) |
+| Cost | 150 USD (blog) |
+| Passing score | **720** out of 1,000. Scores are reported on a scale of 100 to 1,000 (exam guide) |
+| Languages | All currently supported languages at launch (blog) |
+| Delivery | Pearson VUE (test center or online proctoring) (blog) |
 
 The blog says a credential earned with DVA-C02 remains active through its original expiration date.
+
+> — Source: [AWS Certified Developer - Associate (DVA-C03) exam guide](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html)
+
+> — Source: [Comparison of DVA-C02 and DVA-C03](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html)
 
 > — Source: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
 
@@ -430,15 +429,14 @@ The blog says a credential earned with DVA-C02 remains active through its origin
 
 ### 6.4 What Changes in DVA-C03 🆕
 
-Particularly relevant if you have just finished this course. The blog says **the domain structure stays the
-same** and what goes inside it changes.
+Particularly relevant if you have just finished this course. According to the comparison page of the exam guide, **the four domains are kept, and the domain weights and the name of Domain 3 change.**
 
-| Domain | Weight |
-|---|---|
-| Development with AWS Services | 30% |
-| Security | 26% |
-| Testing and Deployment | 22% |
-| Troubleshooting and Optimization | 22% |
+| Domain | DVA-C02 weight | DVA-C03 weight |
+|---|---|---|
+| Development with AWS Services | 32% | 30% |
+| Security | 26% | 26% |
+| Testing and Deployment (called "Deployment" in DVA-C02) | 24% | 22% |
+| Troubleshooting and Optimization | 18% | 22% |
 
 **What is added.**
 
@@ -447,7 +445,7 @@ same** and what goes inside it changes.
 | New Task 2.3 — AI security (5 skills) | Access management for AI services, data privacy controls (VPC endpoints, ensuring inputs and outputs are not used to train AI models), content filtering and prompt injection protection, AI agent interaction security (tool-use authorization, session isolation, human-in-the-loop approval flows), and protecting sensitive content in monitoring logs |
 | AI-assisted development (all domains) | Code generation and automated review (Domain 1), test automation and regression testing (Domain 3), CI/CD workflow support including automated deployment approvals (Domain 3), error analysis and troubleshooting suggestions (Domain 4), and performance optimization recommendations (Domain 4) |
 | Container management | Building and managing container images with Amazon ECR and deploying containerized applications with Amazon ECS, Amazon EKS, and AWS Fargate |
-| New in-scope services | Amazon Bedrock, Amazon Bedrock AgentCore, Amazon Q, Kiro, Amazon Data Firehose, AWS PrivateLink |
+| New in-scope services | Amazon Bedrock, Amazon Bedrock AgentCore, Kiro, Amazon Data Firehose, AWS PrivateLink, and Amazon Q. The blog writes Amazon Q, and the exam guide's in-scope service list puts Amazon Quick in the same place |
 
 The blog says AI-assisted development is now a core competency and not an optional add-on.
 
@@ -471,6 +469,10 @@ you to design AI itself.
 - Proficiency in at least one high-level programming language
 - **Experience using AI-assisted development tools and workflows**
 - Understanding of application lifecycle management and CI/CD pipelines
+
+> — Source: [Comparison of DVA-C02 and DVA-C03](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html)
+
+> — Source: [In-Scope AWS Services (DVA-C03)](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html)
 
 > — Source: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
 
@@ -653,7 +655,7 @@ An item where a figure changed.
 | AWS Certified Machine Learning – Specialty | **No longer delivered** — last day March 31, 2026 | AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate, Generative AI Developer – Professional | [AWS expands AI certification portfolio](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/) |
 
 A point about retired certifications, again. **A certification you hold stays valid for three years
-and the Credly badge still displays. But you cannot recertify after the last day** ([Section 5.3](#53-retired-certifications)).
+from the date you earned it and the Credly badge still displays. But you cannot recertify after the last day** ([Section 5.3](#53-retired-certifications)).
 
 ### 9.4 What This Material Adds
 
@@ -661,7 +663,7 @@ and the Credly badge still displays. But you cannot recertify after the last day
 |---|---|---|
 | Which certification matches this course | Recommended experience and next certifications for Developer – Associate. The courseware has no exam codes or revision schedules | [Section 6.1](#61-aws-certified-developer-associate) |
 | Certification validity and recertification | 3-year validity and two recertification forms (renewal 3 years / maintenance 1 year) | [Section 6.2](#62-validity-and-recertification) |
-| The DVA-C03 revision schedule, exam information, and what changes | The schedule and domain changes announced in the September 2026 blog | [Section 6.3](#63-the-exam-revision-schedule) and [Section 6.4](#64-what-changes-in-dva-c03) |
+| The DVA-C03 revision schedule, exam information, and what changes | The schedule, exam information, and domain changes in the exam guide and the September 2026 blog | [Section 6.3](#63-the-exam-revision-schedule) and [Section 6.4](#64-what-changes-in-dva-c03) |
 | The 50% discount on your next exam after earning one certification | FAQ on the Developer – Associate page | [Section 6.5](#65-exam-fee-discount) |
 | Microcredentials and AWS Agentic AI Demonstrated | Assessment in a live AWS environment | [Section 5.5](#55-microcredentials) |
 | AI and data certifications | Data Engineer – Associate (available from March 12, 2024), AI Practitioner, Machine Learning Engineer – Associate (MLA-C02 revision), Generative AI Developer – Professional | [Section 5.4](#54-ai-and-data-certifications) |
@@ -672,10 +674,10 @@ and the Credly badge still displays. But you cannot recertify after the last day
 | Exam prep tools | Official Pretest, AWS Jam, AWS SimuLearn, Escape Room. Not in the courseware's tool list | [Section 7.2](#72-the-current-exam-prep-plan) |
 | Paths of the two follow-on classroom courses | `aws.amazon.com/training/classroom/<course>/` redirects to Skill Builder. The courseware's `www.aws.training/SessionSearch` addresses also responded on December 22, 2026 | [Chapter 3](#3-additional-resources) |
 | Skills Profile | Collects certifications, badges, and hands-on accomplishments in one profile | [Section 4.3](#43-hands-on-practice-and-showing-achievements) |
-| The Advanced Generative AI Development on AWS course | A three-day hands-on follow-on classroom course | [Chapter 3](#3-additional-resources) |
+| The Advanced Generative AI Development on AWS course | A three-day hands-on classroom course | [Chapter 3](#3-additional-resources) |
 | The actual conditions of online proctoring and the language hours | Remote proctoring through Pearson VUE | [Section 8.1](#81-online-proctored-exams) and [Section 8.2](#82-proctoring-languages-and-hours) |
 | The toggle that shows questions in English on a localized exam | A toggle during the exam | [Section 8.2](#82-proctoring-languages-and-hours) |
-| Title of the level overview slide | The title field is empty and a text box holds only "AWS Certification levels", so that phrase became the section title | [Section 5.1](#51-the-four-levels) |
+| Title of the level overview slide | The title field is empty and a text box holds only "AWS Certification levels". This material titles Section 5.1 "The Four Levels" | [Section 5.1](#51-the-four-levels) |
 | A map of this course's 14 modules | What you can do after each module | [Chapter 2](#2-what-this-course-covered) |
 
 ### 9.5 Items We Could Not Verify
@@ -686,10 +688,12 @@ and the Credly badge still displays. But you cannot recertify after the last day
 | The current location of Getting Started with DevOps on AWS and AWS Cloud Development Kit Primer | The `www.aws.training` paths the courseware gives still responded on December 22, 2026 but are outside the allowlist, and we could not confirm the corresponding `aws.amazon.com` paths. We recommend searching by course name on Skill Builder ([Chapter 3](#3-additional-resources)) |
 | Whether the second `www.aws.training` address in the follow-on course list (`courseId=53785`) is Developing Serverless Solutions on AWS | The note gives no course name, so we judged it by the order of the body list. We did confirm that the `aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws/` path exists |
 | The moves of `explore.skillbuilder.aws/learn` and `workshops.aws` | On December 22, 2026 they moved to `skillbuilder.aws` and a workshops path on AWS Builder Center respectively, but the destination domains are not on the sourcing allowlist, so we did not record them as sources. The AWS-owned entry point is `aws.amazon.com/training/digital/` |
-| The **full** list of AWS Certifications currently offered | The Professional category on the certification listing page loads dynamically and we could not read it. We included only what we confirmed from the other categories, individual certification pages, and the AWS Training and Certification blog ([Section 5.3](#53-retired-certifications) and [Section 5.4](#54-ai-and-data-certifications)) |
+| The **full** list of AWS Certifications currently offered | The Professional category on the certification listing page (`aws.amazon.com`) loads dynamically and we could not read it. We did read the [exam guide list](https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html), which has guides for 1 Business, 2 Foundational, 5 Associate, 3 Professional, and 2 Specialty exams. That list covers exams that have a guide, so we could not confirm that it matches the full list of certifications on offer, and the body has no full table. The body covers only what we confirmed from individual certification pages and the AWS Training and Certification blog ([Section 5.3](#53-retired-certifications) and [Section 5.4](#54-ai-and-data-certifications)) |
+| The price of AWS Classroom Training | We found no page that states the price, either on the Skill Builder page or the AWS Classroom Training page, so the "Availability" column in Section 4.2 gives only what the pages say ([Section 4.2](#42-three-ways-to-learn)) |
+| That the Serverless Architectures with AWS Lambda whitepaper is archived | On December 22, 2026 we saw on the PDF cover that it is the November 2017 edition and carries the notice "This paper has been archived". We confirmed the archived label on the PDF cover, but none of the sourcing methods (`mcp`, `web_fetch`, `link_check`) covers reading a PDF cover, so we did not list it as a change from the courseware and only marked it in the reading table ([Chapter 3](#3-additional-resources)) |
 | The retirement date of Advanced Networking – Specialty | We confirmed only the label on the certification listing page ("retires December 31, 2026"), and the individual certification page has no retirement notice ([Section 5.3](#53-retired-certifications)) |
 | Whether the exam prep materials for Machine Learning – Specialty retired | We confirmed the prep materials for the three certifications retired in 2024 from their retirement notice, but found no notice for this certification |
-| Whether the DVA-C03 revision went ahead as scheduled, and the current DVA-C03 exam overview | The individual certification page did not contain an exam overview table, and the certification listing page placed Developer – Associate under "Coming soon". We included only the schedule the blog announced ([Section 6.3](#63-the-exam-revision-schedule)) |
+| The current DVA-C03 exam overview (duration, cost, languages, delivery) and the "Coming soon" label on the certification listing page | We confirmed the schedule, the number of questions, and the passing score in the exam guide, but the guide does not give the duration, cost, languages, or delivery, so we included only the values the blog announced. The individual certification page did not contain an exam overview table, and the certification listing page placed Developer – Associate under "Coming soon", which conflicts with the exam guide. We could not confirm which is more current ([Section 6.3](#63-the-exam-revision-schedule)) |
 | The conditions for sitting the exam at a test center | The documentation we verified describes online proctoring. We could not confirm the test center conditions ([Section 8.1](#81-online-proctored-exams)) |
 | The statement that AWS does not publish a list of every service covered, and the "exams are updated frequently" wording | We did not find the same wording on the certification pages and blogs we read this time, so we left it out ([Section 5.2](#52-how-to-determine-an-exams-scope)) |
 | That the official practice exam has the same number of questions as the real exam, its three ways to sit it, how the practice set questions are produced, and the number of self-paced labs in Builder Lab | We could not confirm these on the exam preparation page and the Skill Builder page we read, so we removed them from [Section 7.1](#71-the-four-steps) |

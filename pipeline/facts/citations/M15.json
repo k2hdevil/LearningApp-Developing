@@ -1,5 +1,5 @@
 {
-  "_note": "모듈 15(과정 마무리) 2단계 최신화 근거. 이 모듈은 기술 문서가 아니라 교육·자격증 프로그램 안내이므로 근거가 대부분 aws.amazon.com(tier2)에 있습니다. link_check 는 URL 이 살아 있는지와 어디로 리디렉션되는지만 확인한 항목입니다. 2026-12-22 재검증: 기존 57건을 다시 읽고 sap-c03-schedule 1건(본문에서 쓰지 않음)을 뺐으며 새 근거 9건을 더했다.",
+  "_note": "모듈 15(과정 마무리) 2단계 최신화 근거. 이 모듈은 기술 문서가 아니라 교육·자격증 프로그램 안내이므로 근거가 대부분 aws.amazon.com(tier2)에 있습니다. link_check 는 URL 이 살아 있는지와 어디로 리디렉션되는지만 확인한 항목입니다. 2026-12-22 재검증: 기존 57건을 다시 읽고 sap-c03-schedule 1건(본문에서 쓰지 않음)을 뺐으며 새 근거 9건을 더했다. 2026-12-22 검증 지적 수정 1회차: tier1 시험 가이드(docs.aws.amazon.com/aws-certification/) 근거 5건을 더했다.",
   "module": "M15-WrapUp_Summary",
   "verified_on": "2026-12-22",
   "citations": [
@@ -20,7 +20,8 @@
       "fetched_with": "web_fetch",
       "section": "Learn from AWS experts",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "검증 지적 수정 1회차(2026-12-22): Learn from AWS experts 절과 AWS Classroom Training 페이지(aws.amazon.com/training/classroom/)에서 AWS Classroom Training 의 요금을 밝힌 곳을 찾지 못했다. 본문 4.2절의 '유료' 를 빼고 문서가 말하는 범위(대면 또는 가상, 공개 세션 또는 팀 전용 세션)만 두었고 요금은 9.5절에 적었다."
     },
     {
       "id": "sb-subscription-tiers",
@@ -218,7 +219,7 @@
       "corrects_courseware": "교재는 시험 코드와 개정 일정을 다루지 않는다.",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "블로그는 2026년 9월에 쓴 글이라 일정을 미래형으로 쓴다. 등록 시작(2026-10-27)·DVA-C02 마지막 응시일(2026-11-30)·DVA-C03 GA(2026-12-01)는 모두 오늘(2026-12-22)보다 앞선다. 이 일정대로 진행되었는지 확인하는 AWS 페이지를 찾지 못했고, 자격증 목록 페이지는 Developer - Associate 를 'being updated, Coming soon' 항목에 두고 있었다. 본문 6.3절을 '블로그가 안내한 일정'으로 고치고 미확인 사실을 9.5절에 적었다. 다시 볼 시점: 자격증 목록 페이지가 DVA-C03 을 제공 중으로 바꾼 뒤."
+      "recheck_note": "블로그는 2026년 9월에 쓴 글이라 일정을 미래형으로 쓴다. 등록 시작(2026-10-27)·DVA-C02 마지막 응시일(2026-11-30)·DVA-C03 GA(2026-12-01)는 모두 오늘(2026-12-22)보다 앞선다. 이 일정대로 진행되었는지 확인하는 AWS 페이지를 찾지 못했고, 자격증 목록 페이지는 Developer - Associate 를 'being updated, Coming soon' 항목에 두고 있었다. 본문 6.3절을 '블로그가 안내한 일정'으로 고치고 미확인 사실을 9.5절에 적었다. 다시 볼 시점: 자격증 목록 페이지가 DVA-C03 을 제공 중으로 바꾼 뒤. 검증 지적 수정 1회차(2026-12-22): tier1 시험 가이드가 등록 시작(2026-10-27)과 DVA-C02 마지막 응시일(2026-11-30)을 과거형으로 적고 비교 페이지가 DVA-C03 을 2026-12-01부터 쓰는 시험으로 적는 것을 확인해 `dva-c03-schedule-guide` 로 기록했다. 자격증 목록 페이지(tier2)의 'Coming soon' 표시와는 어긋나므로 본문 6.3절과 9.5절에 두 출처를 함께 적었다."
     },
     {
       "id": "dva-c03-exam-details",
@@ -228,16 +229,17 @@
       "section": "GA exam details",
       "rechecked_on": "2026-12-22",
       "verdict": "time_sensitive",
-      "recheck_note": "블로그가 안내한 GA 시험 정보다. 개별 자격증 페이지는 시험 개요 표를 담고 있지 않아 실제 제공 값은 확인하지 못했다. DVA-C03 이 제공 중으로 표시된 뒤 자격증 페이지의 시험 개요와 대조할 것."
+      "recheck_note": "블로그가 안내한 GA 시험 정보다. 개별 자격증 페이지는 시험 개요 표를 담고 있지 않아 실제 제공 값은 확인하지 못했다. DVA-C03 이 제공 중으로 표시된 뒤 자격증 페이지의 시험 개요와 대조할 것. 검증 지적 수정 1회차: 문항 수(채점 50·비채점 15)와 합격 점수 720점은 tier1 시험 가이드로 확인해 `dva-c03-exam-details-guide` 로 기록했다. 시험 시간 130분·응시료 150 USD·제공 언어·응시 방식은 가이드에 없어 블로그 값 그대로 남기고 본문에 출처를 표시했다."
     },
     {
       "id": "dva-c03-domains",
-      "claim": "DVA-C03 의 네 도메인은 바뀌지 않았다. AWS 서비스를 사용한 개발 30%, 보안 26%, 테스트와 배포 22%, 문제 해결과 최적화 22%.",
+      "claim": "DVA-C03 의 네 도메인은 AWS 서비스를 사용한 개발 30%, 보안 26%, 테스트와 배포 22%, 문제 해결과 최적화 22% 다. 블로그는 도메인 구조가 바뀌지 않았다고 쓴다.",
       "url": "https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/",
       "fetched_with": "web_fetch",
       "section": "What has changed in DVA-C03 and why",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "partial",
+      "recheck_note": "검증 지적 수정 1회차: tier1 비교 페이지(dva-03-comparison)는 DVA-C02 가 32/26/24/18%, DVA-C03 이 30/26/22/22% 이고 3번 도메인 이름이 'Deployment' 에서 'Testing and Deployment' 로 바뀌었다고 밝힌다. 블로그의 '도메인 구조는 그대로' 는 도메인 네 개가 유지된다는 뜻으로만 맞다. 본문 6.4절을 '도메인 네 개는 유지되고 비중과 3번 도메인 이름이 바뀐다'로 고치고 DVA-C02 비중 열을 더했다(`dva-c03-domains-guide`)."
     },
     {
       "id": "dva-c03-ai-security",
@@ -264,7 +266,8 @@
       "fetched_with": "web_fetch",
       "section": "What has changed in DVA-C03 and why",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "partial",
+      "recheck_note": "검증 지적 수정 1회차: tier1 시험 가이드의 범위 서비스 목록(dva-03-in-scope-services)에는 Amazon Bedrock, Amazon Bedrock AgentCore, Kiro, Amazon Data Firehose, AWS PrivateLink 가 있고, 블로그가 'Amazon Q' 로 적은 자리에 'Amazon Quick' 이 있다. 두 표기가 다르고 같은 서비스인지는 문서가 밝히지 않아 본문 6.4절에 두 표기를 모두 적었다(`dva-c03-in-scope-services`). ECR·ECS·EKS 는 목록의 Containers 에 있고 AWS Fargate 는 목록에 따로 없다."
     },
     {
       "id": "dva-c03-consolidations",
@@ -510,7 +513,7 @@
       "section": "",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed",
-      "recheck_note": "2026-12-22 curl 로 PDF 가 200 으로 응답하는 것만 확인했다(내용은 읽지 않음). 내용 주장에는 쓰지 않는다."
+      "recheck_note": "2026-12-22 curl 로 PDF 가 200 으로 응답하는 것만 확인했다(내용은 읽지 않음). 내용 주장에는 쓰지 않는다. 검증 지적 수정 1회차(2026-12-22): curl 로 받은 PDF 표지(pdftotext)에 'November 2017', 'This paper has been archived' 가 있다. 보관 표기는 `fetched_with` 값에 해당하는 조회 방식이 없어 근거 주장으로 기록하거나 deprecations 에 등재하지 않고, 본문 읽을거리 표에 표시만 하고 9.5절에 적었다."
     },
     {
       "id": "back-to-basics-alive",
@@ -626,6 +629,53 @@
       "section": "Exam retirement FAQs",
       "verdict": "confirmed",
       "rechecked_on": "2026-12-22"
+    },
+    {
+      "id": "dva-c03-schedule-guide",
+      "claim": "Developer - Associate 시험 가이드(DVA-C03)는 개정 시험 등록이 2026년 10월 27일에 열렸고 현재 시험(DVA-C02)을 볼 수 있는 마지막 날이 2026년 11월 30일이라고 안내한다. 비교 페이지는 DVA-C03 을 2026년 12월 1일부터 쓰는 시험으로 적는다.",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+      "fetched_with": "mcp",
+      "section": "Exam guide introduction note · Comparison of DVA-C02 and DVA-C03 (Side-by-side comparison)",
+      "corrects_courseware": "교재는 시험 코드와 개정 일정을 다루지 않는다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "dva-c03-exam-details-guide",
+      "claim": "DVA-C03 시험은 점수에 영향을 주는 50문항과 점수에 영향을 주지 않는 15문항을 포함하고, 결과는 100~1,000 환산 점수로 보고되며 최소 합격 점수는 720점이다. 시험 가이드에는 시험 시간, 응시료, 제공 언어, 응시 방식이 없다.",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+      "fetched_with": "mcp",
+      "section": "Exam content (Unscored content, Exam results)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "dva-c03-domains-guide",
+      "claim": "시험 가이드 비교 페이지: DVA-C02 도메인 비중은 32/26/24/18%, DVA-C03 은 30/26/22/22% 이고 3번 도메인 이름이 Deployment 에서 Testing and Deployment 로 바뀌었다. 새 태스크 2.3(AI 서비스 보안, 5개 스킬)이 추가되었다.",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html",
+      "fetched_with": "mcp",
+      "section": "Side-by-side comparison · Additions of content for DVA-C03",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "dva-c03-in-scope-services",
+      "claim": "DVA-C03 시험 가이드의 범위 서비스 목록에 Amazon Bedrock, Amazon Bedrock AgentCore, Amazon Quick, Kiro, Amazon Data Firehose, AWS PrivateLink, Amazon ECR·ECS·EKS 가 있다. 목록은 완전하지 않고 바뀔 수 있다고 밝힌다.",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html",
+      "fetched_with": "mcp",
+      "section": "In-Scope AWS Services",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "exam-guides-list",
+      "claim": "AWS Certification 시험 가이드 목록은 Business 1개(AIB-C01), Foundational 2개(AIF-C01, CLF-C02), Associate 5개(SOA-C03, DEA-C01, DVA-C03, MLA-C02, SAA-C03), Professional 3개(DOP-C02, AIP-C01, SAP-C03), Specialty 2개(ANS-C01, SCS-C03)의 가이드를 싣는다.",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html",
+      "fetched_with": "mcp",
+      "section": "AWS Certification Exam Guides",
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "시험 가이드가 있는 시험의 목록이라 제공 중인 전체 자격증 목록과 같은지는 확인하지 못했다. 시험이 개정되거나 종료되면 다시 볼 것."
     }
   ]
 }
