@@ -1,0 +1,98 @@
+{
+  "_note": "모듈 17(AI-DLC)은 원본 강사용 덱이 없는 신규 모듈입니다(content-rules 7-1). 1차 근거는 github.com/awslabs/aidlc-workflows 의 v2.12.0 태그(2026-12-09 공개)이고 2026-12-22 에 web_fetch 로 조회했습니다. 저장소는 릴리스마다 바뀌므로 각 section 에 태그를 적었습니다. 2차 근거는 aws.amazon.com 의 AWS DevOps 블로그 두 편(web_fetch)과 docs.aws.amazon.com 의 AWS 개요 백서 Kiro 절(MCP)입니다. 이 모듈은 deprecations/M17.yaml 이 없습니다.",
+  "module": "M17-AIDLC_Summary",
+  "verified_on": "2026-12-22",
+  "citations": [
+    {
+      "id": "aidlc-readme",
+      "claim": "AI-DLC 저장소 README(v2.12.0). 하나의 하네스 중립 코어가 Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, GitHub Copilot에서 동작한다. 설치는 releases/latest 의 install.sh(macOS·Linux·WSL) 또는 install.ps1(Windows)이며 Bun·Node.js가 필요 없다. 프로젝트 루트에서 aidlc config --harness <claude|kiro|kiro-v2|codex|cursor|opencode|copilot> 와 aidlc doctor 를 실행하고 /aidlc <설명> 으로 시작한다(Codex CLI 는 $aidlc, Kiro IDE 는 채팅 패널 에이전트 선택기에서 aidlc 선택). Kiro IDE 1.1.70 이상/Kiro CLI 2.24.1 이상(v3, kiro-cli --v3), Kiro CLI (V2) 2.6 이상(kiro-v2), Codex CLI 0.145.0 이상, opencode 1.18.29 이상, Copilot CLI 1.0.74 이상/VS Code 1.130 이상. 권장 모델은 Claude Opus 5.5. 5단계 33스테이지, 14 에이전트(도메인 전문가 11·리뷰어 2·composer), 11 워크플로 프로필, 145개 감사 이벤트. 생성형 AI는 틀릴 수 있으므로 결과물과 비용을 검토하라는 경고, 문제 해결 표(aidlc 를 찾을 수 없음, 버전 불일치, Bedrock 접근 실패 등), Kiro IDE 터미널에서 폴더를 신뢰하면 .kiro 훅이 명령을 실행한다는 경고를 담는다.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/README.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. README / Quick Start, Pick your harness, Recommended Model, Why AI-DLC, Troubleshooting"
+    },
+    {
+      "id": "aidlc-intro",
+      "claim": "AI-DLC는 AI 지원 소프트웨어 개발을 반복 가능하고 추적 가능한 단계로 구조화하는 방법론이며 AWS AI-DLC 방법론에서 출발했다. 이 저장소가 하나의 하네스 중립 코어로 구현한다. 11개 도메인 에이전트가 여러 스테이지에 걸쳐 일하는 'Small Mob, Broad Agents' 철학. 결정론적 엔진이 다음 단계를 정하고 지휘자(/aidlc 세션)가 실행한다. aidlc-state.md 로 진행을 추적하고 결정을 intent 의 audit/ 샤드에 기록한다. 핵심 수치: 5 phases, 33 stages, 14 agents, 11 scopes, 깊이·테스트 전략 각 3단계, 감사 이벤트 145종.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/00-introduction.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/00-introduction.md / What is AI-DLC?, Philosophy, How the Orchestrator Works, Key Numbers"
+    },
+    {
+      "id": "aidlc-phases",
+      "claim": "수명 주기는 5 phases·33 stages. Initialization 0.1~0.3(3, 승인 게이트 없음), Ideation 1.1~1.7(7), Inception 2.1~2.9(9), Construction 3.1~3.7(7), Operation 4.1~4.7(7). 스테이지별 주도 에이전트·산출물·조건. 단계 경계(Ideation→Inception, Inception→Construction, Construction→Operation)마다 검증 게이트가 추적성을 확인한다. Construction은 3.1~3.5 를 Unit 마다 반복하고 3.6·3.7 은 마지막에 한 번. 새 단독 작업의 기본은 unit-major 직렬이며 swarm 은 stage-major 를 명시해야 한다. 실패는 자율 모드에서도 항상 멈춘다. 4.7 승인 시 워크플로 완료. Operation 7스테이지는 모두 조건부이고 classic·mvp·poc 는 실행하지 않는다.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/04-phases-and-stages.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/04-phases-and-stages.md / Lifecycle Overview, Phase 0~4, Phase Transitions and Verification Gates"
+    },
+    {
+      "id": "aidlc-profiles",
+      "claim": "11개 워크플로 프로필(Classic 15/30, Express 7/30, Feature 30/30, Enterprise 30/30, MVP 20/30, Proof of concept 5/30, Bugfix 6/30, Refactor 7/30, Infrastructure 12/30, Security patch 7/30, Workshop 23/30)과 깊이·테스트 전략·시작 명령. 프로필은 엔진의 scope 와 같은 선택의 다른 표현이다. 작업을 설명하면 프로필을 제안하고 맞는 것이 없으면 적응형 composer 를 제안한다. /aidlc compose 로 강제할 수 있다. --depth, --test-strategy, --review 로 조정하되 프로필을 바꾸지는 않는다. Express·PoC·Refactor·Security patch·Classic 의 선택 주의. Infrastructure 프로필은 Code Generation 이 IaC 를 쓰고 Build and Test 가 terraform validate·cdk synth 같은 검사를 돌린 뒤 Environment Provisioning 이 적용한다.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/workflow-profiles.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/workflow-profiles.md / Quick chooser, per-profile Choose when, Let AI-DLC choose or compose, Related controls"
+    },
+    {
+      "id": "aidlc-agents",
+      "claim": "14개 에이전트 페르소나: 도메인 전문가 11, 리뷰어 2(aidlc-product-lead-agent, aidlc-architecture-reviewer-agent), composer 1(aidlc-composer-agent). 에이전트별 영역과 주도·지원 스테이지, aidlc-architect-agent 는 3개 단계 10개 스테이지, aidlc-aws-platform-agent 는 AWS 인프라·CDK/CloudFormation·비용 최적화와 aws·cdk 명령용 Bash. compliance·devsecops 는 지원 전용. 리뷰어는 산출물을 만들지 않고 READY/NOT-READY 판정과 지적을 남기며 사람이 최종 결정권을 갖는다. Advisory 는 한 번 검토, Adversarial 은 기본 두 번까지 반복. 지원 에이전트는 collaborators 설정이 켜질 때 참여하며 enterprise 만 기본 켜짐.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/06-agents.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/06-agents.md / Philosophy, The 11 Domain Agents, Reviewer Agents, The Composer Agent"
+    },
+    {
+      "id": "aidlc-interaction-modes",
+      "claim": "질문은 Guide me·I'll edit the file·Chat 세 방식 중 하나로 답하며 한 번 고르면 재사용한다. 모두 질문 파일이 결정의 정본이다. Initialization 을 뺀 모든 스테이지가 승인 게이트(Approve·Request Changes)로 끝난다. 같은 스테이지에서 변경을 3번 요청하면 Accept as-is 가 추가된다. 게이트는 사람의 실제 메시지가 있어야 통과하며 AIDLC_UNATTENDED=1 이면 승인 게이트가 계속 기다린다. 하네스별 렌더링: Kiro 는 번호가 붙은 산문 선택지. 적용 후 애플리케이션 코드의 직접 수정은 추적되지 않으므로 /aidlc --stage 로 되돌린다.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/07-interaction-modes.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/07-interaction-modes.md / Tri-Mode Question Flow, Approval Gates, 3-Strike Revision Escape Hatch, Editing Files Yourself"
+    },
+    {
+      "id": "aidlc-getting-started",
+      "claim": "Before you start: 하네스 설치·로그인, 도구별 최소 버전(Codex CLI 0.145.0, GitHub Copilot CLI 1.0.74, Kiro CLI 2.6.0 for Kiro CLI (V2)/2.24.1 for Kiro), Codex CLI·Cursor 는 Git 필요, 네이티브 설치는 Bun·Node.js 불필요. 설치 프로그램은 PATH 를 처리하며 이미 열린 터미널·IDE 는 재시작해야 한다. aidlc config 의 대화형 설정과 --harness, aidlc doctor. 수동 복사 경로만 Bun 필요.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/01-getting-started.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/01-getting-started.md / Before you start, 1. Install AI-DLC, 2. Set up your project"
+    },
+    {
+      "id": "aidlc-kiro-harness",
+      "claim": "Kiro 하네스 가이드. Kiro IDE 1.1.70 이상 또는 Kiro CLI 2.24.1 이상, 채팅 모델은 Claude Opus 5.5 권장(약한 모델은 선택 단계를 건너뛰고 게이트를 서두를 수 있음). 네이티브 설치는 설치 스크립트를 내려받아 실행하고 SHA-256 체크섬으로 검증한다. 첫 실행: Kiro IDE 에서 프로젝트를 열고 폴더를 신뢰한 뒤 창을 다시 불러오고 채팅 패널 에이전트 선택기에서 aidlc 선택, /aidlc --doctor. Kiro CLI 는 kiro-cli --v3 이며 2.33.0 이상은 작업 공간 신뢰를 묻는다. Windows 에서 Kiro 가 열려 있었다면 완전히 종료 후 재시작. 2.11.3 이하는 Kiro 이름을 반대로 읽는다(--harness kiro-ide). Kiro 와 Kiro CLI (V2) 는 .kiro/ 를 공유할 수 없다.",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/harnesses/kiro.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/harnesses/kiro.md / Prerequisites, Install, First run, 앞부분만 조회(약 9,000자). Kiro CLI (V2) 절과 뒷부분은 읽지 않음"
+    },
+    {
+      "id": "aidlc-spaces-intents",
+      "claim": "intent 는 수명 주기를 한 번 돌리는 작업 하나, space 는 한 팀의 intent·knowledge·practices 의 공간이며 대부분은 default 하나만 쓴다. 모든 산출물은 프로젝트 루트의 aidlc/ 아래에 있고 aidlc/spaces/<space>/memory·knowledge·codekb·intents/<YYMMDD>-<label>/ 구조이며 인텐트 폴더에 aidlc-state.md 와 audit/ 가 있다. 엔진 디렉터리는 하네스별(.claude/, .kiro/ 등).",
+      "url": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/03-spaces-and-intents.md",
+      "fetched_with": "web_fetch",
+      "section": "AI-DLC 릴리스 v2.12.0(2026-12-09 공개)의 태그 v2.12.0 기준. docs/guide/03-spaces-and-intents.md / One workspace, organized by what you're working on, Intents"
+    },
+    {
+      "id": "aidlc-release-2-12-0",
+      "claim": "AI-DLC v2.12.0 릴리스(2026-12-09 공개). 업그레이드는 aidlc update 이며 각 프로젝트는 다음에 열 때 따라잡고 진행 중인 작업은 이어진다. aidlc doctor 가 프로젝트가 이 릴리스인지 보여 준다. 스크립트 호환성이 깨지는 변경(Compatibility: breaking for scripts). 원격이나 여러 저장소에 걸쳐 2.12에서 시작한 팀 작업의 Unit 을 맡거나 그 작업을 여는 컴퓨터·CI 작업은 AI-DLC 2.12 이상이 필요하다.",
+      "url": "https://github.com/awslabs/aidlc-workflows/releases/tag/v2.12.0",
+      "fetched_with": "web_fetch",
+      "section": "Release AI-DLC 2.12.0 / Summary, Compatibility, Upgrade (GitHub API 의 published_at 2026-12-09T19:57:33Z)"
+    },
+    {
+      "id": "aws-blog-aidlc",
+      "claim": "AWS DevOps 블로그. 조직은 AI-assisted 와 AI-autonomous 두 방식으로 AI 를 쓰며 둘 다 속도와 품질에서 만족스럽지 못했다. AI-DLC 는 AI 를 중심 협력자로 두는 방법론이며 AI 가 계획을 만들고 질문하고 사람의 검증 뒤에 구현하는 패턴을 모든 SDLC 활동에서 반복한다. 세 단계(Inception·Construction·Operations), Mob Elaboration·Mob Construction, sprint→bolt(시간 또는 일 단위), Epic→Unit of Work. 기대 효과 다섯 가지(Velocity·Innovation·Quality·Market Responsiveness·Developer Experience). 측정 수치는 없음.",
+      "url": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "fetched_with": "web_fetch",
+      "section": "AI-Driven Development Life Cycle: Reimagining Software Engineering / What is AI-DLC, How does AI-DLC work, benefits"
+    },
+    {
+      "id": "aws-blog-open-sourcing",
+      "claim": "AWS DevOps 블로그. 일률적 워크플로, 단계 깊이 조절 부재, 사람 감독을 줄이는 도구 세 가지 문제를 AI-DLC 가 다룬다. AI-DLC 는 단계 선택과 깊이를 맥락에 맞춰 조절하고 사람이 검증·조정한다. 워크플로 스캐폴드(Amazon Q Rules, Kiro Steering Files)로 구현해 오픈소스로 공개했다. 모든 사람의 행동과 승인을 기록한다.",
+      "url": "https://aws.amazon.com/blogs/devops/open-sourcing-adaptive-workflows-for-ai-driven-development-life-cycle-ai-dlc/",
+      "fetched_with": "web_fetch",
+      "section": "Open-Sourcing Adaptive Workflows for AI-DLC / How does AI-DLC address these challenges, Steering for Productivity"
+    },
+    {
+      "id": "aws-overview-kiro",
+      "claim": "Kiro 는 AWS 의 에이전트형 개발 시스템으로 의도를 관리하고 큰 코드베이스의 장기 작업을 완료하며 지속 학습하는 에이전트로 코드 정합성을 검증한다. IDE, CLI, 자율 웹 에이전트로 제공된다.",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+      "fetched_with": "mcp",
+      "section": "Kiro"
+    }
+  ]
+}

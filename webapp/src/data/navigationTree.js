@@ -230,6 +230,20 @@ export const navigationTree = [
           { label: 'Migration', category: 'concept' },
         ],
       },
+      {
+        id: 'M17-AIDLC_Summary',
+        title: {
+          ko: '모듈 17: AI 기반 개발 수명 주기(AI-DLC)',
+          en: 'Module 17: AI-Driven Development Life Cycle (AI-DLC)',
+        },
+        type: 'item',
+        contentFile: 'M17-AIDLC_Summary.md',
+        tags: [
+          { label: 'AI-DLC', category: 'concept' },
+          { label: 'Kiro', category: 'tool' },
+          { label: 'Workflow', category: 'concept' },
+        ],
+      },
     ],
   },
 ];
