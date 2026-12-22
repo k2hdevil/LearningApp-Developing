@@ -367,7 +367,7 @@ S3 Object Ownership is a **bucket-level setting** that controls ownership of upl
 
 | Setting | ACLs | Applies to | Object ownership |
 |---|---|---|---|
-| **Bucket owner enforced — default** | Disabled | All new and existing objects | The bucket owner owns every object and has full control. Access is evaluated by policies only |
+| **Bucket owner enforced (default)** | Disabled | All new and existing objects | The bucket owner owns every object and has full control. Access is evaluated by policies only |
 | Bucket owner preferred | Enabled | — | The bucket owner owns new objects that other accounts write with the `bucket-owner-full-control` canned ACL |
 | Object writer | Enabled | — | The AWS account that uploads an object owns it and can grant others access through ACLs |
 
@@ -507,8 +507,8 @@ Depending on your Region, the website endpoint follows one of two formats.
 🆕 Important limitations:
 
 - S3 website endpoints **do not support HTTPS and do not support access points.** If you need HTTPS, use one of the following:
-  - (Recommended) **AWS Amplify Hosting** — a fully managed service that deploys static content stored in S3 to a CloudFront-powered CDN and generates a public HTTPS URL
-  - **Amazon CloudFront** — serves a static website hosted on Amazon S3. For HTTPS with a custom domain, configure it with Route 53
+  - (Recommended) **AWS Amplify Hosting**: a fully managed service that deploys static content stored in S3 to a CloudFront-powered CDN and generates a public HTTPS URL
+  - **Amazon CloudFront**: serves a static website hosted on Amazon S3. For HTTPS with a custom domain, configure it with Route 53
 - To make the website public, your content must be publicly readable.
 - **Requester Pays buckets do not allow access through a website endpoint** and return 403 Access Denied.
 - For added security, S3 website endpoint domains are registered in the [Public Suffix List](https://publicsuffix.org/). If you ever need to set sensitive cookies, use cookies with a `__Host-` prefix to help defend against CSRF.
@@ -541,7 +541,7 @@ The AWS CLI has two sets of commands for Amazon S3.
 | Trade-off | May generate multiple `s3api` calls internally. Faster but with fewer controls | Performs specific API calls precisely. More flexible for advanced use cases |
 | Example commands | `cp`, `sync`, `ls`, `mb` | `copy-object`, `create-multipart-upload`, `complete-multipart-upload`, `abort-multipart-upload`, `list-buckets`, `get-bucket-location` |
 
-The two sets can be used interchangeably. To upload a set of files from a local location to a bucket, prefer `aws s3 cp` or `aws s3 sync`; they handle copying large files and synchronizing source and destination directories.
+The two sets can be used interchangeably. To upload a set of files from a local location to a bucket, `aws s3 cp` or `aws s3 sync` is a good fit. Both commands handle copying large files and synchronizing source and destination directories.
 
 ### Example: Terminal Session
 
@@ -570,10 +570,10 @@ $ aws s3api get-bucket-location --bucket notes-bucket
 
 What this example shows:
 
-1. Checking the Region setting — `us-east-2`
-2. Listing all buckets — one bucket
+1. Checking the Region setting: `us-east-2`
+2. Listing all buckets: one bucket
 3. Creating a bucket in `us-west-1`
-4. Using `s3api` to list bucket names — the output format follows the configured format (json, yaml, text)
+4. Using `s3api` to list bucket names: the output format follows the configured format (json, yaml, text)
 5. Retrieving each bucket's location
 
 If you do not specify a Region when creating a bucket, it is created in the default Region. **If you do not specify `LocationConstraint`, the bucket is created in the US East (N. Virginia) Region (`us-east-1`).** The `null` value for `notes-bucket` above means it is in `us-east-1`. The GetBucketLocation documentation states that buckets in `us-east-1` have a `LocationConstraint` of `null`.
@@ -693,7 +693,7 @@ Boto3 provides a low-level **client** API and a high-level **resource** API.
 >
 > — Source: [Boto3 – Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
-Because newer service features are available through the client interface, new code is better written against the **client interface.**
+New code should use the **client interface.**
 
 ```python
 import boto3
@@ -788,7 +788,7 @@ if (sharedFile.TryGetProfile("basic_profile", out basicProfile) &&
 
 ### 7.4 Step 4: Perform Operations
 
-The SDKs hide most of the detail of API calls, but it is important to understand the kind of information requests and responses carry. Headers associate metadata with API requests and responses.
+The SDKs hide most of the detail of API calls, but you need to understand the kind of information requests and responses carry. Headers associate metadata with API requests and responses.
 
 #### Request: PutObject storing `my-image.jpg` in `notes-bucket`
 
@@ -879,25 +879,25 @@ Each item was added because it is needed to understand S3 at a practical level.
 
 | Added item | Why it was added | Source |
 |---|---|---|
-| S3 Glacier Instant Retrieval | Added for archive data that still needs millisecond retrieval. For archives accessed once a quarter | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| S3 Express One Zone | An option for latency-sensitive workloads, so we added it. Single AZ, single-digit millisecond, directory buckets only | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| Availability by storage class | The courseware presents "99.99% availability" as a single value for all of S3. The documentation describes different designed availability per class (99.5% to 99.99%), so we added it. Durability is the same 99.999999999% for every class except Reduced Redundancy Storage (99.99%) | [Comparing storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| S3 Glacier Instant Retrieval | A class for archive data that still needs millisecond retrieval. For archives accessed once a quarter | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| S3 Express One Zone | An option for latency-sensitive workloads. Single AZ, single-digit millisecond, directory buckets only | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| Availability by storage class | The courseware presents "99.99% availability" as a single value for all of S3. The documentation describes different designed availability per class (99.5% to 99.99%). Durability is the same 99.999999999% for every class except Reduced Redundancy Storage (99.99%) | [Comparing storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
 | Reduced Redundancy Storage | It remains in the storage class list, so you need to know its status. The documentation recommends not using it and says S3 Standard is more cost-effective | [Storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| Strong read-after-write consistency | The courseware states only "read-after-write consistency". The documentation describes strong consistency for object `PUT` and `DELETE` together with eventual consistency for bucket configuration, so we added it | [Consistency model](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| Strong read-after-write consistency | The courseware states only "read-after-write consistency". The documentation describes strong consistency for object `PUT` and `DELETE` together with eventual consistency for bucket configuration | [Consistency model](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
 | ACLs disabled by default and Object Ownership | The courseware describes ACLs as legacy and recommends IAM and bucket policies. You also need to know that ACLs are disabled by default on new buckets and the three Object Ownership settings | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
-| Automatic default encryption | The courseware lists only "default encryption" as a security characteristic. Since January 5, 2023, SSE-S3 (AES-256) is applied automatically to all new objects at no additional cost and with no performance impact, so we added it | [Default encryption FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
-| Bucket name uniqueness per partition | The courseware states "unique across all of Amazon S3". The scope is a partition (`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`), so we added it | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| Credential provider chain | The courseware presents only a four-step precedence. The chain also includes IAM Identity Center, container credentials (ECS/EKS), and IMDS (EC2 instance profile), so we added it. The provider list is covered in Module 4, Section 7.6 | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
-| Website endpoint formats and limits | The courseware shows only the hyphen form. There are two forms depending on the Region (hyphen and dot), and HTTPS and access points are not supported, so we added it | [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
-| Account regional namespace | The documentation recommends it as a way to avoid the problem of another account re-creating a bucket name you deleted, so we added it. A reserved namespace only your account can create buckets in (`-an` suffix) | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| Conditional requests | A way to handle last-writer-wins contention without application code, so we added it. Conditional reads, writes, and deletes, no additional charge | [Conditional requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
-| Expanded event notification types | Knowing only four event types misses lifecycle deletes and more, so we added them. Multipart upload, lifecycle, Intelligent-Tiering, tagging, annotation, ACL, and retention events | [Event types](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
-| Access point targets | Access points also attach to targets beyond buckets, so we added them. FSx for NetApp ONTAP and OpenZFS volumes, and Amazon S3 recovery points in AWS Backup | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
-| Tagging a bucket at creation | Tagging at creation and its permission and conditions are needed in practice, so we added them. Requires `s3:TagResource`, and tag conditions apply after ABAC is enabled | [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html) |
+| Automatic default encryption | The courseware lists only "default encryption" as a security characteristic. Since January 5, 2023, SSE-S3 (AES-256) is applied automatically to all new objects at no additional cost and with no performance impact | [Default encryption FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
+| Bucket name uniqueness per partition | The courseware states "unique across all of Amazon S3". The scope is a partition (`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`) | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| Credential provider chain | The courseware presents only a four-step precedence. The chain also includes IAM Identity Center, container credentials (ECS/EKS), and IMDS (EC2 instance profile). The provider list is covered in Module 4, Section 7.6 | [Standardized credential providers](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
+| Website endpoint formats and limits | The courseware shows only the hyphen form. There are two forms depending on the Region (hyphen and dot), and HTTPS and access points are not supported | [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
+| Account regional namespace | The documentation recommends it as a way to avoid the problem of another account re-creating a bucket name you deleted. A reserved namespace only your account can create buckets in (`-an` suffix) | [General purpose bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| Conditional requests | A way to handle last-writer-wins contention without application code. Conditional reads, writes, and deletes, no additional charge | [Conditional requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
+| Expanded event notification types | Knowing only four event types misses lifecycle deletes and more. Multipart upload, lifecycle, Intelligent-Tiering, tagging, annotation, ACL, and retention events | [Event types](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
+| Access point targets | Access points also attach to targets beyond buckets. FSx for NetApp ONTAP and OpenZFS volumes, and Amazon S3 recovery points in AWS Backup | [Access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
+| Tagging a bucket at creation | Tagging at creation and its permission and conditions are needed in practice. Requires `s3:TagResource`, and tag conditions apply after ABAC is enabled | [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html) |
 
 ### 8.5 Items That Could Not Be Verified
 
-Recorded honestly. Confirm these before stating them definitively in class.
+These items could not be confirmed. Check them before you state them definitively in class.
 
 | Item | Status |
 |---|---|
