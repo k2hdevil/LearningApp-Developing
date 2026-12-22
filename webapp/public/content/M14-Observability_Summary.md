@@ -507,17 +507,23 @@ N개 이상 확보되면 **누락 데이터 처리 설정은 무시됩니다.**
 선택 기준은 지표의 성질입니다.
 
 - 데이터를 계속 보고하는 지표로 배포 롤백 경보를 만든다면 → 누락은 이상 신호이므로 `breaching`
-- 오류가 있을 때만 데이터가 생기는 지표(예: DynamoDB `ThrottledRequests`) → `notBreaching`
+- 오류가 있을 때만 데이터가 생기는 지표(문서가 드는 예: DynamoDB `ThrottledRequests`) → `notBreaching`.
+  다만 `AWS/DynamoDB` 네임스페이스 경보에는 아래 첫 번째 예외가 있습니다.
 
 두 가지 예외를 알아 둘 만합니다.
 
-- **`AWS/DynamoDB` 네임스페이스** 지표를 평가하는 경보는 누락 데이터를 `ignore` 로 처리하는 것이
-  기본입니다. 다른 값을 선택해 덮어쓸 수 있습니다.
+- **`AWS/DynamoDB` 네임스페이스** 지표를 평가하는 경보는 누락 데이터를 `ignore` 로 처리합니다.
+  경보 사용 설명서는 이것이 기본값이고 다른 값을 선택해 덮어쓸 수 있다고 적고,
+  PutMetricAlarm API 레퍼런스는 `TreatMissingData` 에 다른 값을 지정해도 항상 `ignore` 로 처리한다고 적습니다.
+  두 문서가 다르게 적고 어느 쪽이 현재 동작인지 문서로 정할 수 없으므로, DynamoDB 지표 경보에서
+  누락 데이터 처리 옵션이 효과가 있다고 가정하지 않는 편이 안전합니다.
 - **EC2 지표 경보**는 인스턴스가 정상인데도 지표 보고가 끊겨 드물게 `INSUFFICIENT_DATA` 로
   갈 수 있습니다. stop·terminate·reboot·recover 작업을 하는 EC2 경보는 누락 데이터를
   `missing` 으로 처리하고 `ALARM` 상태에서만 작업하도록 구성하는 것이 권장됩니다.
 
 > — 출처: [Configuring how CloudWatch alarms treat missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
+
+> — 출처: [PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html)
 
 ### 6.4 경보의 종류 🆕
 
@@ -532,7 +538,7 @@ N개 이상 확보되면 **누락 데이터 처리 설정은 무시됩니다.**
 | 복합 경보 | 다른 경보들의 상태를 조합하는 규칙 표현식 |
 
 **복합 경보**는 알람 노이즈를 줄이는 데 씁니다. 지표 경보를 여러 개 만들고 복합 경보 하나에만
-알림을 붙이면, 모든 하위 경보가 `ALARM` 일 때만 사람을 부릅니다. 다만 복합 경보는
+알림을 붙이면, 예를 들어 하위 경보가 모두 `ALARM` 일 때만 사람을 부르도록 규칙을 짤 수 있습니다. 다만 복합 경보는
 **EC2 작업과 Auto Scaling 작업을 할 수 없습니다.** SNS 알림, 조사 생성, Systems Manager
 OpsItem·인시던트 생성은 됩니다.
 
@@ -559,6 +565,8 @@ OpsItem·인시던트 생성은 됩니다.
 
 > — 출처: [Alarm evaluation window](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html)
 
+> — 출처: [Configuring how CloudWatch alarms treat missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
+
 ### 6.5 CLI로 경보 만들기 🔄
 
 `put-metric-alarm` 은 확인할 지점이 많은 명령입니다. 경보 이름과 지표 이름이 맞는지, 측정 기준이 그
@@ -581,7 +589,6 @@ aws cloudwatch put-metric-alarm \
   --datapoints-to-alarm 5 \
   --threshold 240 \
   --comparison-operator GreaterThanThreshold \
-  --treat-missing-data notBreaching \
   --alarm-actions arn:aws:sns:us-east-2:111122223333:notes-ops-alerts
 ```
 
@@ -589,8 +596,10 @@ aws cloudwatch put-metric-alarm \
 정해야 합니다. `Sum` 통계로 60초 기간을 쓰면 임계값은 "60초 동안 소비한 총 쓰기 용량 단위"가
 됩니다.
 
-`--treat-missing-data` 를 `notBreaching` 으로 바꾼 이유는 6.3절에 있습니다. `AWS/DynamoDB`
-지표는 트래픽이 없으면 데이터가 생기지 않을 수 있어서, 누락을 위반으로 보면 안 됩니다.
+이 예시는 `--treat-missing-data` 를 지정하지 않습니다. `AWS/DynamoDB` 네임스페이스 경보의 누락 데이터
+처리는 [6.3절](#63-누락-데이터-처리)에서 보듯 문서마다 다르게 적혀 있어서, 이 옵션이 효과가 있다고
+가정하지 않았습니다. 문서에 따르면 `ConsumedWriteCapacityUnits` 의 `SampleCount` 는 트래픽이 없는
+테이블에서도 정기적으로 게시되고 그 값은 항상 0 입니다.
 
 | 파라미터 | API 스펙상 필수 여부 |
 |---|---|
@@ -689,7 +698,7 @@ ERROR 2026-08-25 05:40:16 - Error processing notification
 ### 7.3 보존 기간과 로그 클래스 🆕
 
 로그 그룹은 같은 보존 기간을 공유하며, **기본값은 무기한(Never Expire)입니다.** 방치하면 로그가
-계속 쌓이고 계속 과금됩니다. 실습 계정에서 가장 흔한 비용 누수 지점입니다.
+계속 쌓이고 계속 과금됩니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -729,7 +738,7 @@ ERROR 2026-08-25 05:40:16 - Error processing notification
 
 ### 7.4 CloudWatch Logs Insights 🆕
 
-**가장 자주 비어 있는 부분입니다.** 로그를 CloudWatch로 보내는 데서 멈추면, 모아 놓은 로그를
+로그를 CloudWatch로 보내는 데서 멈추면, 모아 놓은 로그를
 조회·분석하는 방법이 빠집니다. 로그를 읽지 못하면 관측가능성의 세 요소 중 하나가 비어 있는
 것과 같습니다.
 
@@ -785,7 +794,7 @@ CloudWatch **임베디드 지표 형식(EMF, embedded metric format)** 이 그 �
 | 항목 | 내용 |
 |---|---|
 | 무엇을 하는가 | CloudWatch Logs 에 기록되는 로그 형태로 사용자 지정 지표를 **비동기** 생성합니다. CloudWatch가 지표를 자동 추출해 시각화·경보에 쓸 수 있게 합니다 |
-| 왜 유용한가 | Lambda 함수나 컨테이너처럼 **임시(ephemeral) 리소스**에서 별도 계측 코드를 유지하지 않고 사용자 지정 지표를 만들 수 있습니다 |
+| 왜 유용한가 | Lambda 함수 같은 **임시(ephemeral) 컴퓨팅**에서 별도 계측 코드를 유지하지 않고 사용자 지정 지표를 만들 수 있습니다 |
 | 설정 | 필요 없습니다. EMF 규격에 맞게 로그를 구조화하거나 클라이언트 라이브러리로 생성해 `PutLogEvents` 또는 CloudWatch 에이전트로 보냅니다 |
 | 필요 권한 | `logs:PutLogEvents` 만 있으면 됩니다. `cloudwatch:PutMetricData` 는 **필요하지 않습니다** |
 | 부가 이점 | 추출된 지표에 연결된 상세 로그 이벤트를 Logs Insights 로 조회해 원인까지 파고들 수 있습니다 |
@@ -958,41 +967,16 @@ Automation 문서를 실행해 해결할 수 있습니다.
 ### 9.3 무한 루프는 이제 Lambda 가 막아 줍니다 🆕
 
 S3 버킷 → 이미지 크기 조정 Lambda → 같은 버킷에 로그 업로드 → 다시 트리거되는 순환은 흔한
-결함 패턴입니다. **Lambda 에는 이런 재귀 루프를 막는 기본 방어 장치가 있습니다.**
+결함 패턴입니다. **Lambda 는 이런 재귀 루프를 기본으로 감지해 함수 호출을 중단하고 알립니다.**
+같은 요청 체인에서 함수가 약 16번 호출되면 다음 호출을 중단하고, 모든 고객에게 기본으로 켜져
+있으며 요금이 없습니다.
 
-| 항목 | 내용 |
-|---|---|
-| 기본 동작 | Lambda 가 재귀 루프를 감지하면 **함수 호출을 중단하고 알립니다** |
-| 감지 기준 | 같은 요청 체인(chain of requests)에서 함수가 약 **16번** 호출되면 다음 호출을 중단합니다 |
-| 켜는 방법 | 모든 고객에게 **기본으로 켜져 있고 요금이 없습니다** |
-| X-Ray 필요 여부 | X-Ray 액티브 트레이싱을 켤 필요가 **없습니다** |
-| 동작 원리 | X-Ray **트레이싱 헤더**를 씁니다. 지원 서비스가 Lambda 에 이벤트를 보내면 메타데이터가 자동 주석 처리되고, 함수가 지원 SDK 버전으로 다른 지원 서비스에 이벤트를 쓸 때 이 메타데이터가 갱신됩니다. 메타데이터에는 이벤트가 함수를 호출한 횟수가 담깁니다 |
-
-**감지 범위에 한계가 있습니다.** 감지되는 것은 Lambda 함수, Amazon SQS, Amazon S3,
-Amazon SNS, Amazon EventBridge 사용자 지정 이벤트 버스 사이의 루프와 Lambda 함수만으로 이루어진
-루프입니다. **DynamoDB 처럼 다른 서비스가
-루프에 끼면 감지하지 못합니다.** 그래서 문서는 CloudWatch 경보로 Lambda 동시성·호출 급증 같은
-비정상 사용 패턴을 알리도록 구성하고, 청구 경보나 AWS Cost Anomaly Detection 을 함께 쓸 것을
-권장합니다.
-
-의도적으로 재귀 패턴을 쓴다면 동작을 바꿀 수 있습니다. SAM 템플릿에서는 함수의
-`RecursiveLoop` 속성을 씁니다.
-
-```yaml
-Resources:
-  ResizeImageFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      Handler: app.handler
-      Runtime: python3.13
-      # Terminate: 재귀 루프를 감지하면 호출을 중단하고 알립니다 (기본 동작)
-      # Allow: 감지해도 아무 조치를 하지 않습니다. 의도한 재귀 패턴일 때만 씁니다
-      RecursiveLoop: Terminate
-```
+**감지 범위에 한계가 있습니다.** DynamoDB 처럼 다른 서비스가 루프에 끼면 감지하지 못합니다. 그래서
+문서는 CloudWatch 경보로 Lambda 동시성·호출 급증 같은 비정상 사용 패턴을 알리도록 구성하고, 청구
+경보나 AWS Cost Anomaly Detection 을 함께 쓸 것을 권장합니다. 감지 방식, 감지 대상 서비스, 최소 SDK
+버전은 모듈 9의 6.7절을 참조하세요.
 
 > — 출처: [Use Lambda recursive loop detection to prevent infinite loops](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html)
-
-> — 출처: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
 
 ### 9.4 데모에서 무엇을 보는가
 
@@ -1026,7 +1010,7 @@ Resources:
 - 타사 또는 외부 서비스
 
 X-Ray 는 애플리케이션이 보낸 트레이스와, 이미 X-Ray 와 통합된 AWS 서비스가 보낸 트레이스를
-함께 받습니다. 계측 시나리오 대부분은 **구성 변경만으로** 됩니다. 예를 들어 Java
+함께 받습니다. 많은 계측 시나리오는 **구성 변경만으로** 됩니다. 예를 들어 Java
 애플리케이션의 모든 수신 HTTP 요청과 AWS 서비스로의 다운스트림 호출을 계측할 수 있습니다.
 
 > — 출처: [What is AWS X-Ray?](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
@@ -1092,7 +1076,7 @@ API 로 이어집니다. 문서로 확인한 세부는 다음과 같습니다.
 | 노란색 | 클라이언트 오류 (400 시리즈 오류) |
 | 보라색 | 제한 오류 (429 요청 과다) |
 
-X-Ray 콘솔의 서비스 맵은 노드를 이 네 색으로 칠하고, CloudWatch 콘솔의 트레이스 맵은 문제가 있는 노드의
+🆕 X-Ray 콘솔의 서비스 맵은 노드를 이 네 색으로 칠하고, CloudWatch 콘솔의 트레이스 맵은 문제가 있는 노드의
 테두리를 빨강·노랑·보라로 표시합니다. X-Ray 문서의 오류 분류는 다음과 같습니다. 위 색상 대응은 이
 분류와 일치합니다.
 
@@ -1158,9 +1142,6 @@ X-Ray Insights(애플리케이션 성능 이상을 자동 감지하고 근본 �
 | 스팬이란 | 분산 트레이스의 기본 단위. 시작·종료 시각, 지속 시간, 그리고 고객 ID·주문 ID 같은 비즈니스 속성을 포함할 수 있는 메타데이터를 기록합니다. 스팬은 상위-하위 계층으로 배열되어 전체 트레이스를 이룹니다 |
 | 스팬 100% 수집 | 스팬 전부를 구조화된 로그로 CloudWatch 에 수집해 트레이스가 끊기는 것을 막고, 최대 **10,000개** 스팬을 포함하는 큰 트레이스를 볼 수 있습니다 |
 | 저장 위치 | X-Ray 로 보낸 스팬이 `aws/spans` 라는 로그 그룹에 수집됩니다. X-Ray 트레이스는 저장 전에 시맨틱 컨벤션 형식으로 자동 변환됩니다 |
-| 인덱싱 | 스팬의 일부는 X-Ray 에서 **트레이스 요약**으로 인덱싱되어 종단 간 트레이스 검색과 분석에 쓰입니다 |
-| CloudWatch Logs 기능 활용 | 지표 필터로 사용자 지정 지표를 뽑고, 구독 필터로 데이터를 전달하고, 데이터 마스킹으로 개인 식별 정보를 보호합니다 |
-| 자체 로그 그룹으로 스팬 전송 | OTLP 트레이스 엔드포인트로 보내는 스팬은 `x-aws-log-group`, `x-aws-log-stream` 헤더를 붙이면 Transaction Search 없이도 원하는 로그 그룹에 저장됩니다(X-Ray 문서 이력 2026년 11월 25일) |
 
 Transaction Search 를 켜면 CloudWatch 가 그 스팬으로 Application Signals 에서 애플리케이션
 성능 모니터링(APM) 경험을 만들어 줍니다. X-Ray 로 트레이스를 보내고 있다면 콘솔이나 API 로
@@ -1172,8 +1153,6 @@ Transaction Search 를 켜면 CloudWatch 가 그 스팬으로 Application Signal
 > — 출처: [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html)
 
 > — 출처: [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html)
-
-> — 출처: [Document History for AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/document-history.html)
 
 ---
 
@@ -1264,7 +1243,7 @@ IP 패킷의 소스 IP 대신 `X-Forwarded-For` 헤더의 클라이언트 IP 를
 | Annotations | **됩니다** | 필터 표현식에 씁니다. 콘솔에서 트레이스를 그룹화할 때나 `GetTraceSummaries` API 를 호출할 때 쓸 데이터를 기록합니다 |
 | 메타데이터 | 안 됩니다 | 객체와 목록을 포함한 임의 타입의 값을 담을 수 있습니다. 트레이스에 저장하되 **검색에는 쓰지 않을** 데이터를 기록합니다 |
 
-**X-Ray 는 트레이스당 최대 50개의 주석을 인덱싱합니다.** 이 수치는 현재도 맞습니다.
+**X-Ray 는 트레이스당 최대 50개의 주석을 인덱싱합니다.**
 
 주석과 메타데이터는 트레이스 수준에서 집계되고, 어떤 세그먼트나 하위 세그먼트에도 붙일 수
 있습니다. **CloudWatch 콘솔**의 트레이스 세부 정보 페이지에서 세그먼트·하위 세그먼트 세부 정보
@@ -1454,10 +1433,7 @@ Lambda Managed Instances 를 쓰면 이 10초 제한이 적용되지 않습니�
 
 공식에서 MTTR 이 줄면 분모가 줄어 가용성이 올라갑니다.
 
-MTTR 은 AWS 문서에서도 쓰입니다. Application Insights 문서는 이 기능이 제공하는 애플리케이션
-상태 가시성이 문제 해결의 **평균 수리 시간(MTTR)** 을 줄이는 데 도움이 된다고 서술합니다.
-
-> — 출처: [Detect common application problems with CloudWatch Application Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html)
+MTTR 은 Application Insights 문서에서도 쓰입니다([9.1절](#91-무엇을-하는가)).
 
 > **확인하지 못한 부분.** MTTD · MTTI · MTBF 와 가용성 공식이 AWS 공식 문서에 이 형태로
 > 정의되어 있는지는 확인하지 못했습니다. 이 절의 약어와 공식은 일반적인 설명이고, MTTR 만 공식
@@ -1537,12 +1513,15 @@ Resources:
 | 리전 | X-Ray 를 사용할 수 있는 모든 AWS 리전 |
 | 켜는 단위 | **API 스테이지** 단위. 콘솔, API, CLI 로 켭니다 |
 | 통과 동작 | 이미 트레이싱되고 있는 서비스에서 API Gateway API 를 호출하면, **해당 API 에 트레이싱이 켜져 있지 않아도** API Gateway 가 트레이스를 통과시킵니다 |
+| HTTP API | X-Ray 트레이싱을 **지원하지 않습니다**(REST API 는 지원) |
 
 > — 출처: [Visualize Lambda Event Function invocations using AWS X-Ray](https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html)
 
 > — 출처: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
 
 > — 출처: [Trace user requests to REST APIs using X-Ray in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html)
+
+> — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
 ### 12.2 Lambda 는 이제 트레이스를 자동으로 보내지 않습니다 🆕
 
@@ -1598,8 +1577,8 @@ X-Ray 는 애플리케이션 트레이싱과 관측가능성의 기본 계측 �
 
 문서는 신규·기존 애플리케이션 모두 계측에는 OpenTelemetry SDK 또는 AWS Distro for OpenTelemetry
 계측을, 데이터 수집에는 OpenTelemetry Collector 또는 CloudWatch 에이전트를 쓰라고 권장합니다.
-Lambda 함수에는 자동 계측 Lambda 레이어를 쓰며, 문서는 AWS Lambda Layer for OpenTelemetry 를
-권장합니다(트레이스만 쓰려면 환경 변수 `OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false`).
+Lambda 함수에는 자동 계측 Lambda 레이어와 수동 설정 중에서 고르며, 레이어로는 AWS Lambda Layer for
+OpenTelemetry 가 권장됩니다(트레이스만 쓰려면 환경 변수 `OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false`).
 
 **개념 대응표**입니다. X-Ray 로 배운 개념을 OpenTelemetry 로 옮길 때 필요합니다.
 
@@ -1661,7 +1640,7 @@ API Gateway 엔드포인트처럼 X-Ray 트레이싱을 지원하는 AWS 서비�
 | Java | DynamoDB 클라이언트를 설정하고 Trace Handler 를 `AmazonDynamoDBClientBuilder` 로 전달합니다 |
 | Python | Python 용 X-Ray SDK 에는 전역 레코더를 제공하는 `xray_recorder` 클래스가 있습니다 |
 
-**Java 항목은 지원이 종료된 SDK 를 씁니다.** `AmazonDynamoDBClientBuilder` 는 AWS SDK for Java 1.x 의
+🔄 **Java 항목은 지원이 종료된 SDK 를 씁니다.** `AmazonDynamoDBClientBuilder` 는 AWS SDK for Java 1.x 의
 클라이언트 빌더이고, AWS SDK for Java 1.x 는 2025년 12월 31일에 지원이 종료되었습니다. 문서는 AWS SDK
 for Java 2.x 로 마이그레이션하라고 안내합니다. X-Ray SDK for Java 문서는 AWS SDK for Java 2.2 이상에서
 `aws-xray-recorder-sdk-aws-sdk-v2` 모듈을 포함하고 클라이언트를 `TracingInterceptor` 로 구성하라고
@@ -1766,7 +1745,7 @@ public async Task RunSqlQueryAsync(string connectionString)
 | 2 | 실행 역할에 `xray:PutTraceSegments` · `xray:PutTelemetryRecords` 권한이 있는가 | [12.1절](#121-트레이싱을-켜는-설정) |
 | 3 | API Gateway **스테이지**에 트레이싱을 켰는가 | [12.1절](#121-트레이싱을-켜는-설정) |
 | 4 | 샘플링에 걸러진 것은 아닌가 (기본은 초당 1건 + 5%) | [11.4절](#114-샘플링) |
-| 5 | X-Ray 콘솔이 아니라 CloudWatch 콘솔의 Trace Map 을 보고 있는가 | [10.5절](#105-x-ray-콘솔은-더-이상-개발되지-않습니다) |
+| 5 | CloudWatch 콘솔의 Trace Map 에서도 확인했는가(X-Ray 콘솔에서도 트레이스를 볼 수 있습니다) | [10.5절](#105-x-ray-콘솔은-더-이상-개발되지-않습니다) |
 
 ---
 
@@ -1876,7 +1855,7 @@ public async Task RunSqlQueryAsync(string connectionString)
 | Application Insights 가 근본 원인 후보를 제시하는 .NET·SQL 문제 다섯 가지 | [9.2절](#92-흔한-문제-목록) | 문서가 드는 흔한 문제 목록을 알아야 해서 | [Detect common application problems with CloudWatch Application Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html) |
 | 트레이스 맵 노드 색상이 콘솔마다 표시되는 방식(X-Ray 콘솔은 칠하고 CloudWatch 콘솔은 테두리) | [10.4절](#104-노드-색상과-오류-분류) | 두 콘솔을 오가며 맵을 읽을 때 차이가 생겨서 | [Using the X-Ray trace map](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html) |
 | CloudWatch 콘솔에서 트레이스를 보고 X-Ray 를 구성할 수 있다는 항목(X-Ray 문서 이력 2022년 1월 24일) | [10.5절](#105-x-ray-콘솔은-더-이상-개발되지-않습니다) | 현재 트레이스 확인 경로의 근거 시점이라서 | [Document History for AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/document-history.html) |
-| CloudWatch Application Signals(정식 제공 2024년 6월 10일)와 Transaction Search(정식 제공 2024년 11월 21일), 자체 로그 그룹으로 스팬 전송(문서 이력 2026년 11월 25일) | [10.6절](#106-cloudwatch-로-넓어진-관측가능성-기능) | "현대적 개발" 목표에 맞는 현재 기능이 도구 목록 밖에 있어서 | [Application Signals](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html) · [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html) · [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html) · [Document History for AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/document-history.html) |
+| CloudWatch Application Signals(정식 제공 2024년 6월 10일)와 Transaction Search(정식 제공 2024년 11월 21일) | [10.6절](#106-cloudwatch-로-넓어진-관측가능성-기능) | "현대적 개발" 목표에 맞는 현재 기능이 도구 목록 밖에 있어서 | [Application Signals](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html) · [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html) · [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html) |
 | 세그먼트 문서 64 kB 한도, 트레이스·서비스 그래프 30일 보존 | [11.1절](#111-트레이스-세그먼트-하위-세그먼트) · [10.3절](#103-트레이스-맵) | 트레이스 데이터의 크기·보존 한계가 설계에 영향을 주기 때문에 | [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) |
 | 추론된 세그먼트와 엣지가 어느 쪽 정보를 쓰는지 | [11.2절](#112-추론된-세그먼트) | 트레이스 맵의 DynamoDB 노드가 어떻게 생기는지 설명이 빠져서 | [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) |
 | X-Ray 샘플링 전체 (예비량·비율, 상위 기반 성질) | [11.4절](#114-샘플링) | 트레이싱 비용과 부하를 좌우하는 핵심인데 통째로 빠져서 | [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) · [Configuring sampling rules](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html) |
@@ -1901,6 +1880,5 @@ public async Task RunSqlQueryAsync(string connectionString)
 | 슬라이드 17~19 에서 `--dimensions` 절이 별도 줄에 있는 것 | 슬라이드 레이아웃인지 실제 명령 입력인지 문서로 판별할 수 없습니다. 교정 명령에서는 한 명령으로 이었습니다 |
 | 교재가 드는 `AWS.Logger.*` NuGet 패키지들의 현재 유지 상태 | AWS Toolkit for Visual Studio 문서가 NLog, Log4net, ASP.NET Core 연동 패키지를 소개하고 로깅 플러그인이 오픈 소스 프로젝트라고 밝히지만, Serilog 연동을 포함한 [7.6절](#76-애플리케이션-로그를-보내는-net-패키지) 목록 전체와 패키지의 현재 유지 상태는 확인하지 못했습니다 |
 | CloudWatch Application Insights 가 지원하는 애플리케이션 유형 전체 목록 | 개요 문서에서 SQL Server 백엔드와 IIS·웹 계층, SAP(ASE · HANA · NetWeaver) 튜토리얼의 존재는 확인했지만 전체 목록은 확인하지 못했습니다([9.1절](#91-무엇을-하는가)) |
-| HTTP API(API Gateway v2)의 X-Ray 지원 여부 | 확인한 문서는 **REST API** 를 대상으로 합니다. HTTP API 의 지원 여부는 확인하지 못했으므로 이 문서는 REST API 범위로만 서술했습니다([12.1절](#121-트레이싱을-켜는-설정)) |
 | CloudWatch 의 역할 배분 | 슬라이드 11 강사 노트는 CloudWatch 기능으로 "지표 수집 및 트레이싱"을 들고, 슬라이드 9 는 트레이싱을 AWS X-Ray 에 배정합니다. 문서가 설명하는 구조(X-Ray 트레이스를 CloudWatch 콘솔에서 봄)는 [10.5절](#105-x-ray-콘솔은-더-이상-개발되지-않습니다)에 정리했고, 어느 서술이 맞는지는 문서로 판정하지 않았습니다 |
 | 같은 본문을 반복한 슬라이드 | 슬라이드 6·7 은 본문이 같고 노트에 서로 없는 문장이 있으며, 슬라이드 17~19 는 본문과 터미널 예시가 같고 노트가 없으며, 슬라이드 29 노트는 슬라이드 27 설명을 반복합니다. 이 문서는 각각 [2.3절](#23-관측가능성-계획), [8장](#8-애플리케이션-계측), [11.7절](#117-운영-지표-약어) 한 곳으로 합쳤고 두 슬라이드의 노트 문장을 모두 반영했습니다. 모듈 목표의 표기 차이(공백 유무)도 하나로 통일했습니다 |

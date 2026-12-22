@@ -523,19 +523,26 @@ Choose based on the nature of the metric.
 
 - A rollback alarm on a metric that reports data continuously → missing is a bad sign, so
   `breaching`
-- A metric that only produces data points when an error occurs (for example DynamoDB
-  `ThrottledRequests`) → `notBreaching`
+- A metric that only produces data points when an error occurs (the documentation's example is
+  DynamoDB `ThrottledRequests`) → `notBreaching`. Alarms in the `AWS/DynamoDB` namespace have the
+  first exception below, though.
 
 Two exceptions are worth memorizing.
 
-- Alarms that evaluate metrics in the **`AWS/DynamoDB`** namespace default to `ignore` for missing
-  data. You can override that with a different choice.
+- Alarms that evaluate metrics in the **`AWS/DynamoDB`** namespace treat missing data as `ignore`.
+  The alarms user guide says this is the default and that you can override it with a different
+  choice. The PutMetricAlarm API reference says such alarms always `ignore` missing data even if you
+  set a different `TreatMissingData` value. The two pages disagree and the documentation does not
+  settle which one describes the current behavior, so it is safer not to assume the missing-data
+  option has any effect on DynamoDB metric alarms.
 - **Alarms on EC2 metrics** can rarely enter `INSUFFICIENT_DATA` even when the instance is healthy,
   if metric reporting is interrupted. For EC2 alarms configured to take stop, terminate, reboot, or
   recover actions, the recommendation is to treat missing data as `missing` and to trigger only in
   the `ALARM` state.
 
 > — Source: [Configuring how CloudWatch alarms treat missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
+
+> — Source: [PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html)
 
 ### 6.4 Kinds of Alarm 🆕
 
@@ -550,8 +557,8 @@ period. There are four kinds of alarm.
 | Composite alarm | A rule expression over the alarm states of other alarms |
 
 **Composite alarms** are for reducing alarm noise. Create several metric alarms, attach
-notification to only the composite alarm, and a human is paged only when every underlying alarm is
-in `ALARM`. Note that composite alarms **cannot perform EC2 actions or Auto Scaling actions.** SNS
+notification to only the composite alarm, and you can write the rule so that, for example, a human
+is paged only when every underlying alarm is in `ALARM`. Note that composite alarms **cannot perform EC2 actions or Auto Scaling actions.** SNS
 notifications, creating investigations, and creating Systems Manager OpsItems or incidents all work.
 
 **Log alarms** catch patterns, errors, or threshold breaches directly in log data without creating
@@ -580,6 +587,8 @@ Scaling actions.
 
 > — Source: [Alarm evaluation window](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html)
 
+> — Source: [Configuring how CloudWatch alarms treat missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
+
 ### 6.5 Creating an Alarm from the CLI 🔄
 
 `put-metric-alarm` is a command with many points to check. Check that the alarm name matches the
@@ -607,7 +616,6 @@ aws cloudwatch put-metric-alarm \
   --datapoints-to-alarm 5 \
   --threshold 240 \
   --comparison-operator GreaterThanThreshold \
-  --treat-missing-data notBreaching \
   --alarm-actions arn:aws:sns:us-east-2:111122223333:notes-ops-alerts
 ```
 
@@ -615,9 +623,11 @@ aws cloudwatch put-metric-alarm \
 units and the `--period`. With the `Sum` statistic and a 60-second period, the threshold means
 "total write capacity units consumed in 60 seconds".
 
-`--treat-missing-data` was changed to `notBreaching` for the reason in Section 6.3. `AWS/DynamoDB`
-metrics may produce no data at all when there is no traffic, so missing must not be read as a
-breach.
+This example does not set `--treat-missing-data`. As [Section 6.3](#63-treating-missing-data) shows,
+the documentation describes missing-data handling for `AWS/DynamoDB` alarms differently on
+different pages, so the example does not assume the option has any effect. According to the
+documentation, the `SampleCount` of `ConsumedWriteCapacityUnits` is emitted regularly even for
+tables with zero traffic, and its sample values are always zero.
 
 | Parameter | Required per the API spec |
 |---|---|
@@ -716,7 +726,7 @@ together every log line tied to one request.
 ### 7.3 Retention and Log Classes 🆕
 
 Log groups share the same retention, and **the default is indefinite (Never Expire).** Left alone,
-logs accumulate and keep billing. It is the most common cost leak in a lab account.
+logs accumulate and keep billing.
 
 | Item | Content |
 |---|---|
@@ -757,7 +767,7 @@ cannot afford to lose, such as audit data and production application logs.
 
 ### 7.4 CloudWatch Logs Insights 🆕
 
-**This is the part most often left empty.** Stopping at shipping logs to CloudWatch leaves out how
+Stopping at shipping logs to CloudWatch leaves out how
 to query or analyze what was collected. Not being able to read your logs leaves one of the three
 pillars empty.
 
@@ -814,7 +824,7 @@ CloudWatch **embedded metric format (EMF)** does that job.
 | Item | Content |
 |---|---|
 | What it does | Generates custom metrics **asynchronously** in the form of logs written to CloudWatch Logs. CloudWatch extracts them automatically so you can visualize and alarm on them |
-| Why it is useful | Lets you create custom metrics from **ephemeral resources** such as Lambda functions and containers without instrumenting or maintaining separate code |
+| Why it is useful | Lets you create custom metrics from **ephemeral compute** such as Lambda functions without instrumenting or maintaining separate code |
 | Setup | None required. Either structure your logs per the EMF specification or generate them with the client libraries and send them via `PutLogEvents` or the CloudWatch agent |
 | Permissions needed | Only `logs:PutLogEvents`. `cloudwatch:PutMetricData` is **not** required |
 | Bonus | Query the detailed log events associated with the extracted metrics through Logs Insights to get at root causes |
@@ -992,41 +1002,18 @@ loop is covered separately in [Section 9.3](#93-lambda-now-stops-infinite-loops-
 ### 9.3 Lambda Now Stops Infinite Loops for You 🆕
 
 An S3 bucket triggering an image-resize Lambda that uploads a log back into the same bucket,
-triggering itself again, is a common fault pattern. **Lambda has a built-in defense against such
-recursive loops.**
+triggering itself again, is a common fault pattern. **Lambda detects such recursive loops by default,
+stops the function from being invoked, and notifies you.** Roughly 16 invocations in the same chain
+of requests, then the next invocation is stopped. It is on by default for all customers and there is
+no charge.
 
-| Item | Content |
-|---|---|
-| Default behavior | When Lambda detects a recursive loop it **stops your function being invoked and notifies you** |
-| Detection threshold | Roughly **16** invocations in the same chain of requests, then the next invocation is stopped |
-| How to turn it on | It is **on by default for all customers and there is no charge** |
-| Does it need X-Ray | **No.** X-Ray active tracing does not have to be enabled |
-| How it works | It uses X-Ray **tracing headers**. When a supported service sends an event to Lambda the event is automatically annotated with metadata, and that metadata is updated when your function writes the event to another supported service using a supported SDK version. The metadata carries a count of how many times the event has invoked the function |
-
-**Detection has limits.** What is detected is loops between Lambda functions, Amazon SQS, Amazon
-S3, Amazon SNS, and Amazon EventBridge custom event buses, plus loops made up only of Lambda functions. **When another service such as
-DynamoDB forms part of the loop, Lambda cannot detect it.** That is why the documentation
-recommends configuring CloudWatch alarms for unusual usage patterns such as spikes in Lambda
-concurrency or invocations, together with a billing alarm or AWS Cost Anomaly Detection.
-
-If your design intentionally uses recursive patterns you can change the behavior. In a SAM template
-you use the function's `RecursiveLoop` property.
-
-```yaml
-Resources:
-  ResizeImageFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      Handler: app.handler
-      Runtime: python3.13
-      # Terminate: stop invocations and notify when a recursive loop is detected (default)
-      # Allow: take no action even when a loop is detected. Only for intentional recursion
-      RecursiveLoop: Terminate
-```
+**Detection has limits.** When another service such as DynamoDB forms part of the loop, Lambda cannot
+detect it. That is why the documentation recommends configuring CloudWatch alarms for unusual usage
+patterns such as spikes in Lambda concurrency or invocations, together with a billing alarm or AWS
+Cost Anomaly Detection. For how detection works, which services it covers, and the minimum SDK
+versions, see Section 6.7 of Module 9.
 
 > — Source: [Use Lambda recursive loop detection to prevent infinite loops](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html)
-
-> — Source: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
 
 ### 9.4 What the Demo Shows
 
@@ -1060,7 +1047,7 @@ The main use cases.
 - Third-party or external services
 
 X-Ray receives traces from your application as well as from AWS services your application uses that
-are already integrated with X-Ray. Most instrumentation scenarios require **only configuration
+are already integrated with X-Ray. Many instrumentation scenarios require **only configuration
 changes**. For example, you can instrument all incoming HTTP requests and downstream calls to AWS
 services that your Java application makes.
 
@@ -1129,7 +1116,7 @@ and faults.
 | Yellow | Client error (400 series errors) |
 | Purple | Throttling error (429 too many requests) |
 
-The X-Ray console's service map fills nodes with these four colors, while the CloudWatch console's
+🆕 The X-Ray console's service map fills nodes with these four colors, while the CloudWatch console's
 trace map outlines nodes that have problems in red, yellow, or purple. The X-Ray documentation's error
 classification is as follows. The color mapping above matches this classification.
 
@@ -1198,9 +1185,6 @@ here is what exists in this space as far as we verified.
 | What a span is | The fundamental unit of a distributed trace. It records start and end times, duration, and metadata that can include business attributes such as customer IDs and order IDs. Spans are arranged in a parent-child hierarchy that forms a complete trace |
 | Captures 100% of spans | Ingests all spans as structured logs in CloudWatch, which prevents broken traces and lets you view large traces containing up to **10,000** spans |
 | Where they are stored | Spans sent to X-Ray are ingested into a log group called `aws/spans`. X-Ray traces are automatically converted to the semantic convention format before storage |
-| Indexing | A percentage of spans is indexed as **trace summaries** in X-Ray to unlock end-to-end trace search and analytics |
-| Uses CloudWatch Logs features | Metric filters to extract custom metrics, subscription filters to forward data, and data masking to protect personally identifiable information |
-| Sending spans to your own log group | Spans sent to the OTLP traces endpoint are stored in a log group you choose, without Transaction Search, when you add the `x-aws-log-group` and `x-aws-log-stream` headers (X-Ray document history, November 25, 2026) |
 
 When you enable Transaction Search, CloudWatch uses those spans to generate an application
 performance monitoring (APM) experience in Application Signals. If you already send traces to X-Ray
@@ -1213,8 +1197,6 @@ directly.
 > — Source: [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html)
 
 > — Source: [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html)
-
-> — Source: [Document History for AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/document-history.html)
 
 ---
 
@@ -1306,7 +1288,7 @@ Examples.
 | Annotations | **Yes** | Used with filter expressions. Record data you want to use to group traces in the console or when calling the `GetTraceSummaries` API |
 | Metadata | No | Can hold values of any type, including objects and lists. Record data you want stored in the trace but **do not need for searching** |
 
-**X-Ray indexes up to 50 annotations per trace.** This figure is still correct.
+**X-Ray indexes up to 50 annotations per trace.**
 
 Annotations and metadata are aggregated at the trace level and can be added to any segment or
 subsegment. You view them in the segment or subsegment details window on the trace details page in
@@ -1508,11 +1490,7 @@ Availability = MTBF / (MTBF + MTTR)
 
 In the formula, a smaller MTTR shrinks the denominator and raises availability.
 
-MTTR does appear in AWS documentation. The Application Insights documentation states that the
-visibility into application health it provides helps reduce the **mean time to repair (MTTR)** when
-troubleshooting.
-
-> — Source: [Detect common application problems with CloudWatch Application Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html)
+MTTR also appears in the Application Insights documentation ([Section 9.1](#91-what-it-does)).
 
 > **What we could not confirm.** We could not confirm whether MTTD, MTTI, MTBF, and the availability
 > formula are defined in this form in AWS official documentation. The acronyms and the formula in this
@@ -1596,12 +1574,15 @@ event source mappings.
 | Regions | All AWS Regions where X-Ray is available |
 | Enabled per | **API stage**. Use the console, the API, or the CLI |
 | Pass-through behavior | If you call an API Gateway API from a service that is already being traced, API Gateway passes the trace through **even if tracing is not enabled on the API** |
+| HTTP API | X-Ray tracing is **not supported** (REST APIs support it) |
 
 > — Source: [Visualize Lambda Event Function invocations using AWS X-Ray](https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html)
 
 > — Source: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
 
 > — Source: [Trace user requests to REST APIs using X-Ray in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html)
+
+> — Source: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
 ### 12.2 Lambda No Longer Sends Traces Automatically 🆕
 
@@ -1659,9 +1640,10 @@ What migrating gets you.
 
 For new and existing applications alike, the documentation recommends the OpenTelemetry SDKs or
 AWS Distro for OpenTelemetry instrumentation for instrumenting, and the OpenTelemetry Collector or the
-CloudWatch agent for collecting data. For Lambda functions use an auto-instrumentation Lambda layer;
-the documentation recommends the AWS Lambda Layer for OpenTelemetry (to use tracing only, set the
-environment variable `OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false`).
+CloudWatch agent for collecting data. For Lambda functions you choose between an
+auto-instrumentation Lambda layer and a manual setup; among the layers, the AWS Lambda Layer for
+OpenTelemetry is the recommended one (to use tracing only, set the environment variable
+`OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false`).
 
 Here is the **concept mapping**, needed to carry what you learned about X-Ray over to
 OpenTelemetry.
@@ -1725,7 +1707,7 @@ still needed to understand existing code.
 | Java | Configure the DynamoDB client and pass the Trace Handler to `AmazonDynamoDBClientBuilder` |
 | Python | The X-Ray SDK for Python has a class named `xray_recorder` that provides the global recorder |
 
-**The Java item uses an SDK that is out of support.** `AmazonDynamoDBClientBuilder` is a client builder
+🔄 **The Java item uses an SDK that is out of support.** `AmazonDynamoDBClientBuilder` is a client builder
 from AWS SDK for Java 1.x, and AWS SDK for Java 1.x reached end of support on December 31, 2025. The
 documentation tells you to migrate to AWS SDK for Java 2.x. The X-Ray SDK for Java documentation says
 that with AWS SDK for Java 2.2 and later you include the `aws-xray-recorder-sdk-aws-sdk-v2` module
@@ -1831,7 +1813,7 @@ If no traces appear in the lab, check in this order.
 | 2 | Does the execution role have `xray:PutTraceSegments` and `xray:PutTelemetryRecords` | [Section 12.1](#121-the-settings-that-turn-tracing-on) |
 | 3 | Is tracing enabled on the API Gateway **stage** | [Section 12.1](#121-the-settings-that-turn-tracing-on) |
 | 4 | Was it filtered out by sampling (the default is 1 per second plus 5%) | [Section 11.4](#114-sampling) |
-| 5 | Are you looking at the Trace Map in the CloudWatch console rather than the X-Ray console | [Section 10.5](#105-the-x-ray-console-is-no-longer-being-developed) |
+| 5 | Have you also checked the Trace Map in the CloudWatch console (traces can be viewed in the X-Ray console too) | [Section 10.5](#105-the-x-ray-console-is-no-longer-being-developed) |
 
 ---
 
@@ -1943,7 +1925,7 @@ Items the class did not cover that this document filled in from official documen
 | The five .NET and SQL problems for which Application Insights points to root-cause candidates | [Section 9.2](#92-the-list-of-common-problems) | The common-problem list the documentation names has to be known | [Detect common application problems with CloudWatch Application Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html) |
 | How trace map node colors appear in each console (the X-Ray console fills nodes, the CloudWatch console outlines them) | [Section 10.4](#104-node-colors-and-error-classification) | Reading the map across the two consoles produces differences | [Using the X-Ray trace map](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html) |
 | The entry saying you can view traces and configure X-Ray from the CloudWatch console (X-Ray document history, January 24, 2022) | [Section 10.5](#105-the-x-ray-console-is-no-longer-being-developed) | It dates the basis for the current path for viewing traces | [Document History for AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/document-history.html) |
-| CloudWatch Application Signals (generally available June 10, 2024), Transaction Search (generally available November 21, 2024), and sending spans to your own log group (document history November 25, 2026) | [Section 10.6](#106-observability-capabilities-that-grew-into-cloudwatch) | The current capabilities that match the "modern development" objective sit outside the tool list | [Application Signals](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html) · [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html) · [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html) · [Document History for AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/document-history.html) |
+| CloudWatch Application Signals (generally available June 10, 2024) and Transaction Search (generally available November 21, 2024) | [Section 10.6](#106-observability-capabilities-that-grew-into-cloudwatch) | The current capabilities that match the "modern development" objective sit outside the tool list | [Application Signals](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html) · [Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html) · [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html) |
 | The 64 kB segment document limit and 30-day retention for traces and service graphs | [Section 11.1](#111-trace-segment-subsegment) and [Section 10.3](#103-the-trace-map) | The size and retention limits of trace data affect design | [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) |
 | Inferred segments and which side's information the edge uses | [Section 11.2](#112-inferred-segments) | The explanation of how the DynamoDB node on the trace map appears is missing | [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) |
 | X-Ray sampling in full (reservoir and rate, the parent-based property) | [Section 11.4](#114-sampling) | It governs tracing cost and overhead yet is missing entirely | [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) · [Configuring sampling rules](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html) |
@@ -1968,6 +1950,5 @@ What we could not confirm in documentation is written down as unconfirmed. We do
 | The `--dimensions` clause on a separate line on slides 17 to 19 | We cannot tell from documentation whether this is slide layout or the command as typed. The corrected command joins it into one command |
 | The current maintenance status of the `AWS.Logger.*` NuGet packages the courseware lists | The AWS Toolkit for Visual Studio documentation introduces the NLog, Log4net, and ASP.NET Core integration packages and says the logging plugins are an open source project, but we could not confirm the full list in [Section 7.6](#76-net-packages-for-shipping-application-logs), including the Serilog integration, or the packages' current maintenance status |
 | The full list of application types CloudWatch Application Insights supports | The overview documentation confirms SQL Server backends, IIS / web tiers, and the existence of SAP (ASE, HANA, NetWeaver) tutorials, but not the full list ([Section 9.1](#91-what-it-does)) |
-| Whether HTTP APIs (API Gateway v2) support X-Ray | The documentation we verified covers **REST APIs**. We could not confirm support for HTTP APIs, so this document describes only the REST API scope ([Section 12.1](#121-the-settings-that-turn-tracing-on)) |
 | CloudWatch's role split | The slide 11 instructor notes list "metrics collection and tracing" as CloudWatch capabilities, while slide 9 assigns tracing to AWS X-Ray. The structure the documentation describes (X-Ray traces viewed in the CloudWatch console) is laid out in [Section 10.5](#105-the-x-ray-console-is-no-longer-being-developed). We did not rule on which statement is right from documentation |
 | Slides that repeat the same body text | Slides 6 and 7 have identical body text with sentences in the notes that the other lacks, slides 17 to 19 have the same body text and terminal example with no notes, and the slide 29 notes repeat the slide 27 explanation. This document merged them into [Section 2.3](#23-the-observability-plan), [Chapter 8](#8-instrumenting-your-application), and [Section 11.7](#117-operational-metric-acronyms) respectively, reflecting the sentences from both slides' notes. It also standardized the module objective wording, which differs in a space |
