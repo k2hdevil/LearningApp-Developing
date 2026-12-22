@@ -59,7 +59,7 @@ AWS 공인 과정 **Developing on AWS** 의 강사용 덱을 검증된 마크다
 | M13 | 모듈 13: 애플리케이션 배포 | Module 13: Deploying Your Application |
 | M14 | 모듈 14: 애플리케이션 관찰 | Module 14: Observing Your Application |
 | M15 | 모듈 15: 과정 마무리 | Module 15: Course Wrap-up |
-| M16 | 모듈 16: 교재 이후 신규 기능 🆕 | Module 16: What Changed Since the Courseware 🆕 |
+| M16 | 모듈 16: 교재에 없던 것과 바뀐 것 🆕 | Module 16: What Is Not in the Courseware or Has Changed 🆕 |
 | M17 | 모듈 17: AI 기반 개발 수명 주기(AI-DLC) 🆕 | Module 17: AI-Driven Development Life Cycle (AI-DLC) 🆕 |
 
 M16 과 M17 은 교재에 없는 모듈입니다. 원본 덱이 없습니다. M16 은 M01~M15 의 변경 사항을 종합해 만들었고, M17 은 `github.com/awslabs/aidlc-workflows` 를 1차 근거로 씁니다. 두 모듈은 교재 대비 변경 사항 집계(238건)에 들어가지 않습니다.

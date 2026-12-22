@@ -219,8 +219,8 @@ export const navigationTree = [
       {
         id: 'M16-NewFeatures_Summary',
         title: {
-          ko: '모듈 16: 교재 이후 신규 기능',
-          en: 'Module 16: What Changed Since the Courseware',
+          ko: '모듈 16: 교재에 없던 것과 바뀐 것',
+          en: 'Module 16: What Is Not in the Courseware or Has Changed',
         },
         type: 'item',
         contentFile: 'M16-NewFeatures_Summary.md',

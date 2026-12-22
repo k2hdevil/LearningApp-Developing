@@ -1,5 +1,5 @@
 {
-  "_note": "M16(교재 이후 신규 기능)은 원본 강사용 덱이 없는 종합 모듈입니다. 근거는 M01~M15 작업 중 실제로 조회해 기록한 페이지를 이어받았습니다. 2026-12-22 재집계에서 38개 URL 을 각 모듈의 같은 날 재검증 기록과 대조했고(reread_on_2026_12_22=false), 시간에 따라 값이 바뀌는 페이지와 값이 어긋난 페이지는 직접 다시 읽었습니다(reread_on_2026_12_22=true). 이 문서에서 새로 조회한 6건(runtime-support-policy, xray-sdk-daemon-timeline, iam-access-policies-types, dotnet-v3-end-of-support, cloudwatch-document-history-dates, sam-connectors-ga)을 더했습니다.",
+  "_note": "M16(교재에 없던 것과 바뀐 것)은 원본 강사용 덱이 없는 종합 모듈입니다. 근거는 M01~M15 작업 중 실제로 조회해 기록한 페이지를 이어받았습니다. 2026-12-22 재집계에서 38개 URL 을 각 모듈의 같은 날 재검증 기록과 대조했고(reread_on_2026_12_22=false), 시간에 따라 값이 바뀌는 페이지와 값이 어긋난 페이지는 직접 다시 읽었습니다(reread_on_2026_12_22=true). 이 문서에서 새로 조회한 6건(runtime-support-policy, xray-sdk-daemon-timeline, iam-access-policies-types, dotnet-v3-end-of-support, cloudwatch-document-history-dates, sam-connectors-ga)을 더했습니다.",
   "module": "M16-NewFeatures_Summary",
   "verified_on": "2026-12-22",
   "synthesized_from": [

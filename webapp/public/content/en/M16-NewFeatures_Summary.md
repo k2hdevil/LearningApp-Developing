@@ -1,4 +1,4 @@
-# Module 16: What Changed Since the Courseware
+# Module 16: What Is Not in the Courseware or Has Changed
 
 ## Developing on AWS
 
