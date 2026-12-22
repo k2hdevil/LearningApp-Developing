@@ -329,6 +329,7 @@ async function main() {
           `복사=${String(m.copyButtons).padStart(2)} 하이라이트=${String(m.highlighted).padStart(4)} ` +
           `출처=${String(m.sources).padStart(2)} 앵커오류=${m.brokenAnchors} ` +
           `목차=${String(m.outline.items).padStart(2)}/${m.outline.broken}` +
+          (m.diagramImages > 0 ? ` 그림=${m.diagramImages}` : '') +
           (bad.length ? `  ← ${bad.join(', ')}` : '') +
           (!bad.length && thin.length ? `  (참고: ${thin.join(', ')})` : '')
       );
