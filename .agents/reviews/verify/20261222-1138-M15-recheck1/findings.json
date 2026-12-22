@@ -1,0 +1,38 @@
+{
+  "module": "M15",
+  "scope": "바뀐 절만 (수정 재검증 1회차)",
+  "base_commit": "3f78d82",
+  "fix_commit": "d92d236",
+  "commit": "43b193b",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 2, "note": 3},
+  "resolved_from_previous": [
+    {"code": "L2", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 171, "note": "AWS Classroom Training '유료' 삭제, 제공 조건을 /training/digital/ 원문 범위로 바꿈. en:173 동일"}
+  ],
+  "findings": [
+    {"severity": "advise", "code": "L3", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 435,
+     "quote": "블로그는 Amazon Q 로 적고, 시험 가이드의 범위 서비스 목록은 같은 자리에 Amazon Quick 을 올려 둡니다",
+     "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html",
+     "suggestion": "'같은 자리'를 빼고 tier1 목록 기준으로 씁니다. 예: 'Amazon Bedrock, Amazon Bedrock AgentCore, Kiro, Amazon Data Firehose, AWS PrivateLink. 블로그는 여기에 Amazon Q 를 더 적지만, 시험 가이드의 범위 서비스 목록에는 Amazon Q 가 없고 Amazon Quick 이 있습니다. 두 이름의 관계는 문서가 밝히지 않습니다.'"},
+    {"severity": "advise", "code": "L3", "file": "webapp/public/content/en/M15-WrapUp_Summary.md", "line": 448,
+     "quote": "The blog writes Amazon Q, and the exam guide's in-scope service list puts Amazon Quick in the same place",
+     "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html",
+     "suggestion": "ko 수정을 그대로 옮깁니다(위 항목과 한 건으로 셈)"},
+    {"severity": "advise", "code": "L7", "file": "pipeline/facts/citations/M15.json", "line": 634,
+     "quote": "dva-c03-schedule-guide: 비교 페이지는 DVA-C03 을 2026년 12월 1일부터 쓰는 시험으로 적는다 (url: developer-associate-03.html)",
+     "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html",
+     "suggestion": "12월 1일 문장을 비교 페이지 URL 항목(dva-c03-domains-guide)으로 옮기거나 별도 항목을 만듭니다. 본문은 고치지 않아도 됩니다"},
+    {"severity": "note", "code": "L2", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 25,
+     "quote": "AWS Certified Developer – Associate 는 DVA-C03 으로 개정되었습니다.",
+     "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html ; https://aws.amazon.com/certification/",
+     "suggestion": "판단 보류. tier1이 뒷받침하지만 9.5(ko:676, en:696)의 '어느 쪽이 최신인지 확인하지 못했습니다'와 수위가 다릅니다. '시험 가이드 기준으로 …'처럼 출처를 앞에 둘 수 있습니다. en:25 동일"},
+    {"severity": "note", "code": "R3", "file": "webapp/public/content/M15-WrapUp_Summary.md", "line": 673,
+     "quote": "PDF 표지에서 … 확인했습니다. 보관 표기는 PDF 표지에서 확인했으나",
+     "evidence": "",
+     "suggestion": "윤문 단계에서 한 번으로 줄입니다. en:693 동일"},
+    {"severity": "note", "code": "C2", "file": "README.md", "line": null,
+     "quote": "check_consistency 불일치 32건 (M16 2.1 표·README 수치)",
+     "evidence": ".agents/tasks/cross-module-notes.md M15-1·M15-2",
+     "suggestion": "M16 재집계 때 처리. 이번 지적 대상 아님"}
+  ]
+}

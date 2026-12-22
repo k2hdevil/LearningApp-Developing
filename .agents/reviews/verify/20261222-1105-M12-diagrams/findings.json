@@ -1,0 +1,31 @@
+{
+  "module": "M12",
+  "scope": "바뀐 절만 (다이어그램 변환 D4)",
+  "commit": "cc368a9",
+  "baseline_ascii_commit": "3b44f36",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 2},
+  "findings": [
+    {"severity": "advise", "code": "L9",
+     "file": "pipeline/diagrams/src/m12-user-pool-identity-pool-flow.py", "line": 23,
+     "quote": "① 로그인 / ① Sign in, (GetId → GetCredentialsForIdentity), ③ 자격 증명으로 호출 / ③ Call with credentials",
+     "evidence": "webapp/public/diagrams/m12-user-pool-identity-pool-flow.ko.png, .en.png (3배 확대: ①·③ 원 테두리와 ② 둘째 줄 여는 괄호가 세로 간선에 닿음)",
+     "suggestion": "소스 23~25행 라벨 앞에 공백을 둔다(예: bi(\"  ① 로그인\", \"  ① Sign in\"), ②는 두 줄 모두 앞 공백). 다시 렌더해 ko·en 확대 확인. 키트 코드는 고치지 않는다"},
+    {"severity": "note", "code": "R9",
+     "file": "pipeline/diagrams/src/m12-user-pool-identity-pool-flow.py", "line": 17,
+     "quote": "Issues temporary AWS credentials (1 hour)",
+     "evidence": "git show 3b44f36:webapp/public/content/en/M12-Access_Summary.md (ASCII: valid 1 hour); en 본문 3.3절 단계 3 'valid for one hour'",
+     "suggestion": "다시 렌더할 때 '(valid for 1 hour)'로 맞춘다"},
+    {"severity": "note", "code": "L9",
+     "file": "webapp/public/diagrams/m12-user-pool-identity-pool-flow.ko.png", "line": null,
+     "quote": "사용자 풀·자격 증명 풀 모두 Cognito 아이콘",
+     "evidence": ".agents/tasks/builder/20261222-1102-M12-diagrams.md",
+     "suggestion": "둘 다 Cognito 구성 요소라 의미는 맞음. 고치지 않아도 된다"}
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    {"id": "H1", "topic": "간선 출발점이 풀로 그려져 행위자(앱)가 드러나지 않음", "opinion": "ASCII 원본·본문 248행과 같은 관점이라 L8 아님. 유지 권장"},
+    {"id": "H2", "topic": "PNG 높이 1661px, check:render 최소 축소 값 없음", "opinion": "ranksep 0.9→0.6 등으로 높이를 줄이는 것을 L9 권고 반영 때 함께 시험"},
+    {"id": "H3", "topic": "7.4절 text 블록 미변환", "opinion": "범위 밖. API 호출 순서이고 아래 표가 같은 정보라 builder 판단에 동의"}
+  ]
+}

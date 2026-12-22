@@ -1,0 +1,31 @@
+{
+  "module": "M13",
+  "scope": "바뀐 절만 (9.1 다이어그램 변환: m13-sam-workflow, m13-template-to-cloud)",
+  "commit": "3c8897d",
+  "baseline_commit": "84d3b37",
+  "conversion_commit": "94ebca1",
+  "sources_reread": 8,
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 3},
+  "findings": [
+    {"severity": "note", "code": "L8", "file": "pipeline/diagrams/src/m13-template-to-cloud.py",
+     "line": 16, "quote": "s.node(CloudformationTemplate, \"AWS SAM 템플릿\", \"AWS SAM template\")",
+     "evidence": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam-overview.html",
+     "suggestion": "SAM 템플릿에 CloudFormation 템플릿 아이콘을 쓴 것은 출처의 'extension of CloudFormation templates'로 뒷받침되고 라벨이 구분하므로 고치지 않아도 됩니다"},
+    {"severity": "note", "code": "R9", "file": "webapp/public/content/M13-DevOps_Summary.md",
+     "line": 1574, "quote": "| 시작 | `sam init` | … / | 배포 | `sam deploy` | …",
+     "evidence": "git show 84d3b37:webapp/public/content/M13-DevOps_Summary.md (ASCII도 '초기화'·'sam deploy --guided')",
+     "suggestion": "표 단계 이름(시작·구축, sam deploy)과 그림(초기화·빌드, sam deploy --guided)의 차이는 변환 전부터 있던 것입니다. 맞추려면 윤문 단계에서 표 쪽을 조정합니다 (en 1579·1582 동일)"},
+    {"severity": "note", "code": "L9", "file": "webapp/public/diagrams/m13-template-to-cloud.ko.png",
+     "line": null, "quote": "AWS CloudFormation (서버리스 변환) / 변경 세트 (배포 전 검토) 라벨 위치",
+     "evidence": "PNG 확대 확인 (ko·en 동일)",
+     "suggestion": "두 줄 라벨이 한 줄 라벨보다 약 10px 높고 CloudFormation 라벨이 아이콘과 약 3px 떨어져 있습니다. 겹침·잘림 없음. 키트 기본 배치라 고치지 않아도 됩니다"}
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    {"id": "H1", "code": "C (check_consistency)", "note": "집계 불일치 32건은 M16·README 재집계(묶음 6) 전 상태이며 이 변환과 무관(출처 줄 수 116 그대로, facts 변경 없음)"},
+    {"id": "H2", "code": "L9", "note": "check:render 최소 축소 값 미수령. m13-sam-workflow 1769x227"},
+    {"id": "H3", "code": "R9", "note": "'위 흐름의 뒷부분' 문단과 그림 사이의 sam build 표 배치는 변환 전과 같음"},
+    {"id": "H4", "code": "R9", "note": "CLI 명령 순서 그림의 변환 적합성. 받아들임"}
+  ]
+}

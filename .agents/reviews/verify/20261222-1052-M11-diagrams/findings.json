@@ -1,0 +1,22 @@
+{
+  "module": "M11",
+  "commit": "3b44f36",
+  "scope": "바뀐 절만 (다이어그램 변환 D3: 6.1절)",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 2},
+  "findings": [
+    {"severity": "note", "code": "R9", "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+     "line": 553, "quote": "The workflow runs log writing and sentiment detection (Comprehend) in parallel.",
+     "evidence": "webapp/public/diagrams/m11-notes-publish-workflow.en.png (label 'Write log entry'); git show 1ae665d ASCII 'write log entry'",
+     "suggestion": "The workflow writes a log entry and runs sentiment detection (Comprehend) in parallel. 로 그림·원본 표현에 맞추는 것을 고려(윤문 단계 처리 가능)"},
+    {"severity": "note", "code": "style", "file": "webapp/public/content/en/M11-Microservices_Summary.md",
+     "line": 554, "quote": "records a transaction (good) or notifies an admin (bad, SES)",
+     "evidence": "webapp/public/content/M11-Microservices_Summary.md:554",
+     "suggestion": "records a transaction if the result is good, or notifies an admin through SES if it is bad 로 ko 구조와 맞추는 것을 고려(윤문 단계 몫)"}
+  ],
+  "unverifiable": [],
+  "deferred": [
+    {"item": "표시 크기 가독성", "reason": "check:render 최소 축소 값이 제공되지 않음", "opinion": "메인 에이전트가 렌더 검사 값으로 확인"},
+    {"item": "② 시작의 의미", "reason": "원 슬라이드의 '시작'은 시작 상태였을 수 있으나 ASCII 원본을 그대로 옮김", "opinion": "L8 위반 아님. 고치지 않아도 됨"}
+  ]
+}

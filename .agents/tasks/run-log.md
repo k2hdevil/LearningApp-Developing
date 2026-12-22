@@ -53,3 +53,13 @@
 | 30 | M06 | 다이어그램 시범 | 시범 검증 PASS(차단 0, 권고 0). 시범에서 나온 개선(T1~T7 중 T1·T3·T4·T5·T6·T7)을 스킬·verifier·렌더 검사에 반영. T2(간선 목록 기계 출력)는 키트 코드 변경이라 하지 않음 | 키트는 읽기 전용 |
 | 31 | M12 | Amazon Cognito Sync deprecations 등재 | deprecations에서 빼고 11.4(더한 점)로 이동. 본문 3.10의 신규 고객 불가 표시는 유지 (verifier 1-b) | 교재에 없는 항목은 N.4로 옮기는 기준을 M08·M11과 맞춤. M12 deprecations (23, 교재 오류 20, 변경 1, 비권장 2, 지원 종료 0) |
 | 32 | M12 | 간접 대조 문구(R6 권고) | 이번 수정 라운드에서 처리 (2-a) | 차단 수정 때 권고를 함께 반영하는 방침 |
+| 33 | M02 | 다이어그램 폭 | D1의 M02 그림(3,055px)이 본문에서 33%로 표시되어 글자가 작음. 클릭 확대로 볼 수 있고 verifier는 PASS. 스킬에 폭 2,200px 이하 권장을 추가. M02 그림 재작업은 최종 보고의 남은 개선 사항으로 기록 | 시범 이후 규칙 |
+| 34 | M13 | `Globals` "전역 변수" 서술 | 삭제를 유지하고 본문의 교정 틀을 중립 문장으로 바꿈 (U1-A) | 문서 Globals 페이지도 "globally declared variables"라고 써서 교재 오류 근거가 약함 |
+| 35 | M13 | 남은 내부 `incorrect` 4건 | `slide6-label-mismatch`·`slide3-slide32-objective-wording`·`slide19-step-count-mismatch`는 N.5로, `objective4-sam-deployment-strategy-gap`은 N.4로 이동. M13 deprecations 18→14 (U2-A) | 표기·셈법 차이는 이미 옮긴 `slide2`·`slide7-slide9`와 같은 부류 |
+| 36 | 전체 | 교재 이름 없는 우회 대조 문구("자주 쓰이는 설명" 열 등) | 허용(현행 유지)하고 위임 규칙 패턴 표에 명시 (U3-B). 따옴표 인용형 "흔한 오해"는 윤문 단계 | 모듈마다 판정이 갈리지 않게 규칙화 |
+| 37 | M05 | 다이어그램 변환 | 바꿀 그림 없음(ASCII 후보 1개는 URL 구조 주석이라 서비스 흐름이 아님). 변경·커밋 없음 | builder 판단, 스킬 기준에 부합 |
+| 38 | M17 전체 검증 PASS(차단 0, 권고 10, 참고 13). 사용자 판단 5항목은 verifier 의견대로 처리: H1 🆕 유지, 내비게이션 제목 🆕 없음, 7장 관련 모듈 열 유지, 분량 유지, 채팅 입력 코드 블록 `bash` 유지(권고는 PASS 뒤 추가 수정 없음 방침) | 메인 에이전트 |
+| 39 | M15 | 1차 검증 FAIL(차단 1: AWS Classroom Training "유료" 근거 없음, 권고 11). 차단과 권고 모두 builder가 수정 | 자율 진행 방침 |
+| 40 | M15 | 보관 처리된 Lambda 백서(2017년 11월 판): deprecations에 등재하지 않고 본문 읽을거리 표에 "2017년 11월 판, AWS 보관(archived)" 표시만 하며 9.5에 근거 기록 방식이 없어 등재하지 않았다고 적음 (verifier 의견 (b)) | PDF를 읽은 도구(curl+pdftotext)가 `fetched_with` 허용 값에 없음 |
+| 41 | M15 | tier1 시험 가이드(docs.aws.amazon.com/aws-certification/)를 근거로 새로 채택 | tier1 우선 규칙, 새 도메인 등재 필요 없음 |
+| 42 | M15 | Advanced Networking – Specialty 종료(2026-12-31)는 N.4 유지. `ended` 등재는 하지 않음. 최종 보고의 후속 항목 | 종료일 전이라 교재 배지 서술이 아직 참 |

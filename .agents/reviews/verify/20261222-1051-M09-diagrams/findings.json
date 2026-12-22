@@ -1,0 +1,41 @@
+{
+  "module": "M09",
+  "scope": "바뀐 절만 (다이어그램 변환 D3: 3.1, 4.5, 5.3, 5.7)",
+  "commit": "2fed185",
+  "base_commit": "1ae665d",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 2, "note": 3},
+  "findings": [
+    {"severity": "advise", "code": "R9", "file": "webapp/public/content/M09-Compute_Summary.md",
+     "line": 718, "also": ["webapp/public/content/en/M09-Compute_Summary.md:718"],
+     "quote": "그림 간선 라벨 ① 이벤트 푸시 / 직접 호출, ② 이벤트 처리 (번호 목록 없음)",
+     "evidence": ".kiro/skills/aws-architecture-diagram/SKILL.md 절차 6단계",
+     "suggestion": "그림 뒤에 ASCII 라벨 정보만 담은 ①② 목록을 ko·en에 추가하거나, 생략 사유를 builder 보고서에 기록"},
+    {"severity": "advise", "code": "R9", "file": "webapp/public/content/M09-Compute_Summary.md",
+     "line": 835, "also": ["webapp/public/content/en/M09-Compute_Summary.md:835"],
+     "quote": "그림 간선 라벨 ① 이벤트 소스 폴링, ② 이벤트 처리 (번호 목록 없음)",
+     "evidence": ".kiro/skills/aws-architecture-diagram/SKILL.md 절차 6단계",
+     "suggestion": "그림 뒤에 ①② 목록 추가(앞 문단과 겹치면 생략 사유 기록)"},
+    {"severity": "note", "code": "L9", "file": "webapp/public/diagrams/m09-event-source-flow.ko.png",
+     "line": null, "also": ["webapp/public/diagrams/m09-event-source-flow.en.png"],
+     "quote": "선택적 응답 / Optional response",
+     "evidence": "PNG 확대: 라벨이 실선(호출)과 점선 사이, 실선 쪽이 약간 더 가까움. 닿지 않음",
+     "suggestion": "원하면 라벨 뒤 빈 줄을 줄여 점선 쪽으로 붙임"},
+    {"severity": "note", "code": "L9", "file": "webapp/public/diagrams/m09-polling-model.ko.png",
+     "line": null, "also": ["webapp/public/diagrams/m09-polling-model.en.png"],
+     "quote": "① 이벤트 소스 폴링 / ① Poll event source",
+     "evidence": "PNG 확대: 라벨 끝과 간선 간격 몇 px. 닿지 않음",
+     "suggestion": "필수 아님. 고친다면 라벨 뒤에 '\\n ' 한 줄"},
+    {"severity": "note", "code": "-", "file": "pipeline/diagrams/LICENSE-NOTES.md",
+     "line": null, "quote": "아이콘 이용 조건 미확인",
+     "evidence": "builder 보고서, 스킬 철칙 4", "suggestion": "할 일 없음"}
+  ],
+  "pending": [
+    {"id": "A", "item": "3.1 선택적 응답 방향 Lambda→이벤트 소스 (ASCII와 반대)", "opinion": "수용. 본문 문장과 https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html 'sends the function's response back to the invoker'"},
+    {"id": "B", "item": "3.1 'API GW' 약어 (본문 표기 Amazon API Gateway)", "opinion": "사실 오류 아님. 다음 손질 때 'API Gateway'로 바꾸기 권함"},
+    {"id": "C", "item": "check_consistency.py 불일치 28건", "opinion": "1ae665d에서도 28건, M09 행 동일. 이번 변환과 무관, M16·README 재집계 단위에서 처리"},
+    {"id": "D", "item": "5.3 en PNG 2,167px 표시 축소율", "opinion": "check:render 최소 축소 값 미제공으로 판단 안 함"},
+    {"id": "E", "item": "4.5 콜드 스타트 그룹 범위가 ASCII 괄호보다 넓음", "opinion": "수용. 본문 '앞의 두 단계가 콜드 스타트'와 4.6 표에 맞음"}
+  ],
+  "unverifiable": []
+}

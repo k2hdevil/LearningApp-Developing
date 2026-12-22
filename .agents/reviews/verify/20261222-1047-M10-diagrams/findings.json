@@ -1,0 +1,27 @@
+{
+  "module": "M10",
+  "scope": "바뀐 절만 (다이어그램 변환 D3, 3.1절)",
+  "commit": "2fed185",
+  "change_commit": "d8de889",
+  "base_commit": "1ae665d",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 2},
+  "machine_checks": {
+    "validate": "pass (ko, en)",
+    "check_parity": "match"
+  },
+  "findings": [
+    {"severity": "note", "code": "R9", "file": "webapp/public/content/M10-Gateway_Summary.md",
+     "line": 232, "quote": "1. **요청 방향**: 클라이언트 → API Gateway → 백엔드(통합 엔드포인트). API Gateway가 권한 부여·구성·계측·변환·매핑을 수행합니다.",
+     "evidence": "webapp/public/content/M10-Gateway_Summary.md:228 (같은 단계를 그림 앞 문장에서도 서술)",
+     "suggestion": "접근성 목록 때문에 생긴 반복이라 유지해도 됨. 줄이려면 윤문 단계에서 228줄을 '요청과 응답 양쪽에서 처리를 수행하며, 이 구성은 개발자의 책임입니다' 정도로 두고 단계는 목록에만 남김. en 같은 줄 동일."},
+    {"severity": "note", "code": "L9", "file": "webapp/public/content/M10-Gateway_Summary.md",
+     "line": 232, "quote": "목록 번호 '1.', '2.' / 그림 라벨 '①', '②'",
+     "evidence": "webapp/public/diagrams/m10-apigw-request-response.ko.png, .en.png",
+     "suggestion": "번호 표기가 달라 대응이 덜 보임. 다른 모듈 관례가 '1.'이면 그대로 둠."}
+  ],
+  "unverifiable": [],
+  "deferred": [
+    {"item": "표시 크기 판독성(check:render 최소 축소 값)", "reason": "메인 에이전트 실행 결과가 프롬프트에 없음"}
+  ]
+}

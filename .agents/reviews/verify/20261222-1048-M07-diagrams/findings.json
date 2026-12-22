@@ -1,0 +1,46 @@
+{
+  "module": "M07",
+  "scope": "바뀐 절만 (다이어그램 변환, 5.1 m07-sdk-request-flow)",
+  "commit": "2fed185",
+  "change_commit": "3cb7fd2",
+  "base_commit": "1ae665d",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 2, "note": 0},
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m07-sdk-request-flow.en.png",
+      "line": 781,
+      "quote": "Response (두 점선 간선 라벨)",
+      "evidence": "PNG 확대: 아래로 휘는 점선이 'Response'의 p 꼬리와 글자 밑부분을 지남. ko '응답'은 닿지 않음",
+      "suggestion": "pipeline/diagrams/src/m07-sdk-request-flow.py에서 응답 간선 라벨에 빈 줄을 더하거나 nodesep/ranksep을 늘려 라벨을 선에서 띄운 뒤 ko·en 다시 렌더"
+    },
+    {
+      "severity": "advise",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m07-sdk-request-flow.ko.png, webapp/public/diagrams/m07-sdk-request-flow.en.png",
+      "line": 781,
+      "quote": "HTTP(S)\\nREST API, Request",
+      "evidence": "PNG 확대: 'REST API' 밑변이 실선에 붙음(ko·en), en 'Request'의 q 꼬리가 실선을 가로지름",
+      "suggestion": "요청 간선 라벨 끝에 빈 줄 추가(예: \"HTTP(S)\\nREST API\\n \", \"Request\\n \")로 선 위로 띄움"
+    }
+  ],
+  "deferred": [
+    {
+      "code": "L8",
+      "file": "pipeline/diagrams/src/m07-sdk-request-flow.py",
+      "quote": "HTTP(S)\\nREST API",
+      "evidence": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKOverview.html, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html",
+      "reason": "두 문서 모두 'REST'를 쓰지 않음(HTTP(S) POST, JSON wire protocol). ASCII 원본에 이미 있던 라벨이라 변환 결함으로 보지 않음",
+      "opinion": "다음 사실 정리 때 'HTTP(S)\\n하위 수준 API' / 'HTTP(S)\\nlow-level API'로 바꾸는 것을 권함"
+    },
+    {
+      "code": "L9",
+      "file": "webapp/public/diagrams/m07-sdk-request-flow.*.png",
+      "reason": "check:render '최소 축소' 값이 프롬프트에 없음",
+      "opinion": "메인 에이전트의 묶음 렌더 검사 결과로 확인"
+    }
+  ],
+  "unverifiable": []
+}

@@ -1,0 +1,426 @@
+{
+  "module": "M17",
+  "target_commit": "af728b0",
+  "commit": "84d3b37",
+  "scope": "전체",
+  "verdict": "PASS",
+  "counts": {
+    "block": 0,
+    "advise": 10,
+    "note": 13
+  },
+  "sources_reread": 13,
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 473,
+      "quote": "이 검사를 낮추는 설정(AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1)이 있고 … / 건너뛴 스테이지에는 게이트도 없습니다(476)",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/04-phases-and-stages.md",
+      "suggestion": "8장 출처에 Phases and Stages (v2.12.0)를 ko·en 함께 더하고 citations aidlc-phases claim에 두 사실을 보탠다. 문장은 그대로 둔다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 473
+        }
+      ],
+      "lines": [
+        473,
+        476
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L1",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 378,
+      "quote": "Kiro CLI (V2) 2.6 이상 | aidlc config --harness kiro-v2 | kiro-cli --v2",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/README.md",
+      "suggestion": "열기 칸을 'kiro-cli --v2(Kiro CLI 2.21.4 이상. 그보다 오래된 버전은 저장소의 Kiro CLI (V2) 가이드 참조)'로 고친다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 378
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 436,
+      "quote": "수동 복사 | 네이티브 aidlc를 설치할 수 없을 때만 씁니다",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/README.md",
+      "suggestion": "'프로젝트 파일을 직접 관리하고 싶거나 네이티브 실행 파일을 설치할 수 없을 때 씁니다'로 조건을 README대로 넓힌다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 436
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 231,
+      "quote": "블로그는 이 설계를 '하드와이어된 고정 워크플로를 피한다'는 원칙으로 설명합니다",
+      "evidence": "https://aws.amazon.com/blogs/devops/open-sourcing-adaptive-workflows-for-ai-driven-development-life-cycle-ai-dlc/",
+      "suggestion": "'이 설계를'을 빼고 블로그에는 원칙 10(고정 워크플로를 두지 않음)과 예시만 귀속한다. 프로필이 그 원칙의 구현이라는 연결은 단정하지 않는다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L2",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 446,
+      "quote": "AI-DLC는 AWS 서비스 전용 방법론이 아닙니다.",
+      "evidence": "7장 출처(Phases·Profiles·Agents)에 직접 근거 없음. README의 provider-independent는 모델 공급자에 대한 말",
+      "suggestion": "문장을 지우고 '저장소가 정의한 스테이지 중 AWS 인프라와 운영을 직접 다루는 것은 다음과 같습니다'로 시작한다(content-rules 7-1).",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 446
+        }
+      ],
+      "judgment_deferred": true
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 406,
+      "quote": "### 6.1 Kiro란 … IDE, CLI, 자율 웹 에이전트로 제공됩니다.",
+      "evidence": "webapp/public/content/M03-Environment_Summary.md:873-885",
+      "suggestion": "6.1을 한 문장과 모듈 3의 6.5절 상호 참조로 줄인다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 406
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 450,
+      "quote": "7장 표의 담당·산출물 열(450~457), 5.5 Bedrock(388)↔8장(486), 폴더 신뢰 6.3(422)↔8장(475), PATH 5.2(347)·6.3(427)·8장(484), 모델 6.2(417)↔8장(472)",
+      "evidence": "문서 안 대조(2.2·2.3 표와 7장 표)",
+      "suggestion": "7장 표는 스테이지/지원 에이전트/관련 모듈만 남기고 산출물은 2.3절 참조로. 5.5의 Bedrock 문장은 지우고 8장 표에만. 8장 폴더 신뢰 행은 6.3절 참조 한 줄로.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 450
+        }
+      ],
+      "lines": [
+        450,
+        388,
+        486,
+        422,
+        475,
+        347,
+        427,
+        484,
+        417,
+        472
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R8",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 434,
+      "quote": "하네스 이름 | 2.11.3 이하와 2.11.4 프리뷰(2026-11-04, 2026-11-05)는 두 Kiro 이름을 반대로 읽습니다 …",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/README.md",
+      "suggestion": "'2.11.3 이하 릴리스는 --harness kiro-ide를 씁니다. kiro-ide는 v2.12.0에서도 Kiro를 가리킵니다.' 한 문장으로 줄인다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 434
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R7",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 531,
+      "quote": "수고하셨습니다. / Well done.",
+      "evidence": "webapp/public/content/M15-WrapUp_Summary.md 마지막 줄과 같은 맺음말",
+      "suggestion": "ko·en에서 함께 지운다(앞의 --- 포함).",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 531
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "C7",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 451,
+      "quote": "3.4 Infrastructure Design … 인프라 명세, IaC 설계 | — (4.5 행 456도 —)",
+      "evidence": "webapp/public/content/M13-DevOps_Summary.md:241 (3. 코드형 인프라와 배포 도구)",
+      "suggestion": "3.4 행 관련 모듈에 '모듈 13'을 넣어 4.1·4.2 행과 기준을 맞춘다. 열은 유지.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 451
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "C6",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 1,
+      "quote": "# 모듈 17: AI 기반 개발 수명 주기(AI-DLC) 🆕 (내비게이션 제목에는 🆕 없음, README 63에는 있음)",
+      "evidence": "content-rules 7-1, agent-delegation 'M17 파일 이름·제목', webapp/public/content/M16-NewFeatures_Summary.md:1",
+      "suggestion": "사용자 판단 표 1·2번. 의견: 지금대로 유지.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L1",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 381,
+      "quote": "opencode 1.18.29 이상",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/README.md",
+      "suggestion": "필요하면 '/ OpenCode 2'를 덧붙인다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 381
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 176,
+      "quote": "서로 의존하지 않는 Unit을 한 묶음으로 병렬로",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/04-phases-and-stages.md",
+      "suggestion": "'의존 대상이 끝난 Unit을 한 묶음으로'가 문서(dependencies are done)에 더 가깝다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 193,
+      "quote": "그래도 계획 승인(Plan Approval), 검증 명령 선택, 모든 실패는 사람에게 남습니다",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/04-phases-and-stages.md",
+      "suggestion": "스켈레톤 승인, 켜진 요약 확인을 더하거나 '예를 들어'로 시작한다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 310,
+      "quote": "Construction의 설계·구현 스테이지는 NOT-READY일 때 기본 두 번까지 고쳐서 다시 검토합니다",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/06-agents.md",
+      "suggestion": "'프로필이 상한을 낮추지 않으면'(bugfix·poc·classic·workshop은 advisory, express는 none)을 덧붙일 수 있다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 310
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 285,
+      "quote": "에이전트 경계마다 정보가 새기 때문입니다",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/blob/v2.12.0/docs/guide/06-agents.md",
+      "suggestion": "'샐 수 있기 때문입니다'로 ko를 en(can leak)·원문(potential information loss point)에 맞춘다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 285
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L3",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 63,
+      "quote": "팀이 기술 결정과 아키텍처 선택을 그 자리에서 정리해 주는 의식 / settles technical decisions",
+      "evidence": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "suggestion": "'실시간으로 명확히 해 주는' / 'clarifies … in real time'이 원문(provides clarification)에 가깝다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L4",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 101,
+      "quote": "블로그가 소개한 구현은 Amazon Q Developer 규칙(Rules)과 Kiro 스티어링(Steering) 파일입니다",
+      "evidence": "pipeline/facts/deprecations/M03.yaml amazon-q-developer-ide-plugins (discouraged, 2027-04-30)",
+      "suggestion": "필요하면 모듈 3의 6.4절 상호 참조를 덧붙인다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "format",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 260,
+      "quote": "```bash + # 하네스의 채팅 입력란에 입력합니다(셸 명령이 아닙니다) (365도 같음)",
+      "evidence": "webapp/public/content/M02-WebApp_Summary.md:299, M04-Permissions_Summary.md:393 (```text 사용, 게이트 통과)",
+      "suggestion": "채팅 입력 블록은 text로 두고 주석 대신 블록 앞 문장으로 안내하는 방법(사용자 판단 표 5번).",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 260
+        }
+      ],
+      "lines": [
+        260,
+        365
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 25,
+      "quote": "v2.12.0(2026년 12월 9일 공개)",
+      "evidence": "https://github.com/awslabs/aidlc-workflows/releases/tag/v2.12.0 ('Promoted from v2.11.6-preview.20261209.1'). 날짜 근거로 적힌 api.github.com은 허용 목록 밖",
+      "suggestion": "citations aidlc-release-2-12-0 section에 릴리스 페이지의 프리뷰 태그 날짜를 근거로 적는다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "copyright",
+      "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+      "line": 123,
+      "quote": "en 2.1 검증 게이트 설명, 5.5(386), 6.1(408), 6.3(422), 6.4(434)",
+      "evidence": "저장소 LICENSE MIT-0(source-domains.yaml 메모). 백서는 한 문장 인용",
+      "suggestion": "조치 필요 없음. en 윤문 때 자기 문장으로 바꾸면 더 좋다.",
+      "also": [],
+      "lines": [
+        123,
+        386,
+        408,
+        422,
+        434
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "README.md",
+      "line": null,
+      "quote": "check_consistency.py 불일치 28건(M16 2.1 표 M02~M13, README 수치)",
+      "evidence": "python3 pipeline/check_consistency.py",
+      "suggestion": "M16 재집계(묶음 6)에서 처리. M17 관련 불일치 없음.",
+      "also": []
+    },
+    {
+      "severity": "note",
+      "code": "C8",
+      "file": "webapp/public/content/M17-AIDLC_Summary.md",
+      "line": 26,
+      "quote": "그래서 H2 장마다 출처를 달고",
+      "evidence": "## Developing on AWS, ## 9 장에는 출처 줄 없음(사실 서술 없음)",
+      "suggestion": "'사실을 담은 H2 장마다'로 좁힌다.",
+      "also": [
+        {
+          "file": "webapp/public/content/en/M17-AIDLC_Summary.md",
+          "line": 26
+        }
+      ]
+    }
+  ],
+  "user_decisions": [
+    {
+      "id": 1,
+      "topic": "H1 🆕와 H1 아래 출처 두 줄",
+      "options": [
+        "(a) 유지",
+        "(b) H1에서 🆕 제거(M16 방식)",
+        "(c) 게이트 6번이 H1을 서두 판정에서 제외"
+      ],
+      "opinion": "(a). content-rules 7-1·위임 규칙이 제목 🆕를 요구. (c)는 게이트 변경이라 메인·사용자 결정"
+    },
+    {
+      "id": 2,
+      "topic": "내비게이션 제목의 🆕",
+      "options": [
+        "(a) 없음 유지(M16과 같음)",
+        "(b) 붙임"
+      ],
+      "opinion": "(a)"
+    },
+    {
+      "id": 3,
+      "topic": "7장 '이 자료의 관련 모듈' 열",
+      "options": [
+        "(a) 유지하고 3.4 행 보완",
+        "(b) 열 삭제"
+      ],
+      "opinion": "(a)"
+    },
+    {
+      "id": 4,
+      "topic": "분량 531줄",
+      "options": [
+        "(a) R2·R3·R7·R8만 반영(약 10~15줄)",
+        "(b) 2.2·2.3 표를 단계 요약으로 축소(약 30줄)"
+      ],
+      "opinion": "(a)"
+    },
+    {
+      "id": 5,
+      "topic": "채팅 입력 코드 블록 태그",
+      "options": [
+        "(a) bash+주석 유지",
+        "(b) text로 변경"
+      ],
+      "opinion": "(b) 약간 우세, (a)도 틀리지 않음"
+    }
+  ]
+}

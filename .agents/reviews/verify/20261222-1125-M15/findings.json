@@ -1,0 +1,293 @@
+{
+  "module": "M15",
+  "commit": "84d3b37",
+  "verdict": "FAIL",
+  "counts": {
+    "block": 1,
+    "advise": 11,
+    "note": 10
+  },
+  "scope": "전체",
+  "sources_reread": 24,
+  "unverifiable": [
+    {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/",
+      "reason": "MCP read 실패(Page failed to be simplified). URL 주장은 curl로 확인"
+    },
+    {
+      "url": "skillbuilder.aws (강의식 과정 리디렉션 대상)",
+      "reason": "허용 목록 밖, 301 대상만 확인"
+    }
+  ],
+  "user_decisions": [
+    {
+      "id": 1,
+      "item": "보관된 Lambda 백서 deprecations 등재 여부",
+      "opinion": "discouraged 등재 권장. fetched_with 허용 값이 없으면 등재하지 않고 본문 표시 + 9.5 기록"
+    },
+    {
+      "id": 2,
+      "item": "tier1 시험 가이드(docs.aws.amazon.com/aws-certification/) 근거 채택",
+      "opinion": "채택 권장(tier1 우선, 새 도메인 아님)"
+    },
+    {
+      "id": 3,
+      "item": "Advanced Networking 종료(2026-12-31) 반영 시점",
+      "opinion": "지금은 N.4 유지, 종료일 뒤 재검증 때 ended 등재"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "block",
+      "code": "L2",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 174,
+      "quote": "AWS Classroom Training (라이브) | … | 유료",
+      "evidence": "https://aws.amazon.com/training/digital/ ; https://aws.amazon.com/training/classroom/ (요금 언급 없음, citations sb-learning-modes에도 없음)",
+      "suggestion": "'유료'를 빼고 문서 범위(대면/가상, 공개/팀 전용 세션)만 두거나 '—'. 요금 근거를 찾으면 citation과 출처 줄 추가",
+      "en_line": 177
+    },
+    {
+      "severity": "advise",
+      "code": "L1",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 419,
+      "quote": "블로그는 도메인 구조는 그대로이고 안에 들어가는 내용이 바뀐다고 안내합니다",
+      "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html (C02 32/26/24/18 → C03 30/26/22/22, Domain 3 'Deployment'→'Testing and Deployment')",
+      "suggestion": "tier1 비교 페이지를 인용해 '도메인 네 개는 유지, 비중과 3번 도메인 이름 변경'으로 고침",
+      "en_line": 433
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 398,
+      "quote": "이 자료는 실제로 그 일정대로 진행되었는지 확인하는 AWS 페이지를 찾지 못했습니다",
+      "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html ('Registration … opened on October 27, 2026'); dva-03-comparison.html ('DVA-C03 exam (in use beginning December 1, 2026)'); 50 scored/15 unscored/720",
+      "suggestion": "표기 설명(ko/en 25)·6.3·9.5(ko 670/en 692)를 tier1 시험 가이드 기준으로 고치고 citations dva-c03-schedule·dva-c03-exam-details 보강",
+      "en_line": 412,
+      "also": [
+        {
+          "file": "webapp/public/content/M15-WrapUp_Summary.md",
+          "line": 25
+        },
+        {
+          "file": "webapp/public/content/M15-WrapUp_Summary.md",
+          "line": 670
+        },
+        {
+          "file": "webapp/public/content/en/M15-WrapUp_Summary.md",
+          "line": 25
+        },
+        {
+          "file": "webapp/public/content/en/M15-WrapUp_Summary.md",
+          "line": 692
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 667,
+      "quote": "현재 제공되는 AWS Certification 전체 목록 | … Professional 범주가 동적으로 로딩되어 읽지 못했습니다",
+      "evidence": "https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html",
+      "suggestion": "9.5 사유 갱신 또는 tier1로 확인한 범위만 정리. 본문 전체 목록 표는 불필요",
+      "en_line": 689
+    },
+    {
+      "severity": "advise",
+      "code": "L4",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 103,
+      "quote": "Serverless Architectures with AWS Lambda (백서) | [PDF](https://d1.awsstatic.com/whitepapers/serverless-architectures-with-aws-lambda.pdf)",
+      "evidence": "PDF 표지(curl+pdftotext 2026-12-22): 'November 2017 / This paper has been archived'",
+      "suggestion": "읽을거리 표에 '2017년 11월 판, 보관 처리' 표시. deprecations 등재 여부는 report.md 7장 1번",
+      "en_line": 105,
+      "needs_user_decision": true
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 140,
+      "quote": "이 과정을 마친 개발자를 위한 후속 과정이 하나 더 있습니다",
+      "evidence": "https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/",
+      "suggestion": "블로그 범위(생성형 AI 개발 기술을 깊게 다루는 강의식 과정)로 줄임. N.4 행(ko 653/en 675)도 함께",
+      "en_line": 142
+    },
+    {
+      "severity": "advise",
+      "code": "C7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 56,
+      "quote": "2장 모듈 이름: 2. AWS에서 웹 애플리케이션 구축 / 3. 개발 환경 시작하기 / 6. 스토리지 애플리케이션 처리 / 8. 데이터베이스 애플리케이션 처리 / 9. 컴퓨팅 서비스 처리 / 10. API Gateway로 리팩터링 / 11. 마이크로서비스 아키텍처 / 12. 사용자에게 액세스 권한 부여",
+      "evidence": "각 모듈 H1, webapp/src/data/navigationTree.js",
+      "suggestion": "모듈 이름을 각 모듈 H1과 같게 맞춤(ko 56~91, en 57~92)",
+      "en_line": 57
+    },
+    {
+      "severity": "advise",
+      "code": "C7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 656,
+      "quote": "레벨 소개 슬라이드의 제목 | … 그 문구를 절 제목으로 씀 | 5.1절",
+      "evidence": "ko:5.1 제목 '네 레벨', en 'The Four Levels'",
+      "suggestion": "행 내용을 실제 제목에 맞추거나 정리",
+      "en_line": 678
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 277,
+      "quote": "Machine Learning Engineer – Associate | … ML 워크로드를 프로덕션에 구현하고 운영화하는 기술을 검증합니다",
+      "evidence": "citations mle-associate-description → https://aws.amazon.com/certification/certified-machine-learning-specialty/ (5.4 출처 줄에 없음)",
+      "suggestion": "5.4 출처 줄에 ML Specialty 페이지 추가",
+      "en_line": 286
+    },
+    {
+      "severity": "advise",
+      "code": "R7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 40,
+      "quote": "### 이 세 줄로는 부족합니다 / 세 줄은 14개 모듈을 대표하기에 너무 짧습니다",
+      "evidence": "—",
+      "suggestion": "소절 삭제, 1장 끝에 '모듈별 표는 2장' 한 줄",
+      "en_line": 40
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 218,
+      "quote": "Developer – Associate 권장 경험 1년 이상(5.1·6.1·6.4 세 번), DevOps Pro 자동 재인증(6.1·6.2 두 번)",
+      "evidence": "—",
+      "suggestion": "5.1 Developer 행 또는 6.1 중복 문장을 빼고 상호 참조",
+      "en_line": 222,
+      "also": [
+        {
+          "file": "webapp/public/content/M15-WrapUp_Summary.md",
+          "line": 339
+        },
+        {
+          "file": "webapp/public/content/M15-WrapUp_Summary.md",
+          "line": 366
+        },
+        {
+          "file": "webapp/public/content/M15-WrapUp_Summary.md",
+          "line": 455
+        }
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R5",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 259,
+      "quote": "2024년에 은퇴한 세 자격증의 시험 준비 자료도 함께 종료되었습니다 … 4월 8일과 4월 29일이었습니다",
+      "evidence": "https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/",
+      "suggestion": "한 문장으로 축약",
+      "en_line": 268
+    },
+    {
+      "severity": "note",
+      "code": "L2",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 335,
+      "quote": "이 과정에 대응하는 자격증입니다",
+      "evidence": "대응을 밝힌 허용 도메인 페이지 없음(과정 페이지는 skillbuilder.aws로 리디렉션)",
+      "suggestion": "판단 보류. 단정을 줄이거나 근거 확보",
+      "en_line": 349,
+      "judgment_deferred": true
+    },
+    {
+      "severity": "note",
+      "code": "R5",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 291,
+      "quote": "베타 버전의 마지막 응시일이 2026년 3월 31일이라고 안내합니다",
+      "evidence": "블로그 2026-03-17 수정본",
+      "suggestion": "지난 베타 일정이라 삭제 가능",
+      "en_line": 302
+    },
+    {
+      "severity": "note",
+      "code": "R3",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 634,
+      "quote": "종료된 자격증에 대해 다시 강조합니다 …",
+      "evidence": "5.3과 중복",
+      "suggestion": "N장 보존 대상. 윤문 때 판단",
+      "en_line": 655
+    },
+    {
+      "severity": "note",
+      "code": "L6",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 25,
+      "quote": "가장 중요한 사실 하나를 앞에 둡니다 ↔ en 'One fact goes first.' / ko:634 '취득일로부터 3년간' ↔ en:655 'valid for three years'",
+      "evidence": "—",
+      "suggestion": "en 한정어 맞춤",
+      "en_line": 25
+    },
+    {
+      "severity": "note",
+      "code": "L5",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 251,
+      "quote": "Advanced Networking – Specialty | 2026년 12월 31일 종료 예정",
+      "evidence": "https://aws.amazon.com/certification/",
+      "suggestion": "종료일 뒤 deprecations ended + N.3 필요(report 7장 3번)",
+      "en_line": 259
+    },
+    {
+      "severity": "note",
+      "code": "notation",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 155,
+      "quote": "### 4.1 무엇인가 (🔄 없음)",
+      "evidence": "9.2 수치 변경 행",
+      "suggestion": "🔄 표기 여부 판단",
+      "en_line": 158
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 672,
+      "quote": "'시험 목록을 게시하지 않는다'는 안내 … 찾지 못해 실지 않았습니다",
+      "evidence": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html (In-Scope/Out-of-Scope 목록, 'does not provide a comprehensive list')",
+      "suggestion": "다음 재검증 때 9.5 행 정리",
+      "en_line": 694
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "README.md",
+      "line": null,
+      "quote": "check_consistency 불일치 32건(M16 2.1 표·README)",
+      "evidence": "cross-module-notes M15-1",
+      "suggestion": "M16 재집계 때 처리"
+    },
+    {
+      "severity": "note",
+      "code": "C5",
+      "file": "README.md",
+      "line": 39,
+      "quote": "검증일 2026년 8월 25일",
+      "evidence": "모듈·citations·deprecations 2026-12-22",
+      "suggestion": "M16·README 재집계 때 처리"
+    },
+    {
+      "severity": "note",
+      "code": "R7",
+      "file": "webapp/public/content/M15-WrapUp_Summary.md",
+      "line": 330,
+      "quote": "수강생이 가장 먼저 묻는 질문이라 여기서 답합니다 / 취득 후 가장 중요한 내용입니다. 모르면 만료됩니다.",
+      "evidence": "—",
+      "suggestion": "윤문 단계",
+      "en_line": 344
+    }
+  ]
+}
