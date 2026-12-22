@@ -43,9 +43,9 @@ This module is the first module on day 3. It is where the pieces built in the pr
 
 | Item | Content |
 |---|---|
-| Module 10 | API management — Configure Amazon API Gateway so that all the services in the application can be connected |
-| **Module 11** | **Building a modern application** — Evaluate the benefits of building a web application using a serverless approach |
-| Module 12 | Granting access to application users — Review how Amazon Cognito controls user access to AWS resources |
+| Module 10 | API management: Configure Amazon API Gateway so that all the services in the application can be connected |
+| **Module 11** | **Building a modern application**: Evaluate the benefits of building a web application using a serverless approach |
+| Module 12 | Granting access to application users: Review how Amazon Cognito controls user access to AWS resources |
 | Lab 6 | Authenticating users with Amazon Cognito |
 
 Days 1 and 2 covered the following. This module revisits those pieces from an architectural point of view.
@@ -104,7 +104,7 @@ The three pillars are shown below. This module covers the first two; the develop
 |---|---|---|
 | Architecture pattern | Microservices (completely independent) | [Section 3](#3-from-monolith-to-microservices) |
 | Operating model | Serverless | [Section 4](#4-the-serverless-operating-model) |
-| Software delivery | DevOps — plan → code → build → test → release → deploy → operate → monitor | [Section 3.9](#39-software-delivery-devops) |
+| Software delivery | DevOps: plan → code → build → test → release → deploy → operate → monitor | [Section 3.9](#39-software-delivery-devops) |
 
 ### 2.2 The Four Goals of a Modern Application
 
@@ -117,13 +117,13 @@ These are the four characteristics a modern application aims for.
 | Resilience | Resilience applies across the whole lifecycle and through deployment. Because resilience is built into the application by default, the application can respond quickly and recover after a failure |
 | Security | Because security is set per service, security is maintained at both the application and lifecycle level |
 
-The AWS whitepaper `Implementing Microservices on AWS` (published July 31, 2023) describes the same direction. Microservices rely on small, loosely coupled services that communicate through well-defined APIs and are managed by autonomous teams, and the benefits are improved scalability, resilience, and flexibility along with faster development cycles. The whitepaper explains that a microservices architecture combines concepts from several disciplines — agile software development, service-oriented architecture, API-first design, and CI/CD — and often includes the Twelve-Factor App design pattern.
+The AWS whitepaper `Implementing Microservices on AWS` (published July 31, 2023) describes the same direction. Microservices rely on small, loosely coupled services that communicate through well-defined APIs and are managed by autonomous teams, and the benefits are improved scalability, resilience, and flexibility along with faster development cycles. The whitepaper explains that a microservices architecture combines concepts from several disciplines (agile software development, service-oriented architecture, API-first design, and CI/CD) and often includes the Twelve-Factor App design pattern.
 
 > — Source: [Implementing Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html)
 
 ### 2.3 What Is a Microservice
 
-Contrasting monoliths and microservices in one line each looks like this.
+The table below contrasts monoliths and microservices in one line each.
 
 | Item | Summary |
 |---|---|
@@ -141,9 +141,9 @@ Of these, the point that services are small and loosely coupled points the same 
 
 ### 2.4 Microservices Are Not Always the Answer 🆕
 
-Looking only at the benefits of microservices misses a caveat that the whitepaper adds. While microservices offer many benefits, you **must evaluate the requirements and cost of each use case, and in some cases a monolithic architecture or another approach may be more appropriate, so the decision must be made case by case with the scale, complexity, and specific use case in mind.**
+The whitepaper adds a caveat that should be read alongside the benefits of microservices. While microservices offer many benefits, you **must evaluate the requirements and cost of each use case, and in some cases a monolithic architecture or another approach may be more appropriate, so the decision must be made case by case with the scale, complexity, and specific use case in mind.**
 
-This caveat matters for two reasons.
+The caveat applies for two reasons.
 
 | Reason | Content |
 |---|---|
@@ -167,7 +167,7 @@ A monolith has nine characteristics. The left column is the characteristic; the 
 | State exists per runtime instance | If an instance holds state, horizontal scaling is hard |
 | Single technology stack | You cannot pick a more suitable language or runtime per function |
 | Limited data options | One data store has to serve every access pattern |
-| Organized around technical layers | Teams are split by technical domain — UI, middleware, DB — rather than by business function |
+| Organized around technical layers | Teams are split by technical domain (UI, middleware, DB) rather than by business function |
 | Deployment complexity | You can only deploy at the speed of the slowest component |
 | Rigid deployment schedule | Several teams are tied to a single deployment schedule |
 | Operational overhead | The whole thing has to be operated together |
@@ -180,11 +180,11 @@ The representative example is the classic three-tier architecture, with "process
 | Business logic | The application server |
 | Data | Contains the data access objects that access the database server |
 
-The conclusion: while this architecture is functional, if the business changes and grows quickly you cannot launch or update the application as fast as you would like.
+While this architecture is functional, if the business changes and grows quickly you cannot launch or update the application as fast as you would like.
 
 ### 3.2 Microservices Architecture
 
-Placing the seven microservices characteristics next to the monolith items makes it clear what is being changed.
+Placing the seven microservices characteristics next to the monolith items shows what is being changed.
 
 | Item | Monolith | Microservices |
 |---|---|---|
@@ -196,11 +196,11 @@ Placing the seven microservices characteristics next to the monolith items makes
 | Organizing principle | Organized around technical layers | Organized around business capabilities |
 | Operations | Operational overhead | Serverless and automated operating model |
 
-There is something the table can hide.
+The following passage explains how the layers are organized.
 
 > A modern application consists of many of the same components found in a monolithic application, such as the data, logic, and presentation layers. But there are also some key differences. Each microservice is clearly distinct from the others, and each has its own persistence mechanism.
 
-In other words the layers do not disappear. Instead of cutting horizontally across the layers, you **cut vertically by business capability, and each slice owns its own data store.**
+In other words the layers do not disappear, and instead of cutting horizontally across them you **cut vertically by business capability, and each slice owns its own data store.**
 
 The characteristic "state is stored externally" ties directly to serverless compute. The AWS decision guide states that a Fargate container can maintain in-memory state during execution, while **Lambda is stateless by design and requires external storage.**
 
@@ -219,15 +219,15 @@ A microservices architecture has six benefits. The sub-items are included.
 | Improved availability and resilience | Fault isolation is improved |
 | Organization around business capability | Services from other applications can be reused |
 
-The basis for the list, in one line: because microservices are small, independent units, they provide the following benefits.
+These benefits come from microservices being small, independent units.
 
 ### 3.4 Service Boundaries and Domain-Driven Design 🆕
 
 The ways to start new development are as follows:
 
 - Build a culture of accountability so you can experiment
-- Use microservices to compose the application into individual pieces — well-defined interfaces through APIs / each microservice optimized for a single function / each service separate from the others
-- For example: domain-driven design — a microservice's function lives inside a domain context / define the integration points with other domains
+- Use microservices to compose the application into individual pieces: well-defined interfaces through APIs / each microservice optimized for a single function / each service separate from the others
+- For example: domain-driven design: a microservice's function lives inside a domain context / define the integration points with other domains
 
 The **REL03-BP02** best practice in the AWS Well-Architected Framework turns domain-driven design into actionable guidance. When you align service boundaries to business domains instead of technical layers such as the user interface or the database, each team owns a coherent slice of functionality and can set its own reliability requirements. The central concept of domain-driven design (DDD) is the **bounded context**, a boundary within which a domain model and its language stay consistent and self-contained. When a service maps to one bounded context, the team that owns it can reason about failures and deploy changes without negotiating with other domains.
 
@@ -255,7 +255,7 @@ Integration divides into two categories.
 | API driven | Synchronous | Applications and services connect and communicate through APIs (AWS services provide service APIs) / HTTP and HTTPS communication protocols |
 | Event driven | Asynchronous | A message signaling that something happened (AWS resources can generate events on state change) / consumers subscribe to events / providers produce events |
 
-The four considerations are worth carrying over verbatim.
+There are four considerations.
 
 - Modern applications use both types of integration.
 - Are you communicating within a service or between services? Services are generally wrapped in APIs but use messages and events internally.
@@ -300,7 +300,7 @@ Pipes and event buses are often used together. For example, a pipe whose source 
 
 #### Choosing an SQS Queue Type
 
-When you place a queue between microservices you have to choose one of two types. This is the real decision point.
+When you place a queue between microservices you have to choose one of two types.
 
 | Item | Standard queue | FIFO queue |
 |---|---|---|
@@ -320,9 +320,9 @@ The guidance for decoupling:
 - Minimize dependencies on the monolith
 - Separate complex dependencies early
 - Separate functionality that changes frequently
-- For example: the strangler fig design pattern — a phased approach / progressively replace existing functionality with microservices
+- For example: the strangler fig design pattern: a phased approach / progressively replace existing functionality with microservices
 
-The premise to emphasize: decoupling a monolithic application requires a careful, incremental process.
+Decoupling a monolithic application requires a careful, incremental process.
 
 The documentation describes the strangler fig pattern as a way, introduced by Martin Fowler, of **managing risk** when modernizing or rewriting a large monolithic system. The procedure is as follows.
 
@@ -356,7 +356,7 @@ The "publish note workflow" in [Section 6.1](#61-orchestrating-complex-distribut
 | On failure | If a step fails, the orchestrator runs a **compensatory transaction** to return the data to its initial state |
 | Implementation | When the transaction is distributed across several databases you can implement saga orchestration with **AWS Step Functions**; the sample solution uses a Standard workflow |
 
-It is not free. The considerations the documentation lists are as follows.
+Saga orchestration also has considerations to weigh. The considerations the documentation lists are as follows.
 
 | Consideration | Content |
 |---|---|
@@ -370,14 +370,14 @@ It is not free. The considerations the documentation lists are as follows.
 
 ### 3.9 Software Delivery: DevOps
 
-Contrasting the single pipeline of a monolith with the independent per-service pipelines of microservices looks like this.
+The table below contrasts the single pipeline of a monolith with the independent per-service pipelines of microservices.
 
 | Category | Pipeline |
 |---|---|
 | Monolith | A **single** deployment pipeline shared by several teams (build → test → release → monitor) |
 | Microservices | An **independent** pipeline per service |
 
-Expanding on that contrast:
+This contrast is explained as follows:
 
 > Legacy applications have a single deployment pipeline shared by several teams. That process mostly creates a bottleneck. Teams that are empowered to move fast can deploy new features continuously, in most cases several times a day.
 > Operating an application that deploys several times a day is different from running an application that deploys once or twice a year. In a DevOps model, the development and operations teams share service ownership and joint responsibility.
@@ -426,7 +426,7 @@ Moving to serverless makes some operational tasks go away while others stay. The
 | Continuous server patching, security, and monitoring | Server patching goes away. Application security and monitoring stay |
 | Application monitoring and maintenance | **Stays.** The scope narrows from servers to the application |
 
-The result: with that overhead reduced, developers can invest more time and effort in building scalable, reliable products.
+With that overhead reduced, developers can invest more time and effort in building scalable, reliable products.
 
 > — Source: [Serverless on AWS](https://aws.amazon.com/serverless/)
 
@@ -442,9 +442,9 @@ The benefits of serverless computing summarize into four items, and expanding th
 | High availability and fault tolerance built in | Easy to write, deploy, and secure |
 | — | Enables best practices (events, stateless functions) |
 
-The scaling portion of the supplementary explanation is especially important.
+The scaling portion of the supplementary explanation is as follows.
 
-> You can scale your application automatically. Or you can scale your application by adjusting capacity — turning units of consumption (for example throughput, memory) on and off — rather than by individual server units.
+> You can scale your application automatically. Or you can scale your application by adjusting capacity, turning units of consumption (for example throughput, memory) on and off, rather than by individual server units.
 > Serverless applications have availability and fault tolerance built in. You do not need to design these capabilities, because the services running your application provide them by default.
 
 ### 4.4 The Serverless Application Stack
@@ -503,7 +503,7 @@ The serverless service selection guide offers the same criterion. If a microserv
 
 ### 5.1 The Application Built in This Course
 
-Gathering the application built throughout the course onto one page looks like this. The application built in this course is a modern application that is cloud native and serverless.
+The table below gathers the application built throughout the course onto one page. The application built in this course is a modern application that is cloud native and serverless.
 
 | Element | Content |
 |---|---|
@@ -511,7 +511,7 @@ Gathering the application built throughout the course onto one page looks like t
 | Application functions | List / Search / Delete / Create·Update / Dictate |
 | AWS services | Amazon API Gateway, Amazon Cognito, IAM, DynamoDB, Amazon Polly, AWS X-Ray, AWS SAM, Amazon CloudWatch |
 
-What is absent shows the character of this application best: **because it is serverless, there is no load balancer and no server.**
+**Because it is serverless, there is no load balancer and no server.**
 
 API Gateway, the entry point for this application, was covered in module 10. API Gateway provides both REST APIs and HTTP APIs, which differ in features and pricing, and the documentation compares the features of the two types side by side. Which type you choose is the entry point design for this application.
 
@@ -519,7 +519,7 @@ API Gateway, the entry point for this application, was covered in module 10. API
 
 ### 5.2 Modern Application Characteristics in This Application
 
-Six modern application characteristics apply to this application. Attaching where each one shows up in this application makes them much easier to read.
+Six modern application characteristics apply to this application. The right column attaches where each one shows up in this application.
 
 | Characteristic | In this application |
 |---|---|
@@ -538,9 +538,9 @@ That leaves the question open: what else could you do? Step Functions in the nex
 
 ### 6.1 Orchestrating Complex Distributed Workflows
 
-The one-line summary: manage the state of distributed tasks while reducing application code and improving resilience.
+AWS Step Functions manages the state of distributed tasks while reducing application code and improving resilience.
 
-The problem comes first.
+The problem Step Functions addresses is as follows.
 
 > Modern cloud applications are typically composed of many services and components. As an application grows, you have to write more and more code to coordinate the interactions of all those components.
 
@@ -554,7 +554,7 @@ A representative example is a "publish note workflow." The flow is as follows.
 4. Depending on whether the result is good or bad, the workflow records a transaction (good) or notifies an admin (bad, SES).
 
 
-The theme of this section, in one sentence: AWS Step Functions provides serverless orchestration of these interactions.
+AWS Step Functions provides serverless orchestration of these interactions.
 
 The API Gateway that receives the client POST in this flow is the same service covered in module 10. API Gateway is also an optimized integration target for Step Functions, and it can serve as the entry point that invokes a synchronous Express workflow ([Section 6.4](#64-workflow-types-standard-and-express) · [Section 8.2](#82-optimized-integrations-and-aws-sdk-integrations)).
 
@@ -564,7 +564,7 @@ The API Gateway that receives the client POST in this flow is the same service c
 
 ### 6.2 Business Logic Orchestration Patterns
 
-There are six business logic orchestration patterns. The state type or field that actually implements each is added on the right.
+There are six business logic orchestration patterns. The state type or field that implements each is added on the right.
 
 | Pattern | Notation | State or field that implements it |
 |---|---|---|
@@ -575,11 +575,11 @@ There are six business logic orchestration patterns. The state type or field tha
 | Wait | Wait for a duration, a timestamp, or dynamically (A) | The `Wait` state |
 | Exception handling | Try/Catch/Finally (A) | The `Catch` field ([Section 7.8](#78-error-handling-retry-and-catch)) |
 
-The criterion: instead of writing code through a Lambda function that handles business logic, retries, and timeouts, you can use Step Functions. That choice has a cost, so read it together with the billing model in [Section 6.6](#66-pricing-model).
+Instead of writing code through a Lambda function that handles business logic, retries, and timeouts, you can use Step Functions. That choice has a cost, so read it together with the billing model in [Section 6.6](#66-pricing-model).
 
 ### 6.3 The Definition of Step Functions
 
-The definition of Step Functions agrees with the official documentation. Distinguishing the terms precisely is the most important thing in this module.
+The definition of Step Functions agrees with the official documentation. Distinguishing the terms precisely is important in this module.
 
 | Term | Definition |
 |---|---|
@@ -605,7 +605,7 @@ The workflow manages the following five things.
 
 ### 6.4 Workflow Types: Standard and Express 🆕
 
-Workflow types are an easy thing to miss. When you create a state machine you **must choose Standard (the default) or Express, and that type cannot be changed after creation.** It is the choice on the first screen in the lab.
+When you create a state machine you **must choose Standard (the default) or Express, and that type cannot be changed after creation.** It is the choice on the first screen in the lab.
 
 | Item | Standard | Express |
 |---|---|---|
@@ -641,7 +641,7 @@ Defining a workflow is a three-step process.
 
 🔄 Two points to note: the tool name and the ASL reference documentation.
 
-**First, the tool name.** The official name is **Workflow Studio** (not "State Function Workflow Studio"). Besides the Step Functions console, you can use it inside **AWS Infrastructure Composer** and through the **AWS Toolkit for VS Code**, and in VS Code you can also test individual states.
+First, the official name of the tool is **Workflow Studio**. Besides the Step Functions console, you can use it inside **AWS Infrastructure Composer** and through the **AWS Toolkit for VS Code**, and in VS Code you can also test individual states.
 
 | Workflow Studio | Content |
 |---|---|
@@ -649,13 +649,13 @@ Defining a workflow is a three-step process.
 | What it does | Add, edit, and configure states; set input and output filters; transform results; configure error handling |
 | Definition generation | When you modify a state, Workflow Studio **validates and automatically generates** the state machine definition |
 | Three modes | **Design · Code · Config** |
-| States browser — Actions tab | A list of **task states** that connect to third-party HTTP endpoints and AWS APIs |
-| States browser — Flow tab | The `Choice` · `Parallel` · `Map` · `Pass` · `Wait` · `Success` · `Fail` **flow states** |
-| States browser — Patterns tab | **Reusable building blocks** that are ready to use |
+| States browser: Actions tab | A list of **task states** that connect to third-party HTTP endpoints and AWS APIs |
+| States browser: Flow tab | The `Choice` · `Parallel` · `Map` · `Pass` · `Wait` · `Success` · `Fail` **flow states** |
+| States browser: Patterns tab | **Reusable building blocks** that are ready to use |
 
 > — Source: [Developing workflows in Step Functions Workflow Studio](https://docs.aws.amazon.com/step-functions/latest/dg/workflow-studio.html)
 
-**Second, the ASL reference documentation.** The ASL specification is also published at `states-language.net`, which is not an AWS domain, but the official AWS documentation has an ASL page as well, and that page references both the Amazon States Language Specification and `Statelint`, a tool that validates ASL code.
+Second, the ASL specification is also published at `states-language.net`, which is not an AWS domain, but the official AWS documentation has an ASL page as well, and that page references both the Amazon States Language Specification and `Statelint`, a tool that validates ASL code.
 
 | Amazon States Language | Content |
 |---|---|
@@ -669,7 +669,7 @@ The run-and-monitor path matches the documentation: in the AWS Management Consol
 
 ### 6.6 Pricing Model 🆕
 
-The Step Functions billing model is often overlooked. Yet because [Section 6.2](#62-business-logic-orchestration-patterns) recommended using Step Functions instead of writing code through a Lambda function that handles business logic, retries, and timeouts, you need to know **what retries are billed as** in order to make that design decision.
+Because [Section 6.2](#62-business-logic-orchestration-patterns) said you can use Step Functions instead of writing code through a Lambda function that handles business logic, retries, and timeouts, you need to know **what retries are billed as** in order to make that design decision.
 
 | Item | Standard | Express |
 |---|---|---|
@@ -755,11 +755,11 @@ A task state can be understood as "how JSON information moves through a task sta
 | Lambda functions | [Section 8.4](#84-the-optimized-lambda-integration) |
 | Activity workers | [Section 8.5](#85-activity-workers) |
 
-The data flow can be summarized in a single passage.
+The data flow is described as follows.
 
 > In a state machine, all work is performed through tasks. AWS Step Functions lets you coordinate work across multiple tasks. Input information is passed in through InputPath. The relevant parameters are resolved and the state is set. Then the code is invoked. ResultPath determines what happens with the output data.
 
-One point deserves to be stated precisely here. **In a state machine all work is performed by tasks, and a task may invoke a Lambda function or may invoke another service.** It is not "all work is performed by Lambda functions."
+**In a state machine all work is performed by tasks, and a task may invoke a Lambda function or may invoke another service.**
 
 > — Source: [What is Step Functions?](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)
 
@@ -823,7 +823,7 @@ The `Choice` state is summarized as "chooses the appropriate branch of the flow,
 | `Default` | Optional (**recommended**) | The name of the state to transition to when no Choice Rule evaluates to `true` |
 | `End` | **Not supported** | A `Choice` state does not support the `End` field, and `Next` is used only inside the `Choices` field |
 
-The most important pitfall: **if no `Choices` evaluates to `true` and there is no `Default`, the state cannot be exited and the state machine throws an error.** The example in [Section 7.7](#77-example-iterating-a-loop-with-lambda) specifying `Default: Done` matches the documentation's recommendation.
+**If no `Choices` evaluates to `true` and there is no `Default`, the state cannot be exited and the state machine throws an error.** The example in [Section 7.7](#77-example-iterating-a-loop-with-lambda) specifying `Default: Done` matches the documentation's recommendation.
 
 The form of a Choice Rule depends on the query language.
 
@@ -1013,7 +1013,7 @@ Retries are not free. In a Standard workflow **each retry is billed as an additi
 
 ### 8.1 The Three Integration Patterns 🆕
 
-The three integration patterns are often described **without their official names or their ASL notation.** In the lab you need those names the moment you add a suffix to a resource URI.
+The official names and ASL notation of the three integration patterns are as follows. In the lab you need those names the moment you add a suffix to a resource URI.
 
 | Official pattern name | Description | ASL resource URI notation | Standard | Express |
 |---|---|---|---|---|
@@ -1049,7 +1049,7 @@ Step Functions integrations come in **two distinct types.**
 | Error names | Per service | The **`ServiceName.ErrorName`** format. Step Functions always appends the `Exception` suffix even when the service does not use it (for example `S3.BucketAlreadyExistsException`) |
 | IAM policies | Generated automatically | **Not generated automatically.** You must configure the role policy yourself after creating the state machine |
 
-Pay attention to that last row. If you do not configure the role policy yourself, a state machine that uses an AWS SDK integration can be created but its execution can fail with a permissions error. The documentation also **recommends** using optimized integrations when possible.
+If you do not configure the role policy yourself, a state machine that uses an AWS SDK integration can be created but its execution can fail with a permissions error. The documentation also **recommends** using optimized integrations when possible.
 
 ```json
 {
@@ -1124,7 +1124,7 @@ The second ASL definition of a sequential workflow. It reads a value with Dynamo
 }
 ```
 
-The behavior of this definition: the state machine starts at the `DynamoDB GetItem` state. The task is performed by a resource identified by an ARN, and the `TableName: NoteInventory` and `Key` parameters pull values from the input with `.$` notation. The retrieved item is added to `ResultPath` (`$.DynamoDB`). If an error occurs, `Catch` catches it and sends the flow to the `Fail` state; on success the flow continues to the `Lambda Invoke` state, which has a `Retry` block.
+This definition behaves as follows. The state machine starts at the `DynamoDB GetItem` state. The task is performed by a resource identified by an ARN, and the `TableName: NoteInventory` and `Key` parameters pull values from the input with `.$` notation. The retrieved item is added to `ResultPath` (`$.DynamoDB`). If an error occurs, `Catch` catches it and sends the flow to the `Fail` state; on success the flow continues to the `Lambda Invoke` state, which has a `Retry` block.
 
 The `Retry` block (`Lambda.ServiceException`, `Lambda.AWSLambdaException`, `Lambda.SdkClientException`, `IntervalSeconds` 2, `MaxAttempts` 6) and the `Catch` block (`ErrorEquals: States.ALL`) match the field structure the documentation describes.
 
@@ -1170,11 +1170,11 @@ If you use the `Qualifier` parameter or specify a version or alias in `FunctionN
 
 ### 8.5 Activity Workers 🆕
 
-The things a task state can invoke also include an "activity worker." That is **Activities** — a way to have the task of a state machine performed by **a worker that runs outside Step Functions.**
+The things a task state can invoke also include an "activity worker." That is **Activities**, a way to have the task of a state machine performed by **a worker that runs outside Step Functions.**
 
 | Item | Content |
 |---|---|
-| What can be a worker | An EC2 instance, Amazon ECS, a mobile device — **any application that can make an HTTP connection** |
+| What can be a worker | An EC2 instance, Amazon ECS, a mobile device, or **any application that can make an HTTP connection** |
 | How to create one | Creating an activity through the console or a **`CreateActivity`** call gives you an ARN to use in a task state |
 | Behavior | When Step Functions reaches an activity task state, the workflow **waits until an activity worker polls for the task** |
 | Polling | The activity worker polls with **`GetActivityTask`** and receives `input` and `taskToken` in the response |
@@ -1184,7 +1184,7 @@ The things a task state can invoke also include an "activity worker." That is **
 | Long-running work | Setting a long `TimeoutSeconds` and sending `SendTaskHeartbeat` periodically lets an activity wait **up to one year** for completion |
 | Timeout | When a task times out, Step Functions invalidates the task token, and API calls using an expired token fail with a **`TaskTimedOut`** exception |
 
-Remember one constraint: **Activities are supported only in Standard workflows** ([Section 6.4](#64-workflow-types-standard-and-express)).
+There is one constraint: **Activities are supported only in Standard workflows** ([Section 6.4](#64-workflow-types-standard-and-express)).
 
 > — Source: [Learn about Activities in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html)
 
@@ -1262,7 +1262,7 @@ There is a way to check a single state without running the whole state machine.
 
 #### Two Unsupported Tools
 
-The two tools you run into first when looking for a local testing approach are **explicitly marked unsupported** in the current documentation. They are worth knowing about.
+The two tools you run into first when looking for a local testing approach are **explicitly marked unsupported** in the current documentation.
 
 | Tool | Status | Content |
 |---|---|---|
@@ -1402,7 +1402,7 @@ This module has no courseware items that are discouraged or no longer supported.
 
 ### 10.5 Items We Could Not Verify
 
-We record these honestly. Confirm them before stating them definitively in class.
+The items below could not be confirmed. Confirm them before stating them definitively in class.
 
 | Item | Status |
 |---|---|
