@@ -40,7 +40,7 @@ After completing this module, you should be able to do the following:
 - Construct an AWS Serverless Application Model (AWS SAM) template to deploy a serverless application
 - Describe the various AWS SAM deployment strategies
 
-The practical content behind the fourth objective, "Describe the various **AWS SAM** deployment strategies" — namely **how to declare a deployment strategy in a SAM template** — is covered in [Section 10](#10-deployment-strategies) from official documentation. That section handles deployment types, compute platforms, and predefined configurations first, then fills in how to declare them in a SAM template.
+The practical content behind the fourth objective, "Describe the various **AWS SAM** deployment strategies," namely **how to declare a deployment strategy in a SAM template**, is covered in [Section 10](#10-deployment-strategies) from official documentation. That section handles deployment types, compute platforms, and predefined configurations first, then covers how to declare them in a SAM template.
 
 ### Where This Module Sits
 
@@ -48,9 +48,9 @@ This module comes last on day 3. It is where the serverless application built in
 
 | Item | Content |
 |---|---|
-| Module 11 | Building modern applications — evaluating the benefits of building web applications the serverless way |
-| Module 12 | Granting access to application users — reviewing how Amazon Cognito controls user access to AWS resources |
-| **Module 13** | **Deploying your application** — identifying the AWS services and features used to deploy a web application |
+| Module 11 | Building modern applications: evaluating the benefits of building web applications the serverless way |
+| Module 12 | Granting access to application users: reviewing how Amazon Cognito controls user access to AWS resources |
+| **Module 13** | **Deploying your application**: identifying the AWS services and features used to deploy a web application |
 | Lab 6 | Capstone - completing the application build |
 
 ### What This Module Covers
@@ -96,7 +96,7 @@ Here are the eight points to look at first in this module. The evidence for each
 
 ### 1.2 Terminology 🆕
 
-Terms that first appear in this module — continuous integration, infrastructure as code, change set, deployment configuration — are defined here from official documentation.
+Terms that first appear in this module (continuous integration, infrastructure as code, change set, deployment configuration) are defined here from official documentation.
 
 | Term | Definition |
 |---|---|
@@ -203,7 +203,7 @@ DevOps has six benefits. **We could not secure evidence for these six items in t
 | 5 | Improved collaboration | Build more effective teams under a DevOps cultural model that emphasizes values such as **ownership and accountability**. For example, reduce the **handover period** between development and operations teams, or write code with the environment it runs in in mind |
 | 6 | Security | Move quickly while retaining control and preserving compliance. **Automated compliance policies, fine-grained controls, and configuration management techniques** let you adopt a DevOps model without giving up security. For example, **infrastructure as code and policy as code** let you define and track compliance at scale |
 
-Of the six, the practices named in items 3 (monitoring and logging), 4 (infrastructure as code), and 6 (configuration management) come back in [Section 2.5](#25-devops-practices). In other words, if these benefits are the "why," the practices in the next section are the "with what."
+Of the six, the practices named in items 3 (monitoring and logging), 4 (infrastructure as code), and 6 (configuration management) come back in [Section 2.5](#25-devops-practices). If these benefits are the "why," the practices in the next section are the "with what."
 
 ### 2.5 DevOps Practices 🆕
 
@@ -230,7 +230,7 @@ The definition sentences in the table above were not verified on this page. What
 | Infrastructure as code | Confirmed. The page mentions it as an infrastructure automation practice. Its definition was verified on a separate page in [Section 3.1](#31-infrastructure-as-code) |
 | Monitoring and logging | Confirmed. The documentation describes it as helping engineers track application and infrastructure performance so they can respond to problems quickly |
 | Communication and collaboration | Corresponds to the cultural philosophy section's statements about removing silos and communicating frequently |
-| — | 🆕 **Configuration management** — mentioned together with infrastructure as code as an infrastructure automation practice |
+| — | 🆕 **Configuration management**: mentioned together with infrastructure as code as an infrastructure automation practice |
 
 The documentation also states that **the combination of microservices and increased release frequency** greatly increases the number of deployments and creates operational challenges, and that DevOps practices such as continuous integration and continuous delivery address them.
 
@@ -333,7 +333,7 @@ The documentation presents five AWS SAM use scenarios.
 
 Continuous integration is defined as "regularly merging code changes into a **central repository**." Yet **there is not a single source repository service in the DevOps tool list.** What that central repository should be does not emerge from the list alone.
 
-The `DevOps pipeline example` in the CodePipeline documentation we consulted configures the source stage as a **GitHub repository** with a GitHub source action. In other words, the central repository in the current documentation's example is GitHub.
+The `DevOps pipeline example` in the CodePipeline documentation we consulted configures the source stage as a **GitHub repository** with a GitHub source action. The central repository in the current documentation's example is GitHub.
 
 | Item | Status |
 |---|---|
@@ -384,7 +384,7 @@ The documentation presents five **key features**. The last three are covered her
 | Key feature | Note |
 |---|---|
 | Define infrastructure code quickly with less code | The SAM basics |
-| Manage the entire lifecycle — author, build, deploy, test, monitor — with the AWS SAM CLI | Includes monitoring |
+| Manage the entire lifecycle (author, build, deploy, test, monitor) with the AWS SAM CLI | Includes monitoring |
 | 🆕 Quickly provision permissions between resources with **AWS SAM connectors** | [Section 6.3](#63-connectors) |
 | 🆕 Continuously sync local changes to the cloud during development with **`sam sync`** | [Section 9.6](#96-reducing-the-development-loop-with-sam-sync) |
 | 🆕 Locally debug and test Lambda functions and layers of **Terraform** serverless applications with the AWS SAM CLI | — |
@@ -423,7 +423,7 @@ The second item is the evidence that **an AWS SAM template is an extension of an
 
 Resources SAM creates carry `SamResourceId` in `Metadata` and a `lambda:createdBy=SAM` tag.
 
-🔄 **So "when" does the transformation happen?** The documentation states that it is performed **during deployment**, which is why the `Transform` declaration in [Section 5.2](#52-the-transform-declaration) is needed. When the template is deployed to CloudFormation, CloudFormation reads that declaration and applies the serverless transform.
+🔄 **The timing of the transformation is also documented.** The documentation states that it is performed **during deployment**, which is why the `Transform` declaration in [Section 5.2](#52-the-transform-declaration) is needed. When the template is deployed to CloudFormation, CloudFormation reads that declaration and applies the serverless transform.
 
 > — Source: [How AWS SAM works](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam-overview.html)
 
@@ -733,7 +733,7 @@ Resources:
             Method: delete
 ```
 
-**The two functions use different permission styles.** The list function uses `Policies`, the Delete function uses `Role`. The relationship between the two properties is covered in [Section 5.6](#56-function-permissions-policies-and-role). The short version: **if you set `Role`, `Policies` is ignored.**
+**The two functions use different permission styles.** The list function uses `Policies`, the Delete function uses `Role`. The relationship between the two properties is covered in [Section 5.6](#56-function-permissions-policies-and-role). **If you set `Role`, `Policies` is ignored.**
 
 > — Source: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
 
@@ -803,7 +803,7 @@ Resources:
       Role: !Sub arn:aws:iam::${AWS::AccountId}:role/MyExistingExecutionRole
 ```
 
-Other `AWS::Serverless::Function` defaults are worth listing too.
+Other `AWS::Serverless::Function` defaults:
 
 | Property | Default or rule |
 |---|---|
@@ -891,7 +891,7 @@ The SAM template file name is not limited to `template.yml`.
 
 | Item | Commonly given | Verified content |
 |---|---|---|
-| Template file name | Only `template.yml` | The default for `sam build`'s `--template-file`(`--template`, `-t`) is **`template.yaml` or `template.yml`** — that is, **both** are allowed. The `sam validate` documentation states that the option is not needed if a template named **`template.yaml`, `template.yml`, or `template.json`** is in the current working directory |
+| Template file name | Only `template.yml` | The default for `sam build`'s `--template-file`(`--template`, `-t`) is **`template.yaml` or `template.yml`**. **Both** are allowed. The `sam validate` documentation states that the option is not needed if a template named **`template.yaml`, `template.yml`, or `template.json`** is in the current working directory |
 | The file name `sam init` creates | — | **Not verified.** We confirmed only the default names the CLI looks for ([Section 11.5](#115-items-we-could-not-verify)) |
 | What `CodeUri` relative paths resolve against | "The code location depends on the `template.yml` file that contains the AWS SAM template" | Same intent. The documentation states that by default relative paths to source code folders are **resolved with respect to the AWS SAM template's location** |
 
@@ -1093,9 +1093,9 @@ The asterisk means: **you can use Amazon Cognito as a JSON Web Token (JWT) issue
 
 The empty "IAM permissions" cell for `HttpApi` also matches the documentation. **HTTP APIs do not support IAM authorization; only `AWS::Serverless::Api` does.**
 
-Note that the API Gateway documentation says JWT authorizers can also be used with REST APIs (module 10). The SAM table above does not mark `AWS::Serverless::Api` as supporting "OAuth 2.0/JWT authorizers," so this document does not conclude from the table alone whether a JWT authorizer can be declared on an `Api` type in a SAM template ([Section 11.5](#115-items-we-could-not-verify)).
+The API Gateway documentation says JWT authorizers can also be used with REST APIs (module 10). The SAM table above does not mark `AWS::Serverless::Api` as supporting "OAuth 2.0/JWT authorizers," so this document does not conclude from the table alone whether a JWT authorizer can be declared on an `Api` type in a SAM template ([Section 11.5](#115-items-we-could-not-verify)).
 
-Filling in the definitions of the mechanisms that a table alone does not spell out:
+Definitions for the mechanisms that the table does not define:
 
 | Mechanism | Documentation definition |
 |---|---|
@@ -1128,9 +1128,9 @@ The instruction "you must enable authorization in the AWS SAM template" **does n
 | Location | Property |
 |---|---|
 | The `Properties` of `AWS::Serverless::Api` | **`Auth`**(data type `ApiAuth`) |
-| Under `Auth` | **`DefaultAuthorizer`** — the name of the default authorizer |
-| Under `Auth` | **`Authorizers`** — the map of authorizer definitions |
-| The function's `Api` event | **`RestApiId`** — references an explicit API resource |
+| Under `Auth` | **`DefaultAuthorizer`**: the name of the default authorizer |
+| Under `Auth` | **`Authorizers`**: the map of authorizer definitions |
+| The function's `Api` event | **`RestApiId`**: references an explicit API resource |
 
 ```yaml
 # Controlling API access with an Amazon Cognito user pool
@@ -1163,7 +1163,7 @@ Resources:
             Method: get
 ```
 
-🔄 **The list and Delete function templates seen earlier create implicit APIs without `RestApiId`.** In other words those templates have no API resource to attach authorization to. To actually apply access control you must declare an explicit API resource and reference it from the function event.
+🔄 **The list and Delete function templates seen earlier create implicit APIs without `RestApiId`.** Those templates have no API resource to attach authorization to. To actually apply access control you must declare an explicit API resource and reference it from the function event.
 
 > — Source: [Amazon Cognito user pool example for AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-cognito-user-pool.html)
 
@@ -1205,7 +1205,7 @@ It also states exactly what is required.
 | Docker | 🔄 **This page does not list Docker as a prerequisite** | Listed as "optional" |
 | AWS Toolkit for VS Code | (Optional) step 3 | Absent 🆕 |
 
-**So when is Docker needed?** As [Section 8.7](#87-sam-local-invoke-and-docker) shows, the `sam local invoke` documentation states that the AWS SAM CLI **uses Docker to build your function in a local container and then invoke it.** In other words Docker is not on the prerequisites list but is **needed for local testing.**
+**Docker becomes necessary at a different point.** As [Section 8.7](#87-sam-local-invoke-and-docker) shows, the `sam local invoke` documentation states that the AWS SAM CLI **uses Docker to build your function in a local container and then invoke it.** In other words Docker is not on the prerequisites list but is **needed for local testing.**
 
 The details on AWS Toolkit for VS Code in step 3:
 
@@ -1451,7 +1451,7 @@ The descriptions of the `invoke`, `start-api`, and `generate-event` commands mat
 | `sam local start-api` | Replicates an Amazon API Gateway endpoint locally | Matches. The documentation describes it as running Lambda functions behind a local HTTP server |
 | `sam local generate-event` | Generates sample payloads from various event sources | Matches |
 
-The difference between `start-api` and `start-lambda` matters in practice. `start-api` is **a local HTTP server that mimics an API Gateway endpoint**, while `start-lambda` is **a local HTTP server the AWS CLI and SDKs can call as if it were the Lambda service.** So if your application code invokes functions through an SDK, `start-lambda` is the right one.
+`start-api` and `start-lambda` serve different purposes. `start-api` is **a local HTTP server that mimics an API Gateway endpoint**, while `start-lambda` is **a local HTTP server the AWS CLI and SDKs can call as if it were the Lambda service.** If your application code invokes functions through an SDK, `start-lambda` is the right one.
 
 > — Source: [Introduction to testing with sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html)
 
@@ -1486,9 +1486,9 @@ sam local invoke --env-vars env.json HelloWorldFunction
 
 The example `sam local invoke "HelloWorldFunction" -e event.json` also matches current usage of **a function logical ID plus an event file.**
 
-The documentation's output example shows a runtime image such as `public.ecr.aws/lambda/python:<version>-rapid-x86_64` **being used** and `.aws-sam/build/<function>` being mounted at `/var/task` inside the container. In other words the `.aws-sam/build` directory from [Section 5.8](#58-template-file-names-and-relative-paths) is used for local invocation as well.
+The documentation's output example shows a runtime image such as `public.ecr.aws/lambda/python:<version>-rapid-x86_64` **being used** and `.aws-sam/build/<function>` being mounted at `/var/task` inside the container. The `.aws-sam/build` directory from [Section 5.8](#58-template-file-names-and-relative-paths) is used for local invocation as well.
 
-🆕 **The documentation carries one caution worth noting.** It **advises against using the SAM CLI's local invocation features with untrusted code** and directs you to run it in the Lambda service itself if you need complete isolation.
+🆕 **Local invocation carries one caution.** The documentation **advises against using the SAM CLI's local invocation features with untrusted code** and directs you to run it in the Lambda service itself if you need complete isolation.
 
 > — Source: [Introduction to testing with sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html)
 
@@ -1501,7 +1501,7 @@ To see the list of supported services, run `sam local generate-event` with no ar
 | What it does | Generates **sample event payloads** for supported AWS services. You can modify the generated event and pass it to local resources for testing |
 | The shape of the events | Formatted with **the same structure** as the events the real AWS services produce |
 | Seeing the supported list | Run `sam local generate-event` with no arguments |
-| Services shown in the documentation example | `alb` · `alexa-skills-kit` · `alexa-smart-home` · `apigateway` · `appsync` · `batch` · `cloudformation` — and the list continues past that |
+| Services shown in the documentation example | `alb` · `alexa-skills-kit` · `alexa-smart-home` · `apigateway` · `appsync` · `batch` · `cloudformation`; the list continues past that |
 
 The documentation's output example is cut off with an ellipsis, so **we could not verify the full list** ([Section 11.5](#115-items-we-could-not-verify)).
 
@@ -1629,7 +1629,7 @@ The tail of the flow above (AWS SAM template → AWS CloudFormation → stack �
 
 ### 9.2 sam build and Container Builds 🔄
 
-A statement like the following sometimes circulates:
+Some materials give an explanation like the following:
 
 > Note: Some languages (for example .NET or Python) cannot use the `-use-container` option.
 
@@ -2026,7 +2026,7 @@ You can check deployed resources from the CLI.
 | `sam list resources` | The **resources in the AWS SAM template** that will be created in AWS CloudFormation at deployment |
 | `sam list stack-outputs` | The **outputs of the CloudFormation stack** created from an AWS SAM or CloudFormation template |
 
-The documentation describes `sam list` as printing important information about a serverless application's resources and application state, and states that it is used **both before and after deployment** to aid local and cloud development. So `resources` can be viewed before deploying too.
+The documentation describes `sam list` as printing important information about a serverless application's resources and application state, and states that it is used **both before and after deployment** to aid local and cloud development. `resources` can be viewed before deploying too.
 
 ```bash
 # Before deployment - see what this template will create
@@ -2106,7 +2106,7 @@ sam list stack-outputs --stack-name sam-app
 sam delete --stack-name sam-app
 ```
 
-The demo's first item, "**available runtimes**," appears to refer to the runtime list `sam init` presents. The allowed values for `sam init --runtime` are in [Section 8.4](#84-sam-init). Note, however, that **we could not verify the runtime list the interactive flow itself displays** ([Section 11.5](#115-items-we-could-not-verify)).
+The demo's first item, "**available runtimes**," appears to refer to the runtime list `sam init` presents. The allowed values for `sam init --runtime` are in [Section 8.4](#84-sam-init). However, **we could not verify the runtime list the interactive flow itself displays** ([Section 11.5](#115-items-we-could-not-verify)).
 
 > — Source: [Introduction to deploying with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html)
 
@@ -2129,7 +2129,7 @@ There are two CodeDeploy deployment options. **The statement about in-place depl
 | In-place deployment | The application on each instance in the deployment group is stopped. The latest application revision is installed, and the new version of the application is started and validated. **In-place deployments can be used only for deployments that use the EC2/on-premises compute product and services** | **Matches.** The documentation states that "only deployments that use the EC2/On-Premises compute platform can use in-place deployments" |
 | Blue/green deployment | Traffic moves from the current compute environment to a new one with the updated application revision | **Matches** |
 
-🔄 **Placing the two layers side by side, though, never reveals which type Lambda deployments are.** The three words `Canary`, `Linear`, and `All-at-once` are **deployment configurations** for the Lambda compute platform, while in-place and blue/green are **deployment types.** The documentation states the relationship explicitly.
+🔄 **Placing deployment configurations and deployment types side by side, though, does not reveal which type Lambda deployments are.** The three words `Canary`, `Linear`, and `All-at-once` are **deployment configurations** for the Lambda compute platform, while in-place and blue/green are **deployment types.** The documentation states the relationship explicitly.
 
 | Documentation statement | Meaning |
 |---|---|
@@ -2158,7 +2158,7 @@ The documentation also gives the steps for an EC2/on-premises blue/green deploym
 
 Blue/green deployments on the EC2/on-premises platform work **only with Amazon EC2 instances.** Also, in blue/green deployments through CloudFormation, traffic shifts as part of a CloudFormation stack update, and **only ECS blue/green deployments are currently supported.**
 
-🆕 **The advantages blue/green deployments have over in-place deployments** are worth setting out too. The second item in particular ties directly to problem 4 (no rollback plan) from [Section 2.1](#21-problems-with-traditional-software-deployment).
+🆕 **The advantages blue/green deployments have over in-place deployments** are summarized below as well. The second item in particular ties directly to problem 4 (no rollback plan) from [Section 2.1](#21-problems-with-traditional-software-deployment).
 
 | Advantage | Content |
 |---|---|
@@ -2166,7 +2166,7 @@ Blue/green deployments on the EC2/on-premises platform work **only with Amazon E
 | Rollback | On EC2/on-premises, if the original instances have not been terminated you can roll back to the latest version **simply by rerouting traffic**, which is faster and more reliable. **In-place deployments must redeploy the previous version to roll back** |
 | Traffic control | On the AWS Lambda platform you can **control how traffic shifts** from the original function version to the new one |
 
-🆕 The components in-place deployment requires are worth setting out as well. An **AppSpec file (application specification file)** defines the deployment actions CodeDeploy runs, an **application revision** bundling the deployable content and the AppSpec file is uploaded to an Amazon S3 bucket or GitHub repository, and the **CodeDeploy agent** on each instance polls CodeDeploy for the target revision and deploys it.
+🆕 The components that in-place deployment requires are summarized here as well. An **AppSpec file (application specification file)** defines the deployment actions CodeDeploy runs, an **application revision** bundling the deployable content and the AppSpec file is uploaded to an Amazon S3 bucket or GitHub repository, and the **CodeDeploy agent** on each instance polls CodeDeploy for the target revision and deploys it.
 
 > — Source: [Overview of CodeDeploy deployment types](https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html)
 
@@ -2296,7 +2296,7 @@ Resources:
 
 | Field | Content |
 |---|---|
-| `Type` | How traffic shifts. Three families: **`Canary`**(traffic shifted in **two increments**) · **`Linear`**(equally sized increments with an equal number of minutes between them) · **`AllAtOnce`**(all traffic at once) |
+| `Type` | How traffic shifts. Three options: **`Canary`**(traffic shifted in **two increments**) · **`Linear`**(equally sized increments with an equal number of minutes between them) · **`AllAtOnce`**(all traffic at once) |
 | `Alarms` | A list of **CloudWatch alarms** triggered by errors the deployment causes. If triggered, the deployment is **rolled back automatically** |
 | `Hooks` | Validation functions run **before traffic shifting to the new version starts (`PreTraffic`)** and **after the shift completes (`PostTraffic`)** |
 
@@ -2436,11 +2436,11 @@ Since learners may have the official courseware in front of them, this section g
 
 ### 11.1 Differences from the Courseware
 
-The first four items were **verified against external documentation.** The remaining six are **internal inconsistencies** — places where the original material disagrees with itself or where notation broke during extraction — and are therefore not something external documentation can verify. Those carry `—` in the evidence column, and they were checked again against the extracted text of the original instructor deck on December 22, 2026. Statements that external documentation cannot settle, or that can be read more than one way, are gathered in [Section 11.5](#115-items-we-could-not-verify).
+The first four items were **verified against external documentation.** The remaining six are **internal inconsistencies** (places where the original material disagrees with itself or where notation broke during extraction), so external documentation cannot verify them. Those carry `—` in the evidence column, and they were checked again against the extracted text of the original instructor deck on December 22, 2026. Statements that external documentation cannot settle, or that can be read more than one way, are gathered in [Section 11.5](#115-items-we-could-not-verify).
 
 | Item | What the courseware says | Verified content | Evidence |
 |---|---|---|---|
-| Capitalization of the `Transform` value | `Transform: AWS::serverless-2016-10-31` — **lowercase `s`** | The documented value is **`AWS::Serverless-2016-10-31`**(capital `S`), and the declaration is **required** in an AWS SAM template file. The `Type: AWS::Serverless::Function` in the same code block uses a capital `S`, so the notation splits inside the courseware. The documentation also gives an ordering rule: when using language extensions, `AWS::LanguageExtensions` must come before the serverless transform ([Section 5.2](#52-the-transform-declaration)) | [AWS SAM template anatomy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html) |
+| Capitalization of the `Transform` value | `Transform: AWS::serverless-2016-10-31` — **lowercase `s`** | The documented value is **`AWS::Serverless-2016-10-31`**(capital `S`), and the declaration is **required** in an AWS SAM template file. The `Type: AWS::Serverless::Function` in the same code block uses a capital `S`, so the notation differs inside the courseware. The documentation also gives an ordering rule: when using language extensions, `AWS::LanguageExtensions` must come before the serverless transform ([Section 5.2](#52-the-transform-declaration)) | [AWS SAM template anatomy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html) |
 | Languages that cannot use `--use-container` | The original material: "Some languages (for example .NET or Python) cannot use the `-use-container` option" | **The current `sam build` reference contains no statement that any language or runtime cannot use it.** The `--build-image` description gives `sam build --use-container --build-image amazon/aws-sam-cli-build-image-python3.8` as an example, so the documentation has an example of Python used with `--use-container`. We found no statement about .NET ([Section 11.5](#115-items-we-could-not-verify)). The only restriction the documentation states is **incompatibility with `--build-in-source`**, and `--build-image`, `--container-env-var`, and `--container-env-var-file` conversely error out **without** `--use-container`. The correct spelling uses two hyphens, **`--use-container`**(short form `-u`), not one ([Section 9.2](#92-sam-build-and-container-builds)) | [sam build](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html) |
 | "Configuration file" attached to `--template-file` | The comment "# Deploy using a configuration file" above `sam deploy --template-file deploy.yml` | `--template-file`(`--template`, `-t`) specifies the path and name of the **AWS SAM template**, defaulting to `template.yaml` or `template.yml`. SAM's configuration file is specified with **`--config-file`**, defaults to **`samconfig.toml`** at the project root, and the environment name is chosen with `--config-env`(default `default`). `sam deploy --guided` records your answers in `samconfig.toml`, and later `sam deploy` deploys with those values ([Section 9.4](#94-sam-deploy-and-samconfigtoml)) | [sam deploy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html) |
 | Asserting manual approval is required for continuous delivery | The original material: "Continuous delivery **must go through a manual approval step** before deploying to production" | The documentation describes continuous delivery as a methodology where the release process is automated, and states that before the final push to production **a person, an automated test, or a business rule** determines when that push happens. Since the decision maker may be a person but may also be an automated test or a business rule, **manual approval is not required** ([Section 2.3](#23-the-three-devops-processes)) | [Continuous delivery and continuous integration](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-continuous-delivery-integration.html) |
@@ -2465,14 +2465,14 @@ The two items below are Lambda runtimes that are no longer supported. The docume
 | Item | Status | Replacement | Evidence |
 |---|---|---|---|
 | The `python3.8` runtime | **Deprecated.** The Deprecated runtimes table lists a deprecation date of **October 14, 2024**, block function create on July 29, 2027, and block function update on August 31, 2027 | **A supported Python runtime**(for example `python3.12`, whose deprecation date is October 31, 2028, or `python3.13`, `python3.14`, and `python3.15`, whose deprecation date is June 30, 2029). `sam init --runtime` still lists this value as allowed, but functions created with it use a deprecated runtime. The currently supported Python runtimes are `python3.15` · `python3.14` · `python3.13` · `python3.12` · `python3.11`(`python3.10` was deprecated on October 31, 2026) ([Section 5.4](#54-correcting-the-list-function-template) · [Section 8.4](#84-sam-init)) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) · [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| The `python3.9` runtime | **Deprecated.** The same table lists a deprecation date of **December 15, 2025**, block function create on July 29, 2027, and block function update on August 31, 2027 | The same. The original material's `sam build` output example shows this value as the runtime, but this document does not reproduce that example. The `--runtime` allowed-value list includes this value, while other examples in the same material use a different runtime, so the runtime notation splits within the original material ([Section 8.4](#84-sam-init)) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| The `python3.9` runtime | **Deprecated.** The same table lists a deprecation date of **December 15, 2025**, block function create on July 29, 2027, and block function update on August 31, 2027 | The same. The original material's `sam build` output example shows this value as the runtime, but this document does not reproduce that example. The `--runtime` allowed-value list includes this value, while other examples in the same material use a different runtime, so the runtime notation differs within the original material ([Section 8.4](#84-sam-init)) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
 
 ### 11.4 What This Material Adds
 
 | Item | Summary | Why it was added | Evidence |
 |---|---|---|---|
 | `AWS::Serverless::Connector` | Configures permissions between two resources. An embedded `Connectors` block (recommended) or a standalone resource syntax. `Permissions` takes `Read` or `Write`. All four properties are AWS SAM-specific with no CloudFormation equivalent. The document history records general availability on 2022-10-06 and the embedded syntax on 2023-02-08 | A way to declare permissions besides `Policies` and `Role` | [AWS::Serverless::Connector](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html) |
-| `AutoPublishAlias` and `DeploymentPreference` | Gradual Lambda deployment. Nine predefined `Type` values, `Alarms` for alarm-based automatic rollback, `Hooks` for `PreTraffic` and `PostTraffic` validation. Specifying them creates a CodeDeploy application, deployment group, and service role automatically. **The first deployment takes two steps**, and invocations need the **alias qualifier** | The substance of the "SAM deployment strategy" module objective 4 asks for is these two properties. AWS SAM never appears in the original material's deployment strategies section, and its body (Lambda-only deployment configurations) and note (EC2/on-premises-centric) mix two different layers, so these two properties fill that gap ([Section 10](#10-deployment-strategies)) | [Deploying serverless applications gradually with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html) |
+| `AutoPublishAlias` and `DeploymentPreference` | Gradual Lambda deployment. Nine predefined `Type` values, `Alarms` for alarm-based automatic rollback, `Hooks` for `PreTraffic` and `PostTraffic` validation. Specifying them creates a CodeDeploy application, deployment group, and service role automatically. **The first deployment takes two steps**, and invocations need the **alias qualifier** | The substance of the "SAM deployment strategy" module objective 4 asks for is these two properties. AWS SAM never appears in the original material's deployment strategies section, and its body (Lambda-only deployment configurations) and note (EC2/on-premises-centric) mix two different targets, so these two properties fill that gap ([Section 10](#10-deployment-strategies)) | [Deploying serverless applications gradually with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html) |
 | `sam sync --watch`(AWS SAM Accelerate) | Watches local changes and syncs by the fastest method. `--code` · `--resource-id` · `--no-watch` · `--skip-deploy-sync`(deploys anyway if more than 7 days have passed since the last deployment) · `--watch-exclude`. **For development environments only**, with a confirmation prompt on execution. The document history records `sam sync` option additions starting 2022-09-20 | A separate path for shortening the development loop that is missing from the standard workflow | [Introduction to using sam sync to sync to AWS Cloud](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html) |
 | `samconfig.toml` | The output of `sam deploy --guided` and the basis for later deployments. The `--config-file` default, with the environment chosen by `--config-env`(default `default`). Included in the `sam init` creation summary | It is the output of `sam deploy --guided` and the basis for later deployments, yet it is rarely covered | [Introduction to deploying with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) |
 | CloudFormation change sets | Preview impact before execution, see added, modified, and deleted resources with before-and-after property comparisons, and pre-deployment validation (property syntax errors, resource name conflicts, service quota limits). All change sets for that stack are removed after execution. **Does not guarantee success** | Deployment actually goes through it and it is the basis for rollback and review, yet it is missing from the diagrams | [Update CloudFormation stacks using change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html) |
@@ -2490,7 +2490,7 @@ The two items below are Lambda runtimes that are no longer supported. The docume
 | Restrictions on Lambda weighted alias routing | An alias points to **at most two versions**, the two versions must share an execution role and dead-letter queue configuration, **`$LATEST` is not allowed**, and at low traffic **the actual ratio can deviate.** The invoked version is determined from the `Version` in the `START` log, the `x-amz-executed-version` header, or the `ExecutedVersion` dimension | You need to know what a deployment configuration actually manipulates, and its restrictions | [Implement Lambda canary deployments using a weighted alias](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html) |
 | AWS Serverless Application Repository | Find, deploy, and publish serverless applications. Public and private sharing, uploading a manifest file (an AWS SAM template), and **deep integration with the AWS Lambda console.** `sam publish` and `AWS::Serverless::Application` connect to it. Generally available at the time we checked | It connects to `sam publish` and the `Application` resource, yet it is not covered | [What Is the AWS Serverless Application Repository?](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html) |
 | AWS Toolkit for VS Code | (Optional) step 3 of the SAM prerequisites. Visual debugging · CodeLens integration · a streamlined deployment workflow. Requires **Visual Studio Code 1.73.0 or later** and the YAML language support extension | This tool is the actual referent of the "various toolkits" mention | [AWS SAM prerequisites](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/prerequisites.html) |
-| Three compute platforms and the nature of Lambda deployments | The platforms are EC2/On-Premises · AWS Lambda · **Amazon ECS.** **Lambda and ECS deployments cannot use in-place deployment and are all blue/green.** Plus the rollback advantage of blue/green, the AppSpec file and CodeDeploy agent, and zonal configuration being exclusive to EC2 in-place deployments | Seeing only two branches omits ECS and misses why Lambda is blue/green | [CodeDeploy primary components](https://docs.aws.amazon.com/codedeploy/latest/userguide/primary-components.html) |
+| Three compute platforms and the nature of Lambda deployments | The platforms are EC2/On-Premises · AWS Lambda · **Amazon ECS.** **Lambda and ECS deployments cannot use in-place deployment and are all blue/green.** Plus the rollback advantage of blue/green, the AppSpec file and CodeDeploy agent, and zonal configuration being exclusive to EC2 in-place deployments | Seeing only two types omits ECS and misses why Lambda is blue/green | [CodeDeploy primary components](https://docs.aws.amazon.com/codedeploy/latest/userguide/primary-components.html) |
 | Local invocation cautions and the Docker dependency | `sam local invoke` **builds and invokes the function in a local container using Docker.** Logs go to stderr and results to stdout. It mounts `.aws-sam/build/<function>` at `/var/task` in the container. The documentation **advises against using it with untrusted code** | The point at which Docker is effectively required, and the safety advisory, are missing | [Introduction to testing with sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html) |
 | Configuration management as a DevOps practice | The `What is DevOps?` page mentions **configuration management** alongside infrastructure as code as an infrastructure automation practice. It is absent from the six-item list on the original material | Seeing only six infrastructure automation practices leaves one out | [What is DevOps?](https://aws.amazon.com/devops/what-is-devops/) |
 | IaC tool comparison and SAM use scenarios | SAM instead of CloudFormation (template compatibility plus serverless simplification), SAM instead of the AWS CDK (declarative), and **using both together**(complementing the CDK with SAM CLI local testing). Scenarios are serverless applications · **augmenting CloudFormation** · local development and testing · serverless CI/CD · **migration** | There is no basis for judging when to use SAM, CloudFormation, or the CDK | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
@@ -2501,7 +2501,7 @@ The two items below are Lambda runtimes that are no longer supported. The docume
 | Twenty-three SAM CLI commands | The current command reference page lists `sam build` · `delete` · `deploy` · `init` · `list` · `local` (`callback` · `execution` · `generate-event` · `invoke` · `start-api` · `start-lambda`) · `logs` · `package` · `pipeline` (`bootstrap` · `init`) · `publish` · `remote` (`callback` · `execution` · `invoke` · `test-event`) · `sync` · `traces` · `validate` | `validate`, `sync`, `delete`, and `remote invoke`, which are missing from the courseware's list of seven, have entered the practical workflow | [AWS SAM CLI command reference](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-command-reference.html) |
 | Values `Policies` accepts | Four kinds: policy templates, managed policy ARNs, managed policy names, and inline policies. The policy template table has 78 rows, seven of them DynamoDB-related. Templates that need no placeholders **require an empty object (`{}`)**, and omitting it makes `sam build` fail. The managed policy `AmazonDynamoDBReadOnlyAccess` allows read actions on `Resource` `*`, so it applies to every table in the account | The courseware gives only a managed policy name, which leaves no way to narrow the permission scope | [AWS SAM policy templates](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html) · [AmazonDynamoDBReadOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBReadOnlyAccess.html) |
 | Deployment configuration names | Nine predefined deployment configurations for Lambda (four in the `CodeDeployDefault.LambdaCanary10Percent5Minutes` family, four in the `LambdaLinear10PercentEvery1Minute` family, and `LambdaAllAtOnce`), three for EC2/on-premises, and the default `CodeDeployDefault.OneAtATime` used when none is specified. There are three compute platforms, including Amazon ECS | The courseware gives only the three words Canary, Linear, and All-at-once, so the actual configuration names and the default cannot be known | [Working with deployment configurations in CodeDeploy](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html) |
-| Mapping resources to AWS services | The services for six types — `Api`, `HttpApi`, `Function`, `LayerVersion`, `SimpleTable`, `StateMachine`. `Api` and `HttpApi` support different access control mechanisms. The API Gateway resource policy page belongs to the API access control topic in Section 7 | The courseware's mapping table has four rows and collapses `Api` and `HttpApi` into one | [How AWS SAM works](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam-overview.html) · [Control access to a REST API with API Gateway resource policies](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies.html) |
+| Mapping resources to AWS services | The services for six types: `Api`, `HttpApi`, `Function`, `LayerVersion`, `SimpleTable`, `StateMachine`. `Api` and `HttpApi` support different access control mechanisms. The API Gateway resource policy page belongs to the API access control topic in Section 7 | The courseware's mapping table has four rows and collapses `Api` and `HttpApi` into one | [How AWS SAM works](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam-overview.html) · [Control access to a REST API with API Gateway resource policies](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies.html) |
 | `SimpleTable` defaults | A single-attribute primary key (a string `id` unless `PrimaryKey` is specified), and `PAY_PER_REQUEST` unless `ProvisionedThroughput` is specified. For key schema or resource policy customization, use the CloudFormation `AWS::DynamoDB::Table` | The transformation result (Section 6.4) shows the defaults and needs to say so | [AWS::Serverless::SimpleTable](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-simpletable.html) |
 | Warnings not to run commands on untrusted code | The documentation for `sam build`, `sam deploy`, `sam init`, `sam sync`, `sam package`, `sam validate --lint`, `sam local invoke`, and `sam delete` warns against using them on projects, templates, or configuration files you did not write or review | The tools run build scripts and hooks locally, or create and delete resources with your credentials | [sam build](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html) · [sam deploy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html) · [sam delete](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-delete.html) |
 | `--output json` and `--express` | `--output json` for `sam build`, `sam deploy`, and `sam init` (structured output, document history 2026-08-19). `--express` for `sam deploy` and `sam sync` (CloudFormation Express mode, document history 2026-07-01) | Options for CI/CD and IDE integration and for shorter deployment time | [Document history for AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/doc-history.html) · [sam deploy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html) |
@@ -2510,7 +2510,7 @@ The two items below are Lambda runtimes that are no longer supported. The docume
 
 ### 11.5 Items We Could Not Verify
 
-Recorded honestly. Check these before stating them definitively in class.
+The items below could not be confirmed. Check these before stating them definitively in class.
 
 | Item | Status |
 |---|---|
@@ -2518,7 +2518,7 @@ Recorded honestly. Check these before stating them definitively in class.
 | Current definitions of AWS CodeArtifact · AWS Config · AWS X-Ray · Amazon CloudWatch | **We did not consult the documentation for each service** to compare against the one-line descriptions in the original material. In the table in [Section 3.2](#32-aws-tools-for-devops) these four appear as courseware wording only |
 | The six DevOps benefits in the original material | The reference page responded, but **the body we retrieved did not include the benefits section**, so we did not use it as evidence. The table in [Section 2.4](#24-why-adopt-devops) is the courseware wording as-is |
 | Definition sentences for the six DevOps practices | We **could not verify** the definition sentences in the first table of [Section 2.5](#25-devops-practices) on the `What is DevOps?` page we consulted. The page only mentions the names and roles of the practices. The definition of infrastructure as code was verified on a DevOps whitepaper page ([Section 3.1](#31-infrastructure-as-code)) |
-| The exact default name of the template file `sam init` creates | We verified only the default names the CLI **looks for** — `template.yaml`, `template.yml`, `template.json`. The name `sam init` **creates** could not be verified ([Section 5.8](#58-template-file-names-and-relative-paths)) |
+| The exact default name of the template file `sam init` creates | We verified only the default names the CLI **looks for**: `template.yaml`, `template.yml`, `template.json`. The name `sam init` **creates** could not be verified ([Section 5.8](#58-template-file-names-and-relative-paths)) |
 | The `sam init` project directory structure | We could not verify the **directory structure of the generated output** against the `events` / `hello_world` / `Tests` tree in the original material. We verified only the creation **summary**(Name · Architectures · Dependency Manager · Configuration file and so on) ([Section 8.4](#84-sam-init)) |
 | The minimum list of IAM permissions the SAM CLI needs | We verified only that the prerequisites are **an AWS account, IAM credentials, and the AWS CLI.** An access key is used with `aws configure` and is not needed with console sign-in. Which permissions which operations need was not consulted ([Section 8.1](#81-prerequisites)) |
 | The full list of services `sam local generate-event` supports | The documentation example is **cut off with an ellipsis**, so we could not verify the full list. We verified `alb` · `alexa-skills-kit` · `alexa-smart-home` · `apigateway` · `appsync` · `batch` · `cloudformation` ([Section 8.8](#88-sam-local-generate-event)) |
@@ -2536,5 +2536,5 @@ Recorded honestly. Check these before stating them definitively in class.
 | JWT authorizers on the `Api` type | The API Gateway documentation describes JWT authorizers for REST APIs, but the SAM table leaves the JWT cell for `AWS::Serverless::Api` empty. We could not verify whether the SAM `Auth` property can declare one ([Section 7.1](#71-the-six-mechanisms)) |
 | When `sam sync` was first added | The SAM document history records `sam sync` option additions starting with the 2022-09-20 entry, but we could not verify the date the command was first added ([Section 9.6](#96-reducing-the-development-loop-with-sam-sync)) |
 | Body labels and note headings worded differently | Three of the eight items are named differently in the body and in the note. Body "Focus on customer needs" versus note "Customer-needs focused," body "Build a highly collaborative environment" versus note "Highly collaborative environment," body "Automate wherever possible" versus note "Automate where applicable." We could not tell from documentation which wording is intended, so this document standardizes on **the body labels** ([Section 2.2](#22-devops-culture)) |
-| Module objectives and module summary worded differently | Two of the four items are worded differently. Item 2 splits between "DevOps **does** … development **practices**" and "**in** DevOps … development **methods**," and item 3 differs only in how the abbreviation is written. We could not tell which wording is intended, so this document standardizes on **one wording** ([Module Objectives](#module-objectives)) |
+| Module objectives and module summary worded differently | Two of the four items are worded differently. Item 2 differs between "DevOps **does** … development **practices**" and "**in** DevOps … development **methods**," and item 3 differs only in how the abbreviation is written. We could not tell which wording is intended, so this document standardizes on **one wording** ([Module Objectives](#module-objectives)) |
 | How the prerequisite steps are counted | The body gives three steps; the note counts creating an AWS account separately, for four. We could not tell which count is intended. **The points where Docker is actually needed** are local testing and container builds ([Section 8.1](#81-prerequisites)) |
