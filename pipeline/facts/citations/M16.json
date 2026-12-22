@@ -21,7 +21,7 @@
   ],
   "citations": [
     {
-      "id": "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/",
+      "id": "cli-v1-maintenance",
       "claim": "AWS CLI v1은 2026년 7월 15일 유지 관리 모드(maintenance mode)에 진입하고 2027년 7월 15일 지원이 종료된다. 유지 관리 모드 기간에는 중요 버그 수정과 보안 업데이트만 제공되고, AWS CLI v1 자체 변경·신규 서비스·기존 서비스 API 업데이트·리전 및 엔드포인트 확장은 추가되지 않는다. AWS는 v2로 마이그레이션할 것을 권장한다. v2는 Python을 내장하므로 시스템 전역 Python을 요구하지 않고, 서버 측 명령 완성·자동 프롬프트·위저드 같은 대화형 기능, aws login, AWS IAM Identity Center 인증, aws configure 하위의 프로파일·자격 증명 관리 명령을 제공한다. v1으로 백포트되지 않은 v2 기능으로는 고수준 DynamoDB 명령, SSH 클라이언트를 사용하는 EC2 Instance Connect, CloudWatch Logs Live Tail 대화형 모드가 있다. 2026-12-22 재확인: 공지의 단계 표는 일반 제공 2015-11-19~2026-07-14, 유지 관리 모드 2026-07-15~2027-07-14, 지원 종료 2027-07-15~(업데이트·릴리스 없음, 기존 릴리스는 패키지 관리자에 남음)이다. SDK 수명 주기 표는 같은 날 AWS CLI 1.x 의 현재 단계를 Maintenance Announcement 로 표시했다.",
       "url": "https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/",
       "fetched_with": "web_fetch",
@@ -53,7 +53,7 @@
       "primary_record": "facts/citations/M05.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M05:virtual-hosted-style=confirmed, M05:path-style-deprecation=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M05:virtual-hosted-style=confirmed, M05:path-style-deprecation=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -77,7 +77,7 @@
       "primary_record": "facts/citations/M05.json, facts/citations/M06.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M05:storage-classes=confirmed, M05:storage-class-comparison=partial, M06:rrs-not-recommended=partial, M06:docs-dev-path-redirects=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M05:storage-classes=confirmed, M05:storage-class-comparison=partial, M06:rrs-not-recommended=partial, M06:docs-dev-path-redirects=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -125,7 +125,7 @@
       "primary_record": "facts/citations/M08.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M08:java-sdk-v1-eos=partial, M08:java-v2-interfaces=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M08:java-sdk-v1-eos=partial, M08:java-v2-interfaces=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -161,7 +161,7 @@
       "primary_record": "facts/citations/M10.json, facts/citations/M12.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:lambda-authorizer-renamed=partial, M12:lambda-authorizer-types_reuse_m10=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:lambda-authorizer-renamed=partial, M12:lambda-authorizer-types_reuse_m10=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -177,16 +177,16 @@
       "reread_on_2026_12_22": false
     },
     {
-      "id": "set-up-logging",
-      "claim": "CloudWatch 에는 두 종류의 API 로깅이 있다. 실행 로깅에서는 API Gateway 가 CloudWatch Logs 를 관리하며 로그 그룹·로그 스트림을 만들고 호출자의 요청·응답을 로그 스트림에 보고한다. 기록되는 데이터에는 오류 또는 실행 추적(요청·응답 파라미터 값 또는 페이로드), Lambda 권한 부여자(이전 명칭 사용자 지정 권한 부여자)가 쓰는 데이터, API 키 필요 여부, 사용량 계획 활성화 여부 등이 있다. API Gateway 는 권한 부여 헤더·API 키 값과 유사한 민감한 요청 파라미터를 기록된 데이터에서 삭제한다. 보안 태세를 개선하려면 실행 로깅을 ERROR 또는 INFO 수준으로 쓰도록 권장한다. API 를 배포하면 API Gateway 가 로그 그룹과 그 아래 로그 스트림을 만들며 로그 그룹 이름은 API-Gateway-Execution-Logs_{rest-api-id}/{stage_name} 형식이다. 액세스 로깅에서는 API 개발자가 누가 어떻게 API 에 액세스했는지 기록하며, 직접 로그 그룹을 만들거나 기존 로그 그룹을 고르고 context 변수·로그 형식·로그 그룹 대상을 선택한다. 액세스 로그 형식에는 최소한 context.requestId 또는 context.extendedRequestId 가 포함되어야 하고 모범 사례로 둘 다 넣는다. context.requestId 는 x-amzn-RequestId 헤더 값을 기록하며 클라이언트가 UUID 형식 값으로 재정의할 수 있고 UUID 형식이 아닌 재정의 값은 액세스 로그에서 UUID_REPLACED_INVALID_REQUEST_ID 로 대체된다. context.extendedRequestId 는 API Gateway 가 생성하는 고유 ID 로 x-amz-apigw-id 응답 헤더로 반환되며 호출자가 제공하거나 재정의할 수 없고 AWS Support 문제 해결에 제공해야 할 수 있다. 로그 형식으로 CLF, JSON, XML, CSV 예제를 제시한다. CloudWatch Logs 를 켜려면 apigateway.amazonaws.com 을 신뢰할 수 있는 엔터티로 하는 IAM 역할을 만들고 AmazonAPIGatewayPushToCloudWatchLogs 정책을 붙여 Account 의 cloudWatchRoleArn 에 설정해야 하며, 이 속성은 CloudWatch Logs 를 켜려는 리전마다 따로 설정해야 한다. 실행 로깅과 액세스 로깅은 서로 독립적으로 켤 수 있고, 스테이지 설정·로그·스테이지 변수를 업데이트할 때는 API 를 다시 배포할 필요가 없다.",
-      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html",
+      "id": "rest-api-execution-logging",
+      "claim": "실행 로깅은 API Gateway 가 API 요청을 처리하며 취하는 동작을 기록하며 기록되는 데이터에는 오류, 실행 추적, 요청·응답 파라미터 값 또는 페이로드, Lambda 권한 부여자가 쓰는 데이터, API 키 필요 여부, 사용량 계획 활성화 여부가 있다. 보안 태세를 개선하려면 실행 로깅을 ERROR 또는 INFO 수준으로 쓰도록 권장한다. 콘솔에서 Data tracing 을 고르면 전체 요청·응답 데이터가 기록되어 민감한 데이터가 로깅될 수 있고, 프로덕션 API 에는 Data tracing 을 쓰지 않도록 권장한다. 스테이지 설정을 업데이트할 때 API 를 다시 배포할 필요는 없다.",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html",
       "fetched_with": "mcp",
-      "section": "CloudWatch log formats for API Gateway / Permissions for CloudWatch logging / Set up CloudWatch API logging using the API Gateway console",
+      "section": "Execution logging for REST APIs / Enable execution logging (console)",
       "primary_record": "facts/citations/M10.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M10:logging-execution-vs-access=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
-      "reread_on_2026_12_22": false
+      "recheck_note": "검증 지적 수정 1회차에서 MCP 로 rest-api-execution-logging.html 을 다시 읽었다. 이전 출처 set-up-logging.html 은 하위 주제 목록뿐이라 8.6절의 Data tracing 프로덕션 비권장과 ERROR·INFO 수준 권장을 뒷받침하지 못했다. 두 서술은 이 페이지에 있어 본문 8.6절 출처 줄을 이 주소로 바꿨다(ko·en 같은 URL).",
+      "reread_on_2026_12_22": true
     },
     {
       "id": "stage-variables",
@@ -209,7 +209,7 @@
       "primary_record": "facts/citations/M03.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:boto3-resource-interface=confirmed, M05:boto3-resource-interface=confirmed, M06:boto3-resource-interface=partial, M07:boto3-resource-interface=confirmed, M08:boto3-resources=confirmed, M09:boto3-resource-interface=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:boto3-resource-interface=confirmed, M05:boto3-resource-interface=confirmed, M06:boto3-resource-interface=partial, M07:boto3-resource-interface=confirmed, M08:boto3-resources=confirmed, M09:boto3-resource-interface=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -225,7 +225,7 @@
       "reread_on_2026_12_22": false
     },
     {
-      "id": "welcome",
+      "id": "cloud9-welcome",
       "claim": "AWS Cloud9 은 신규 고객에게 더 이상 제공되지 않는다(no longer available to new customers). 기존 AWS Cloud9 고객은 서비스를 평소와 같이 계속 사용할 수 있다. 문서 상단 배너는 마이그레이션 안내로 'How to migrate from AWS Cloud9 to AWS IDE Toolkits or AWS CloudShell' 블로그 글을 연결한다. AWS Cloud9 은 브라우저로 접근하는 통합 개발 환경(IDE)이며, 환경을 컴퓨팅 리소스에 연결하는 방식은 AWS Cloud9 이 Amazon EC2 인스턴스를 만들어 연결하는 EC2 환경과 기존 인스턴스·자체 서버에 연결하는 SSH 환경 두 가지다.",
       "url": "https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html",
       "fetched_with": "mcp",
@@ -269,7 +269,7 @@
       "primary_record": "facts/citations/M12.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:cognito-sync-status=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M12:cognito-sync-status=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -333,7 +333,7 @@
       "reread_on_2026_12_22": false
     },
     {
-      "id": "welcome",
+      "id": "go-v1-welcome",
       "claim": "AWS SDK for Go V1은 지원이 종료(end-of-support)되었으며 AWS는 AWS SDK for Go V2로 마이그레이션할 것을 권장한다.",
       "url": "https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/welcome.html",
       "fetched_with": "mcp",
@@ -357,7 +357,7 @@
       "reread_on_2026_12_22": true
     },
     {
-      "id": "welcome",
+      "id": "java-v1-welcome",
       "claim": "AWS SDK for Java 1.x는 2025년 12월 31일 지원이 종료되었으며, AWS는 새 기능·가용성 개선·보안 업데이트를 계속 받으려면 AWS SDK for Java 2.x로 마이그레이션할 것을 권장한다.",
       "url": "https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/welcome.html",
       "fetched_with": "mcp",
@@ -425,7 +425,7 @@
       "primary_record": "facts/citations/M13.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M13:sam-policy-templates=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M13:sam-policy-templates=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
@@ -449,11 +449,11 @@
       "primary_record": "facts/citations/M11.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M11:testing-workflows=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M11:testing-workflows=partial)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {
-      "id": "welcome",
+      "id": "jetbrains-welcome",
       "claim": "교재 슬라이드 26 이 인용한 Eclipse 용 AWS Toolkit 문서 경로 https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/setup-credentials.html 과 https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/welcome.html 은 모두 https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html 로 리다이렉트된다(HTTP 200, 최종 URL 확인). 즉 Eclipse 용 AWS Toolkit 의 별도 사용 설명서가 더 이상 제공되지 않는다. 이 항목의 주장은 URL 의 최종 도달 지점 자체이며 페이지 내용에 근거한 주장이 아니다.",
       "url": "https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html",
       "fetched_with": "mcp",
@@ -461,7 +461,7 @@
       "primary_record": "facts/citations/M03.json, facts/citations/M04.json, facts/citations/M09.json",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:jetbrains-toolkit-ides=confirmed, M04:eclipse-toolkit-doc-redirect=partial, M09:jetbrains-toolkit=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다(교재가 권한 항목이 아닌 것은 8.6절로 옮김).",
+      "recheck_note": "이번 작업에서 이 페이지를 직접 다시 읽지는 않았다. 같은 URL 을 2026-12-22 에 다시 읽은 모듈 기록(M03:jetbrains-toolkit-ides=confirmed, M04:eclipse-toolkit-doc-redirect=partial, M09:jetbrains-toolkit=confirmed)이 partial 로 바뀐 점이 있어 M16 본문을 해당 모듈 N장 서술에 맞춰 고쳤다.",
       "reread_on_2026_12_22": false
     },
     {

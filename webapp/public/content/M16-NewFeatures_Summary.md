@@ -176,7 +176,7 @@ AWS SDK 및 도구 수명 주기 표에서 현재 `End-of-Support` 단계인 항
 
 ### 3.2 Lambda 런타임
 
-**이 표도 다시 읽었습니다(2026년 12월 22일).** 교재가 쓰는 런타임과 그 상태입니다. Lambda 문서의 용어는 지원 종료가 아니라 폐기(deprecated)입니다. 폐기된 뒤에도 문서가 정한 차단일까지는 함수를 만들고 업데이트할 수 있습니다.
+**이 표도 다시 읽었습니다(2026년 12월 22일).** 교재가 쓰는 런타임과 그 상태입니다. Lambda 문서는 이 단계를 폐기(deprecated)라고 부르고, 폐기 런타임 표의 머리말에는 지원 종료(end of support)라고도 적습니다. 폐기된 뒤에도 문서가 정한 차단일까지는 함수를 만들고 업데이트할 수 있습니다.
 
 | 교재가 쓰는 런타임 | 교재 위치 | 폐기일 | 함수 생성 차단 | 함수 업데이트 차단 | 모듈 |
 |---|---|---|---|---|---|
@@ -272,6 +272,8 @@ Cognito Sync 는 교재 M12 에 등장하지 않습니다. 다만 자격 증명 
 
 > — 출처: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)
 
+> — 출처: [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)
+
 ---
 
 ## 4. 권장되지 않는 것
@@ -300,7 +302,7 @@ v2 에만 있고 v1 로 백포트되지 않은 기능입니다.
 
 | 기능 |
 |---|
-| 고급 DynamoDB 명령 |
+| 고수준 DynamoDB 명령 |
 | SSH 클라이언트를 사용한 EC2 Instance Connect |
 | CloudWatch Logs Live Tail 의 대화식 모드 |
 
@@ -346,6 +348,8 @@ AWS CLI 자격 증명 권장 순서입니다. **IAM 사용자 장기 자격 증�
 
 > — 출처: [Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html)
 
+> — 출처: [AWS IAM credentials — Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/setup-credentials.html)
+
 ### 4.3 SDK 사용 방식
 
 | 항목 | 왜 권장되지 않나 | 대체 | 모듈 |
@@ -355,7 +359,6 @@ AWS CLI 자격 증명 권장 순서입니다. **IAM 사용자 장기 자격 증�
 
 **boto3 리소스 인터페이스는 이 과정에서 가장 널리 퍼진 비권장 항목입니다.** 여섯 모듈의 Python
 예제가 이 인터페이스를 씁니다.
-좋다"고 권장하기까지 합니다.
 
 M07 에 특히 헷갈리는 지점이 있습니다. Python **상위 수준** 칸이 비어 있는 이유가 바로 이것입니다.
 boto3 의 DynamoDB 상위 수준 인터페이스가 곧 리소스 인터페이스(`boto3.resource('dynamodb')` 와
@@ -418,7 +421,7 @@ Rust · Swift · JavaScript 에는 없습니다.
 |---|---|---|---|
 | **데이터 변환** | 요청·응답 처리를 매핑 템플릿 중심으로 설명 | ① 프록시 통합 → ② 파라미터 매핑(VTL 불필요) → ③ 매핑 템플릿 변환. 문서는 "가능하면 REST API 에 프록시 통합을 쓰라"고 권장 | [M10] |
 
-API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 권한 부여자는 교재가 권한 항목이 아니라서 [8.6절](#86-교재가-틀리지-않았지만-알아-둘-것)에 두었습니다.
+API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 권한 부여자는 모듈이 교재 오류·변경·비권장으로 분류하지 않은 항목이라 [8.6절](#86-교재가-틀리지-않았지만-알아-둘-것)에 두었습니다.
 
 > — 출처: [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html)
 
@@ -435,6 +438,8 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 > — 출처: [OAuth 2.0 grants](https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html)
 
 > — 출처: [Identity pools authentication flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html)
+
+> — 출처: [App client types](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html)
 
 ### 4.8 배포와 컴퓨팅
 
@@ -531,6 +536,12 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 > — 출처: [Configuring cross-origin resource sharing (CORS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html)
 
 > — 출처: [aws s3 presign](https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html)
+
+> — 출처: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+
+> — 출처: [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)
+
+> — 출처: [Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 
 ### 6.2 DynamoDB
 
@@ -671,6 +682,16 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 
 > — 출처: [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html)
 
+> — 출처: [CloudWatch OpenTelemetry Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-otel-overview.html)
+
+> — 출처: [Analyzing log data with CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
+
+> — 출처: [Embedding metrics within logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html)
+
+> — 출처: [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
+
+> — 출처: [Working with Lambda Event Function logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html)
+
 ### 8.3 인증과 인가
 
 | 항목 | 내용 | 모듈 |
@@ -681,6 +702,10 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 | **SigV4a** | 다중 리전 요청용 **비대칭 서명** | [M03] [M04] |
 
 > — 출처: [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)
+
+> — 출처: [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html)
+
+> — 출처: [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
 
 ### 8.4 데이터와 스토리지
 
@@ -698,6 +723,10 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 > — 출처: [ExtendDB setup](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.html)
 
 > — 출처: [AWS database selection decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html)
+
+> — 출처: [Document history (Amazon DynamoDB)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html)
+
+> — 출처: [Setting up DynamoDB local (downloadable version)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
 
 ### 8.5 도구와 언어
 
@@ -741,7 +770,7 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 | DynamoDB | **`ListTables` 페이지 매김** | 출력이 **페이지 매김**되고 한 페이지에 최대 **100개**입니다. 전체를 얻으려면 `LastEvaluatedTableName` → `ExclusiveStartTableName` 루프가 필요합니다 | [M08] |
 | DynamoDB | **실패한 조건부 쓰기 소비량** | 조건이 `false` 여도 **쓰기 용량이 소비**되고(읽기 용량은 아님) 소비량은 항목 크기에 좌우됩니다. 문서마다 기준이 달라, 기존 항목 크기 기준이며 기존 항목이 없으면 실패 시 1이라는 서술(항목 다루기 문서)과 기존 또는 시도한 새 항목 크기 기준이라는 서술(읽기·쓰기 작업 문서)이 공존합니다. 교재의 "1 WCU"는 앞의 서술과 맞아 틀렸다고 단정하지 않았습니다 | [M08] |
 | DynamoDB | **레거시 조건 파라미터** | 교재 예제는 모두 표현식 기반이라 교재에 등장하지 않습니다. 오래된 코드에서 만납니다. AWS 는 표현식 파라미터를 권장하고 한 호출에서 섞어 쓰면 오류가 납니다. `AttributesToGet`→`ProjectionExpression`, `Expected`→`ConditionExpression`, `KeyConditions`→`KeyConditionExpression`, `QueryFilter`·`ScanFilter`→`FilterExpression`, `AttributeUpdates`→`UpdateExpression` | [M08] |
-| Lambda | **재귀 루프 대응** | **재귀 루프 감지가 기본 동작**입니다. X-Ray 트레이싱 헤더로 요청 체인을 추적해 같은 체인에서 약 **16회** 호출되면 다음 호출을 중지하고 Health Dashboard·이메일로 알립니다. 활성 트레이싱 없이 동작하고 무료입니다. 감지 대상은 Lambda 함수 자신과 **Amazon SQS · S3 · SNS** 사이의 루프, 그리고 Lambda 함수만으로 된 루프입니다. **DynamoDB 처럼 다른 서비스가 끼면 감지하지 못하므로** 교재의 수동 조치(예약된 동시성 0)가 여전히 유효합니다 | [M09] [M14] |
+| Lambda | **재귀 루프 대응** | **재귀 루프 감지가 기본 동작**입니다. X-Ray 트레이싱 헤더로 요청 체인을 추적해 같은 체인에서 약 **16회** 호출되면 다음 호출을 중지하고 Health Dashboard·이메일로 알립니다. 활성 트레이싱 없이 동작하고 무료입니다. 감지 대상은 Lambda 함수 자신과 **Amazon SQS · S3 · SNS · Amazon EventBridge 사용자 지정 이벤트 버스** 사이의 루프, 그리고 Lambda 함수만으로 된 루프입니다. **DynamoDB 처럼 다른 서비스가 끼면 감지하지 못하므로** 교재의 수동 조치(예약된 동시성 0)가 여전히 유효합니다 | [M09] [M14] |
 | Lambda | **`/tmp` 스토리지** | **512MB~10,240MB 를 1MB 단위로 구성**하는 설정입니다. 512MB 까지는 추가 비용이 없고 그 이상은 GB-초로 과금됩니다. SnapStart 는 512MB 초과 임시 스토리지를 지원하지 않습니다 | [M09] |
 | Lambda | **SnapStart** | "추가 비용 없이"는 **Java 관리형 런타임에 한정**됩니다. Python·.NET 은 스냅샷 캐싱 요금(최소 3시간 과금)과 복원 요금이 발생합니다. 지원 런타임은 **Java 11 이상, Python 3.12 이상, .NET 8 이상**이고 그 밖의 관리형 런타임, OS 전용 런타임은 지원하지 않습니다. 컨테이너 이미지는 지원 런타임의 Lambda 기본 이미지에서 지원합니다 | [M09] |
 | Lambda | **동시 실행 한도 1,000** | 기본 할당량이고 **증액 요청이 가능**합니다. 다만 **새 AWS 계정은 축소된 값에서 시작**해 사용량에 따라 자동 상향됩니다 | [M09] |
@@ -770,11 +799,15 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 
 > — 출처: [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
 
+> — 출처: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+
 > — 출처: [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
 
 > — 출처: [Amazon S3 event notification types and destinations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html)
 
 > — 출처: [Working with items in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html)
+
+> — 출처: [PutItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
 
 > — 출처: [DynamoDB read and write operations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html)
 
@@ -802,7 +835,7 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 
 > — 출처: [Stage variables](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html)
 
-> — 출처: [Set up CloudWatch logging](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html)
+> — 출처: [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html)
 
 > — 출처: [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html)
 
@@ -906,7 +939,7 @@ API 키·사용량 계획 할당량·스테이지 변수·Data tracing·`TOKEN` 
 | 4 | **자격 증명**이 장기 액세스 키가 아닌가. IAM Identity Center 또는 IAM 역할 | [4.2](#42-자격-증명) |
 | 5 | Python 이라면 **`boto3.client()`** 를 쓰는가 (`boto3.resource()` 가 아니라) | [4.3](#43-sdk-사용-방식) |
 | 6 | 트레이싱이라면 **OpenTelemetry** 경로인가 (X-Ray SDK 가 아니라) | [4.4](#44-계측과-트레이싱) |
-| 7 | .NET 이라면 **비동기 메서드**를 쓰는가 (`*Async`) | [6.1](#61-s3) · [6.2](#62-dynamodb) |
+| 7 | .NET 이라면 **비동기 메서드**를 쓰는가 (`*Async`) | [3.1](#31-aws-sdk-메이저-버전) · [6.2](#62-dynamodb) |
 | 8 | **재시도 모드**가 `standard` 인가 | [4.3](#43-sdk-사용-방식) |
 
 ### 10.2 서비스별로 흔히 걸리는 것

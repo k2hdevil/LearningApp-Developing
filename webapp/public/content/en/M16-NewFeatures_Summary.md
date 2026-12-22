@@ -179,7 +179,7 @@ follow. The locations are listed in the `Changes from the Courseware` chapter of
 
 ### 3.2 Lambda Runtimes
 
-**This table was re-read as well (December 22, 2026).** The runtimes the courseware uses and their status. The Lambda documentation says "deprecated", not "end of support". After deprecation you can still create and update functions until the block dates the documentation gives.
+**This table was re-read as well (December 22, 2026).** The runtimes the courseware uses and their status. The Lambda documentation calls this stage "deprecated", and the heading text of its deprecated-runtimes table also says "reached end of support". After deprecation you can still create and update functions until the block dates the documentation gives.
 
 | Runtime the courseware uses | Courseware location | Deprecation date | Block create | Block update | Module |
 |---|---|---|---|---|---|
@@ -277,6 +277,8 @@ remain in the identity pool console and older material introduces it alongside i
 
 > — Source: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)
 
+> — Source: [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)
+
 ---
 
 ## 4. What Is No Longer Recommended
@@ -355,6 +357,8 @@ be registered **within 14 days** of the first console sign-in attempt. A root us
 
 > — Source: [Root user best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html)
 
+> — Source: [AWS IAM credentials — Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/setup-credentials.html)
+
 ### 4.3 How the SDKs Are Used
 
 | Item | Why it is discouraged | Replacement | Module |
@@ -426,7 +430,7 @@ The mapping templates the courseware spends the most time on sit last in the cur
 |---|---|---|---|
 | **Data transformation** | Explains request and response handling around mapping templates | ① Proxy integration → ② parameter mapping (no VTL) → ③ mapping template transformation. The documentation recommends using proxy integration for REST APIs whenever possible | [M10] |
 
-API keys, usage plan quotas, stage variables, Data tracing, and the `TOKEN` authorizer are not things the courseware recommends, so they are in [Section 8.6](#86-still-correct-in-the-courseware-but-worth-knowing).
+API keys, usage plan quotas, stage variables, Data tracing, and the `TOKEN` authorizer are not classified by their modules as courseware errors, changes, or discouraged items, so they are in [Section 8.6](#86-still-correct-in-the-courseware-but-worth-knowing).
 
 > — Source: [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html)
 
@@ -443,6 +447,8 @@ a public client app is to enable only the authorization code grant and implement
 > — Source: [OAuth 2.0 grants](https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html)
 
 > — Source: [Identity pools authentication flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html)
+
+> — Source: [App client types](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html)
 
 ### 4.8 Deployment and Compute
 
@@ -539,6 +545,12 @@ screen looks different or a command fails, the cause is usually here.
 > — Source: [Configuring cross-origin resource sharing (CORS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html)
 
 > — Source: [aws s3 presign](https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html)
+
+> — Source: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+
+> — Source: [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)
+
+> — Source: [Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 
 ### 6.2 DynamoDB
 
@@ -681,6 +693,16 @@ The courseware covers only CloudWatch and X-Ray. Here is what is in this space a
 
 > — Source: [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html)
 
+> — Source: [CloudWatch OpenTelemetry Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-otel-overview.html)
+
+> — Source: [Analyzing log data with CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
+
+> — Source: [Embedding metrics within logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html)
+
+> — Source: [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
+
+> — Source: [Working with Lambda Event Function logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html)
+
 ### 8.3 Authentication and Authorization
 
 | Item | Content | Module |
@@ -691,6 +713,10 @@ The courseware covers only CloudWatch and X-Ray. Here is what is in this space a
 | **SigV4a** | **Asymmetric signing** for multi-Region requests | [M03] [M04] |
 
 > — Source: [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)
+
+> — Source: [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html)
+
+> — Source: [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
 
 ### 8.4 Data and Storage
 
@@ -708,6 +734,10 @@ The courseware covers only CloudWatch and X-Ray. Here is what is in this space a
 > — Source: [ExtendDB setup](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.html)
 
 > — Source: [AWS database selection decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html)
+
+> — Source: [Document history (Amazon DynamoDB)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html)
+
+> — Source: [Setting up DynamoDB local (downloadable version)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html)
 
 ### 8.5 Tools and Languages
 
@@ -751,7 +781,7 @@ Each module put the items below in `What this document adds` (N.4), not under co
 | DynamoDB | **`ListTables` pagination** | Output is **paginated** with a maximum of **100** per page. To get everything you need a `LastEvaluatedTableName` → `ExclusiveStartTableName` loop | [M08] |
 | DynamoDB | **Consumption of a failed conditional write** | Write capacity is consumed even when the condition evaluates false (not read capacity), and the amount depends on item size. The documents differ: one says it is based on the existing item size and 1 if there is no existing item (the item operations document), and another says the existing item or the new item you attempted (the read and write operations document). The courseware's "1 WCU" matches the first, so we did not assert it is wrong | [M08] |
 | DynamoDB | **Legacy conditional parameters** | They do not appear in the courseware, whose examples are all expression-based. You meet them in older code. AWS recommends the expression parameters, and mixing them in one call produces an error. `AttributesToGet`→`ProjectionExpression`, `Expected`→`ConditionExpression`, `KeyConditions`→`KeyConditionExpression`, `QueryFilter` and `ScanFilter`→`FilterExpression`, `AttributeUpdates`→`UpdateExpression` | [M08] |
-| Lambda | **Handling recursive loops** | **Recursive loop detection is the default behavior.** It tracks the request chain with X-Ray tracing headers, stops the next invocation after roughly **16** calls in the same chain, and notifies you through the Health Dashboard and email. It works without active tracing and is free. Detection covers loops between the function itself and **Amazon SQS, S3, and SNS**, plus loops made only of Lambda functions. **It cannot detect a loop that includes another service such as DynamoDB**, so the courseware's manual measure (reserved concurrency of 0) still applies | [M09] [M14] |
+| Lambda | **Handling recursive loops** | **Recursive loop detection is the default behavior.** It tracks the request chain with X-Ray tracing headers, stops the next invocation after roughly **16** calls in the same chain, and notifies you through the Health Dashboard and email. It works without active tracing and is free. Detection covers loops between the function itself and **Amazon SQS, S3, SNS, and Amazon EventBridge custom event buses**, plus loops made only of Lambda functions. **It cannot detect a loop that includes another service such as DynamoDB**, so the courseware's manual measure (reserved concurrency of 0) still applies | [M09] [M14] |
 | Lambda | **`/tmp` storage** | It is a setting **configurable from 512 MB to 10,240 MB in 1 MB increments.** There is no extra cost up to 512 MB and GB-seconds charges above that. SnapStart does not support ephemeral storage above 512 MB | [M09] |
 | Lambda | **SnapStart** | "At no additional cost" is **limited to the Java managed runtimes.** For Python and .NET, snapshot caching charges (billed for a minimum of 3 hours) and restoration charges apply. Supported runtimes are **Java 11 or later, Python 3.12 or later, and .NET 8 or later**; other managed runtimes and OS-only runtimes are not supported. Container images are supported on the Lambda base images of the supported runtimes | [M09] |
 | Lambda | **Concurrent execution limit of 1,000** | It is a default quota and **can be raised.** Note that **new AWS accounts start at a reduced value** and are raised automatically based on usage | [M09] |
@@ -780,11 +810,15 @@ Each module put the items below in `What this document adds` (N.4), not under co
 
 > — Source: [Hosting a static website using Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
 
+> — Source: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+
 > — Source: [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)
 
 > — Source: [Amazon S3 event notification types and destinations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html)
 
 > — Source: [Working with items in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html)
+
+> — Source: [PutItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
 
 > — Source: [DynamoDB read and write operations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html)
 
@@ -812,7 +846,7 @@ Each module put the items below in `What this document adds` (N.4), not under co
 
 > — Source: [Stage variables](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html)
 
-> — Source: [Set up CloudWatch logging](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html)
+> — Source: [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html)
 
 > — Source: [Use API Gateway Lambda authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html)
 
@@ -917,7 +951,7 @@ and you avoid most of the traps in this document.**
 | 4 | Are your **credentials** something other than long-term access keys? IAM Identity Center or an IAM role | [4.2](#42-credentials) |
 | 5 | In Python, are you using **`boto3.client()`** rather than `boto3.resource()`? | [4.3](#43-how-the-sdks-are-used) |
 | 6 | For tracing, are you on the **OpenTelemetry** path rather than the X-Ray SDK? | [4.4](#44-instrumentation-and-tracing) |
-| 7 | In .NET, are you using the **async methods** (`*Async`)? | [6.1](#61-s3) and [6.2](#62-dynamodb) |
+| 7 | In .NET, are you using the **async methods** (`*Async`)? | [3.1](#31-aws-sdk-major-versions) and [6.2](#62-dynamodb) |
 | 8 | Is the **retry mode** `standard`? | [4.3](#43-how-the-sdks-are-used) |
 
 ### 10.2 Common Snags by Service

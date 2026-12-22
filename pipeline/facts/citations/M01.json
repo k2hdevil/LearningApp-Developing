@@ -252,6 +252,24 @@
       "section": "Document history (search_table: Event Functions, Web Functions)",
       "rechecked_on": "2026-12-22",
       "verdict": "confirmed"
+    },
+    {
+      "id": "cloudwatch-doc-history",
+      "claim": "CloudWatch 문서 이력은 'CloudWatch Application Signals is generally available' 항목을 2024년 6월 10일로 기록한다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html",
+      "fetched_with": "mcp",
+      "section": "Document history (search_table: Application Signals generally available)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "sam-doc-history",
+      "claim": "AWS SAM 문서 이력은 'AWS SAM connectors now generally available'(AWS::Serverless::Connector)를 2022년 10월 6일, 'New embedded connectors syntax'를 2023년 2월 8일로 기록한다. 이 이력에서 sam sync 명령의 최초 추가 항목은 찾지 못했다.",
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/doc-history.html",
+      "fetched_with": "mcp",
+      "section": "Document history for AWS SAM (search_table: connector)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ]
 }
