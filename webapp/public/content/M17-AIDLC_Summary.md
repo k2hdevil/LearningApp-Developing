@@ -32,7 +32,7 @@
 
 ### 1.1 AI-DLC란 무엇인가
 
-AI-DLC(AI-Driven Development Life Cycle)는 AI 지원 개발을 반복 가능하고 추적 가능한 단계로 구조화하는 방법론입니다. AWS의 AI-DLC 방법론에서 출발했고, `awslabs/aidlc-workflows` 저장소가 이것을 구현합니다. 저장소는 하네스(harness)에 중립인 코어 하나를 두고, 개발자가 이미 쓰는 AI 코딩 도구 안에서 돌립니다. 지원 도구는 Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, GitHub Copilot입니다. 이 문서는 AI-DLC를 실행하는 AI 코딩 도구를 **하네스**라고 부릅니다.
+AI-DLC(AI-Driven Development Life Cycle)는 AI 지원 개발을 반복 가능하고 추적 가능한 단계로 구조화하는 방법론입니다. AWS의 AI-DLC 방법론을 `awslabs/aidlc-workflows` 저장소가 구현합니다. 저장소는 하네스(harness)에 중립인 코어 하나를 두고, 개발자가 이미 쓰는 AI 코딩 도구 안에서 돌립니다. 지원 도구는 Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, GitHub Copilot입니다. 이 문서는 AI-DLC를 실행하는 AI 코딩 도구를 **하네스**라고 부릅니다.
 
 AWS DevOps 블로그는 AI-DLC가 풀려는 문제를 두 가지 기존 접근의 한계로 설명합니다.
 
@@ -41,7 +41,7 @@ AWS DevOps 블로그는 AI-DLC가 풀려는 문제를 두 가지 기존 접근�
 | AI 지원 개발(AI-assisted) | 문서화, 코드 완성, 테스트 같은 개별 작업을 AI가 돕습니다 |
 | AI 자율 개발(AI-autonomous) | 요구 사항만 받아 사람 개입 없이 애플리케이션 전체를 AI가 생성하길 기대합니다 |
 
-블로그는 두 접근 모두 속도와 품질에서 만족스럽지 못한 결과를 냈고, AI-DLC가 이 점을 겨냥한다고 밝힙니다. 핵심 원리는 이렇습니다.
+블로그는 두 접근 모두 속도와 품질에서 만족스럽지 못한 결과를 냈고, AI-DLC가 이 점을 겨냥한다고 밝힙니다. 핵심 원리는 다음과 같습니다.
 
 1. AI가 계획을 세우고, 맥락을 묻는 질문을 하고, 사람이 검증한 뒤에야 구현합니다.
 2. 이 패턴을 모든 개발 활동에서 반복합니다.
@@ -197,7 +197,7 @@ Construction에서는 게이트가 Unit 단위로 올 수 있고, "Continue auto
 
 ### 2.5 질문에 답하는 세 가지 방식
 
-스테이지가 사용자의 입력이 필요하면 에이전트는 질문을 파일에 쓰고 답하는 방식을 묻습니다. 한 작업에서 한 번 고르면 이후 스테이지가 그 선택을 재사용합니다.
+스테이지에 사용자의 입력이 필요하면 에이전트는 질문을 파일에 쓰고 답하는 방식을 묻습니다. 한 작업에서 한 번 고르면 이후 스테이지가 그 선택을 재사용합니다.
 
 | 방식 | 설명 |
 |---|---|
@@ -385,7 +385,7 @@ Codex CLI는 `/aidlc` 대신 `$aidlc`를 씁니다. AI-DLC가 요청에서 워�
 
 모델 공급자 설정은 하네스가 맡습니다. 배포된 프로젝트 설정은 사용자가 이미 고른 공급자와 모델을 그대로 둡니다. `aidlc config providers`는 지원하는 프로젝트 화면에서 Amazon Bedrock 설정을 적용하거나, 다른 하네스에는 수동 설정을 기록합니다. Kiro CLI와 Kiro IDE는 모델 접근이 Kiro에 포함되어 있어 공급자 답변이 필요 없습니다. 방법론 자체는 공급자와 무관합니다.
 
-README가 가리키는 권장 모델은 Claude Opus 5.5입니다(2026년 12월 22일 조회한 v2.12.0 기준). AI-DLC는 추론 능력이 좋은 모델에서 가장 잘 동작한다고 설명합니다. Amazon Bedrock 접근이 실패하면 설정한 모델을 활성화하고 AWS 자격 증명과 리전을 확인합니다.
+README가 가리키는 권장 모델은 Claude Opus 5.5입니다(2026년 12월 22일 조회한 v2.12.0 기준). AI-DLC는 추론 능력이 좋은 모델에서 가장 잘 동작한다고 설명합니다.
 
 ### 5.6 업데이트
 
@@ -405,7 +405,7 @@ aidlc update
 
 ### 6.1 Kiro란
 
-Kiro는 AWS의 에이전트형 개발 시스템입니다. 의도를 관리하고, 큰 코드베이스에서 오래 걸리는 작업을 끝내고, 세션마다 학습하는 고급 에이전트로 코드 정합성을 검증합니다. IDE, CLI, 자율 웹 에이전트로 제공됩니다.
+Kiro는 AWS의 에이전트형 개발 시스템이고 IDE, CLI, 자율 웹 에이전트로 제공됩니다. 자세한 소개는 모듈 3의 6.5절을 보세요.
 
 > — 출처: [AWS Overview: Kiro](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html)
 
@@ -414,7 +414,7 @@ Kiro는 AWS의 에이전트형 개발 시스템입니다. 의도를 관리하고
 | 항목 | 내용 |
 |---|---|
 | 버전 | Kiro IDE 1.1.70 이상(로그인 필요) 또는 Kiro CLI 2.24.1 이상(`kiro-cli --version`, 로그인 필요). 이 배포가 확인된 가장 오래된 빌드입니다 |
-| 채팅 모델 | Claude Opus 5.5. 문서는 약한 모델이 리뷰어 단계와 학습 의식 같은 선택 단계를 건너뛰고 게이트를 서두를 수 있다고 경고합니다. 워크플로를 시작하기 전에 채팅 모델을 Opus 5.5로 맞추라고 안내합니다 |
+| 채팅 모델 | Claude Opus 5.5. 워크플로를 시작하기 전에 채팅 모델을 Opus 5.5로 맞추라고 안내합니다. 약한 모델에서 생기는 문제는 [8장](#8-주의점과-한계)에 있습니다 |
 | Bun | 소스에서 생성한 `dist/` 프로젝션이나 버전 고정 수동 복사 런타임을 쓸 때만 필요합니다. 네이티브 설치는 필요 없습니다 |
 
 ### 6.3 설치부터 첫 실행까지
@@ -431,7 +431,7 @@ Kiro는 AWS의 에이전트형 개발 시스템입니다. 의도를 관리하고
 | 항목 | 내용 |
 |---|---|
 | 승인 게이트와 질문 | Kiro는 번호가 붙은 산문 선택지로 보여 줍니다. 게이트가 언제 뜨는지, 무엇을 묻는지, 사용자가 통제권을 쥔다는 의미는 하네스와 무관하게 같습니다 |
-| 하네스 이름 | 2.11.3 이하와 2.11.4 프리뷰(2026-11-04, 2026-11-05)는 두 Kiro 이름을 반대로 읽습니다. 그 릴리스에서는 Kiro가 `--harness kiro-ide`, Kiro CLI (V2)가 `--harness kiro`였고 `kiro-v2`를 알지 못합니다. `--harness kiro-ide`는 그 릴리스와 v2.12.0 모두에서 Kiro를 가리킵니다 |
+| 하네스 이름 | 2.11.3 이하 릴리스는 Kiro에 `--harness kiro-ide`를 씁니다. `kiro-ide`는 v2.12.0에서도 Kiro를 가리킵니다 |
 | `.kiro/` 공유 불가 | Kiro와 Kiro CLI (V2) 배포는 `.kiro/`를 함께 쓸 수 없습니다. Kiro CLI (V2) 프로젝트에서 `aidlc config --harness kiro`를 실행하면 `.kiro/`를 이 배포로 바꿉니다. 터미널에서는 먼저 묻고, `--yes`를 주면 바로 바꿉니다 |
 | 수동 복사 | 네이티브 `aidlc`를 설치할 수 없을 때만 씁니다. Kiro는 `runtime/kiro-ide/`를 복사합니다 |
 
@@ -443,18 +443,18 @@ Kiro는 AWS의 에이전트형 개발 시스템입니다. 의도를 관리하고
 
 ## 7. AWS 작업과 맞닿는 단계
 
-AI-DLC는 AWS 서비스 전용 방법론이 아닙니다. 다만 저장소가 정의한 스테이지 중에는 AWS 인프라와 운영을 직접 다루는 것이 있습니다. 이 장은 저장소가 스테이지의 산출물과 담당 에이전트로 적어 둔 것만 옮깁니다. 저장소 문서는 이 과정의 모듈과 AI-DLC 스테이지를 대응시키지 않습니다. 마지막 열은 이 자료가 붙인 안내일 뿐입니다.
+AI-DLC는 AWS 서비스 전용 방법론이 아닙니다. 다만 저장소가 정의한 스테이지 중에는 AWS 인프라와 운영을 직접 다루는 것이 있습니다. 이 장은 저장소가 스테이지의 담당 에이전트로 적어 둔 것만 옮깁니다. 스테이지별 산출물은 [2.2절](#22-ideation과-inception-스테이지)과 [2.3절](#23-construction과-operation-스테이지)에 있습니다. 저장소 문서는 이 과정의 모듈과 AI-DLC 스테이지를 대응시키지 않습니다. 마지막 열은 이 자료가 붙인 안내일 뿐입니다.
 
-| 스테이지 | 담당 | 문서가 적은 산출물 | 이 자료의 관련 모듈 |
-|---|---|---|---|
-| 1.3 Feasibility & Constraints | `aidlc-architect-agent`(지원: `aidlc-aws-platform-agent`, `aidlc-compliance-agent`) | 타당성 평가, 제약 등록부, RAID 로그 | — |
-| 3.4 Infrastructure Design | `aidlc-aws-platform-agent`(지원: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | 인프라 명세, IaC 설계 | — |
-| 4.1 Deployment Pipeline | `aidlc-pipeline-deploy-agent` | CD 구성, 배포 전략, 롤백 런북 | 모듈 13 |
-| 4.2 Environment Provisioning | `aidlc-aws-platform-agent`(지원: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | 환경 목록, 검증 보고서 | 모듈 13 |
-| 4.3 Deployment Execution | `aidlc-pipeline-deploy-agent`(지원: `aidlc-developer-agent`) | 배포 로그, 스모크 테스트, 헬스 체크 | 모듈 13 |
-| 4.4 Observability Setup | `aidlc-operations-agent` | 대시보드, 경보, SLO 구성 | 모듈 14 |
-| 4.5 Incident Response | `aidlc-operations-agent` | SSM 런북, 인시던트 계획, 에스컬레이션 표 | — |
-| 4.7 Feedback & Optimization | `aidlc-operations-agent`(지원: `aidlc-aws-platform-agent`) | SLO 보고서, 비용 분석, 피드백 루프 문서 | — |
+| 스테이지 | 담당 | 이 자료의 관련 모듈 |
+|---|---|---|
+| 1.3 Feasibility & Constraints | `aidlc-architect-agent`(지원: `aidlc-aws-platform-agent`, `aidlc-compliance-agent`) | — |
+| 3.4 Infrastructure Design | `aidlc-aws-platform-agent`(지원: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | — |
+| 4.1 Deployment Pipeline | `aidlc-pipeline-deploy-agent` | 모듈 13 |
+| 4.2 Environment Provisioning | `aidlc-aws-platform-agent`(지원: `aidlc-devsecops-agent`, `aidlc-compliance-agent`) | 모듈 13 |
+| 4.3 Deployment Execution | `aidlc-pipeline-deploy-agent`(지원: `aidlc-developer-agent`) | 모듈 13 |
+| 4.4 Observability Setup | `aidlc-operations-agent` | 모듈 14 |
+| 4.5 Incident Response | `aidlc-operations-agent` | — |
+| 4.7 Feedback & Optimization | `aidlc-operations-agent`(지원: `aidlc-aws-platform-agent`) | — |
 
 `Infrastructure` 프로필은 이런 작업에 맞춘 경로입니다. 12개 스테이지를 Standard 깊이로 돌리고, 사용자 대면 제품 절차를 걷어 내 요구 사항, 비기능 요구 사항, 인프라 설계, CI/CD, 배포, 관찰성에 집중합니다. 코드 생성(Code Generation)이 계획 승인(Plan Approval)을 거쳐 IaC를 쓰고, Build and Test가 `terraform validate`나 `cdk synth` 같은 검사를 돌린 뒤에야 Environment Provisioning이 그 IaC를 적용합니다.
 
@@ -472,10 +472,9 @@ AI-DLC는 AWS 서비스 전용 방법론이 아닙니다. 다만 저장소가 �
 | 모델에 따라 의식이 줄어듭니다 | Kiro 가이드는 Opus 5.5가 아닌 약한 모델이 리뷰어 단계와 학습 의식을 건너뛰고 게이트를 서두를 수 있다고 적습니다 |
 | 사람 승인을 대신하지 않습니다 | 게이트는 사람이 보낸 실제 메시지가 있어야 통과합니다. 사람이 없는 자동화는 `AIDLC_UNATTENDED=1`을 지정해야 하고, 그러면 승인 게이트는 계속 기다립니다. 이 검사를 낮추는 설정(`AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1`)이 있고, 켜져 있는 동안 AI-DLC가 알려 줍니다 |
 | 손으로 고친 코드는 추적되지 않습니다 | Code Generation 뒤에 애플리케이션 코드를 직접 고쳐도 경고가 없습니다. 다시 검토받으려면 `/aidlc --stage <이름>`으로 가장 앞선 영향 받은 스테이지로 돌아갑니다. Unit이 없는 작업(예: bugfix, refactor)은 소스 목록(manifest)이 없어서 직접 고친 코드를 승인 전에 스스로 확인해야 합니다 |
-| 폴더를 신뢰하면 훅이 실행됩니다 | Kiro에서 폴더를 신뢰하면 `.kiro` 훅이 명령을 실행합니다. 직접 확인한 폴더에만 신뢰를 줍니다 |
+| 폴더를 신뢰하면 훅이 실행됩니다 | [6.3절](#63-설치부터-첫-실행까지)의 안내를 따릅니다 |
 | 프로필에 따라 건너뛰는 단계가 많습니다 | Express는 Ideation, 설계, Unit 분해, 전달 계획, CI를 건너뜁니다. PoC는 5개 스테이지만 돕니다. 건너뛴 스테이지에는 게이트도 없습니다 |
 | 팀은 버전을 맞춰야 합니다 | v2.12.0 릴리스 노트에 따르면 원격이나 여러 저장소에 걸친 팀 작업을 2.12에서 시작했다면, 그 작업의 Unit을 맡거나 그 작업을 여는 모든 컴퓨터와 CI 작업은 AI-DLC 2.12 이상이어야 합니다. 릴리스는 스크립트 호환성이 깨진다고 표시했습니다 |
-| 릴리스마다 바뀝니다 | 이 문서의 수치와 명령은 v2.12.0 기준입니다 |
 
 문제가 생기면 프로젝트 루트에서 `aidlc doctor`를 먼저 실행합니다. README의 문제 해결 표가 안내하는 대표 증상은 다음과 같습니다.
 
@@ -504,14 +503,10 @@ AI-DLC는 AWS 서비스 전용 방법론이 아닙니다. 다만 저장소가 �
 | 항목 | 이 문서의 위치 |
 |---|---|
 | AI-DLC의 정의, 용어, AWS가 밝힌 기대 효과 | [1장](#1-ai-dlc-개요) |
-| 다섯 단계 33개 스테이지, 담당 에이전트, 산출물, 검증 게이트 | [2.1절](#21-다섯-단계-한눈에-보기) · [2.2절](#22-ideation과-inception-스테이지) · [2.3절](#23-construction과-operation-스테이지) |
-| 승인 게이트와 질문 방식, 기록 위치 | [2.4절](#24-승인-게이트) · [2.5절](#25-질문에-답하는-세-가지-방식) · [2.6절](#26-기록이-남는-곳) |
-| 11개 워크플로 프로필과 고르는 방법 | [3장](#3-워크플로-프로필) |
-| 14개 에이전트 | [4장](#4-에이전트) |
-| 설치, 프로젝트 설정, 하네스별 호출, 업데이트 | [5장](#5-설치와-시작) |
-| Kiro 사용 방법 | [6장](#6-kiro에서-쓰기) |
-| AWS 인프라·운영 스테이지 | [7장](#7-aws-작업과-맞닿는-단계) |
-| 주의점과 문제 해결 | [8장](#8-주의점과-한계) |
+| 다섯 단계 33개 스테이지, 담당 에이전트, 산출물, 검증 게이트, 승인 게이트와 질문 방식, 기록 위치 | [2.1절](#21-다섯-단계-한눈에-보기) · [2.2절](#22-ideation과-inception-스테이지) · [2.3절](#23-construction과-operation-스테이지) · [2.4절](#24-승인-게이트) · [2.5절](#25-질문에-답하는-세-가지-방식) · [2.6절](#26-기록이-남는-곳) |
+| 11개 워크플로 프로필과 고르는 방법, 14개 에이전트 | [3장](#3-워크플로-프로필) · [4장](#4-에이전트) |
+| 설치, 프로젝트 설정, 하네스별 호출, 업데이트, Kiro 사용 방법 | [5장](#5-설치와-시작) · [6장](#6-kiro에서-쓰기) |
+| AWS 인프라·운영 스테이지, 주의점과 문제 해결 | [7장](#7-aws-작업과-맞닿는-단계) · [8장](#8-주의점과-한계) |
 
 ### 9.5 검증하지 못한 항목
 
@@ -525,7 +520,3 @@ AI-DLC는 AWS 서비스 전용 방법론이 아닙니다. 다만 저장소가 �
 | 에이전트·모델 사용 비용 | README는 비용을 검토하라고만 하고 비용 수치나 산정 방법은 적지 않았습니다 |
 | 블로그가 말하는 속도·품질 개선의 측정 결과 | 조회한 두 글에는 측정 수치가 없었습니다 |
 | 이 문서 이후의 릴리스 | 2026년 12월 22일 이후 저장소가 바뀌었을 수 있습니다. 위의 명령과 수치는 v2.12.0 기준입니다 |
-
----
-
-수고하셨습니다.
