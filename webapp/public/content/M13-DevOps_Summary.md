@@ -40,7 +40,7 @@
 - 서버리스 애플리케이션을 배포하기 위한 AWS Serverless Application Model(AWS SAM) 템플릿 구성
 - 다양한 AWS SAM 배포 전략 설명
 
-네 번째 목표인 "다양한 **AWS SAM** 배포 전략 설명"에 대응하는 실무 내용, 즉 **SAM 템플릿에서 배포 전략을 선언하는 방법**은 [10장](#10-배포-전략)에 공식 문서로 정리했습니다. 이 장은 배포 유형·컴퓨팅 플랫폼·사전 정의 구성을 먼저 다루고, 그다음 이를 SAM 템플릿에서 선언하는 방법을 채웁니다.
+네 번째 목표인 "다양한 **AWS SAM** 배포 전략 설명"에 대응하는 실무 내용, 즉 **SAM 템플릿에서 배포 전략을 선언하는 방법**은 [10장](#10-배포-전략)에 공식 문서로 정리했습니다. 이 장은 배포 유형·컴퓨팅 플랫폼·사전 정의 구성을 먼저 다루고, 그다음 이를 SAM 템플릿에서 선언하는 방법을 다룹니다.
 
 ### 이 모듈의 위치
 
@@ -73,7 +73,7 @@
 
 ### 1.1 이 모듈에서 가장 크게 달라진 것 🆕
 
-이 모듈에서 먼저 짚을 여덟 가지를 모았습니다. 각 항목의 근거는 해당 절에 있고, 달라진 내용의 대조는 [11장](#11-교재-대비-변경-사항)에 있습니다.
+이 모듈에서 먼저 알아 둘 여덟 가지를 모았습니다. 각 항목의 근거는 해당 절에 있고, 달라진 내용의 대조는 [11장](#11-교재-대비-변경-사항)에 있습니다.
 
 | 항목 | 현재 문서 기준 |
 |---|---|
@@ -203,7 +203,7 @@ DevOps에는 이점 여섯 가지가 있습니다. **이 여섯 항목은 이번
 | 5 | 협업 강화 | **주인 의식과 책임**을 강조하는 문화 모델로 효과적인 팀을 만듭니다. 개발자와 운영 팀 간 **핸드오버 기간**을 줄이거나 코드가 실행되는 환경을 고려해 코드를 작성할 수 있습니다 |
 | 6 | 보안 | 제어를 유지하고 규정을 준수하면서 신속하게 진행합니다. **자동화된 규정 준수 정책, 세분화된 제어, 구성 관리 기술**을 사용하고 **코드형 인프라와 코드형 정책**으로 규모에 따라 규정 준수를 정의·추적합니다 |
 
-여섯 항목 중 3번(모니터링과 로깅) · 4번(코드형 인프라) · 6번(구성 관리)에서 언급되는 방식은 [2.5절](#25-devops-방식)에서 다시 나옵니다. 즉 이 이점들이 "왜"라면 다음 절의 방식은 "무엇으로"입니다.
+여섯 항목 중 3번(모니터링과 로깅) · 4번(코드형 인프라) · 6번(구성 관리)에서 언급되는 방식은 [2.5절](#25-devops-방식)에서 다시 나옵니다. 이 이점들이 "왜"라면 다음 절의 방식은 "무엇으로"입니다.
 
 ### 2.5 DevOps 방식 🆕
 
@@ -333,7 +333,7 @@ CodePipeline 문서의 `DevOps pipeline example` 은 CodePipeline 파이프라�
 
 지속적 통합은 "코드 변경 사항을 **중앙 리포지토리**에 정기적으로 병합"하는 방식으로 정의됩니다. 그런데 **DevOps용 도구 목록에는 소스 리포지토리 서비스가 하나도 없습니다.** 그 중앙 리포지토리를 무엇으로 두는지가 목록만으로는 드러나지 않습니다.
 
-조회한 CodePipeline 문서의 `DevOps pipeline example` 은 소스 스테이지를 **GitHub 리포지토리**로 구성하고 GitHub 소스 작업을 씁니다. 즉 현재 문서의 예시가 제시하는 중앙 리포지토리는 GitHub입니다.
+조회한 CodePipeline 문서의 `DevOps pipeline example` 은 소스 스테이지를 **GitHub 리포지토리**로 구성하고 GitHub 소스 작업을 씁니다. 현재 문서의 예시가 제시하는 중앙 리포지토리는 GitHub입니다.
 
 | 항목 | 상태 |
 |---|---|
@@ -423,7 +423,7 @@ CLI로 할 수 있는 일은 네 가지로 정리됩니다.
 
 SAM이 만든 리소스에는 `Metadata` 의 `SamResourceId` 와 `lambda:createdBy=SAM` 태그가 붙습니다.
 
-🔄 **변환은 "언제" 일어날까요.** 문서는 변환이 **배포 중(during deployment)** 수행된다고 기술하며, 이것이 [5.2절](#52-transform-선언)의 `Transform` 선언이 필요한 이유입니다. 템플릿을 CloudFormation에 배포할 때 CloudFormation이 그 선언을 보고 서버리스 변환을 적용합니다.
+🔄 **변환 시점도 문서에 있습니다.** 문서는 변환이 **배포 중(during deployment)** 수행된다고 기술하며, 이것이 [5.2절](#52-transform-선언)의 `Transform` 선언이 필요한 이유입니다. 템플릿을 CloudFormation에 배포할 때 CloudFormation이 그 선언을 보고 서버리스 변환을 적용합니다.
 
 > — 출처: [How AWS SAM works](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam-overview.html)
 
@@ -730,7 +730,7 @@ Resources:
             Method: delete
 ```
 
-**두 함수의 권한 지정 방식이 다릅니다.** list 함수는 `Policies`, Delete 함수는 `Role` 을 씁니다. 두 속성의 관계는 [5.6절](#56-함수-권한-policies-와-role)에서 다룹니다. 핵심만 미리 말하면, **`Role` 을 설정하면 `Policies` 가 무시됩니다.**
+**두 함수의 권한 지정 방식이 다릅니다.** list 함수는 `Policies`, Delete 함수는 `Role` 을 씁니다. 두 속성의 관계는 [5.6절](#56-함수-권한-policies-와-role)에서 다룹니다. **`Role` 을 설정하면 `Policies` 가 무시됩니다.**
 
 > — 출처: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
 
@@ -886,7 +886,7 @@ SAM 템플릿 파일 이름은 `template.yml` 만이 아닙니다.
 
 | 항목 | 자주 쓰이는 설명 | 확인된 내용 |
 |---|---|---|
-| 템플릿 파일 이름 | `template.yml` 만 제시 | `sam build` 의 `--template-file`(`--template`, `-t`) 기본값은 **`template.yaml` 또는 `template.yml`** 입니다. 즉 **둘 다** 허용됩니다. `sam validate` 문서는 현재 작업 디렉터리에 이름이 **`template.yaml` · `template.yml` · `template.json`** 인 템플릿이 있으면 옵션이 필요하지 않다고 기술합니다 |
+| 템플릿 파일 이름 | `template.yml` 만 제시 | `sam build` 의 `--template-file`(`--template`, `-t`) 기본값은 **`template.yaml` 또는 `template.yml`** 입니다. **둘 다** 허용됩니다. `sam validate` 문서는 현재 작업 디렉터리에 이름이 **`template.yaml` · `template.yml` · `template.json`** 인 템플릿이 있으면 옵션이 필요하지 않다고 기술합니다 |
 | `sam init` 이 만드는 파일 이름 | — | **확인하지 못했습니다.** CLI가 찾는 기본 이름까지만 확인했습니다([11.5절](#115-검증하지-못한-항목)) |
 | `CodeUri` 상대 경로의 기준 | "코드 위치는 AWS SAM 템플릿이 포함된 `template.yml` 파일에 따라 달라집니다" | 취지가 같습니다. 문서는 기본적으로 소스 코드 폴더의 상대 경로가 **AWS SAM 템플릿의 위치를 기준으로** 해석된다고 명시합니다 |
 
@@ -1090,7 +1090,7 @@ API 액세스 제어 메커니즘은 여섯 가지입니다.
 
 참고로 API Gateway 문서는 REST API에서도 JWT 권한 부여자를 쓸 수 있다고 안내합니다(모듈 10). 위 SAM 문서의 표는 `AWS::Serverless::Api` 의 "OAuth 2.0/JWT 권한 부여자" 칸을 지원으로 표시하지 않으므로, SAM 템플릿에서 `Api` 유형에 JWT 권한 부여자를 선언할 수 있는지는 이 표만으로 단정하지 않습니다([11.5절](#115-검증하지-못한-항목)).
 
-표만으로는 정의가 드러나지 않는 메커니즘의 정의를 채웁니다.
+표에 정의가 없는 메커니즘은 아래에 정의를 적습니다.
 
 | 메커니즘 | 문서의 정의 |
 |---|---|
@@ -1158,7 +1158,7 @@ Resources:
             Method: get
 ```
 
-🔄 **앞서 본 list·Delete 함수 템플릿은 `RestApiId` 없이 암시적 API를 만드는 형태입니다.** 즉 그 템플릿에는 권한 부여를 붙일 대상 API 리소스가 없습니다. 액세스 제어를 실제로 걸려면 명시적 API 리소스를 선언하고 함수 이벤트에서 참조해야 합니다.
+🔄 **앞서 본 list·Delete 함수 템플릿은 `RestApiId` 없이 암시적 API를 만드는 형태입니다.** 그 템플릿에는 권한 부여를 붙일 대상 API 리소스가 없습니다. 액세스 제어를 실제로 걸려면 명시적 API 리소스를 선언하고 함수 이벤트에서 참조해야 합니다.
 
 > — 출처: [Amazon Cognito user pool example for AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-cognito-user-pool.html)
 
@@ -1200,7 +1200,7 @@ Resources:
 | 도커 | 🔄 **이 페이지에는 도커가 사전 요구 사항으로 나오지 않습니다** | "선택 사항"으로 목록에 넣음 |
 | AWS Toolkit for VS Code | (선택) 3단계 | 없음 🆕 |
 
-**그렇다면 도커는 언제 필요한가.** [8.7절](#87-sam-local-invoke-와-도커)에서 보듯 `sam local invoke` 문서는 AWS SAM CLI가 **도커를 사용해 로컬 컨테이너에서 함수를 빌드한 다음 호출**한다고 명시합니다. 즉 도커는 사전 요구 사항 목록에는 없지만 **로컬 테스트를 하려면 필요**합니다.
+**도커가 필요한 시점은 따로 있습니다.** [8.7절](#87-sam-local-invoke-와-도커)에서 보듯 `sam local invoke` 문서는 AWS SAM CLI가 **도커를 사용해 로컬 컨테이너에서 함수를 빌드한 다음 호출**한다고 명시합니다. 즉 도커는 사전 요구 사항 목록에는 없지만 **로컬 테스트를 하려면 필요**합니다.
 
 3단계의 AWS Toolkit for VS Code 정보도 정리합니다.
 
@@ -1446,7 +1446,7 @@ sam validate --template-file ./template.yaml
 | `sam local start-api` | Amazon API Gateway 엔드포인트를 로컬로 복제합니다 | 일치. 문서는 "로컬 HTTP 서버로 Lambda 함수 실행"으로 기술 |
 | `sam local generate-event` | 다양한 이벤트 소스에서 샘플 페이로드를 생성합니다 | 일치 |
 
-`start-api` 와 `start-lambda` 의 차이가 실무에서 중요합니다. `start-api` 는 **API Gateway 엔드포인트를 흉내내는 로컬 HTTP 서버**이고, `start-lambda` 는 **AWS CLI·SDK가 Lambda 서비스라고 여기고 호출할 수 있는 로컬 HTTP 서버**입니다. 즉 애플리케이션 코드가 SDK로 함수를 호출하는 구조라면 `start-lambda` 가 맞습니다.
+`start-api` 와 `start-lambda` 는 용도가 다른 서버입니다. `start-api` 는 **API Gateway 엔드포인트를 흉내 내는 로컬 HTTP 서버**이고, `start-lambda` 는 **AWS CLI·SDK가 Lambda 서비스라고 여기고 호출할 수 있는 로컬 HTTP 서버**입니다. 애플리케이션 코드가 SDK로 함수를 호출하는 구조라면 `start-lambda` 가 맞습니다.
 
 > — 출처: [Introduction to testing with sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html)
 
@@ -1481,9 +1481,9 @@ sam local invoke --env-vars env.json HelloWorldFunction
 
 `sam local invoke "HelloWorldFunction" -e event.json` 도 **함수 논리 ID + 이벤트 파일**을 주는 현재 사용법과 같습니다.
 
-문서의 출력 예시는 `public.ecr.aws/lambda/python:<버전>-rapid-x86_64` 같은 **런타임 이미지**를 쓰고 `.aws-sam/build/<함수>` 를 컨테이너 안 `/var/task` 에 마운트하는 과정을 보여 줍니다. 즉 [5.8절](#58-템플릿-파일-이름과-상대-경로)의 `.aws-sam/build` 디렉터리가 로컬 호출에서도 쓰입니다.
+문서의 출력 예시는 `public.ecr.aws/lambda/python:<버전>-rapid-x86_64` 같은 **런타임 이미지**를 쓰고 `.aws-sam/build/<함수>` 를 컨테이너 안 `/var/task` 에 마운트하는 과정을 보여 줍니다. [5.8절](#58-템플릿-파일-이름과-상대-경로)의 `.aws-sam/build` 디렉터리가 로컬 호출에서도 쓰입니다.
 
-🆕 **문서에는 눈여겨볼 주의가 하나 있습니다.** 문서는 **신뢰할 수 없는 코드에 SAM CLI의 로컬 호출 기능을 쓰지 않도록 권고**하고, 완전한 격리가 필요하면 Lambda 서비스에서 직접 실행하라고 안내합니다.
+🆕 **로컬 호출에는 주의할 점이 하나 있습니다.** 문서는 **신뢰할 수 없는 코드에 SAM CLI의 로컬 호출 기능을 쓰지 않도록 권고**하고, 완전한 격리가 필요하면 Lambda 서비스에서 직접 실행하라고 안내합니다.
 
 > — 출처: [Introduction to testing with sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html)
 
@@ -1624,7 +1624,7 @@ sam remote invoke
 
 ### 9.2 sam build 와 컨테이너 빌드 🔄
 
-다음과 같은 설명이 돌기도 합니다.
+다음과 같이 설명하는 자료도 있습니다.
 
 > 참고: 일부 언어(예: .NET 또는 Python)에서는 `-use-container` 옵션을 사용할 수 없습니다.
 
@@ -2017,7 +2017,7 @@ sam sync --stack-name my-dev-stack --watch --watch-exclude node_modules
 | `sam list resources` | 배포 시 AWS CloudFormation에 생성되는 **AWS SAM 템플릿의 리소스** |
 | `sam list stack-outputs` | AWS SAM 또는 CloudFormation 템플릿에서 만들어진 **CloudFormation 스택의 출력** |
 
-문서는 `sam list` 를 서버리스 애플리케이션의 리소스와 애플리케이션 상태에 관한 중요한 정보를 출력하는 명령으로 규정하고, 로컬·클라우드 개발을 돕기 위해 **배포 전후에** 쓴다고 기술합니다. 즉 `resources` 는 배포 전에도 볼 수 있습니다.
+문서는 `sam list` 를 서버리스 애플리케이션의 리소스와 애플리케이션 상태에 관한 중요한 정보를 출력하는 명령으로 규정하고, 로컬·클라우드 개발을 돕기 위해 **배포 전후에** 쓴다고 기술합니다. `resources` 는 배포 전에도 볼 수 있습니다.
 
 ```bash
 # 배포 전 — 이 템플릿이 무엇을 만들지 확인합니다
@@ -2119,7 +2119,7 @@ CodeDeploy 배포 옵션은 두 가지입니다. **현재 위치 배포에 관�
 | 현재 위치 배포 | 배포 그룹에 있는 각 인스턴스의 애플리케이션이 중지됩니다. 최신(latest) 애플리케이션 수정 버전이 설치되고, 애플리케이션의 새 버전이 시작 및 검증됩니다. **현재 위치 배포는 EC2/온프레미스 컴퓨팅 제품과 서비스를 사용하는 배포에서만 사용할 수 있습니다** | **일치.** 문서는 "EC2/온프레미스 컴퓨팅 플랫폼을 쓰는 배포만 현재 위치 배포를 쓸 수 있다"고 명시합니다 |
 | 블루/그린 배포 | 업데이트된 애플리케이션 수정 버전을 이용해 트래픽이 현재 컴퓨팅 환경에서 새 환경으로 이동합니다 | **일치** |
 
-🔄 **다만 두 층위를 나란히 놓으면 Lambda 배포가 어느 유형인지 드러나지 않습니다.** `Canary` · `Linear` · `All-at-once` 세 단어는 Lambda 컴퓨팅 플랫폼의 **배포 구성**이고, 현재 위치·블루/그린은 **배포 유형**입니다. 문서는 관계를 명시합니다.
+🔄 **다만 배포 구성과 배포 유형을 나란히 놓아도 Lambda 배포가 어느 유형인지는 드러나지 않습니다.** `Canary` · `Linear` · `All-at-once` 세 단어는 Lambda 컴퓨팅 플랫폼의 **배포 구성**이고, 현재 위치·블루/그린은 **배포 유형**입니다. 문서는 관계를 명시합니다.
 
 | 문서 서술 | 의미 |
 |---|---|
@@ -2285,7 +2285,7 @@ Resources:
 
 | 필드 | 내용 |
 |---|---|
-| `Type` | 트래픽 이동 방식. **`Canary`**(트래픽이 **두 번의 증분**으로 이동) · **`Linear`**(같은 크기의 증분으로 증분마다 같은 분 간격) · **`AllAtOnce`**(모든 트래픽이 한 번에) 세 갈래 |
+| `Type` | 트래픽 이동 방식. **`Canary`**(트래픽이 **두 번의 증분**으로 이동) · **`Linear`**(같은 크기의 증분으로 증분마다 같은 분 간격) · **`AllAtOnce`**(모든 트래픽이 한 번에) 세 가지 |
 | `Alarms` | 배포가 일으킨 오류로 트리거되는 **CloudWatch 경보 목록.** 트리거되면 **배포를 자동 롤백**합니다 |
 | `Hooks` | 새 버전으로의 트래픽 이동 **시작 전(`PreTraffic`)** 과 **이동 완료 후(`PostTraffic`)** 에 실행하는 검증 함수 |
 
@@ -2425,11 +2425,11 @@ Resources:
 
 ### 11.1 교재와 다른 점
 
-처음 네 항목은 **외부 문서로 확인**한 것이고, 나머지 여섯 항목은 원본 자료 안에서 서로 어긋나거나 표기가 깨진 **내부 불일치**여서 외부 문서로 검증할 대상이 아닙니다. 후자에는 근거 칸에 `—` 를 두었고 원본 강사용 덱의 추출 텍스트와 2026년 12월 22일에 다시 대조했습니다. 외부 문서로 판별할 수 없거나 해석이 갈리는 서술은 [11.5절](#115-검증하지-못한-항목)에 모았습니다.
+처음 네 항목은 **외부 문서로 확인**한 것이고, 나머지 여섯 항목은 원본 자료 안에서 서로 어긋나거나 표기가 깨진 **내부 불일치**여서 외부 문서로 검증할 대상이 아닙니다. 후자에는 근거 칸에 `—` 를 두었고 원본 강사용 덱의 추출 텍스트와 2026년 12월 22일에 다시 대조했습니다. 외부 문서로 판별할 수 없거나 해석이 나뉘는 서술은 [11.5절](#115-검증하지-못한-항목)에 모았습니다.
 
 | 항목 | 교재의 서술 | 확인된 내용 | 근거 |
 |---|---|---|---|
-| `Transform` 값의 대소문자 | `Transform: AWS::serverless-2016-10-31` — **소문자 `s`** | 문서가 명시하는 값은 **`AWS::Serverless-2016-10-31`**(대문자 `S`)이며 이 선언은 AWS SAM 템플릿 파일에 **필수**입니다. 같은 코드 블록의 `Type: AWS::Serverless::Function` 은 대문자 `S` 를 쓰므로 교재 안에서도 표기가 갈립니다. 문서는 언어 확장을 쓸 때 `AWS::LanguageExtensions` 를 서버리스 변환보다 앞에 두어야 한다는 순서 규칙도 제시합니다 ([5.2절](#52-transform-선언)) | [AWS SAM template anatomy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html) |
+| `Transform` 값의 대소문자 | `Transform: AWS::serverless-2016-10-31` — **소문자 `s`** | 문서가 명시하는 값은 **`AWS::Serverless-2016-10-31`**(대문자 `S`)이며 이 선언은 AWS SAM 템플릿 파일에 **필수**입니다. 같은 코드 블록의 `Type: AWS::Serverless::Function` 은 대문자 `S` 를 쓰므로 교재 안에서도 표기가 서로 다릅니다. 문서는 언어 확장을 쓸 때 `AWS::LanguageExtensions` 를 서버리스 변환보다 앞에 두어야 한다는 순서 규칙도 제시합니다 ([5.2절](#52-transform-선언)) | [AWS SAM template anatomy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html) |
 | `--use-container` 미지원 언어 | "일부 언어(예: .NET 또는 Python)에서는 `-use-container` 옵션을 사용할 수 없다"는 설명 | **현재 `sam build` 참조 문서에는 언어·런타임에 따라 못 쓴다는 서술이 없습니다.** `--build-image` 설명이 `sam build --use-container --build-image amazon/aws-sam-cli-build-image-python3.8` 을 예로 들므로 Python은 `--use-container` 와 함께 쓰는 예가 문서에 있습니다. .NET에 대한 서술은 찾지 못했습니다([11.5절](#115-검증하지-못한-항목)). 문서가 명시하는 제약은 **`--build-in-source` 와의 비호환**이고, `--build-image` · `--container-env-var` · `--container-env-var-file` 은 반대로 `--use-container` 없이 쓰면 오류가 납니다. 또 옵션 표기는 하이픈 한 개가 아니라 **`--use-container`**(짧은 형식 `-u`)입니다 ([9.2절](#92-sam-build-와-컨테이너-빌드)) | [sam build](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html) |
 | "구성 파일"을 `--template-file` 에 붙임 | 주석 "# 구성 파일을 사용하여 배포" 아래에 `sam deploy --template-file deploy.yml` | `--template-file`(`--template`, `-t`)은 **AWS SAM 템플릿**의 경로·이름을 지정하는 옵션이고 기본값은 `template.yaml` 또는 `template.yml` 입니다. SAM의 구성 파일은 **`--config-file`** 로 지정하며 기본값은 프로젝트 루트의 **`samconfig.toml`**, 환경 이름은 `--config-env`(기본값 `default`)로 고릅니다. `sam deploy --guided` 가 응답을 `samconfig.toml` 에 기록하고 이후 `sam deploy` 가 그 값으로 배포합니다 ([9.4절](#94-sam-deploy-와-samconfigtoml)) | [sam deploy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html) |
 | 지속적 전달에 수동 승인이 필수라고 단정 | 원본 자료 "지속적 전달은 프로덕션에 배포하기 **전에 수동 승인 단계를 거쳐야** 합니다" | 문서는 지속적 전달을 릴리스 프로세스가 자동화된 방법론으로 기술하고, 프로덕션으로의 최종 푸시 전에 **사람, 자동화된 테스트 또는 비즈니스 규칙**이 최종 푸시 시점을 결정한다고 명시합니다. 결정 주체가 사람일 수도 있지만 자동화된 테스트나 비즈니스 규칙일 수도 있으므로 **수동 승인은 필수가 아닙니다** ([2.3절](#23-devops-프로세스-세-가지)) | [Continuous delivery and continuous integration](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-continuous-delivery-integration.html) |
@@ -2454,14 +2454,14 @@ Resources:
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
 | `python3.8` 런타임 | **지원 종료.** 폐기 런타임 표(Deprecated runtimes)에 지원 종료일(Deprecation date)이 **2024년 10월 14일**, 함수 생성 차단(Block function create)이 2027년 7월 29일, 함수 업데이트 차단(Block function update)이 2027년 8월 31일로 기재 | **지원되는 Python 런타임**(예: `python3.12` 는 2028년 10월 31일, `python3.13` · `python3.14` · `python3.15` 는 2029년 6월 30일이 지원 종료 예정일). `sam init --runtime` 허용 값에는 여전히 이 값이 있지만, 그 값으로 만든 함수는 지원 종료된 런타임을 씁니다. 현재 지원되는 Python 런타임은 `python3.15` · `python3.14` · `python3.13` · `python3.12` · `python3.11` 입니다(`python3.10` 은 2026년 10월 31일에 폐기) ([5.4절](#54-list-함수-템플릿-교정) · [8.4절](#84-sam-init)) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) · [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) |
-| `python3.9` 런타임 | **지원 종료.** 같은 표에 지원 종료일이 **2025년 12월 15일**, 함수 생성 차단이 2027년 7월 29일, 함수 업데이트 차단이 2027년 8월 31일로 기재 | 같음. 교재의 `sam build` 출력 예시가 런타임을 이 값으로 표시하지만 이 문서는 그 예시를 싣지 않았습니다. `--runtime` 허용 값 목록에는 이 값이 있습니다. **같은 자료의 다른 예시는 다른 런타임을 쓰므로 자료 안에서도 런타임 표기가 갈립니다** ([8.4절](#84-sam-init)) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
+| `python3.9` 런타임 | **지원 종료.** 같은 표에 지원 종료일이 **2025년 12월 15일**, 함수 생성 차단이 2027년 7월 29일, 함수 업데이트 차단이 2027년 8월 31일로 기재 | 같음. 교재의 `sam build` 출력 예시가 런타임을 이 값으로 표시하지만 이 문서는 그 예시를 싣지 않았습니다. `--runtime` 허용 값 목록에는 이 값이 있습니다. **같은 자료의 다른 예시는 다른 런타임을 쓰므로 자료 안에서도 런타임 표기가 서로 다릅니다** ([8.4절](#84-sam-init)) | [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html) |
 
 ### 11.4 이 자료에서 더한 점
 
 | 항목 | 요약 | 왜 더했는가 | 근거 |
 |---|---|---|---|
 | `AWS::Serverless::Connector` | 두 리소스 사이의 권한을 구성. 임베디드 `Connectors` 블록(권장)과 독립 리소스 구문. `Permissions` 는 `Read` · `Write` 두 값. 네 속성 모두 AWS SAM 고유이며 CloudFormation 대응 속성이 없음. 문서 이력은 정식 제공을 2022-10-06, 임베디드 구문을 2023-02-08 항목으로 기록 | `Policies` · `Role` 외에 권한을 선언하는 수단이라서 | [AWS::Serverless::Connector](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html) |
-| `AutoPublishAlias` 와 `DeploymentPreference` | 점진적 Lambda 배포. `Type` 사전 정의 값 9개, `Alarms` 로 경보 기반 자동 롤백, `Hooks` 로 `PreTraffic` · `PostTraffic` 검증. 지정하면 CodeDeploy 애플리케이션·배포 그룹·서비스 역할이 자동 생성. **첫 배포는 2단계**, 호출은 **별칭 한정자** 필요 | 모듈 목표 4번이 요구하는 "SAM 배포 전략"의 실체가 이 두 속성이라서. 원본 자료의 배포 전략 섹션에는 AWS SAM이 한 번도 나오지 않고, 본문(Lambda 전용 배포 구성)과 설명(EC2/온프레미스 중심)이 서로 다른 층위를 섞고 있어 그 자리를 이 두 속성으로 채웠습니다([10장](#10-배포-전략)) | [Deploying serverless applications gradually with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html) |
+| `AutoPublishAlias` 와 `DeploymentPreference` | 점진적 Lambda 배포. `Type` 사전 정의 값 9개, `Alarms` 로 경보 기반 자동 롤백, `Hooks` 로 `PreTraffic` · `PostTraffic` 검증. 지정하면 CodeDeploy 애플리케이션·배포 그룹·서비스 역할이 자동 생성. **첫 배포는 2단계**, 호출은 **별칭 한정자** 필요 | 모듈 목표 4번이 요구하는 "SAM 배포 전략"의 실체가 이 두 속성이라서. 원본 자료의 배포 전략 섹션에는 AWS SAM이 한 번도 나오지 않고, 본문(Lambda 전용 배포 구성)과 설명(EC2/온프레미스 중심)이 서로 다른 대상을 섞고 있어 그 자리를 이 두 속성으로 채웠습니다([10장](#10-배포-전략)) | [Deploying serverless applications gradually with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html) |
 | `sam sync --watch`(AWS SAM Accelerate) | 로컬 변경을 감시해 가장 빠른 방법으로 동기화. `--code` · `--resource-id` · `--no-watch` · `--skip-deploy-sync`(변경이 없어도 마지막 배포 후 7일 이상이면 배포) · `--watch-exclude`. **개발 환경 전용**이며 실행 시 확인 프롬프트. 문서 이력은 `sam sync` 옵션 추가를 2022-09-20 항목부터 기록 | 개발 반복 주기를 줄이는 별도 경로가 표준 워크플로에 빠져 있어서 | [Introduction to using sam sync to sync to AWS Cloud](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html) |
 | `samconfig.toml` | `sam deploy --guided` 의 산출물이자 이후 배포의 기준. `--config-file` 기본값, 환경은 `--config-env`(기본값 `default`). `sam init` 생성 결과 요약에 포함 | `sam deploy --guided` 의 산출물이자 이후 배포의 기준인데 잘 다뤄지지 않아서 | [Introduction to deploying with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) |
 | CloudFormation 변경 세트 | 실행 전 영향 확인, 추가·수정·삭제 리소스와 속성 전후 비교, 배포 전 검증(속성 구문 오류·리소스 이름 충돌·서비스 할당량 한도). 실행 후 그 스택의 모든 변경 세트 제거. **성공을 보장하지는 않음** | 배포가 실제로 이를 거치고 롤백·검토의 근거가 되는데 그림에서 빠져 있어서 | [Update CloudFormation stacks using change sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html) |
@@ -2479,7 +2479,7 @@ Resources:
 | Lambda 별칭 가중치 라우팅의 제약 | 별칭은 **최대 두 버전**, 두 버전의 실행 역할·데드 레터 큐 구성 일치, **`$LATEST` 불가**, 트래픽이 적을 때 **실제 비율 편차**. 호출된 버전은 `START` 로그의 `Version` · `x-amz-executed-version` 헤더 · `ExecutedVersion` 차원으로 확인 | 배포 구성이 실제로 무엇을 조작하는지와 제약을 알아야 해서 | [Implement Lambda canary deployments using a weighted alias](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html) |
 | AWS Serverless Application Repository | 서버리스 애플리케이션을 찾고 배포하고 게시. 공개·비공개 공유, 매니페스트 파일(AWS SAM 템플릿) 업로드, **AWS Lambda 콘솔과 깊이 통합.** `sam publish` 와 `AWS::Serverless::Application` 이 연결됨. 조회 시점에 정상 제공 중 | `sam publish` · `Application` 리소스와 이어지는데 다뤄지지 않아서 | [What Is the AWS Serverless Application Repository?](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html) |
 | AWS Toolkit for VS Code | SAM 사전 요구 사항의 (선택) 3단계. 시각적 디버깅 · CodeLens 통합 · 간소화된 배포 워크플로. **Visual Studio Code 1.73.0 이상**과 YAML 언어 지원 확장 필요 | "다양한 도구 키트" 언급의 실제 대상이 이 도구라서 | [AWS SAM prerequisites](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/prerequisites.html) |
-| 컴퓨팅 플랫폼 세 개와 Lambda 배포의 성격 | 플랫폼은 EC2/On-Premises · AWS Lambda · **Amazon ECS**. **Lambda와 ECS 배포는 현재 위치 배포를 쓸 수 없고 모두 블루/그린**입니다. 블루/그린의 롤백 이점, AppSpec 파일과 CodeDeploy 에이전트, 영역 구성은 EC2 현재 위치 배포 전용 | 두 갈래로만 보면 ECS가 빠지고 Lambda가 왜 블루/그린인지 놓쳐서 | [CodeDeploy primary components](https://docs.aws.amazon.com/codedeploy/latest/userguide/primary-components.html) |
+| 컴퓨팅 플랫폼 세 개와 Lambda 배포의 성격 | 플랫폼은 EC2/On-Premises · AWS Lambda · **Amazon ECS**. **Lambda와 ECS 배포는 현재 위치 배포를 쓸 수 없고 모두 블루/그린**입니다. 블루/그린의 롤백 이점, AppSpec 파일과 CodeDeploy 에이전트, 영역 구성은 EC2 현재 위치 배포 전용 | 두 가지로만 보면 ECS가 빠지고 Lambda가 왜 블루/그린인지 놓쳐서 | [CodeDeploy primary components](https://docs.aws.amazon.com/codedeploy/latest/userguide/primary-components.html) |
 | 로컬 호출의 주의와 도커 의존 | `sam local invoke` 는 **도커로 로컬 컨테이너를 만들어** 함수를 빌드·호출. 로그는 stderr, 결과는 stdout. `.aws-sam/build/<함수>` 를 컨테이너의 `/var/task` 에 마운트. **신뢰할 수 없는 코드에는 쓰지 말라**는 권고 | 도커가 사실상 필수인 시점과 안전 권고가 빠져 있어서 | [Introduction to testing with sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html) |
 | DevOps 방식의 '구성 관리' | `What is DevOps?` 페이지는 인프라 자동화 방식으로 코드형 인프라와 함께 **구성 관리(configuration management)** 를 언급합니다. 흔히 소개되는 6개 목록에는 없습니다 | 인프라 자동화 방식을 여섯 개로만 보면 하나가 빠져서 | [What is DevOps?](https://aws.amazon.com/devops/what-is-devops/) |
 | IaC 도구 비교와 SAM 사용 시나리오 | CloudFormation 대신 SAM(템플릿 호환성 + 서버리스 단순화), AWS CDK 대신 SAM(선언적), **둘을 함께** 쓰기(SAM CLI 로컬 테스트로 CDK 보완). 시나리오는 서버리스 애플리케이션 · **CloudFormation 보강** · 로컬 개발·테스트 · 서버리스 CI/CD · **마이그레이션** | 언제 SAM·CloudFormation·CDK를 쓰는지 판단 기준이 없어서 | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
@@ -2499,7 +2499,7 @@ Resources:
 
 ### 11.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래는 확인하지 못한 항목입니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
@@ -2525,5 +2525,5 @@ Resources:
 | `Api` 유형의 JWT 권한 부여자 | API Gateway 문서는 REST API의 JWT 권한 부여자를 안내하지만 SAM 문서 표는 `AWS::Serverless::Api` 의 JWT 칸을 비워 둡니다. SAM `Auth` 속성으로 선언할 수 있는지는 확인하지 못했습니다 ([7.1절](#71-메커니즘-여섯-가지)) |
 | `sam sync` 의 최초 추가 날짜 | SAM 문서 이력은 `sam sync` 옵션 추가를 2022-09-20 항목부터 기록하지만 명령이 처음 추가된 날짜는 확인하지 못했습니다 ([9.6절](#96-sam-sync-로-개발-반복-줄이기)) |
 | 본문 레이블과 노트 제목의 표기 차이 | 여덟 항목 중 세 항목의 이름이 본문과 노트에서 다릅니다. 본문 "고객의 요구에 집중" vs 노트 "고객 요구 사항 중심", 본문 "고도의 협업 환경 조성" vs 노트 "고도로 협력적인 환경 조성", 본문 "가능한 한 자동화" vs 노트 "가능한 경우 자동화". 어느 쪽이 의도인지 문서로 판별할 수 없어 이 문서는 **본문 레이블 기준**으로 통일했습니다 ([2.2절](#22-devops-문화)) |
-| 모듈 목표와 모듈 요약의 문구 차이 | 네 항목 중 두 항목의 문구가 다릅니다. 2번은 "DevOps**가** … 개발 **관행**"과 "DevOps**에서** … 개발 **방식**"으로 조사와 용어가 갈리고, 3번은 "AWS Serverless Application Model(AWS SAM)"과 "AWS SAM"으로 약어 표기만 다릅니다. 어느 쪽이 의도인지 판별할 수 없어 이 문서는 **한 가지 문구 기준**으로 통일했습니다 ([모듈 목표](#모듈-목표)) |
+| 모듈 목표와 모듈 요약의 문구 차이 | 네 항목 중 두 항목의 문구가 다릅니다. 2번은 "DevOps**가** … 개발 **관행**"과 "DevOps**에서** … 개발 **방식**"으로 조사와 용어가 다르고, 3번은 "AWS Serverless Application Model(AWS SAM)"과 "AWS SAM"으로 약어 표기만 다릅니다. 어느 쪽이 의도인지 판별할 수 없어 이 문서는 **한 가지 문구 기준**으로 통일했습니다 ([모듈 목표](#모듈-목표)) |
 | 사전 요구 사항의 단계 셈법 | 한쪽은 세 단계, 다른 쪽은 AWS 계정 생성을 별도로 세어 네 단계입니다. 어느 셈법이 의도인지 판별할 수 없습니다. 도커가 실제로 필요한 시점은 로컬 테스트와 컨테이너 빌드입니다 ([8.1절](#81-사전-요구-사항)) |
