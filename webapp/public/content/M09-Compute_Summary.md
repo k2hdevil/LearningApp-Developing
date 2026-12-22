@@ -85,7 +85,7 @@ AWS는 세 가지 유형의 컴퓨팅을 제공합니다. 인스턴스에서 컨
 
 ### 2.2 현재 문서의 컴퓨팅 서비스 분류 🆕
 
-3분류(인스턴스 / 컨테이너 / 서버리스)는 현재 결정 안내서의 분류와 부합합니다. 달라진 것은 **선택지의 폭**입니다.
+3분류(인스턴스 / 컨테이너 / 서버리스)는 현재 결정 안내서의 분류와 부합합니다. **선택지의 폭**이 달라졌습니다.
 
 | 범주 | 현재 문서가 제시하는 서비스 |
 |---|---|
@@ -115,8 +115,8 @@ Amazon EKS 사용 설명서에는 Fargate로 Kubernetes 파드를 실행하는 �
 보충하면 다음과 같습니다.
 
 - Lambda 요금제 모델은 호출당, 실행 시간 및 메모리 사용량에 따라 비용을 지불합니다.
-- Amazon EC2 — 인스턴스를 추가로 프로비저닝하고 AMI 크기를 늘릴 수 있습니다.
-- Amazon EKS·ECS — 인스턴스 크기 증가, 인스턴스 추가, 복제본 추가, 로드 밸런싱 구성, 오토 스케일링 구성.
+- Amazon EC2: 인스턴스를 추가로 프로비저닝하고 AMI 크기를 늘릴 수 있습니다.
+- Amazon EKS·ECS: 인스턴스 크기 증가, 인스턴스 추가, 복제본 추가, 로드 밸런싱 구성, 오토 스케일링 구성.
 
 ### 2.4 Fargate와 Lambda 비교 🆕
 
@@ -310,7 +310,6 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 
 ### 3.5 런타임 폐기 정책과 일정 🆕
 
-런타임 폐기는 실무에서 가장 자주 부딪히는 주제이므로 정리합니다.
 
 표준 폐기 정책은 런타임의 주요 구성 요소(대개 언어 런타임, 때로는 운영 체제)가 커뮤니티 LTS 종료에 도달해 보안 업데이트를 더 이상 받을 수 없을 때 그 런타임을 폐기하는 것입니다. 폐기 이후에도 **함수는 무기한 호출할 수 있지만** 보안 패치와 기술 지원이 중단됩니다.
 
@@ -333,7 +332,7 @@ Lambda 함수는 **트리거 + 액세스 권한 + 코드(핸들러 함수, 기�
 
 ### 3.6 런타임에 포함된 AWS SDK 🔄
 
-"Python 및 Node.js 런타임에는 SDK가 내장되어 있으므로 코드와 번들링할 필요가 없다"는 서술은 **전제는 맞지만 결론이 현재 권장과 반대입니다.**
+Python 및 Node.js 런타임에 SDK가 내장되어 있다는 사실은 맞지만, 그래서 번들링할 필요가 없다는 결론은 **현재 권장과 반대입니다.**
 
 | 구분 | 내용 |
 |---|---|
@@ -414,7 +413,7 @@ ESM을 사용하는 서비스는 다음 7개입니다.
 
 🆕 ESM은 **각 이벤트를 최소 한 번(at least once) 처리**하며 중복 처리가 발생할 수 있으므로 함수 코드를 **멱등적으로** 만들 것을 강력히 권장합니다. 기본적으로 함수가 오류를 반환하면 ESM은 배치 전체를 재처리하며, 순서 보장을 위해 해당 샤드의 처리를 일시 중지합니다. 스트림 소스(DynamoDB·Kinesis)에서는 최대 재시도 횟수를 구성할 수 있고, 배치를 폐기할 때 호출 레코드를 대상으로 보내도록 구성할 수도 있습니다.
 
-🆕 **프로비저닝 모드(provisioned mode)** — Amazon MSK, 셀프 매니지드 Kafka, Amazon SQS에서 사용할 수 있고, 전용 폴링 리소스의 최소·최대치를 지정해 처리량을 조정합니다. 이 리소스는 3배 빠르게 오토 스케일링하고 16배 높은 용량을 제공합니다. 프로비저닝 모드 사용에는 추가 비용이 발생합니다.
+🆕 **프로비저닝 모드(provisioned mode)**: Amazon MSK, 셀프 매니지드 Kafka, Amazon SQS에서 사용할 수 있고, 전용 폴링 리소스의 최소·최대치를 지정해 처리량을 조정합니다. 이 리소스는 3배 빠르게 오토 스케일링하고 16배 높은 용량을 제공합니다. 프로비저닝 모드 사용에는 추가 비용이 발생합니다.
 
 > — 출처: [How Lambda processes records from stream and queue-based event sources](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html)
 
@@ -535,7 +534,7 @@ DLQ 메시지 속성은 `RequestID`, `ErrorCode`(HTTP 상태 코드), `ErrorMess
 
 ### 4.6 콜드 스타트와 웜 스타트 🆕
 
-두 용어의 정의만이 아니라 **얼마나 자주, 얼마나 오래** 걸리는지까지 함께 봅니다.
+두 용어의 정의와 함께 **얼마나 자주, 얼마나 오래** 걸리는지도 봅니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -631,7 +630,7 @@ EventBridge 예약 규칙(scheduled rules)은 레거시 기능입니다. 문서�
 
 ### 4.9 콜드 스타트 최소화하기 2/2 — Lambda SnapStart 🆕
 
-콜드 스타트를 줄이는 두 번째 방법이 Lambda SnapStart입니다. 핵심은 다음과 같습니다.
+콜드 스타트를 줄이는 두 번째 방법이 Lambda SnapStart입니다. 특징은 다음과 같습니다.
 
 - 시작 성능을 크게 향상
 - 새 버전 출시 시 함수를 초기화
@@ -686,7 +685,7 @@ Lambda 권한은 크게 두 가지로 나뉩니다.
 
 ### 5.2 같은 계정에서도 호출 권한은 필요하다 🔄
 
-호출 주체에게는 계정 관계와 무관하게 함수를 호출할 권한이 있어야 합니다. "같은 계정이면 명시적 권한이 필요 없다"는 흔한 오해와 달리, 같은 계정의 IAM 사용자·역할도 함수를 호출하려면 권한이 필요합니다. 호출 문제 해결 문서의 서술입니다.
+호출 주체에게는 계정 관계와 무관하게 함수를 호출할 권한이 있어야 합니다. 같은 계정의 IAM 사용자·역할도 함수를 호출하려면 권한이 필요합니다. 호출 문제 해결 문서의 서술입니다.
 
 > 사용자 또는 수임하는 역할에 함수를 호출할 권한이 있어야 합니다. 이 요구 사항은 함수를 호출하는 Lambda 함수와 그 밖의 컴퓨팅 리소스에도 적용됩니다.
 
@@ -784,7 +783,7 @@ aws lambda put-resource-policy \
 | `EventSourceToken` | 아니요 | Alexa Smart Home 함수용 토큰 |
 | `RevisionId` | 아니요 | 리비전 ID가 일치할 때만 정책을 업데이트 |
 
-🆕 중요한 제약: **Lambda는 `$LATEST` 버전에 정책을 추가하는 것을 지원하지 않습니다.** 또 서비스 프린시펄에 소스를 지정하지 않고 권한을 주면 **다른 계정이 자기 계정의 리소스로 이 함수를 호출하도록 구성할 수 있으므로** `SourceArn`·`SourceAccount`로 반드시 제한해야 합니다.
+🆕 제약: **Lambda는 `$LATEST` 버전에 정책을 추가하는 것을 지원하지 않습니다.** 또 서비스 프린시펄에 소스를 지정하지 않고 권한을 주면 **다른 계정이 자기 계정의 리소스로 이 함수를 호출하도록 구성할 수 있으므로** `SourceArn`·`SourceAccount`로 반드시 제한해야 합니다.
 
 성공하면 HTTP 201과 추가된 정책 문장을 반환합니다. 주요 오류: `PolicyLengthExceededException`(정책이 너무 큼), `PublicPolicyException`(퍼블릭 액세스를 허용하는 정책), `PreconditionFailedException`(`RevisionId` 불일치).
 
@@ -1491,7 +1490,7 @@ Resources:
 - 함수 시간 초과에 대한 **로드 테스트**
 - Lambda **한도** 이해
 
-핵심은 **메모리를 늘리면 그에 비례해 CPU 용량도 늘어난다**는 점입니다.
+**메모리를 늘리면 그에 비례해 CPU 용량도 늘어납니다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -1629,7 +1628,7 @@ Lambda 오류는 두 범주로 나뉩니다.
 | 호출 오류 | 응답 오류 코드: **400 또는 500 시리즈**. 일반적인 오류 유형 — 요청(너무 크거나 유효하지 않음) / 호출 측(권한이 없음) / 계정(최대 함수 인스턴스에 도달함, 요청이 너무 많음 — 동시 실행 한도 1,000개) |
 | 함수 오류 | 응답 헤더: **`X-Amz-Function-Error`**. 함수 오류(오류 처리 전략을 결정) / 런타임 오류(시간 초과, 구문 오류) |
 
-🆕 놓치기 쉬운 중요한 사실: **함수 코드나 런타임이 오류를 반환해도 Lambda 응답의 상태 코드는 200 OK입니다.** 오류가 있다는 사실은 `X-Amz-Function-Error` 헤더로만 표시됩니다. 400·500 계열 상태 코드는 **호출 오류에 예약**되어 있습니다. 즉 상태 코드 200만 보고 성공했다고 판단하면 함수 오류를 놓칩니다.
+🆕 **함수 코드나 런타임이 오류를 반환해도 Lambda 응답의 상태 코드는 200 OK입니다.** 오류가 있다는 사실은 `X-Amz-Function-Error` 헤더로만 표시됩니다. 400·500 계열 상태 코드는 **호출 오류에 예약**되어 있습니다. 즉 상태 코드 200만 보고 성공했다고 판단하면 함수 오류를 놓칩니다.
 
 어디서 오류를 찾는가:
 
@@ -1835,7 +1834,7 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 
 수강생이 공식 교재를 함께 볼 수 있으므로, 이 자료가 교재와 어디서 갈라지는지 한곳에 모았습니다. 앞 장에서 신규·교정으로 표시한 항목의 근거가 여기 있습니다.
 
-이 모듈은 이 과정에서 delta가 가장 큰 모듈입니다. 교재 할당량 표는 **"2021년 9월 현재"** 기준이었고, 이 모듈은 그 표와 런타임 목록의 변경을 정리하고 SnapStart·함수 URL·응답 스트리밍·재귀 루프 감지 같은 항목을 더했습니다.
+이 모듈은 이 과정에서 강의 당시와 현재의 차이가 가장 큰 모듈입니다. 교재 할당량 표는 **"2021년 9월 현재"** 기준이었고, 이 모듈은 그 표와 런타임 목록의 변경을 정리하고 SnapStart·함수 URL·응답 스트리밍·재귀 루프 감지 같은 항목을 더했습니다.
 
 ### 10.1 교재와 다른 점
 
@@ -1888,35 +1887,35 @@ Lambda 할당량은 2021년 이후 여러 항목이 바뀌었습니다. 아래 �
 | 가중치 별칭 카나리 배포 | 하나의 별칭이 최대 두 버전으로 트래픽 분할. 두 버전은 실행 역할·DLQ 구성이 같고 둘 다 게시되어야 함. `x-amz-executed-version` 헤더와 `START` 로그로 확인. CodeDeploy·SAM으로 롤링 배포(`AutoPublishAlias`·`DeploymentPreference`) | 별칭이 버전 하나만 가리킨다는 설명을 넘어, 실제 배포에서 쓰는 안전 장치이기 때문입니다 | [Weighted alias canary deployments](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html) |
 | 예약된 동시성의 정확한 의미 | 최대치와 **최소치를 함께** 설정하는 제어. 다운스트림 과부하 방지에도 씁니다. **추가 요금 없음**. 프로비저닝된 동시성은 유료이고 `$LATEST`에 쓸 수 없으며 상한은 미예약 동시성 − 100 | 예약·프로비저닝 두 동시성을 혼동하기 쉬워 목적·요금·제약을 구분했습니다 | [Understanding Lambda function scaling](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
 | 동시 실행 한도 1,000의 의미 | 계정·리전당 **증액 가능한 기본 할당량**(수만 단위까지). **신규 AWS 계정은 동시성·메모리 할당량이 축소된 상태로 시작**해 사용량에 따라 자동 상향됩니다 | 교재의 "동시 실행 한도 1,000개"를 고정 한도로 읽지 않도록 더했습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| 실행 환경 `Init` 10초 제한 | `Init` 단계는 10초 제한. 초과하면 첫 호출 시점에 구성된 시간 제한으로 재시도(suppressed init). 프로비저닝된 동시성·SnapStart·Managed Instances는 130초 또는 구성된 시간 제한 중 더 큰 값(최대 900초) | 초기화가 무거운 함수의 시간 초과 원인을 실습에서 직접 만나기 때문입니다 | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
-| 콜드 스타트 통계 | 전체 호출의 **1% 미만**에서 발생, 지속 시간 100ms 미만~1초 초과. 호출 빈도가 낮은 개발·테스트 함수에서 더 흔함 | 콜드 스타트의 정의만이 아니라 빈도·지속 시간을 알아야 실제 영향을 가늠할 수 있습니다 | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
+| 실행 환경 `Init` 10초 제한 | `Init` 단계는 10초 제한. 초과하면 첫 호출 시점에 구성된 시간 제한으로 재시도(suppressed init). 프로비저닝된 동시성·SnapStart·Managed Instances는 130초 또는 구성된 시간 제한 중 더 큰 값(최대 900초) | 초기화가 무거운 함수의 시간 초과 원인을 실습에서 직접 만납니다 | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
+| 콜드 스타트 통계 | 전체 호출의 **1% 미만**에서 발생, 지속 시간 100ms 미만~1초 초과. 호출 빈도가 낮은 개발·테스트 함수에서 더 흔함 | 빈도와 지속 시간을 알아야 콜드 스타트의 실제 영향을 가늠할 수 있습니다 | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
 | SnapStart 지원 범위·요금 | Java 11 이상, Python 3.12 이상, .NET 8 이상(해당 런타임의 Lambda 기본 이미지에서 ZIP·컨테이너 이미지 모두). **Java 관리형 런타임만 추가 비용 없음**이고 그 밖에는 스냅샷 캐싱 요금(최소 3시간)과 복원 요금이 발생합니다. nodejs24.x·ruby4.0 같은 다른 관리형 런타임과 OS 전용 런타임은 미지원 | SnapStart가 Java 전용이라는 인식을 바로잡고 런타임별 요금 차이를 알리기 위해 더했습니다 | [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) |
-| ESM 배치 동작·프로비저닝 모드 | 배치 창(0~300초, Kinesis·DynamoDB·SQS 기본 0초, Kafka·MQ·DocumentDB 기본 500ms), 배치 크기, 페이로드 6MB 중 하나로 호출. 최소 한 번 처리이므로 멱등성 필수. 프로비저닝 모드는 MSK·Kafka·SQS에서 폴러 최소·최대치 지정 | 폴링 호출 모델을 실제로 튜닝할 때 필요한 값들이기 때문입니다 | [Event source mappings](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html) |
+| ESM 배치 동작·프로비저닝 모드 | 배치 창(0~300초, Kinesis·DynamoDB·SQS 기본 0초, Kafka·MQ·DocumentDB 기본 500ms), 배치 크기, 페이로드 6MB 중 하나로 호출. 최소 한 번 처리이므로 멱등성 필수. 프로비저닝 모드는 MSK·Kafka·SQS에서 폴러 최소·최대치 지정 | 폴링 호출 모델을 실제로 튜닝할 때 필요한 값들입니다 | [Event source mappings](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html) |
 | DynamoDB ESM 세부 사항 | 초당 4회 폴링은 **기본 속도**. `ParallelizationFactor` 1~10(기본 1)으로 샤드당 동시 처리, 항목 수준 순서 유지. 시작 위치는 `TRIM_HORIZON` 권장. 단일 리전 테이블은 샤드당 최대 2개 함수, 글로벌 테이블은 1개 권장 | 스트림 처리량을 늘릴 때 가장 먼저 만지는 설정이라 구체값을 남겼습니다 | [Using Lambda with DynamoDB](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
 | 이벤트 소스 표의 현재 구성 | 28개 항목의 표가 호출 방식(이벤트 소스 매핑·동기·비동기·시크릿 교체)을 명시합니다. 교재가 나열한 Amazon Alexa와 AWS CloudTrail은 표에 없고(호출 불가능하다는 뜻은 아닙니다), "Amazon CloudWatch"는 CloudWatch Logs로 구체화되었으며, Amazon MQ·MSK·DocumentDB·Application Load Balancer·EventBridge Scheduler 등이 있습니다. 동기 호출 서비스는 응답 대기 시간이 서비스마다 다릅니다 | 교재 목록은 "이에 국한되지 않는" 예시였으므로 틀린 것은 아니지만 현재 표로 대조할 수 있게 더했습니다 | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
-| 호출 권한 부여 방법 | 전체 JSON 정책(`PutResourcePolicy`)이 권장 경로이고 `AddPermission`은 개별 `Allow` 문장 추가용입니다. 전체 JSON 정책은 IAM 글로벌 조건 키 전체와 명시적 `Deny`를 쓸 수 있고 최대 20KB이며, `put-resource-policy`는 기존 정책 전체를 **덮어씁니다** | `AddPermission`만 알고 있으면 덮어쓰기 사고와 조건 키 제약을 놓치기 때문입니다 | [Working with resource-based policies](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) |
-| 컴퓨팅 서비스 분류 | 현재 결정 안내서는 **Fargate를 Lambda와 나란히 서버리스 컴퓨팅으로 분류**하고 Lambda를 Event Functions·Web Functions·MicroVMs 세 폼 팩터로 소개합니다. ECS Express Mode·ECS Managed Instances·EKS Auto Mode·EKS Hybrid Nodes, AWS Batch, Elastic Beanstalk, ECS/EKS Anywhere, Lightsail도 함께 제시합니다 | 컴퓨팅 선택지가 넓어져 비교의 틀이 달라졌기 때문입니다 | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
+| 호출 권한 부여 방법 | 전체 JSON 정책(`PutResourcePolicy`)이 권장 경로이고 `AddPermission`은 개별 `Allow` 문장 추가용입니다. 전체 JSON 정책은 IAM 글로벌 조건 키 전체와 명시적 `Deny`를 쓸 수 있고 최대 20KB이며, `put-resource-policy`는 기존 정책 전체를 **덮어씁니다** | `AddPermission`만 알면 덮어쓰기 사고와 조건 키 제약을 놓칩니다 | [Working with resource-based policies](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) |
+| 컴퓨팅 서비스 분류 | 현재 결정 안내서는 **Fargate를 Lambda와 나란히 서버리스 컴퓨팅으로 분류**하고 Lambda를 Event Functions·Web Functions·MicroVMs 세 폼 팩터로 소개합니다. ECS Express Mode·ECS Managed Instances·EKS Auto Mode·EKS Hybrid Nodes, AWS Batch, Elastic Beanstalk, ECS/EKS Anywhere, Lightsail도 함께 제시합니다 | 컴퓨팅 선택지가 넓어져 비교의 틀이 달라졌습니다 | [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html) |
 | 개발 도구 | 로컬 개발은 **AWS Toolkit for VS Code**, IaC는 SAM·CDK·CloudFormation, 배포 자동화는 GitHub Actions, 라이브러리는 Powertools for AWS Lambda를 제시합니다. PyCharm용 툴킷은 **AWS Toolkit for JetBrains**의 일부입니다 | 교재가 서드 파티 플러그인 중심으로 소개한 개발 도구의 현재 구성을 보이기 위해 더했습니다 | [Development tools for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/tools-to-develop-deploy-manage.html) |
 | Python 컨텍스트 객체의 모바일 앱 항목 | 현재 문서는 Python 컨텍스트에도 **`identity`(모바일 앱)와 `client_context`(모바일 앱)** 가 있다고 기술합니다. `identity`는 `cognito_identity_id`·`cognito_identity_pool_id`를, `client_context`는 `client.installation_id`·`app_title`·`app_version_name`·`app_version_code`·`app_package_name`·`custom`·`env`를 포함합니다 | Java·.NET 목록과 대응하도록 더했습니다 | [Python 컨텍스트 객체](https://docs.aws.amazon.com/lambda/latest/dg/python-context.html) |
 | `/tmp` 스토리지 구성 | **512MB~10,240MB를 1MB 단위로 구성**하는 설정입니다. 512MB까지 추가 비용이 없고 그 이상은 GB-초로 과금되며, SnapStart는 512MB 초과를 지원하지 않습니다. 10GB(10,240MB)는 최댓값입니다 | 고정값으로 읽히지 않도록 범위와 과금 기준을 더했습니다 | [Configure ephemeral storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html) |
-| 동기 호출자의 응답 대기 시간 | 함수는 최대 30분 실행할 수 있어도 호출자가 먼저 대기를 멈출 수 있습니다. API Gateway REST API 기본 29초, HTTP API 최대 30초, Cognito 사용자 풀 트리거 5초입니다 | 시간 제한을 늘렸는데도 호출자 쪽에서 시간 초과가 나는 흔한 원인이기 때문입니다 | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
+| 동기 호출자의 응답 대기 시간 | 함수는 최대 30분 실행할 수 있어도 호출자가 먼저 대기를 멈출 수 있습니다. API Gateway REST API 기본 29초, HTTP API 최대 30초, Cognito 사용자 풀 트리거 5초입니다 | 시간 제한을 늘렸는데도 호출자 쪽에서 시간 초과가 나는 흔한 원인입니다 | [Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html) |
 | EventBridge Scheduler 권장 | EventBridge 예약 규칙은 레거시 기능이고 일정 기반 호출에는 EventBridge Scheduler 사용을 권장합니다. Scheduler는 함수를 비동기로 호출합니다 | 콜드 스타트 완화용 "함수 예약" 방법의 현재 권장 도구를 알리기 위해 더했습니다 | [Tutorial: Schedule a AWS Lambda function](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html) |
-| 자주 보는 호출 오류 두 가지 | 자주 보는 호출 오류인 `Sandbox.Timedout`과 `lambda:InvokeFunction not authorized`의 원인과 대응 | 실습에서 실제로 만나는 오류이기 때문입니다 | [Troubleshoot invocation issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html) |
-| 환경 변수 한도·주의 | 총 4KB, 키는 문자 시작·2자 이상·문자·숫자·`_` 만. **`update-function-configuration`은 `Variables` 구조 전체를 대체**. 민감 정보는 Secrets Manager 권장. 기본 AWS 관리형 키(무료) 또는 고객 관리형 키, 전송 중 암호화 헬퍼 | 전체 대체 동작을 모르면 실습에서 기존 변수를 잃기 때문입니다 | [Environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html) |
-| 레이어 세부 사항 | `/opt` 디렉터리로 추출. **.zip 함수에만** 사용 가능. 내장 SDK 버전 고정 용도. Go·Rust에는 비권장 | 레이어의 제약과 용도를 알아야 언제 쓸지 판단할 수 있기 때문입니다 | [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html) |
-| 컨테이너 이미지 기본 이미지 세 갈래 | AWS 기본 이미지(런타임 인터페이스 에뮬레이터 포함), AWS OS 전용 기본 이미지, AWS가 아닌 기본 이미지. **패키지 유형(.zip ↔ 이미지)은 기존 함수에서 변경 불가.** 다중 아키텍처 이미지 미지원. AL2023 전환 | 컨테이너 배포를 고를 때의 선택지와 되돌릴 수 없는 제약이기 때문입니다 | [Container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) |
-| 버전 게시를 유발하는 변경 목록 | 코드·환경 변수·런타임·핸들러·레이어·메모리·시간 제한·VPC·DLQ·IAM 역할·설명·아키텍처·임시 스토리지·패키지 유형·코드 스토리지 모드·로깅·파일 시스템·SnapStart·트레이싱. **예약된 동시성은 유발하지 않음.** 버전 번호는 재사용되지 않음 | 무엇이 새 버전을 만드는지 알아야 버전 관리가 예측 가능해지기 때문입니다 | [Manage function versions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) |
+| 자주 보는 호출 오류 두 가지 | 자주 보는 호출 오류인 `Sandbox.Timedout`과 `lambda:InvokeFunction not authorized`의 원인과 대응 | 실습에서 실제로 만나는 오류입니다 | [Troubleshoot invocation issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html) |
+| 환경 변수 한도·주의 | 총 4KB, 키는 문자 시작·2자 이상·문자·숫자·`_` 만. **`update-function-configuration`은 `Variables` 구조 전체를 대체**. 민감 정보는 Secrets Manager 권장. 기본 AWS 관리형 키(무료) 또는 고객 관리형 키, 전송 중 암호화 헬퍼 | 전체 대체 동작을 모르면 실습에서 기존 변수를 잃습니다 | [Environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html) |
+| 레이어 세부 사항 | `/opt` 디렉터리로 추출. **.zip 함수에만** 사용 가능. 내장 SDK 버전 고정 용도. Go·Rust에는 비권장 | 레이어의 제약과 용도를 알아야 언제 쓸지 판단할 수 있습니다 | [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html) |
+| 컨테이너 이미지 기본 이미지 세 갈래 | AWS 기본 이미지(런타임 인터페이스 에뮬레이터 포함), AWS OS 전용 기본 이미지, AWS가 아닌 기본 이미지. **패키지 유형(.zip ↔ 이미지)은 기존 함수에서 변경 불가.** 다중 아키텍처 이미지 미지원. AL2023 전환 | 컨테이너 배포를 고를 때의 선택지와 되돌릴 수 없는 제약입니다 | [Container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) |
+| 버전 게시를 유발하는 변경 목록 | 코드·환경 변수·런타임·핸들러·레이어·메모리·시간 제한·VPC·DLQ·IAM 역할·설명·아키텍처·임시 스토리지·패키지 유형·코드 스토리지 모드·로깅·파일 시스템·SnapStart·트레이싱. **예약된 동시성은 유발하지 않음.** 버전 번호는 재사용되지 않음 | 무엇이 새 버전을 만드는지 알아야 버전 관리를 예측할 수 있습니다 | [Manage function versions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) |
 | X-Ray 세부 사항 | `Active`·`PassThrough` 모드. 샘플링 초당 1건 + 5%(구성 불가). 트레이스당 2개 세그먼트(`AWS::Lambda`, `AWS::Lambda::Function`). MSK·Kafka·MQ·DocumentDB ESM 미지원 | 항목 이름만 있던 X-Ray 통합을 실제로 읽을 수 있게 세부를 채웠습니다 | [Visualize invocations using AWS X-Ray](https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html) |
-| Lambda API 요청 할당량 | 동기 호출은 인스턴스당 초당 10건(총 호출 한도 = 동시성 × 10). `GetFunction` 초당 100, `GetPolicy` 초당 15, 그 밖의 제어 영역 API 전체 합쳐 초당 15(모두 증액 불가) | 스로틀링 오류를 만났을 때 어느 한도에 걸렸는지 판단할 근거이기 때문입니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
+| Lambda API 요청 할당량 | 동기 호출은 인스턴스당 초당 10건(총 호출 한도 = 동시성 × 10). `GetFunction` 초당 100, `GetPolicy` 초당 15, 그 밖의 제어 영역 API 전체 합쳐 초당 15(모두 증액 불가) | 스로틀링 오류를 만났을 때 어느 한도에 걸렸는지 판단할 근거입니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | 그 밖의 새 할당량 | 환경 변수 4KB, 리소스 기반 정책 20KB, 스트리밍 대역폭 2MBps, 실행 환경당 네트워크 625Mbps, 컨테이너 이미지 설정 16KB, 테스트 이벤트 10개, 파일 설명자·스레드 1,024, Lambda 관리형 코드 스토리지 300GB, VPC당 ENI 3,000 | 옛 할당량 표에 없던 항목들이라 현재 값으로 채웠습니다 | [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
-| 요금 구조 세분화 | x86·Arm 별도 요금 표와 아키텍처별 GB-초 계층 요금, 프리 티어 월 100만 요청 + 400,000 GB-초, 임시 스토리지 512MB 초과분 과금, 프로비저닝된 동시성·SnapStart 별도 과금, Lambda MicroVMs 인스턴스-초 과금, Web Functions 요청·활성 CPU 시간 과금 | 콜드 스타트·프로비저닝 동시성의 비용 영향을 이해하려면 과금 구조가 필요하기 때문입니다 | [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/) |
+| 요금 구조 세분화 | x86·Arm 별도 요금 표와 아키텍처별 GB-초 계층 요금, 프리 티어 월 100만 요청 + 400,000 GB-초, 임시 스토리지 512MB 초과분 과금, 프로비저닝된 동시성·SnapStart 별도 과금, Lambda MicroVMs 인스턴스-초 과금, Web Functions 요청·활성 CPU 시간 과금 | 콜드 스타트·프로비저닝 동시성의 비용 영향을 이해하려면 과금 구조가 필요합니다 | [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/) |
 | Lambda durable functions | 체크포인트·재생 실행으로 **최대 1년** 실행되는 워크플로. 대기 기간에는 컴퓨팅 요금이 발생하지 않습니다. SDK는 JavaScript·TypeScript·Python·Java·C#(.NET) | 호출당 시간 제한을 넘는 실행 모델이므로 존재를 알려 두기 위해 더했습니다 | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
 | Lambda Managed Instances | 다양한 EC2 인스턴스 유형에서 Event Functions를 실행하면서 Lambda의 운영 단순성을 유지합니다. 실행 환경 하나가 여러 요청을 동시에 처리하고 비동기·ESM 호출은 최대 90분입니다 | 컴퓨팅 선택지가 넓어진 변화라 존재와 위치를 남겼습니다 | [AWS Fargate or AWS Lambda?](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) |
-| ABAC로 함수 액세스 제어 | 함수에 태그를 붙이고 API 요청이나 IAM 주체에 같은 태그를 지정해 IAM 정책의 조건 요소로 함수 액세스를 제어 | 자격 증명·리소스 기반 정책 외에 현재 문서가 제시하는 세 번째 액세스 제어이기 때문입니다 | [Managing permissions in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html) |
+| ABAC로 함수 액세스 제어 | 함수에 태그를 붙이고 API 요청이나 IAM 주체에 같은 태그를 지정해 IAM 정책의 조건 요소로 함수 액세스를 제어 | 자격 증명·리소스 기반 정책 외에 현재 문서가 제시하는 세 번째 액세스 제어입니다 | [Managing permissions in AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html) |
 
 ### 10.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래 항목은 문서로 확인하지 못했습니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
