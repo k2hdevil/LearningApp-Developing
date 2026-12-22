@@ -12,7 +12,7 @@
 """
 from diagrams.aws.compute import EC2
 from diagrams.aws.general import Client
-from diagrams.aws.storage import SimpleStorageServiceS3Object
+from diagrams.aws.storage import SimpleStorageServiceS3BucketWithObjects
 
 from aws_diagram_kit import style as s
 from aws_diagram_kit.labels import bi
@@ -24,7 +24,7 @@ with s.diagram(direction="LR", ranksep="2.0", nodesep="0.8"):
         "애플리케이션 (EC2 등)\n② IAM 자격 증명으로 URL 생성",
         "Application (EC2, etc.)\n② Generates URL with IAM credentials",
     )
-    obj = s.node(SimpleStorageServiceS3Object, "Amazon S3\n대상 객체", "Amazon S3\nTarget object")
+    obj = s.node(SimpleStorageServiceS3BucketWithObjects, "Amazon S3\n대상 객체", "Amazon S3\nTarget object")
 
     client >> s.request(bi("① 링크 요청", "① Request a link")) >> app
     client << s.async_flow(bi("③ 미리 서명된 URL 반환", "③ Return presigned URL")) << app

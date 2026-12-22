@@ -25,18 +25,24 @@ description: >-
 
 - 바꿈: 서비스·컴포넌트 사이의 흐름과 구조를 보여 주는 ASCII 그림(요청 흐름, 이벤트 소스, 배포 단계, 아키텍처).
 - 바꾸지 않음: 표로 충분한 비교, 코드·명령 출력, JSON, 디렉터리 트리, 시간 순서만 있는 단순 목록. 이런 코드 블록은 그림이 아닙니다.
-- 찾는 법: 마크다운에서 펜스 언어가 `text`(또는 비어 있는 것으로 오인될 수 있는 일반 블록)이고 `┌ ┐ └ ┘ │ ─ ▼ ► →` 또는 `+--`, `-->` 같은 문자가 있는 블록.
+- 찾는 법: `text` 펜스에는 코드·출력도 많으므로 펜스 언어가 아니라 **박스 문자**로 찾습니다.
+  ```bash
+  grep -n '┌\|└\|▶\|▼\|+--\|-->' webapp/public/content/MNN-*.md
+  ```
+  후보 중에서 서비스·컴포넌트 사이의 흐름인 것만 그림입니다.
 
 판단이 애매하면 바꾸지 않고 보고서에 사유를 적습니다.
 
 ## 절차 (그림 하나)
 
-각 단계는 저장소 루트에서 실행합니다. 키트는 `python3 pipeline/diagrams/kit.py …`로 부릅니다(`render.sh`와 같습니다).
+각 단계는 저장소 루트에서 실행합니다. 키트는 `python3 pipeline/diagrams/kit.py …`로 부릅니다(`render.sh`와 같습니다. 스킬의 명령은 모두 `kit.py`를 씁니다).
 
 1. **원본 읽기.** ASCII 블록과 그 앞뒤 문단, 해당 절의 출처 줄을 읽고 노드와 간선 목록을 만듭니다. 각 항목 옆에 근거 문장(또는 출처)을 한 줄씩 적어 둡니다(작업 사본 `_workspace/`에 둡니다).
 2. **소스 쓰기.** `python3 pipeline/diagrams/kit.py new m09-lambda-invoke`로 `src/m09-lambda-invoke.py`를 만듭니다. 이름은 `m<모듈 두 자리>-<소문자-하이픈>`입니다. 라벨은 모두 `bi("한국어", "English")`이고, 한 언어만 주면 점검이 실패합니다.
    - 노드 20개 이하, 노드 라벨은 언어당 2줄 이하, 간선 라벨은 짧게(`① tcp 8080`처럼 원 숫자와 짧은 동작). 설명은 본문 번호 목록에 둡니다.
    - 예제는 `pipeline/diagrams/examples/`에 있습니다(VPC 3계층, 요청 흐름, OIDC 연합).
+   - **아이콘 클래스는 `pipeline/diagrams/docs/icon-classes.md`에서 고릅니다.** 같은 서비스에 클래스가 여럿일 수 있습니다. 예를 들어 `SimpleStorageServiceS3Object`는 속이 빈 고리로 그려져 의미가 전달되지 않습니다. 렌더한 PNG에서 아이콘이 비어 보이거나 다른 서비스처럼 보이면 다른 클래스를 고릅니다.
+   - 상자 안 동작 설명은 노드 둘째 줄로 넣습니다. 영어가 길어 그림이 넓어지니 두 언어 모두 확인합니다.
 3. **점검과 렌더.**
    ```bash
    python3 pipeline/diagrams/kit.py check m09-lambda-invoke
@@ -52,7 +58,7 @@ description: >-
      ```
      영어 문서는 `![How a Lambda function is invoked from an event source](/diagrams/m09-lambda-invoke.en.png)`.
    - 설명(alt)은 그림이 보여 주는 흐름을 한 문장으로 씁니다. 캡션으로도 보이므로 "그림", "다이어그램" 같은 단어로 시작하지 않습니다.
-   - 그림 앞뒤의 번호 목록·설명은 그대로 둡니다(그림의 ①②③와 대응). 본문이 "위 그림"이라고 가리키면 그대로 맞는지 봅니다.
+   - 그림 앞뒤의 번호 목록·설명은 그대로 둡니다(그림의 ①②③와 대응). 원래 번호 목록이 없었다면 그림의 번호(①②③)와 같은 번호로 **목록을 새로 만들고**, 라벨에 있던 정보를 거기에 옮깁니다. 본문에 없던 내용을 더하지 않고 ASCII 그림의 정보만 옮깁니다. 본문이 "위 그림"이라고 가리키면 그대로 맞는지 봅니다.
    - 같은 그림을 ko·en이 같은 순서로 씁니다(`check_parity.py`가 이름과 순서를 비교).
 7. **검사.** `python3 pipeline/validate.py MNN-<이름>`(그림 파일 존재, alt, 언어 접미사, ko·en 그림 대응 포함)을 통과시킵니다.
 8. **커밋.** `pipeline/diagrams/src/<이름>.py`, `webapp/public/diagrams/<이름>.ko.png`, `.en.png`, 그 모듈의 ko·en 마크다운을 한 커밋으로(`docs(content): Replace ASCII diagrams in MNN with AWS diagrams`). 같은 모듈의 그림은 한 커밋에 모읍니다. `out/`은 git에 넣지 않습니다.
@@ -60,7 +66,8 @@ description: >-
 ## 병렬 실행일 때
 
 - 그림 이름에 모듈 번호가 들어가므로 파일이 겹치지 않습니다.
-- 렌더(`kit.py render`)는 서로 독립이라 병렬로 돌려도 됩니다. `out/RENDER.txt`는 공유 기록이라 마지막 실행이 덮어씁니다. 신경 쓰지 않아도 됩니다.
+- 렌더(`kit.py render`)는 서로 독립이라 병렬로 돌려도 됩니다. `out/RENDER.txt`는 공유 기록이라 마지막 실행이 덮어씁니다. 모듈별 확인에는 쓰지 말고 `kit.py list`와 PNG 크기로 확인합니다.
+- 한 모듈에 그림이 여러 개면 그림마다 이름을 다르게 하고(`m09-lambda-invoke`, `m09-event-source`), 마크다운은 정규식이 아니라 **블록 단위**로 하나씩 바꿉니다. 바꾸기 전에 대상 블록이 한 번만 나오는지 확인합니다.
 - `npm run build`, `npm run check:render`는 돌리지 않습니다(메인 에이전트가 묶음마다 한 번 돌립니다).
 
 ## 검증(content-verifier)
