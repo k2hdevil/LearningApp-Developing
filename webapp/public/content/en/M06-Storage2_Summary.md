@@ -37,8 +37,8 @@ After completing this module, you should be able to do the following:
 
 | Item | Content |
 |---|---|
-| Module 5 | Getting started with storage — Amazon S3 core concepts, configuring the SDKs and AWS CLI |
-| **Module 6** | **Processing your storage operations** — Bucket and object operations programmatically, bulk operations, presigned URLs, static website hosting |
+| Module 5 | Getting started with storage: Amazon S3 core concepts, configuring the SDKs and AWS CLI |
+| **Module 6** | **Processing your storage operations**: bucket and object operations programmatically, bulk operations, presigned URLs, static website hosting |
 | Lab 2 | Developing a solution with Amazon S3 |
 
 ### What This Module Covers
@@ -186,7 +186,7 @@ public void bucketExisting(S3Client s3, String bucketName) {
 }
 ```
 
-The flow is: build a `HeadBucketRequest` from the bucket name → capture the result → examine the exception. A 404 exception indicates the bucket does not exist, so in that case you can create it.
+Build a `HeadBucketRequest` from the bucket name, capture the result, and examine the exception. A 404 exception indicates the bucket does not exist, so in that case you can create it.
 
 > — Source: [HeadBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html)
 
@@ -250,7 +250,7 @@ location = {'LocationConstraint': region}
 s3_client.create_bucket(Bucket=bucket_name, CreateBucketConfiguration=location)
 ```
 
-Java — `doesBucketExistV2`, `new CreateBucketRequest(...)`, and `new GetBucketLocationRequest(...)` are **AWS SDK for Java 1.x syntax**. Version 1.x reached end-of-support on December 31, 2025, so the code below is written in 2.x syntax.
+Java: `doesBucketExistV2`, `new CreateBucketRequest(...)`, and `new GetBucketLocationRequest(...)` are **AWS SDK for Java 1.x syntax**. Version 1.x reached end-of-support on December 31, 2025, so the code below is written in 2.x syntax.
 
 ```java
 // AWS SDK for Java 2.x. Request objects are created with builders.
@@ -271,7 +271,7 @@ The example above checks the Region of the bucket with `bucketRegion()` on the `
 
 > — Source: [GetBucketLocation API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html)
 
-.NET — four common problems in bucket-creation code and how to resolve them.
+.NET: four common problems in bucket-creation code and how to resolve them.
 
 | Common code | Problem | Correct approach |
 |---|---|---|
@@ -348,9 +348,9 @@ You can change a bucket's configuration after you create it. The example below e
 }
 ```
 
-Three points about the versioning skeleton output are worth spelling out.
+The versioning skeleton output has three points to check.
 
-| Common misconception | Actual behavior |
+| Output item | Actual behavior |
 |---|---|
 | `"Status": "Disabled"` | `PutBucketVersioning` accepts only **`Enabled` and `Suspended`**. If a bucket has never had a versioning state set, it has no versioning state and a `GetBucketVersioning` request **does not return a versioning state value** |
 | `"MFADelete": "Disabled"` | In AWS CLI output the field name is **`MFADelete`** and its values are `Enabled` and `Disabled`. If MFA Delete has never been configured, the field is not returned. The element name in the `PutBucketVersioning` request XML is `MfaDelete` |
@@ -415,7 +415,7 @@ The size limits per upload path are as follows.
 
 > — Source: [Uploading objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html)
 
-The benefits of multipart upload and their basis:
+The benefits of multipart upload:
 
 | Benefit | Content |
 |---|---|
@@ -646,7 +646,7 @@ This material covers the service to explain the concept. Because it is not avail
 
 ### 3.12 Example: S3 Object Lambda (Python) 🔄
 
-The key thing in the example below is keeping variable names consistent. Pass the `route` and `token` variables you declared straight through to `write_get_object_response` as `RequestRoute=route` and `RequestToken=token`. Referencing names other than the ones you declared (such as `request_route`) raises a `NameError` at runtime.
+In the example below, keep variable names consistent. Pass the `route` and `token` variables you declared straight through to `write_get_object_response` as `RequestRoute=route` and `RequestToken=token`. Referencing names other than the ones you declared (such as `request_route`) raises a `NameError` at runtime.
 
 ```python
 import boto3
@@ -702,7 +702,7 @@ What you specify when creating the URL:
 | HTTP method | GET to download, PUT to upload, HEAD to read metadata, and so on |
 | Expiration time interval | See [Section 4.2](#42-expiration-and-credential-types) |
 
-There is one important property here. **The credentials a presigned URL uses belong to the IAM principal that created it.** Anyone with valid credentials can create a presigned URL, but for the access to actually succeed, it must be created by someone who has permission to perform the operation the URL is based on. In other words, a presigned URL's capability is **limited to the permissions of the user who created it.**
+**The credentials a presigned URL uses belong to the IAM principal that created it.** Anyone with valid credentials can create a presigned URL, but for the access to actually succeed, it must be created by someone who has permission to perform the operation the URL is based on. In other words, a presigned URL's capability is **limited to the permissions of the user who created it.**
 
 - A presigned URL can be used **multiple times** until it expires, and S3 checks the expiration at the time of the HTTP request.
 - For presigned URL requests authenticated with SigV4, you can limit how old a signature may be by using a condition key such as `s3:signatureAge` in a bucket policy. 🆕
@@ -755,7 +755,7 @@ https://notes-bucket.s3.us-west-2.amazonaws.com/readme.txt
   &X-Amz-Signature=...
 ```
 
-One more thing to note: **`aws s3 presign` generates GET URLs only.** Presigned URLs are also used for PUT, but a PUT upload URL has to be created with an SDK rather than the CLI (for example, Boto3's `generate_presigned_url(ClientMethod='put_object')`).
+**`aws s3 presign` generates GET URLs only.** Presigned URLs are also used for PUT, but a PUT upload URL has to be created with an SDK rather than the CLI (for example, Boto3's `generate_presigned_url(ClientMethod='put_object')`).
 
 > — Source: [aws s3 presign](https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html)
 
@@ -808,7 +808,7 @@ url = boto3.client('s3').generate_presigned_url(
 
 ### 4.6 Try It in the Lab
 
-The material in this module sinks in when you work through it hands-on, along these two tracks.
+Working through the following two tasks hands-on helps you learn the content of this module.
 
 - Using the SDKs for CRUD operations
 - Using the AWS CLI for presigned URLs and continuation tokens
@@ -856,7 +856,7 @@ How `aws s3 sync` behaves:
 
 #### The Storage Class Transition Example 🔄
 
-Using Reduced Redundancy Storage (RRS) as the target of a storage class transition is not recommended. **AWS does not recommend using RRS today.**
+Using Reduced Redundancy Storage (RRS) as the target of a storage class transition is not recommended.
 
 | Item | Content |
 |---|---|
@@ -1012,7 +1012,7 @@ foreach (var s3Object in listObjectsV2Paginator.S3Objects)
 {  Console.WriteLine(s3Object.Key); }
 ```
 
-Python — `client.get_paginator('list_objects')` is the **paginator for the v1 operation**. Boto3 has `S3.Paginator.ListObjectsV2`, so obtain it with `client.get_paginator('list_objects_v2')` and use that instead.
+Python: `client.get_paginator('list_objects')` is the **paginator for the v1 operation**. Boto3 has `S3.Paginator.ListObjectsV2`, so obtain it with `client.get_paginator('list_objects_v2')` and use that instead.
 
 ```python
 # Use the list_objects_v2 paginator rather than v1
@@ -1029,7 +1029,7 @@ for page in page_iterator:
 
 ### 5.5 Deleting Multiple Objects at Once: DeleteObjects 🆕
 
-When you handle bulk cleanup without going as far as Batch Operations, it helps to know the multi-object deletion API and its limits.
+To handle bulk cleanup without going as far as Batch Operations, use the multi-object deletion API. Its limits are as follows.
 
 | Item | Content |
 |---|---|
@@ -1159,7 +1159,7 @@ For a website to be publicly accessible, the bucket must allow public read acces
 | AWS recommendation | Enable **all four settings** on the account and on every bucket (AWS Security Hub foundational security best practice S3.8) |
 | When public access is required, as with static website hosting | Adjust the individual settings |
 
-In short, "public read access" only holds if you deliberately turn off the default block settings.
+Public read access only holds if you deliberately turn off the default block settings.
 
 > — Source: [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
 
@@ -1187,7 +1187,7 @@ CORS defines a way for client web applications loaded in one domain to interact 
 
 For example, when you host web fonts in an S3 bucket and a web page in an alternate domain wants to use them, the browser performs a CORS check before loading the page. If JavaScript on a page in one domain (`http://www.example.com`) tries to use resources in an S3 bucket through the `website.s3.amazonaws.com` endpoint, the browser allows that cross-domain access only if CORS is enabled on the bucket.
 
-Two aspects of the behavior to watch in particular: 🆕
+Two aspects of the behavior to watch: 🆕
 
 - When S3 receives a preflight request from a browser, it evaluates the bucket's CORS configuration and uses the **first `CORSRule`** that matches the incoming request to allow the cross-origin request. A rule matches when the request's `Origin` header matches `AllowedOrigins`, `Access-Control-Request-Method` matches `AllowedMethods`, and the headers in `Access-Control-Request-Headers` match `AllowedHeaders`.
 - Enabling CORS on a bucket does not change the fact that **ACLs and policies still apply.**
@@ -1315,7 +1315,7 @@ Since learners may have the official courseware in front of them, this section g
 | Item | Why it was added | Summary | Source |
 |---|---|---|---|
 | Multipart part limits | Implementing multipart upload directly with low-level commands needs part size and count limits, which the courseware does not cover | Part size 5 MiB to 5 GiB (no minimum for the last part), up to 10,000 parts per upload, 1,000 results each for `list parts` and `list multipart uploads` | [Multipart upload limits](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html) |
-| Console upload ceiling | Separate from the 5 GB single PUT, knowing the console ceiling lets you pick the right path in practice | A single object of up to 160 GB through the Amazon S3 console | [Uploading objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html) |
+| Console upload ceiling | The console has its own upload ceiling, separate from the 5 GB single PUT, so check both values when you choose an upload path | A single object of up to 160 GB through the Amazon S3 console | [Uploading objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html) |
 | S3 Transfer Manager | The courseware presents only `aws s3 cp` for high-level transfers, leaving the SDK high-level APIs blank | The high-level file and directory transfer utility in Java 2.x. Supports progress monitoring and pausing | [S3 Transfer Manager](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/transfer-manager.html) |
 | Scope of `AbortIncompleteMultipartUpload` | Multipart uploads keep incurring part charges until explicitly completed or stopped, so the cleanup rule's scope and fees matter | Applies to both existing and new multipart uploads, and the cleanup incurs no early delete fee | [Deleting incomplete multipart uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html) |
 | `GetObject` conditional reads and `partNumber` | Partial retrieval, conditional reads, and version access are common in practice but absent from the courseware's GET coverage | `If-Match`, `If-None-Match`, `If-Modified-Since`, `If-Unmodified-Since` (412 / 304), ranged GET by part number, and the per-version permission `s3:GetObjectVersion` | [GetObject API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html) |
@@ -1326,13 +1326,13 @@ Since learners may have the official courseware in front of them, this section g
 | `HeadBucket` response headers | Beyond existence checks, Region information comes back in the headers, which the courseware does not mention | For general purpose buckets, `x-amz-bucket-region` and `x-amz-access-point-alias`. The ARN, location type, and location name headers are for directory buckets only | [HeadBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html) |
 | Batch Operations manifest generation | Knowing the automatic generation paths, beyond manual CSV and inventory, eases operations | Generation from metadata and from a replication configuration. Manifests and completion reports are stored in general purpose buckets, and reports are always encrypted with SSE-S3 | [Creating a Batch Operations job](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.html) |
 | Website endpoint constraints | Stating the supported scope and constraints keeps website endpoints from being confused with REST endpoints | GET and HEAD requests only, 403 for Requester Pays buckets, and the domain is registered on the Public Suffix List | [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
-| The four Block Public Access settings | Understanding how public read access interacts with the default block is required to configure static hosting safely | `BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets`. When levels differ, the most restrictive combination applies | [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
+| The four Block Public Access settings | Without knowing how public read access interacts with the default block, it is hard to configure static hosting safely | `BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets`. When levels differ, the most restrictive combination applies | [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
 | How CORS rules are evaluated | Knowing which rule applies when there are several, and how CORS relates to ACLs and policies, avoids misbehavior | Only the **first** matching `CORSRule` applies, and enabling CORS does not stop ACLs and policies from applying | [CORS overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html) |
 | `aws s3 sync --delete` | The delete behavior of sync and the default storage class are often needed in practice but absent from the courseware | Deletes files present in the destination but not in the source. `--storage-class` defaults to `STANDARD` | [aws s3 sync](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html) |
 | Scope of `--generate-cli-skeleton` | The courseware example uses this option, and without knowing the supported values and per-command-set constraints it is easy to misread | Three values: `input`, `yaml-input`, `output`. `output` cannot be YAML. Custom commands such as `aws s3` do not support it | [CLI skeletons](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html) |
 | S3 changes in SDK for .NET V4 | Running the courseware .NET examples on AWS SDK for .NET V4 requires knowing the removed and changed APIs | `DoesS3BucketExist(Async)` removed, `S3Region` enumeration cleaned up, a `us-east-1` client can no longer reach buckets in other Regions | [What's new in SDK for .NET V4](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
 | The Java 2.x paginator list | Knowing that each listing operation has a paginator variant lets you avoid manual loops | Paginator variants exist for both bucket listing and object listing (`listBucketsPaginator`, `listObjectsV2Paginator`, and others) | [S3Client (Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Client.html) |
-| Thread safety of Boto3 resources | If you keep using the resources interface, you must know its thread-safety trap | Resource instances are not thread safe, and the documentation recommends creating one per thread or process. Waiters are available in the form `wait_until_exists()` | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
+| Thread safety of Boto3 resources | If you keep using the resources interface, avoid its thread-safety trap | Resource instances are not thread safe, and the documentation recommends creating one per thread or process. Waiters are available in the form `wait_until_exists()` | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 | `ListObjectsV2` behavior details | Misunderstanding the continuation token and ordering behavior throws off pagination logic | The continuation token is an obfuscated value, not an actual key. General purpose buckets return keys in lexicographical order | [ListObjectsV2 API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) |
 | Scope of Object Lambda requests | It is easy to assume only GET is transformed, so the supported scope and directory-bucket constraint are stated | LIST and HEAD can be transformed in addition to GET. Object Lambda Access Points are not supported for directory buckets | [Object Lambda](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html) |
 | Recommended path for static website hosting | New buckets block public access by default and the options differ depending on whether you need HTTPS, so you need a basis for choosing a hosting path | The documentation recommends AWS Amplify Hosting for hosting static website content stored in S3. The website endpoint does not support HTTPS, and SSE-KMS buckets require CloudFront + OAC. AWS recommends turning on all four Block Public Access settings | [Static website hosting](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) |
@@ -1340,12 +1340,12 @@ Since learners may have the official courseware in front of them, this section g
 | Scope of event notification triggers | If you think of triggers only as API calls, you may try to catch lifecycle deletions with `ObjectRemoved` | There are also lifecycle expiration and transition, Intelligent-Tiering tier movement, replication, and restore events. Lifecycle deletions do not raise `ObjectRemoved` notifications, so use `s3:LifecycleExpiration:*`. The documentation also lists multipart, tagging, ACL, and retention event types | [Event types and destinations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
 | Account regional namespace | Bucket names must be unique in the global namespace, so you need to know an option that keeps others from claiming your names | Names of the form `name-prefix-account-ID-Region-code-an`, created with the `x-amz-bucket-namespace: account-regional` header. The documentation recommends this approach | [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) |
 | Bucket default storage class | An upload without a storage class does not always end up in S3 Standard | Document history, November 29, 2026: you can set S3 Intelligent-Tiering as the default storage class of a general purpose bucket. It applies to new objects only | [Bucket default storage class](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html) |
-| What MFA Delete covers | You need to know what MFA Delete blocks so that you do not misread the versioning settings | It requires additional authentication to change the versioning state and to permanently delete an object version. You cannot enable it with the AWS Management Console, and only the bucket owner can enable it | [Configuring MFA delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html) |
+| What MFA Delete covers | Without knowing what MFA Delete blocks, it is easy to misread the versioning settings | It requires additional authentication to change the versioning state and to permanently delete an object version. You cannot enable it with the AWS Management Console, and only the bucket owner can enable it | [Configuring MFA delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html) |
 | Automatic multipart handling in `aws s3` | You need to know how far the high-level commands clean up after a failed upload to avoid part charges | Large objects use multipart upload automatically. A timeout or cancellation is cleaned up but cannot be resumed. After a `kill` or system failure the parts remain and must be cleaned up with `abort-multipart-upload` | [High-level s3 commands in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html) |
 
 ### 7.5 Items That Could Not Be Verified
 
-Recorded honestly. Confirm these before stating them definitively in class.
+These items could not be confirmed against AWS documentation, or are not the kind of fact documentation can confirm. Confirm them before stating them definitively in class.
 
 | Item | Status |
 |---|---|
