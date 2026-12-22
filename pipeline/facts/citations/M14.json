@@ -1,122 +1,159 @@
 {
-  "_note": "모듈 14(애플리케이션 관찰) 2단계 최신화 근거. 각 항목은 실제로 조회한 AWS 공식 문서 페이지에 대응합니다. fetched_with 는 조회 도구입니다.",
+  "_note": "모듈 14(애플리케이션 관찰) 2단계 최신화 근거. 각 항목은 실제로 조회한 AWS 공식 문서 페이지에 대응합니다. fetched_with 는 조회 도구입니다. 2026-12-22에 전체 재검증했습니다.",
   "module": "M14-Observability_Summary",
-  "verified_on": "2026-08-25",
+  "verified_on": "2026-12-22",
   "citations": [
     {
       "id": "cw-metric-definition",
       "claim": "지표는 CloudWatch에 게시된 시간 순서별 데이터 포인트 집합이다. 지표는 이름, 네임스페이스, 0개 이상의 측정 기준으로 고유하게 정의된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Metrics"
+      "section": "Metrics",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-metric-region-scope",
       "claim": "지표는 생성된 리전에만 존재한다. 지표는 삭제할 수 없고, 새 데이터가 게시되지 않으면 15개월 후 자동으로 만료된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Metrics"
+      "section": "Metrics",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-metric-retention",
       "claim": "지표 보존 기간은 기간(period)별로 다르다. 60초 미만 3시간, 60초 15일, 300초 63일, 3600초 455일(15개월). 짧은 기간 데이터는 장기 보관을 위해 집계된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Metrics retention"
+      "section": "Metrics retention",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-namespace",
       "claim": "네임스페이스는 CloudWatch 지표의 컨테이너다. 기본 네임스페이스는 없고 게시하는 데이터 포인트마다 지정해야 한다. AWS 네임스페이스는 'AWS/service' 규칙을 따르며 Amazon EC2 는 AWS/EC2 를 쓴다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Namespaces"
+      "section": "Namespaces",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-dimension-limit",
       "claim": "측정 기준은 지표 자격 증명의 일부인 이름/값 쌍이며, 하나의 지표에 최대 30개까지 할당할 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Dimensions"
+      "section": "Dimensions",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-dimension-combination",
       "claim": "CloudWatch는 측정 기준의 고유한 조합 각각을 별개의 지표로 취급한다. 게시한 조합으로만 통계를 조회할 수 있고, 사용자 지정 지표에 대해서는 측정 기준을 넘어 집계하지 않는다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Dimension combinations"
+      "section": "Dimension combinations",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-resolution",
       "claim": "지표는 표준 해상도(1분 세분성) 또는 고해상도(1초 세분성)다. AWS 서비스 지표는 기본적으로 표준 해상도다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Resolution"
+      "section": "Resolution",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-period",
       "claim": "기간(period)의 유효 값은 1, 5, 10, 30 또는 60의 배수이며 기본값은 60초다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
-      "section": "Periods"
+      "section": "Periods",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-otel-metrics",
-      "claim": "CloudWatch는 OTLP로 전송된 OpenTelemetry 지표를 지원한다. 네임스페이스·측정 기준 대신 지표 이름과 레이블(지표당 최대 150개)을 쓰고, PromQL로 조회하며 CloudWatch Query Studio 에서 다룬다.",
+      "claim": "OpenTelemetry 지표는 네임스페이스·측정 기준 대신 레이블을 쓰며 데이터 포인트(지표)당 최대 150개까지 둘 수 있다. OpenTelemetry 지표에는 PromQL 쿼리를 쓰는 PromQL 기반 경보를 만들 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
       "fetched_with": "mcp",
       "section": "OpenTelemetry metrics",
-      "corrects_courseware": "교재는 CloudWatch 지표 모델을 네임스페이스와 측정 기준 하나로만 설명한다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 claim 의 \"OTLP 로 전송\", \"PromQL 조회\", \"Query Studio\" 는 이 페이지에 일부만 있다(레이블 150개, PromQL 경보, Query Studio 언급). OTLP 수집·PromQL 조회·15개월 저장은 새 근거 cw-otel-overview, 지표 유형·Query Studio 는 cw-otel-metric-types 로 나눠 기록하고 본문 5.5절 표를 그에 맞게 고쳤다."
     },
     {
       "id": "cw-alarm-types",
       "claim": "CloudWatch 경보에는 지표 경보, PromQL 경보, 로그 경보, 복합 경보(composite alarm)가 있다. 지표 경보는 단일 지표 또는 지표 math 표현식의 결과를 감시한다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
       "fetched_with": "mcp",
       "section": "Using Amazon CloudWatch alarms",
-      "corrects_courseware": "교재는 '경보는 단일 지표를 관찰한다'고만 서술한다. 지표 math 결과와 복합 경보, 로그 경보는 다루지 않는다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "주소 변경: 옛 주소 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html 는 2026-12-22에 HTTP 301로 이 주소로 이동한다. 내용은 주장과 일치한다."
     },
     {
       "id": "cw-alarm-doc-path",
-      "claim": "CloudWatch 경보 사용 설명서의 현재 경로는 /AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html 이다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+      "claim": "경보 문서의 현재 주소는 /AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html 이다. 옛 주소 /AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html 은 HTTP 301로 /monitoring/AlarmThatSendsEmail.html 로, 다시 301로 /monitoring/CloudWatch_Alarms.html(200)로 이동한다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
       "fetched_with": "mcp",
       "section": "Using Amazon CloudWatch alarms",
-      "corrects_courseware": "교재 슬라이드 15 강사 노트는 /AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html 을 제시한다."
+      "corrects_courseware": "교재 슬라이드 15 강사 노트의 주소(/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html)는 두 번의 301을 거쳐 현재 페이지에 도착한다. 주소가 옮겨진 것이고 깨진 링크는 아니다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "refuted 아님, partial: 이전 claim 은 DeveloperGuide 경로가 \"유효하지 않다\"고 적었으나 2026-12-22 curl 로 확인하니 301 두 번 뒤 200 이다(MCP 로 AlarmThatSendsEmail.html 을 읽으면 CloudWatch_Alarms.html 이 응답으로 돌아옴). 본문의 \"유효하지 않다\" 서술을 \"주소가 옮겨졌다\"로 고치고 deprecations 는 incorrect 에서 changed 로 낮춘다."
     },
     {
       "id": "cw-alarm-composite-limits",
       "claim": "복합 경보는 SNS 알림을 보내고 조사·OpsItem·인시던트를 생성할 수 있지만 EC2 작업이나 Auto Scaling 작업은 수행할 수 없다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
       "fetched_with": "mcp",
-      "section": "Using Amazon CloudWatch alarms"
+      "section": "Using Amazon CloudWatch alarms",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "주소 변경: 옛 주소 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html 는 2026-12-22에 HTTP 301로 이 주소로 이동한다. 내용은 주장과 일치한다."
     },
     {
       "id": "cw-alarm-count-unlimited",
       "claim": "계정에서 생성할 수 있는 경보 수에는 제한이 없다. 경보 이력은 30일간 보존된다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
       "fetched_with": "mcp",
-      "section": "Common features of CloudWatch alarms"
+      "section": "Common features of CloudWatch alarms",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "주소 변경: 옛 주소 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html 는 2026-12-22에 HTTP 301로 이 주소로 이동한다. 내용은 주장과 일치한다."
     },
     {
       "id": "cw-alarm-state-change",
       "claim": "경보는 상태가 바뀔 때만 작업을 호출한다. 예외는 Auto Scaling 작업으로, 새 상태를 유지하는 동안 1분에 한 번씩 계속 호출한다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
       "fetched_with": "mcp",
-      "section": "Using Amazon CloudWatch alarms"
+      "section": "Using Amazon CloudWatch alarms",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "주소 변경: 옛 주소 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html 는 2026-12-22에 HTTP 301로 이 주소로 이동한다. 내용은 주장과 일치한다."
     },
     {
       "id": "cw-alarm-evaluation-quota",
       "claim": "경보에는 평가 기간 할당량이 있다. 기간이 1시간(3600초) 이상인 경보는 최대 평가 기간이 7일, 그보다 짧은 기간의 경보는 1일이다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
       "fetched_with": "mcp",
-      "section": "Common features of CloudWatch alarms"
+      "section": "Common features of CloudWatch alarms",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "주소 변경: 옛 주소 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html 는 2026-12-22에 HTTP 301로 이 주소로 이동한다. 내용은 주장과 일치한다."
     },
     {
       "id": "cw-alarm-three-states",
       "claim": "경보는 항상 OK, ALARM, INSUFFICIENT_DATA 세 상태 중 하나이며, CloudWatch에 보고되는 각 데이터 포인트는 임계값 이내(not breaching), 임계값 위반(breaching), 누락(missing) 중 하나로 분류된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
       "fetched_with": "mcp",
-      "section": "Configuring how CloudWatch alarms treat missing data"
+      "section": "Configuring how CloudWatch alarms treat missing data",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-alarm-missing-data-options",
@@ -124,21 +161,27 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
       "fetched_with": "mcp",
       "section": "Configuring how CloudWatch alarms treat missing data",
-      "corrects_courseware": "교재 CLI 예시는 --treat-missing-data missing 을 명시하는데 이는 기본값이므로 생략해도 동작이 같다."
+      "corrects_courseware": "교재 CLI 예시는 --treat-missing-data missing 을 명시하는데 이는 기본값이므로 생략해도 동작이 같다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-alarm-dynamodb-default",
       "claim": "AWS/DynamoDB 네임스페이스의 지표를 평가하는 경보는 누락 데이터를 ignore 로 처리하는 것이 기본이다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
       "fetched_with": "mcp",
-      "section": "Configuring how CloudWatch alarms treat missing data"
+      "section": "Configuring how CloudWatch alarms treat missing data",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-alarm-evaluation-range",
       "claim": "경보 평가 시 CloudWatch는 평가 기간(Evaluation Periods) 수보다 많은 데이터 포인트를 가져오려 시도한다. 이 범위를 평가 범위(evaluation range)라 한다. 실제 데이터 포인트가 평가 기간 수 이상 확보되면 누락 데이터 설정은 무시된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
       "fetched_with": "mcp",
-      "section": "How alarm state is evaluated when data is missing"
+      "section": "How alarm state is evaluated when data is missing",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-alarm-m-of-n",
@@ -146,28 +189,37 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
       "fetched_with": "mcp",
       "section": "How alarm state is evaluated when data is missing",
-      "corrects_courseware": "교재 슬라이드 15 강사 노트는 '연속 기간 3개'만 설명하여 M out of N 동작을 다루지 않는다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-alarm-premature",
       "claim": "경보는 평가 기간 안에서 가장 오래된 위반 데이터 포인트가 Datapoints to Alarm 값만큼 오래되었고 그보다 최근 데이터가 모두 위반 또는 누락이면, 사용 가능한 데이터 포인트 수가 M보다 적어도 ALARM 상태로 전환된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
       "fetched_with": "mcp",
-      "section": "Avoiding premature transitions to alarm state"
+      "section": "Avoiding premature transitions to alarm state",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-alarm-window",
-      "claim": "경보는 슬라이딩 평가 창(기본)과 월 클럭 평가 창을 선택할 수 있다. 월 클럭 창은 정시나 하루 시작 같은 고정 경계에 정렬되며 더 과거 데이터를 추가로 조회하지 않는다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
+      "claim": "경보 평가 창은 EvaluationWindow 파라미터로 정한다. SlidingWindow(기본)는 평가할 때마다 앞으로 밀리는 롤링 창이고, WallClockWindow 는 기간에 맞는 시계 경계(정시, 자정, 한 주의 시작)에 정렬된다. 월 클럭 창은 1분·5분·1시간·1일·1주일 기간에만 쓸 수 있고 고해상도(10·20·30초) 경보와 PromQL 경보에는 쓸 수 없다. Auto Scaling 작업을 하는 경보에는 월 클럭 창을 권장하지 않는다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html",
       "fetched_with": "mcp",
-      "section": "How alarm state is evaluated when data is missing"
+      "section": "Alarm evaluation window",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 claim 은 alarms-and-missing-data 페이지를 인용했으나 경계 정렬·지원 기간 서술은 alarm-evaluation-window 페이지에 있다. url 을 그 페이지로 바꾸고 본문 6.4절의 월 클럭 창 문단에 지원 기간과 Auto Scaling 권고를 더했다. alarms-and-missing-data 페이지는 \"월 클럭 창은 더 과거 데이터를 추가 조회하지 않는다\"는 서술만 확인했다."
     },
     {
       "id": "cw-putmetricalarm-required",
-      "claim": "PutMetricAlarm 에서 필수 파라미터는 AlarmName 이다. ComparisonOperator, EvaluationPeriods, Threshold, DatapointsToAlarm 은 API 스펙상 Required: No 이지만, 각 PutMetricAlarm 호출은 MetricName, Metrics 배열, EvaluationCriteria 중 하나를 반드시 지정해야 한다.",
+      "claim": "PutMetricAlarm 에서 필수 파라미터는 AlarmName 이다. 각 호출은 MetricName, Metrics 배열, EvaluationCriteria 중 하나를 지정해야 한다. Threshold 는 정적 임계값 경보에 필수이고(이상 탐지 모델 경보에는 쓰지 않는다), Period 도 정적 임계값 경보에 필수다. ComparisonOperator, EvaluationPeriods, DatapointsToAlarm 은 문서에 Required: No 로 적혀 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html",
       "fetched_with": "mcp",
-      "section": "Request Parameters"
+      "section": "Request Parameters",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 claim 은 Threshold 를 Required: No 로만 적었다. 문서는 Threshold·Period 를 \"정적 임계값 경보에 필수\"라고 밝힌다. AWS CLI 레퍼런스(put-metric-alarm)도 --alarm-name 만 [required] 로 표시한다. 본문 6.5절 파라미터 표를 고쳤다. \"EvaluationPeriods 없이 DatapointsToAlarm 만 주면 평가 동작이 정의되지 않는다\"는 문서가 서술하지 않아 N.5로 옮겼다."
     },
     {
       "id": "cw-putmetricalarm-actions",
@@ -175,56 +227,73 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html",
       "fetched_with": "mcp",
       "section": "AlarmActions",
-      "corrects_courseware": "교재 슬라이드 17~19 CLI 예시는 --alarm-actions 값으로 CloudWatch 경보 ARN(arn:aws:cloudwatch:...:alarm:...)을 넣는데, 이는 유효 값 목록에 없다."
+      "corrects_courseware": "교재 슬라이드 17~19 CLI 예시는 --alarm-actions 값으로 CloudWatch 경보 ARN(arn:aws:cloudwatch:...:alarm:...)을 넣는데, 이는 유효 값 목록에 없다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-putmetricalarm-mn",
       "claim": "DatapointsToAlarm 은 'M out of N' 경보의 M이고 EvaluationPeriods 는 N이다. EvaluationPeriods 는 임계값과 비교하는 기간의 수다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html",
       "fetched_with": "mcp",
-      "section": "DatapointsToAlarm"
+      "section": "DatapointsToAlarm",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-putmetricalarm-initial-state",
       "claim": "PutMetricAlarm 으로 경보를 생성하면 상태가 즉시 INSUFFICIENT_DATA 로 설정되고(PromQL 경보는 OK), 그다음 평가되어 상태가 정해진다. 기존 경보를 업데이트하면 상태는 유지되지만 구성은 전체가 덮어써진다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html",
       "fetched_with": "mcp",
-      "section": "PutMetricAlarm"
+      "section": "PutMetricAlarm",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-comparison-operators",
       "claim": "ComparisonOperator 의 유효 값은 GreaterThanOrEqualToThreshold, GreaterThanThreshold, LessThanThreshold, LessThanOrEqualToThreshold 이며, 이상 탐지 모델 기반 경보에는 LessThanLowerOrGreaterThanUpperThreshold, LessThanLowerThreshold, GreaterThanUpperThreshold 를 쓴다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html",
       "fetched_with": "mcp",
-      "section": "ComparisonOperator"
+      "section": "ComparisonOperator",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-concepts",
       "claim": "CloudWatch Logs의 핵심 개념은 로그 클래스, 로그 이벤트, 로그 스트림, 로그 그룹, 지표 필터, 보존 설정, 삭제 보호다. 로그 그룹은 같은 보존·모니터링·액세스 제어 설정을 공유하는 로그 스트림의 그룹이고, 각 로그 스트림은 하나의 로그 그룹에 속해야 한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html",
       "fetched_with": "mcp",
-      "section": "Amazon CloudWatch Logs concepts"
+      "section": "Amazon CloudWatch Logs concepts",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-stream-unlimited",
       "claim": "하나의 로그 그룹에 속할 수 있는 로그 스트림의 수에는 제한이 없다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html",
       "fetched_with": "mcp",
-      "section": "Log groups"
+      "section": "Log groups",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-class",
-      "claim": "CloudWatch Logs는 로그 그룹 클래스를 두 가지 제공한다. Standard는 실시간 모니터링과 빈번한 액세스가 필요한 로그를 위한 완전 기능 옵션이고, Infrequent Access는 액세스 빈도가 낮은 로그를 위한 저비용 옵션으로 Standard 기능의 일부만 지원한다.",
+      "claim": "CloudWatch Logs 는 로그 그룹 클래스를 두 가지 제공한다. Standard 는 실시간 모니터링과 빈번한 액세스가 필요한 로그를 위한 완전 기능 옵션이고, Essentials(이전 이름 Infrequent Access)는 액세스 빈도가 낮은 로그를 위한 저비용 옵션으로 Standard 기능의 일부만 지원한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html",
       "fetched_with": "mcp",
-      "section": "Log class"
+      "section": "Log class",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "로그 클래스 이름이 Infrequent Access 에서 Essentials 로 바뀌었다. 본문 7.3절·N장의 \"Infrequent Access\" 표기를 \"Essentials(이전 이름 Infrequent Access)\"로 고쳤다. 상세는 cw-logs-class-rename 참조."
     },
     {
       "id": "cw-logs-deletion-protection",
       "claim": "로그 그룹에 삭제 보호를 켜면 명시적으로 해제할 때까지 모든 삭제 작업이 차단된다. 기본적으로 삭제 보호는 켜져 있지 않다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html",
       "fetched_with": "mcp",
-      "section": "Deletion protection"
+      "section": "Deletion protection",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-retention-default",
@@ -232,112 +301,144 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
       "fetched_with": "mcp",
       "section": "Change log data retention in CloudWatch Logs",
-      "corrects_courseware": "교재는 로그 그룹이 '같은 보존 기간을 공유한다'고만 말하고 기본값이 무기한이라는 사실을 밝히지 않는다."
+      "corrects_courseware": "교재는 로그 그룹이 '같은 보존 기간을 공유한다'고만 말하고 기본값이 무기한이라는 사실을 밝히지 않는다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-retention-delay",
       "claim": "로그 이벤트는 보존 기간에 도달하는 즉시 삭제되지 않는다. 삭제까지 보통 최대 72시간이 걸리고 드물게 더 오래 걸릴 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
       "fetched_with": "mcp",
-      "section": "Change log data retention in CloudWatch Logs"
+      "section": "Change log data retention in CloudWatch Logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-send-methods",
       "claim": "CloudWatch Logs에 로그를 보내는 방법은 CloudWatch 에이전트, AWS CLI 의 put-log-events, PutLogEvents API 다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
       "fetched_with": "mcp",
-      "section": "Send logs to a log group"
+      "section": "Send logs to a log group",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-insights",
       "claim": "CloudWatch Logs Insights로 로그 데이터를 대화식으로 검색·분석할 수 있다. 계정당 Logs Insights QL 동시 쿼리는 100개, OpenSearch PPL 또는 SQL 동시 쿼리는 15개로 제한된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
       "fetched_with": "mcp",
-      "section": "Analyzing log data with CloudWatch Logs Insights"
+      "section": "Analyzing log data with CloudWatch Logs Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-insights-languages",
       "claim": "CloudWatch Logs Insights는 쿼리 언어 세 가지를 지원한다. 전용 Logs Insights QL, OpenSearch Service PPL(파이프 처리 언어), OpenSearch Service SQL.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
       "fetched_with": "mcp",
-      "section": "Analyzing log data with CloudWatch Logs Insights"
+      "section": "Analyzing log data with CloudWatch Logs Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-insights-json",
       "claim": "CloudWatch Logs Insights는 Route 53, Lambda, CloudTrail, VPC 같은 AWS 서비스 로그와 JSON 으로 로그 이벤트를 내보내는 모든 애플리케이션·사용자 지정 로그에서 로그 필드를 자동으로 검색한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
       "fetched_with": "mcp",
-      "section": "Analyzing log data with CloudWatch Logs Insights"
+      "section": "Analyzing log data with CloudWatch Logs Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-insights-limits",
       "claim": "쿼리는 완료되지 않으면 60분 후 시간이 초과되고, 쿼리 결과는 7일간 사용할 수 있다. 2018년 11월 5일 이후 CloudWatch Logs에 전송된 로그 데이터를 검색할 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
       "fetched_with": "mcp",
-      "section": "Analyzing log data with CloudWatch Logs Insights"
+      "section": "Analyzing log data with CloudWatch Logs Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-logs-insights-features",
       "claim": "필드 인덱스로 스캔 비용과 시간을 줄일 수 있고, 패턴 분석·쿼리 저장·대시보드 추가·KMS 로 결과 암호화·자연어 쿼리 생성·패싯 탐색·주변 로그 보기를 지원한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
       "fetched_with": "mcp",
-      "section": "Analyzing log data with CloudWatch Logs Insights"
+      "section": "Analyzing log data with CloudWatch Logs Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-emf",
       "claim": "CloudWatch 임베디드 지표 형식(EMF)으로 CloudWatch Logs에 기록되는 로그 형태로 사용자 지정 지표를 비동기 생성할 수 있다. CloudWatch가 지표를 자동으로 추출해 시각화와 경보에 쓸 수 있고, 연결된 상세 로그 이벤트는 Logs Insights로 조회할 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
       "fetched_with": "mcp",
-      "section": "Embedding metrics within logs"
+      "section": "Embedding metrics within logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-emf-permission",
       "claim": "EMF로 로그에서 지표를 생성하려면 logs:PutLogEvents 권한이 필요하고 cloudwatch:PutMetricData 권한은 필요하지 않다. EMF는 Lambda 함수나 컨테이너 같은 임시 리소스에서 실행 가능한 사용자 지정 지표를 만드는 데 유용하다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
       "fetched_with": "mcp",
-      "section": "Embedding metrics within logs"
+      "section": "Embedding metrics within logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-emf-cardinality",
       "claim": "EMF는 설계상 고유한 측정 기준 조합마다 사용자 지정 지표를 만든다. requestId 같은 고카디널리티 측정 기준으로 지표를 만들면 의도치 않은 요금이 발생한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
       "fetched_with": "mcp",
-      "section": "Embedding metrics within logs"
+      "section": "Embedding metrics within logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-putmetricdata",
       "claim": "PutMetricData API 또는 AWS CLI로 사용자 지정 지표를 게시할 수 있다. 새 지표 이름으로 호출하면 CloudWatch가 지표를 생성한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html",
       "fetched_with": "mcp",
-      "section": "Publish custom metrics (PutMetricData / EMF)"
+      "section": "Publish custom metrics (PutMetricData / EMF)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-putmetricdata-otel-recommendation",
       "claim": "새로 구현하는 경우 사용자 지정 지표 게시에는 OpenTelemetry 사용을 권장한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html",
       "fetched_with": "mcp",
-      "section": "Publish custom metrics (PutMetricData / EMF)"
+      "section": "Publish custom metrics (PutMetricData / EMF)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-dimension-syntax",
       "claim": "측정 기준 표기 형식이 명령마다 다르다. put-metric-data 는 'Name=Value', get-metric-statistics 와 put-metric-alarm 은 'Name=MyName,Value=MyValue' 를 쓴다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html",
       "fetched_with": "mcp",
-      "section": "Use dimensions"
+      "section": "Use dimensions",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-metric-visibility-delay",
       "claim": "지표를 생성한 뒤 get-metric-statistics 로 통계를 조회할 수 있게 되기까지 최대 2분, list-metrics 목록에 나타나기까지 최대 15분이 걸릴 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html",
       "fetched_with": "mcp",
-      "section": "Publish single data points"
+      "section": "Publish single data points",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-dashboards",
       "claim": "CloudWatch는 자동 사전 구축 대시보드를 제공하고 사용자 지정 대시보드도 만들 수 있다. 여러 리전에 걸친 리소스를 한 화면에서 볼 수 있고, 콘솔·AWS CLI·PutDashboard API로 생성한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html",
       "fetched_with": "mcp",
-      "section": "Using Amazon CloudWatch dashboards"
+      "section": "Using Amazon CloudWatch dashboards",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-cross-account-observability",
@@ -345,7 +446,8 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html",
       "fetched_with": "mcp",
       "section": "Using Amazon CloudWatch dashboards",
-      "corrects_courseware": "교재는 '지표는 생성된 리전에만 존재한다'는 서술만 남기고, 크로스 계정·크로스 리전으로 지표를 모아 보는 방법을 다루지 않는다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-agent-scope",
@@ -353,49 +455,66 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
       "fetched_with": "mcp",
       "section": "Collect metrics, logs, and traces using the CloudWatch agent",
-      "corrects_courseware": "교재 슬라이드 17~19는 CloudWatch 에이전트의 대상을 Amazon EC2 와 온프레미스 서버 두 가지로만 적는다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-agent-traces",
-      "claim": "CloudWatch 에이전트 버전 1.300025.0 이상은 OpenTelemetry 또는 X-Ray 클라이언트 SDK 에서 트레이스를 수집해 X-Ray로 보낼 수 있다. 별도의 트레이스 수집 데몬을 실행할 필요가 없어 관리할 에이전트 수가 줄어든다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+      "claim": "CloudWatch 에이전트 버전 1.300025.0 이상은 OpenTelemetry 트레이스를 수집할 수 있다. X-Ray 데몬 대신 CloudWatch 에이전트를 쓰면 관리할 에이전트 수가 줄어든다. X-Ray 데몬에서 CloudWatch 에이전트 또는 OpenTelemetry Collector 로 마이그레이션할 수 있다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
       "fetched_with": "mcp",
-      "section": "Collect metrics, logs, and traces using the CloudWatch agent"
+      "section": "Migrating from X-Ray Daemon to AWS CloudWatch agent or OpenTelemetry collector",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 claim 은 Install-CloudWatch-Agent 페이지를 인용했고 \"OpenTelemetry 또는 X-Ray 클라이언트 SDK 의 트레이스\"라고 적었다. 현재 Install-CloudWatch-Agent 페이지에는 버전 1.300025.0 서술이 없고, 마이그레이션 안내 페이지가 \"1.300025.0 이상은 OpenTelemetry 트레이스를 수집\"이라고 적는다. url 을 마이그레이션 페이지로 바꾸고 \"X-Ray 클라이언트 SDK\" 부분은 뺐다. 본문 8.2절을 고쳤다."
     },
     {
       "id": "cw-agent-namespace",
-      "claim": "CloudWatch 에이전트가 수집한 지표의 기본 네임스페이스는 CWAgent 이며 다른 네임스페이스를 지정할 수 있다. 이 지표는 사용자 지정 지표로 과금된다.",
+      "claim": "CloudWatch 에이전트의 Classic 구성 모델은 지표를 CWAgent 네임스페이스(기본값)에 게시하고 사용자 지정 지표로 과금한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
       "fetched_with": "mcp",
-      "section": "Collect metrics, logs, and traces using the CloudWatch agent"
+      "section": "Collect metrics, logs, and traces using the CloudWatch agent",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "현재 에이전트는 구성 모델이 세 가지(Classic, Curated OpenTelemetry(권장), Native OpenTelemetry YAML)이고 CWAgent 네임스페이스·사용자 지정 지표 과금은 Classic 에 해당한다. Curated OpenTelemetry 지표는 GB 단위로 과금하고 PromQL 로 조회한다. 본문 8.2절을 고쳤다. 새 근거 cw-agent-config-models 참조."
     },
     {
       "id": "cw-agent-statsd",
-      "claim": "CloudWatch 에이전트는 StatsD 와 collectd 프로토콜로 애플리케이션·서비스의 사용자 지정 지표를 가져올 수 있다. StatsD 는 Linux 와 Windows Server 모두, collectd 는 Linux 에서만 지원된다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+      "claim": "CloudWatch 에이전트는 StatsD 프로토콜로 애플리케이션·서비스의 사용자 지정 지표를 가져올 수 있다. StatsD 는 Linux 서버와 Windows Server 모두에서 지원된다. 에이전트 구성 파일의 metrics_collected 섹션에 \"statsd\": {} 를 더해 켠다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-custom-metrics-statsd.html",
       "fetched_with": "mcp",
-      "section": "Collect metrics, logs, and traces using the CloudWatch agent"
+      "section": "Retrieve custom metrics with StatsD",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "Install-CloudWatch-Agent 페이지는 Classic 구성이 StatsD·collectd 를 제공한다고만 적어서 항목별 페이지로 근거를 옮겼다. collectd 는 새 근거 cw-agent-collectd 로 분리했다."
     },
     {
       "id": "cw-agent-amp",
-      "claim": "CloudWatch 에이전트는 지표를 CloudWatch, Amazon Managed Service for Prometheus 또는 양쪽 모두로 보낼 수 있다. 구성 파일의 metrics_destinations 파라미터에 cloudwatch, amp 또는 둘 다 지정한다.",
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+      "claim": "에이전트 구성 파일의 metrics_destinations 는 metrics_collected 의 모든 지표를 보낼 대상을 지정하고, 지정하면 기본 대상 cloudwatch 를 덮어쓴다. cloudwatch, amp(Amazon Managed Service for Prometheus) 또는 둘 다 지정할 수 있다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html",
       "fetched_with": "mcp",
-      "section": "Collect metrics, logs, and traces using the CloudWatch agent"
+      "section": "CloudWatch agent configuration file: Metrics section",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "Install-CloudWatch-Agent 페이지에 metrics_destinations 서술이 없어 구성 파일 상세 페이지로 근거를 옮겼다."
     },
     {
       "id": "cw-app-insights",
       "claim": "CloudWatch Application Insights는 애플리케이션과 기반 AWS 리소스의 문제를 감지한다. 애플리케이션을 추가하면 리소스를 스캔해 CloudWatch 지표와 로그를 추천·구성하고, 이력 데이터로 지표 패턴을 분석해 이상을 감지하며 자동 대시보드를 만든다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html",
       "fetched_with": "mcp",
-      "section": "Detect common application problems with CloudWatch Application Insights"
+      "section": "Detect common application problems with CloudWatch Application Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-app-insights-mttr",
       "claim": "Application Insights가 제공하는 애플리케이션 상태 가시성은 애플리케이션 문제 해결의 평균 수리 시간(MTTR, mean time to repair)을 줄이는 데 도움이 된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html",
       "fetched_with": "mcp",
-      "section": "Detect common application problems with CloudWatch Application Insights"
+      "section": "Detect common application problems with CloudWatch Application Insights",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-app-insights-stacks",
@@ -403,56 +522,72 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-application-insights.html",
       "fetched_with": "mcp",
       "section": "Detect common application problems with CloudWatch Application Insights",
-      "corrects_courseware": "교재 슬라이드 21은 '무한 루프 / 다운스트림 속도 저하 / 잘못된 API 버전 / 트리거 확인' 네 항목을 흔한 결함 패턴으로 들지만 문서가 드는 목록과 다르다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-app-signals",
       "claim": "CloudWatch Application Signals는 EC2, ECS, Lambda 등에서 실행되는 애플리케이션의 지표와 트레이스를 자동 수집하고, 호출량·가용성·지연 시간·결함·오류 같은 핵심 지표를 코드 작성 없이 표시한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html",
       "fetched_with": "mcp",
-      "section": "Application Signals"
+      "section": "Application Signals",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-app-signals-slo",
       "claim": "Application Signals로 서비스 수준 목표(SLO)를 만들고 서비스 수준 지표(SLI) 상태를 서비스 목록과 토폴로지 맵에서 추적할 수 있다. SLO를 감시하는 경보도 만들 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html",
       "fetched_with": "mcp",
-      "section": "Application Signals"
+      "section": "Application Signals",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-app-signals-support",
       "claim": "Application Signals는 Java, Python, Node.js, .NET 애플리케이션을 지원하고 Amazon EKS, Amazon ECS, Amazon EC2 에서 지원·테스트된다. Canada West(Calgary)를 제외한 모든 상용 리전에서 사용할 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html",
       "fetched_with": "mcp",
-      "section": "Application Signals"
+      "section": "Application Signals",
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "지원 리전·플랫폼 목록은 문서가 갱신되면 바뀐다. 다음 재검증 때 다시 확인한다."
     },
     {
       "id": "cw-app-signals-integrations",
       "claim": "Application Signals는 CloudWatch RUM, CloudWatch Synthetics 카나리, AWS Service Catalog AppRegistry, Amazon EC2 Auto Scaling 과 연동되어 클라이언트 페이지·카나리·애플리케이션 이름을 대시보드와 맵에 표시한다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html",
       "fetched_with": "mcp",
-      "section": "Application Signals"
+      "section": "Application Signals",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-transaction-search",
       "claim": "Transaction Search는 애플리케이션 트랜잭션 스팬을 완전히 볼 수 있게 하는 대화식 분석 기능이다. 스팬 100%를 구조화된 로그로 CloudWatch에 수집해 트레이스가 끊기는 것을 막고, 최대 10,000개 스팬을 포함하는 큰 트레이스를 볼 수 있다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html",
       "fetched_with": "mcp",
-      "section": "Transaction Search"
+      "section": "Transaction Search",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "cw-transaction-search-spans",
       "claim": "Transaction Search를 켜면 X-Ray로 보낸 스팬이 aws/spans 라는 로그 그룹에 수집된다. X-Ray 트레이스는 저장 전에 시맨틱 컨벤션 형식으로 자동 변환된다. 일부 스팬은 X-Ray에서 트레이스 요약으로 인덱싱된다.",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html",
       "fetched_with": "mcp",
-      "section": "How it works"
+      "section": "How it works",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-what-is",
       "claim": "AWS X-Ray는 애플리케이션이 처리하는 요청에 대한 데이터를 수집하고, 데이터를 보고 필터링하며 인사이트를 얻어 문제와 최적화 기회를 찾는 도구를 제공한다. 다운스트림 AWS 리소스, 마이크로서비스, 데이터베이스, 웹 API 호출 세부 정보도 볼 수 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
       "fetched_with": "mcp",
-      "section": "What is AWS X-Ray?"
+      "section": "What is AWS X-Ray?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-trace-map-term",
@@ -460,56 +595,72 @@
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
       "fetched_with": "mcp",
       "section": "What is AWS X-Ray?",
-      "corrects_courseware": "교재는 이 도식을 일관되게 '서비스 맵'이라 부른다."
+      "corrects_courseware": "교재는 이 도식을 일관되게 '서비스 맵'이라 부른다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-daemon-udp",
       "claim": "각 클라이언트 SDK는 X-Ray로 직접 보내지 않고 UDP 트래픽을 수신하는 데몬 프로세스에 JSON 세그먼트 문서를 보낸다. X-Ray 데몬은 세그먼트를 큐에 버퍼링해 배치로 업로드한다. 데몬은 Linux, Windows, macOS 용으로 제공되고 AWS Elastic Beanstalk 와 AWS Lambda 플랫폼에 포함되어 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
       "fetched_with": "mcp",
-      "section": "What is AWS X-Ray?"
+      "section": "What is AWS X-Ray?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-segment",
       "claim": "애플리케이션 로직을 실행하는 컴퓨팅 리소스가 작업 데이터를 세그먼트로 보낸다. 세그먼트는 리소스 이름, 요청 세부 정보, 수행한 작업 세부 정보를 제공하고, 호스트·요청·응답·수행한 작업·발생한 문제를 기록할 수 있다. 세그먼트 문서는 최대 64 kB 다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Segments"
+      "section": "Segments",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-subsegment",
       "claim": "하위 세그먼트는 애플리케이션이 원래 요청을 이행하기 위해 만든 다운스트림 호출의 더 세분화된 타이밍 정보와 세부 정보를 제공한다. AWS 서비스, 외부 HTTP API, SQL 데이터베이스 호출 정보를 담을 수 있고 임의의 하위 세그먼트를 정의해 특정 함수나 코드 줄을 계측할 수도 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Subsegments"
+      "section": "Subsegments",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-inferred-segment",
       "claim": "DynamoDB처럼 자체 세그먼트를 보내지 않는 서비스에 대해서는 X-Ray가 하위 세그먼트로 '추론된 세그먼트(inferred segment)'와 트레이스 맵의 다운스트림 노드를 생성한다. 다운스트림 서비스도 계측되어 있으면 그 서비스가 보낸 세그먼트가 추론된 세그먼트를 대체한다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Subsegments"
+      "section": "Subsegments",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-forwarded-for",
       "claim": "로드 밸런서나 다른 중개자가 요청을 전달하면 X-Ray는 IP 패킷의 소스 IP 대신 X-Forwarded-For 헤더의 클라이언트 IP를 기록한다. 전달된 요청에 기록된 클라이언트 IP는 위조될 수 있으므로 신뢰해서는 안 된다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Segments"
+      "section": "Segments",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-trace",
       "claim": "트레이스 ID는 애플리케이션을 경유하는 요청의 경로를 추적하고, 트레이스는 단일 요청이 생성한 모든 세그먼트를 수집한다. 트레이스 데이터는 30일간 보존된다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Traces"
+      "section": "Traces",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-service-graph-retention",
       "claim": "서비스 그래프는 애플리케이션을 구성하는 서비스와 리소스 정보를 담은 JSON 문서이고, 콘솔이 이를 시각화한 것이 서비스 맵이다. 서비스 그래프 데이터는 30일간 보존된다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Service graph"
+      "section": "Service graph",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-default",
@@ -517,35 +668,45 @@
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
       "section": "Sampling",
-      "corrects_courseware": "교재는 샘플링을 한 줄도 다루지 않는다."
+      "corrects_courseware": "교재는 샘플링을 한 줄도 다루지 않는다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-tracing-header",
       "claim": "샘플링 결정과 트레이스 ID는 X-Amzn-Trace-Id 라는 트레이싱 헤더로 HTTP 요청에 추가된다. 요청이 처음 도달한 X-Ray 통합 서비스가 이 헤더를 추가한다. 헤더에는 상위 세그먼트 ID도 담길 수 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Tracing header"
+      "section": "Tracing header",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-tracing-header-security",
       "claim": "트레이싱 헤더는 X-Ray SDK, AWS 서비스, 클라이언트 요청 어디에서든 올 수 있다. 사용자가 트레이스 ID나 샘플링 결정을 임의로 넣는 문제를 막으려면 애플리케이션이 수신 요청에서 X-Amzn-Trace-Id 를 제거할 수 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Tracing header"
+      "section": "Tracing header",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-annotations-limit",
       "claim": "Annotations 는 필터 표현식에 쓰기 위해 인덱싱되는 키-값 쌍이고, X-Ray는 트레이스당 최대 50개의 주석을 인덱싱한다. 메타데이터는 객체와 목록을 포함한 임의 타입의 값을 가질 수 있지만 인덱싱되지 않는다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Annotations and metadata"
+      "section": "Annotations and metadata",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-annotations-view",
       "claim": "주석과 메타데이터는 CloudWatch 콘솔의 트레이스 세부 정보 페이지에서 세그먼트 또는 하위 세그먼트 세부 정보 창에서 볼 수 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Annotations and metadata"
+      "section": "Annotations and metadata",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-error-classification",
@@ -553,14 +714,18 @@
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
       "section": "Errors, faults, and exceptions",
-      "corrects_courseware": "교재 슬라이드 30 강사 노트는 '성공한 호출과 오류 및 결합의 비율'이라고 쓴다. 문맥상 '결함(fault)'의 오타다."
+      "corrects_courseware": "교재 슬라이드 30 강사 노트는 '성공한 호출과 오류 및 결합의 비율'이라고 쓴다. 문맥상 '결함(fault)'의 오타다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-groups",
       "claim": "필터 표현식으로 그룹을 정의하면 그룹별 서비스 그래프, 트레이스 요약, CloudWatch 지표를 생성할 수 있다. 조건에 맞는 트레이스 수 지표가 1분마다 CloudWatch에 게시된다. 그룹의 필터 표현식을 수정해도 이미 기록된 데이터는 바뀌지 않는다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
       "fetched_with": "mcp",
-      "section": "Groups"
+      "section": "Groups",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-console-not-developed",
@@ -568,21 +733,27 @@
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html",
       "fetched_with": "mcp",
       "section": "Use the X-Ray console",
-      "corrects_courseware": "교재 슬라이드 26·36은 X-Ray 콘솔을 기본 확인 창구로 제시한다."
+      "corrects_courseware": "교재 슬라이드 26·36은 X-Ray 콘솔을 기본 확인 창구로 제시한다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-servicemap-merged",
       "claim": "X-Ray 서비스 맵과 CloudWatch ServiceLens 맵은 Amazon CloudWatch 콘솔의 X-Ray 트레이스 맵으로 통합되었다. CloudWatch 콘솔 왼쪽 탐색 창의 'X-Ray traces' 아래 'Trace Map' 에서 연다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html",
       "fetched_with": "mcp",
-      "section": "Explore the X-Ray console"
+      "section": "Explore the X-Ray console",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-cloudwatch-console-features",
       "claim": "CloudWatch 콘솔에서 X-Ray 트레이스와 CloudWatch 로그·지표를 함께 보고 분석할 수 있다. X-Ray Insights 는 CloudWatch 콘솔의 Insights 에 포함된다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html",
       "fetched_with": "mcp",
-      "section": "Use the Amazon CloudWatch console"
+      "section": "Use the Amazon CloudWatch console",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sdk-maintenance",
@@ -590,84 +761,109 @@
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html",
       "fetched_with": "mcp",
       "section": "X-Ray SDK and Daemon Support timeline",
-      "corrects_courseware": "교재 슬라이드 33~34는 X-Ray SDK를 계측의 기본 경로로 제시한다."
+      "corrects_courseware": "교재 슬라이드 33~34는 X-Ray SDK를 계측의 기본 경로로 제시한다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "지원 일정 표의 유지 관리 모드 종료일은 N/A 다. X-Ray 문서 이력(document-history.html)에는 2025-08-22 항목이 \"2027-02-25에 SDK·데몬 지원 중단\"을 알렸고, 2025-11-26 항목이 일정을 \"2026-02-25 유지 관리 모드 진입\"으로 갱신했다. 일정이 한 번 바뀐 적이 있으므로 다음 재검증 때 지원 일정 표와 문서 이력을 다시 읽는다."
     },
     {
       "id": "xray-otel-primary",
       "claim": "X-Ray는 애플리케이션 트레이싱과 관측가능성의 기본 계측 표준을 OpenTelemetry 로 전환하고 있다. AWS는 애플리케이션 계측에 OpenTelemetry 를 채택할 것을 권장한다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
       "fetched_with": "mcp",
-      "section": "Migrating from X-Ray instrumentation to OpenTelemetry instrumentation"
+      "section": "Migrating from X-Ray instrumentation to OpenTelemetry instrumentation",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-otel-mapping",
       "claim": "X-Ray 개념과 OpenTelemetry 개념의 대응은 다음과 같다. X-Ray Recorder = Tracer Provider·Tracers, 세그먼트 = 서버 Span, 하위 세그먼트 = 비서버 Span, Annotations·메타데이터 = Attributes, X-Ray 데몬 = OpenTelemetry Collector, X-Ray 트레이스 컨텍스트 전파 = W3C Trace Context 전파.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
       "fetched_with": "mcp",
-      "section": "Understanding OpenTelemetry concepts for migration"
+      "section": "Understanding OpenTelemetry concepts for migration",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-otel-annotations",
       "claim": "OpenTelemetry 스팬 속성은 기본적으로 X-Ray 원시 데이터에서 메타데이터로 변환된다. 특정 속성을 주석으로 바꾸려면 그 키를 aws.xray.annotations 속성 목록에 추가한다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
       "fetched_with": "mcp",
-      "section": "Working with span attributes"
+      "section": "Working with span attributes",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-otel-aws-options",
       "claim": "AWS는 OpenTelemetry 사용 경로를 세 가지 제공한다. AWS Distro for OpenTelemetry(OTel 트레이스를 세그먼트로 X-Ray에 내보냄), CloudWatch Application Signals(맞춤 OTel 트레이스·지표로 애플리케이션 상태 모니터링), CloudWatch OTel 엔드포인트(HTTP OTel 엔드포인트로 X-Ray에 트레이스 전송).",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
       "fetched_with": "mcp",
-      "section": "OpenTelemetry support in AWS"
+      "section": "OpenTelemetry support in AWS",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-otel-span-conversion",
       "claim": "OpenTelemetry 로 마이그레이션하면 스팬이 X-Ray 세그먼트 또는 하위 세그먼트로 자동 변환되므로 기존 CloudWatch 콘솔 경험은 그대로 유지된다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
       "fetched_with": "mcp",
-      "section": "Understanding trace data structure"
+      "section": "Understanding trace data structure",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-rules",
       "claim": "샘플링 규칙은 AWS Distro for OpenTelemetry, X-Ray SDK, 액티브 트레이싱을 지원하는 AWS 서비스가 어떤 요청을 기록할지 결정하는 데 쓴다. 규칙 옵션은 규칙 이름, 우선순위(1~9999), 예비량(reservoir), 비율(rate), 서비스 이름, 서비스 유형, 호스트 등이다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
       "fetched_with": "mcp",
-      "section": "Sampling rule options"
+      "section": "Sampling rule options",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-reservoir",
       "claim": "예비량(reservoir)은 고정 비율을 적용하기 전에 초당 계측할 일치 요청 수이고, 비율(rate)은 예비량이 소진된 뒤 계측할 일치 요청의 비율이다. 기본값은 예비량 초당 1건, 비율 5%다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
       "fetched_with": "mcp",
-      "section": "Customizing sampling rules"
+      "section": "Customizing sampling rules",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-parent-based",
       "claim": "X-Ray 샘플링은 상위 기반(parent-based)이다. 샘플링 결정은 보통 요청을 처음 처리하는 X-Ray 활성 서비스(루트 서비스)가 한 번만 내리고, 다운스트림 서비스는 자체 규칙이 일치하더라도 상위의 결정을 따른다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
       "fetched_with": "mcp",
-      "section": "Customizing sampling rules"
+      "section": "Customizing sampling rules",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-local-vs-service",
       "claim": "코드에 포함한 JSON 문서로 로컬 샘플링 규칙을 읽게 하면 인스턴스마다 독립적으로 샘플링해 전체 샘플링 비율이 올라가고, 규칙을 바꾸려면 코드를 재배포해야 한다. 서비스에서 규칙을 읽게 하면 서비스가 예비량을 인스턴스 수에 따라 분배하고 배포 없이 규칙을 관리할 수 있다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
       "fetched_with": "mcp",
-      "section": "Customizing sampling rules"
+      "section": "Customizing sampling rules",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-cloudwatch-console",
       "claim": "샘플링 규칙은 Amazon CloudWatch 콘솔에서도 구성할 수 있다. Settings → X-Ray traces 섹션의 Sampling rules 에서 View settings 를 선택한다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
       "fetched_with": "mcp",
-      "section": "Customizing sampling rules"
+      "section": "Customizing sampling rules",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "xray-sampling-entrypoints",
       "claim": "샘플링을 구성할 수 있는 대상은 API Gateway 진입점, AWS AppSync, AWS Step Functions, 그리고 EC2·ECS·Elastic Beanstalk 같은 컴퓨팅 플랫폼에 ADOT 또는 X-Ray SDK로 계측한 애플리케이션이다.",
       "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
       "fetched_with": "mcp",
-      "section": "Configuring sampling rules"
+      "section": "Configuring sampling rules",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-exec-lifecycle",
@@ -675,7 +871,9 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
       "fetched_with": "mcp",
       "section": "Lambda execution environment lifecycle",
-      "corrects_courseware": "교재 슬라이드 16 강사 노트가 경고하는 '백그라운드 스레드 동결'의 근거다."
+      "corrects_courseware": "교재 슬라이드 16 강사 노트가 경고하는 '백그라운드 스레드 동결'의 근거다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-init-phase",
@@ -683,14 +881,18 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
       "fetched_with": "mcp",
       "section": "Init phase",
-      "corrects_courseware": "교재 슬라이드 27 다이어그램은 콜드 스타트를 'code-start 컨테이너 다운로드 → 런타임 부트스트랩 → 코드 실행'으로 적는다."
+      "corrects_courseware": "교재 슬라이드 27 다이어그램은 콜드 스타트를 'code-start 컨테이너 다운로드 → 런타임 부트스트랩 → 코드 실행'으로 적는다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-modes",
       "claim": "Lambda는 X-Ray 트레이싱 모드를 두 가지 지원한다. Active 는 함수 호출에 대한 트레이스 세그먼트를 자동 생성해 X-Ray로 보내고, PassThrough 는 트레이싱 컨텍스트만 다운스트림으로 전파한다. Active 를 켜지 않으면 기본값은 PassThrough 다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Default tracing behavior in Lambda"
+      "section": "Default tracing behavior in Lambda",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-passive-change",
@@ -698,70 +900,92 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
       "section": "Default tracing behavior in Lambda",
-      "corrects_courseware": "교재는 트레이싱 모드를 다루지 않아 이 동작 변경을 알 수 없다."
+      "corrects_courseware": "교재는 트레이싱 모드를 다루지 않아 이 동작 변경을 알 수 없다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-two-segments",
       "claim": "Lambda는 트레이스당 세그먼트 2개를 기록해 서비스 그래프에 노드 2개를 만든다. AWS::Lambda 세그먼트는 MicroVM 스케줄링, 실행 환경 생성 또는 동결 해제, 함수 코드와 모든 레이어 다운로드를 포함한 실행 환경 준비 전 과정을 담고, AWS::Lambda::Function 세그먼트는 함수가 수행한 작업을 담는다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Understanding X-Ray traces"
+      "section": "Understanding X-Ray traces",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-subsegments-old",
       "claim": "기존 형식에서 함수 세그먼트는 Initialization, Invocation, Overhead 하위 세그먼트를 가진다(SnapStart 는 Restore 도). Initialization 은 Init 단계, Invocation 은 핸들러 호출 단계, Overhead 는 런타임이 응답을 보낸 뒤 다음 호출 신호까지의 구간이다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Old-style AWS X-Ray Lambda segment structure"
+      "section": "Old-style AWS X-Ray Lambda segment structure",
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "문서가 \"AWS 가 Lambda 서비스를 변경하는 중이며 곧 모든 함수가 새 형식으로 전환된다\"고 적는다. 전환이 끝나면 기존 형식 서술을 거둔다. 다음 재검증 때 확인한다."
     },
     {
       "id": "lambda-xray-subsegments-new",
       "claim": "새 형식에는 Invocation 세그먼트가 없다. Init 하위 세그먼트만 남고 사용자 하위 세그먼트가 AWS::Lambda::Function 세그먼트에 직접 붙으며, 이 세그먼트가 aws.responseLatency, aws.responseDuration, aws.runtimeOverhead, aws.extensionOverhead 를 주석으로 담는다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "New-style AWS X-Ray Lambda segment structure"
+      "section": "New-style AWS X-Ray Lambda segment structure",
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "문서가 \"AWS 가 Lambda 서비스를 변경하는 중이며 곧 모든 함수가 새 형식으로 전환된다\"고 적는다. 다음 재검증 때 확인한다."
     },
     {
       "id": "lambda-xray-error-attribution",
       "claim": "예시 트레이스에는 이름이 같은 세그먼트 2개가 있고 origin 이 각각 AWS::Lambda 와 AWS::Lambda::Function 이다. AWS::Lambda 세그먼트에 오류가 보이면 Lambda 서비스 쪽 문제이고, AWS::Lambda::Function 세그먼트에 오류가 보이면 함수 쪽 문제다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Understanding X-Ray traces"
+      "section": "Understanding X-Ray traces",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-sampling-fixed",
       "claim": "Lambda 함수의 X-Ray 샘플링 비율은 초당 1건과 추가 요청의 5%이며 사용자가 구성할 수 없다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Visualize Lambda function invocations using AWS X-Ray"
+      "section": "Visualize Lambda function invocations using AWS X-Ray",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-permissions",
       "claim": "함수가 트레이스 데이터를 X-Ray에 업로드하려면 실행 역할에 권한이 필요하다. 콘솔에서 트레이싱을 켜면 Lambda가 필요한 권한을 추가하고, 그렇지 않으면 AWSXRayDaemonWriteAccess 정책을 실행 역할에 붙인다. 필요한 API는 xray:PutTraceSegments 와 xray:PutTelemetryRecords 다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Execution role permissions"
+      "section": "Execution role permissions",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-console-path",
       "claim": "콘솔에서 액티브 트레이싱을 켜는 경로는 함수 → Configuration → Monitoring and operations tools → Additional monitoring tools 편집 → 'CloudWatch Application Signals and AWS X-Ray' 에서 'Lambda service traces' 를 Enable 하는 것이다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "To turn on active tracing"
+      "section": "To turn on active tracing",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-unsupported",
       "claim": "Amazon MSK, 자체 관리형 Apache Kafka, ActiveMQ·RabbitMQ 를 쓰는 Amazon MQ, Amazon DocumentDB 이벤트 소스 매핑을 사용하는 Lambda 함수에는 X-Ray 트레이싱이 지원되지 않는다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Visualize Lambda function invocations using AWS X-Ray"
+      "section": "Visualize Lambda function invocations using AWS X-Ray",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-xray-subsegment-scope",
       "claim": "X-Ray SDK로 Invocation 하위 세그먼트를 다운스트림 호출·주석·메타데이터로 확장할 수 있지만, 함수 세그먼트에 직접 접근하거나 핸들러 호출 범위 밖에서 수행한 작업을 기록할 수는 없다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
       "fetched_with": "mcp",
-      "section": "Old-style AWS X-Ray Lambda segment structure"
+      "section": "Old-style AWS X-Ray Lambda segment structure",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-log-destinations",
@@ -769,7 +993,8 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html",
       "fetched_with": "mcp",
       "section": "Working with Lambda function logs",
-      "corrects_courseware": "교재는 Lambda 로그 대상을 CloudWatch Logs 하나로만 전제한다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-advanced-logging",
@@ -777,14 +1002,17 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html",
       "fetched_with": "mcp",
       "section": "Configuring advanced logging controls for Lambda functions",
-      "corrects_courseware": "교재 슬라이드 16은 정형 로그를 애플리케이션이 직접 만들어야 하는 것으로만 다룬다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-log-destination-tradeoff",
       "claim": "로그 대상 선택 기준은 비용, 분석 기능, 설정 난이도다. Amazon S3 는 장기 보관에 가장 경제적이고, CloudWatch Logs 는 실시간 조회·처리·알림에 강하며 Logs Insights 와 Live Tail 과 기본 통합된다. Firehose 는 OpenSearch Service, Redshift Data API 나 Datadog·Splunk 같은 대상으로의 스트리밍을 사전 통합으로 단순화한다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html",
       "fetched_with": "mcp",
-      "section": "Choosing a service destination to send logs to"
+      "section": "Choosing a service destination to send logs to",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-recursion-detection",
@@ -792,28 +1020,37 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html",
       "fetched_with": "mcp",
       "section": "Understanding recursive loop detection",
-      "corrects_courseware": "교재 슬라이드 21은 '무한 루프'를 흔한 결함 패턴으로 들지만 방어 장치를 다루지 않는다."
+      "corrects_courseware": "교재 슬라이드 21은 '무한 루프'를 흔한 결함 패턴으로 들지만 방어 장치를 다루지 않는다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-recursion-scope",
-      "claim": "Lambda 재귀 루프 감지는 Lambda 함수, Amazon SQS, Amazon S3, Amazon SNS 사이의 루프와 Lambda 함수만으로 이루어진 루프를 감지한다. DynamoDB 처럼 다른 서비스가 루프에 끼면 감지하고 중단할 수 없다.",
+      "claim": "Lambda 재귀 루프 감지는 Lambda 함수, Amazon SQS, Amazon S3, Amazon SNS, Amazon EventBridge 사용자 지정 이벤트 버스(Custom event buses) 사이의 루프와 Lambda 함수만으로 이루어진 루프를 감지한다. DynamoDB 처럼 다른 서비스가 루프에 끼면 현재는 감지하고 중단할 수 없다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html",
       "fetched_with": "mcp",
-      "section": "Supported AWS services"
+      "section": "Supported AWS services",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "감지 대상에 Amazon EventBridge 사용자 지정 이벤트 버스가 추가되어 있다. 본문 9.3절을 고쳤다."
     },
     {
       "id": "lambda-recursion-tracing-header",
       "claim": "재귀 루프 감지는 AWS X-Ray 트레이싱 헤더를 사용한다. 지원 서비스가 Lambda 에 이벤트를 보내면 이벤트에 메타데이터가 자동으로 주석 처리되고, 함수가 지원 SDK 버전으로 다른 지원 서비스에 이벤트를 쓸 때 이 메타데이터가 갱신된다. 메타데이터에는 이벤트가 함수를 호출한 횟수가 담긴다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html",
       "fetched_with": "mcp",
-      "section": "Understanding recursive loop detection"
+      "section": "Understanding recursive loop detection",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "lambda-recursion-alarm-guard",
       "claim": "감지 대상이 아닌 서비스가 낀 루프로 인한 예상치 못한 요금을 막으려면 CloudWatch 경보로 비정상 사용 패턴(Lambda 동시성·호출 급증 등)을 알리도록 구성하고, 청구 경보나 AWS Cost Anomaly Detection 을 함께 쓰는 것이 권장된다.",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html",
       "fetched_with": "mcp",
-      "section": "Supported AWS services"
+      "section": "Supported AWS services",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "sam-tracing-property",
@@ -821,28 +1058,36 @@
       "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html",
       "fetched_with": "mcp",
       "section": "Tracing",
-      "corrects_courseware": "교재는 SAM 템플릿에서 트레이싱을 켜는 방법을 다루지 않는다."
+      "corrects_courseware": "교재는 SAM 템플릿에서 트레이싱을 켜는 방법을 다루지 않는다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "sam-recursive-loop-property",
       "claim": "AWS::Serverless::Function 의 RecursiveLoop 속성으로 재귀 루프 감지 동작을 정한다. Allow 면 재귀 루프를 감지해도 아무 조치를 하지 않고, Terminate 면 호출을 중단하고 알린다.",
       "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html",
       "fetched_with": "mcp",
-      "section": "RecursiveLoop"
+      "section": "RecursiveLoop",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "apigw-xray-scope",
       "claim": "API Gateway는 REST API 엔드포인트 유형 전체(리전, 엣지 최적화, 프라이빗)에서 X-Ray 트레이싱을 지원하며, X-Ray를 사용할 수 있는 모든 AWS 리전에서 쓸 수 있다. API 스테이지 단위로 콘솔·API·CLI 로 켠다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html",
       "fetched_with": "mcp",
-      "section": "Trace user requests to REST APIs using X-Ray in API Gateway"
+      "section": "Trace user requests to REST APIs using X-Ray in API Gateway",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "apigw-xray-passthrough",
       "claim": "이미 트레이싱되고 있는 서비스에서 API Gateway API를 호출하면, 해당 API에 X-Ray 트레이싱이 켜져 있지 않아도 API Gateway가 트레이스를 통과시킨다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html",
       "fetched_with": "mcp",
-      "section": "Trace user requests to REST APIs using X-Ray in API Gateway"
+      "section": "Trace user requests to REST APIs using X-Ray in API Gateway",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "eventbridge-rename",
@@ -850,21 +1095,28 @@
       "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html",
       "fetched_with": "mcp",
       "section": "EventBridge is the evolution of Amazon CloudWatch Events",
-      "corrects_courseware": "교재 슬라이드 20 강사 노트는 Application Insights 가 'CloudWatch Events 를 생성하여' 알린다고 쓴다."
+      "rechecked_on": "2026-12-22",
+      "verdict": "not_found",
+      "recheck_note": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html 은 2026-12-22에 HTTP 302로 EventBridge 사용자 안내서 첫 페이지로 이동하고 MCP 가 읽지 못한다. \"EventBridge 가 이전에 CloudWatch Events 로 불렸고 API 가 같다\"는 서술을 담은 다른 공식 페이지를 검색(search_documentation)으로 찾지 못했다(모듈 간 메모 M11-2와 같은 결과). 본문 13.2절의 행과 deprecations cloudwatch-events-renamed 를 거두고 N.5로 옮겼다."
     },
     {
       "id": "eventbridge-what-is",
-      "claim": "EventBridge 는 이벤트로 애플리케이션 구성 요소를 연결하는 서버리스 서비스다. 이벤트를 처리·전달하는 방식은 이벤트 버스(다대다 라우팅)와 파이프(단일 소스에서 단일 대상으로의 점대점 통합) 두 가지이고, 별도로 EventBridge Scheduler 를 제공한다.",
+      "claim": "EventBridge 는 이벤트로 애플리케이션 구성 요소를 연결하는 서버리스 서비스다. 이벤트 버스는 두 종류(Custom Event Bus, 규칙과 대상을 쓰는 Custom Event Bus - Classic)이고, 이벤트를 처리·전달하는 방식은 이벤트 버스와 파이프(단일 소스에서 단일 대상으로의 점대점 통합)이며, 별도로 EventBridge Scheduler 를 제공한다. 새 애플리케이션에는 Custom Event Bus 로 시작하라고 안내한다.",
       "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
       "fetched_with": "mcp",
-      "section": "What Is Amazon EventBridge?"
+      "section": "What Is Amazon EventBridge?",
+      "rechecked_on": "2026-12-22",
+      "verdict": "partial",
+      "recheck_note": "이전 claim 은 이벤트 버스를 하나로 서술했다. 현재 문서는 이벤트 버스를 Custom Event Bus 와 Custom Event Bus - Classic 두 종류로 안내한다. 이 모듈 본문은 EventBridge 규칙을 서술하지 않아 본문 수정은 없다."
     },
     {
       "id": "ddb-capacity-metrics",
       "claim": "DynamoDB 는 ConsumedReadCapacityUnits 와 ConsumedWriteCapacityUnits 지표를 CloudWatch 에 1분 간격으로 집계해 게시한다.",
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html",
       "fetched_with": "mcp",
-      "section": "DynamoDB metrics"
+      "section": "DynamoDB metrics",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     },
     {
       "id": "ddb-dimensions",
@@ -872,7 +1124,231 @@
       "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html",
       "fetched_with": "mcp",
       "section": "Understanding metrics and dimensions for DynamoDB",
-      "corrects_courseware": "교재 슬라이드 17~19 CLI 예시는 --namespace AWS/DynamoDB 와 --dimensions \"Name=InstanceId,Value=i-12345678\" 을 함께 쓴다. InstanceId 는 DynamoDB 측정 기준이 아니다."
+      "corrects_courseware": "교재 슬라이드 17~19 CLI 예시는 --namespace AWS/DynamoDB 와 --dimensions \"Name=InstanceId,Value=i-12345678\" 을 함께 쓴다. InstanceId 는 DynamoDB 측정 기준이 아니다.",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-otel-overview",
+      "claim": "CloudWatch 의 OpenTelemetry 지표는 수집에 OpenTelemetry Protocol(OTLP)을, 조회에 PromQL 을 쓴다. 데이터 포인트당 최대 150개 레이블을 지원하고 15개월 저장이 포함되며 지표당 요금이 없다. 새 워크로드를 시작할 때 권장 경로라고 안내한다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-otel-overview.html",
+      "fetched_with": "mcp",
+      "section": "CloudWatch OpenTelemetry Metrics",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-otel-metric-types",
+      "claim": "CloudWatch 가 지원하는 OpenTelemetry 지표 유형은 Counter, Gauge, Histogram 이다. CloudWatch 는 두 가지 OpenTelemetry 히스토그램을 모두 지수 히스토그램(exponential histogram)으로 저장한다. OTLP 로 보낸 지표는 콘솔의 Query Studio 에서 PromQL 로 확인한다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-otel-send.html",
+      "fetched_with": "mcp",
+      "section": "Supported metric types / Verify metrics are arriving",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "지표 유형은 metrics-otel-send.html 의 표, 히스토그램 저장 방식은 같은 문서 계열의 metrics-otel-histograms.html 에서 읽었다."
+    },
+    {
+      "id": "cw-alarm-evaluation-window-doc",
+      "claim": "경보 평가 창 서술의 근거 페이지(alarm-evaluation-window)에서 읽은 내용: 월 클럭 창의 경계는 1시간 기간이면 정시, 1일 기간이면 자정, 1주 기간이면 월요일 00:00(ISO 8601 주 시작)이고 시간대를 지정하지 않으면 UTC 를 쓴다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html",
+      "fetched_with": "mcp",
+      "section": "Wall clock window",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "cw-alarm-window 와 같은 페이지의 세부 서술이다."
+    },
+    {
+      "id": "cw-alarm-m-of-n-history",
+      "claim": "CloudWatch 사용 설명서 문서 이력(2017-12-08)에 \"M out of N\" 경보가 올라 있다. 즉 M out of N 평가는 문서 이력 기준 2017년부터 있던 기능이다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html",
+      "fetched_with": "mcp",
+      "section": "Document history (Dec 8, 2017)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "search_table 로 문서 이력의 해당 행을 읽었다."
+    },
+    {
+      "id": "cw-emf-otel-recommended",
+      "claim": "EMF 문서는 새 워크로드에는 OpenTelemetry(OTLP) 지표를 권장하고 EMF 는 이미 EMF 계측이 있거나 Lambda 같은 임시 컴퓨팅에서 구조화 로그를 표준 출력으로 써 지표를 내는 경우에 쓸모 있다고 설명한다. OpenTelemetry 지표도 요청 ID 같은 매우 높은 카디널리티 값에는 맞지 않는다고 적는다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
+      "fetched_with": "mcp",
+      "section": "Embedding metrics within logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-logs-class-rename",
+      "claim": "로그 클래스 Infrequent Access 는 Essentials 로 이름이 바뀌었다. 로그 그룹 생성 때 INFREQUENT_ACCESS 와 ESSENTIALS 를 모두 받고, 문서는 2026년 12월부터 DescribeLogGroups 등 읽기 API 응답이 logGroupClass 에 ESSENTIALS 를 반환한다고 안내한다(이름 변경일 뿐 기능·요금 변화 없음). 로그 그룹을 만든 뒤에는 클래스를 바꿀 수 없다. 세 번째 클래스 Delivery 는 Lambda 로그를 S3 나 Firehose 로 전달하는 용도이며 로그 이벤트가 2일간 보관되고(고정) Logs Insights 쿼리 같은 기능이 없다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html",
+      "fetched_with": "mcp",
+      "section": "Log classes",
+      "rechecked_on": "2026-12-22",
+      "verdict": "time_sensitive",
+      "recheck_note": "2026-12-22 기준으로 \"2026년 12월부터\" 변경이 적용되는 시점이므로 다음 재검증 때 API 응답 값 서술을 다시 확인한다."
+    },
+    {
+      "id": "cw-logs-account-retention",
+      "claim": "계정 수준 보존 정책은 계정 전체 또는 같은 접두사로 시작하는 로그 그룹에 보존 기간을 정한다. 로그 그룹 자체의 보존 설정을 덮어쓰고(로그 그룹이 더 길어도), 리전당 최대 20개이며, 최소 보존 기간은 30일이고, 만든 뒤 24시간이 지나야 적용된다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
+      "fetched_with": "mcp",
+      "section": "Set log data retention for your account with account-level retention policies",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-agent-config-models",
+      "claim": "CloudWatch 에이전트는 구성 모델이 세 가지다. Classic(CWAgent 네임스페이스 지표를 사용자 지정 지표로 과금, StatsD·collectd·procstat·JMX·Application Signals 제공), Curated OpenTelemetry(권장, 구성 파일의 opentelemetry 섹션, 지표·로그·트레이스를 CloudWatch OTLP 엔드포인트로 전송, 지표는 PromQL 로 조회하고 수집 GB 단위로 과금), Native OpenTelemetry(YAML, 표준 OpenTelemetry Collector 구성). 에이전트는 OpenTelemetry Collector 위에서 만들어졌고 MIT 라이선스 오픈 소스다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+      "fetched_with": "mcp",
+      "section": "Collect metrics, logs, and traces using the CloudWatch agent",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-agent-collectd",
+      "claim": "CloudWatch 에이전트는 collectd 프로토콜로 사용자 지정 지표를 가져올 수 있고, collectd 는 Linux 서버에서만 지원된다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-custom-metrics-collectd.html",
+      "fetched_with": "mcp",
+      "section": "Retrieve custom metrics with collectd",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-trace-map-colors",
+      "claim": "X-Ray 콘솔의 서비스 맵은 성공 호출·오류·결함의 비율로 노드를 칠한다(녹색 성공, 빨강 500대 서버 결함, 노랑 400대 클라이언트 오류, 보라 429 제한 오류). CloudWatch 콘솔의 트레이스 맵은 문제가 있는 노드의 테두리를 빨강(500대)·노랑(400대)·보라(429)로 표시한다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html",
+      "fetched_with": "mcp",
+      "section": "Viewing the trace map",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-doc-history-sdk-timeline",
+      "claim": "X-Ray 문서 이력에 2025-08-22 항목(\"2027-02-25에 X-Ray SDK·데몬 지원 중단 예정\")과 2025-11-26 항목(\"지원 일정 갱신: 2026-02-25에 SDK·데몬이 유지 관리 모드 진입\")이 있다. OpenTelemetry 마이그레이션 안내 항목은 2025-06-13, CloudWatch 콘솔에서 트레이스를 보고 X-Ray 를 구성할 수 있다는 항목은 2022-01-24 이다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/document-history.html",
+      "fetched_with": "mcp",
+      "section": "Document History for AWS X-Ray",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "search_table 로 문서 이력의 해당 행을 읽었다."
+    },
+    {
+      "id": "xray-doc-history-otlp-log-group",
+      "claim": "X-Ray 문서 이력(2026-11-25): OTLP 트레이스 엔드포인트가 더는 Transaction Search 를 요구하지 않는다. 요청에 x-aws-log-group, x-aws-log-stream 헤더를 더하면 스팬을 원하는 CloudWatch Logs 로그 그룹에 저장한다. Transaction Search 문서도 같은 내용을 서술한다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/document-history.html",
+      "fetched_with": "mcp",
+      "section": "Document History for AWS X-Ray",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-doc-history-app-signals-ga",
+      "claim": "CloudWatch 문서 이력: Application Signals 는 2024-06-10에 정식 제공(GA), Transaction Search 는 2024-11-21에 정식 제공, Application Signals 의 Lambda 함수 지원은 2024-11-21, Transaction Search 의 고객 관리형 KMS 키 지원은 2026-10-23 항목이다.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html",
+      "fetched_with": "mcp",
+      "section": "Document history",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed",
+      "recheck_note": "search_table 로 문서 이력의 해당 행을 읽었다."
+    },
+    {
+      "id": "xray-java-sdk-v2-tracing",
+      "claim": "X-Ray SDK for Java 문서는 AWS SDK for Java 2.2 이상에서는 aws-xray-recorder-sdk-aws-sdk-v2 모듈을 포함하고 클라이언트를 TracingInterceptor 로 구성해 계측하라고 안내한다. AmazonDynamoDBClientBuilder 에 TracingHandler 를 넘기는 방식은 AWS SDK for Java 1.x 클라이언트 빌더를 쓰는 예제다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-java-awssdkclients.html",
+      "fetched_with": "mcp",
+      "section": "Tracing AWS SDK calls with the X-Ray SDK for Java",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "java-sdk-v1-eos",
+      "claim": "AWS SDK for Java 1.x 는 2025년 12월 31일에 지원이 종료되었고 문서는 AWS SDK for Java 2.x 로 마이그레이션하라고 안내한다.",
+      "url": "https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/document-history.html",
+      "fetched_with": "mcp",
+      "section": "Document History",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-dotnet-sdk-clients",
+      "claim": "X-Ray SDK for .NET 은 AWS SDK for .NET 클라이언트를 만들기 전에 AWSSDKHandler.RegisterXRayForAllServices() 를 호출해 모든 클라이언트를 계측하고, 일부 서비스만 계측하려면 AWSSDKHandler.RegisterXRay<IAmazonDynamoDB>() 처럼 쓴다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-dotnet-sdkclients.html",
+      "fetched_with": "mcp",
+      "section": "Tracing AWS SDK calls with the X-Ray SDK for .NET",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-dotnet-incoming",
+      "claim": "X-Ray SDK for .NET 문서의 .NET Core 2.1 이상 예제는 Startup 클래스의 Configure(IApplicationBuilder app, IHostingEnvironment env) 에서 app.UseXRay(\"MyApp\") 을 다른 미들웨어보다 먼저 호출한다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-dotnet-messagehandler.html",
+      "fetched_with": "mcp",
+      "section": "Instrumenting incoming requests (.NET Core)",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-dotnet-sql",
+      "claim": "X-Ray SDK for .NET 은 System.Data.SqlClient.SqlCommand 대신 쓰는 래퍼 클래스 TraceableSqlCommand 를 제공한다. 이 문서의 비동기 예제는 private void QuerySql(int id) 안에서 await sqlCommand.ExecuteReaderAsync() 를 호출한다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-dotnet-sqlqueries.html",
+      "fetched_with": "mcp",
+      "section": "Tracing SQL queries with synchronous and asynchronous methods",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-python-recorder",
+      "claim": "X-Ray SDK for Python 에는 전역 레코더를 제공하는 xray_recorder 클래스가 있다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-python-configuration.html",
+      "fetched_with": "mcp",
+      "section": "Configuring the X-Ray SDK for Python",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "xray-lambda-adot-layer",
+      "claim": "OpenTelemetry 마이그레이션 문서는 Lambda 에서 자동 계측 Lambda 레이어를 쓰는 방법을 안내하며 AWS Lambda Layer for OpenTelemetry 를 권장한다(추적만 쓰려면 환경 변수 OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false). 신규·기존 애플리케이션 모두 계측에는 OpenTelemetry SDK 또는 AWS Distro for OpenTelemetry 계측, 수집에는 OpenTelemetry Collector 또는 CloudWatch 에이전트를 권장한다.",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html",
+      "fetched_with": "mcp",
+      "section": "Recommendations for new and existing applications / Lambda environment instrumentation changes",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "obs-three-signals",
+      "claim": "AWS 참조 아키텍처 문서는 애플리케이션·서비스·컨테이너가 로그, 지표, 트레이스 세 가지 신호를 만든다고 설명한다.",
+      "url": "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/observability-logs-traces-metrics/observability-logs-traces-metrics.html",
+      "fetched_with": "mcp",
+      "section": "Observability with Logs, Traces, and Metrics",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-dotnet-logging-frameworks",
+      "claim": "AWS Toolkit for Visual Studio 문서는 CloudWatch Logs 가 NLog, Log4net, ASP.NET Core 로깅 같은 .NET 로깅 프레임워크(logging frameworks)와 통합된다고 설명하고 AWS.Logger.* NuGet 패키지를 안내한다. 이 로깅 플러그인은 오픈 소스 프로젝트다.",
+      "url": "https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/cw-log-frameworks.html",
+      "fetched_with": "mcp",
+      "section": "Tutorial: Using Amazon Logging Frameworks with AWS Lambda to Create Application Logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "lambda-csharp-logging",
+      "claim": "Lambda C# 함수 문서는 함수 코드에서 로그를 남기는 방법으로 컨텍스트 객체의 ILambdaLogger(context.Logger.LogInformation 등), Console 클래스, stdout·stderr 에 쓰는 로깅 라이브러리를 든다.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/csharp-logging.html",
+      "fetched_with": "mcp",
+      "section": "Creating a function that returns logs",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "cw-putmetricalarm-cli-ref",
+      "claim": "AWS CLI 레퍼런스의 put-metric-alarm 은 --alarm-name 만 [required] 로 표시한다. --threshold 는 정적 임계값 경보에 필수이고 --period 도 정적 임계값 경보에 필수다. 이 레퍼런스의 예제는 --evaluation-periods, --threshold, --comparison-operator 를 함께 지정한다.",
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/put-metric-alarm.html",
+      "fetched_with": "mcp",
+      "section": "put-metric-alarm",
+      "rechecked_on": "2026-12-22",
+      "verdict": "confirmed"
     }
   ]
 }
