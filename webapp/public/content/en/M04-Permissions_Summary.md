@@ -338,7 +338,7 @@ When you manage multiple accounts with AWS Organizations, there are two kinds of
 | Restricts | **Principals** in an account (IAM users and roles) | **Resources** in an account |
 | Attachment points | Organization root, OU, account | Organization root, OU, account |
 | Grants permissions | ❌ Does not | ❌ Does not |
-| Root user | Restricts the requests of all principals **including a member account's root user** | Affects the effective permissions on resources and applies to identities **including the root user**, regardless of organization membership |
+| Root user | Restricts the requests of all principals **including a member account's root user** | Limits permissions for resources in member accounts and can affect the effective permissions of identities **including the root user**, regardless of organization membership |
 | Prerequisite | All features enabled in the organization | All features enabled in the organization |
 
 AWS recommendation: separate workloads across multiple accounts, and set principal guardrails with SCPs and resource guardrails with RCPs. **But SCPs and RCPs alone do not grant permissions.** To grant permissions, you must attach an identity-based or resource-based policy.
@@ -388,7 +388,7 @@ IAM roles also allow cross-account access.
 - A user attached to a group is granted permission to switch roles within the development account to request access to a role in the production account.
 - The user **switches (console)** or **assumes (AWS CLI)** the role, gets temporary credentials, and changes the production environment.
 
-The flow of a development account user reaching a role in the production account:
+The flow of a development account user accessing a role in the production account:
 
 ```text
   1) user credentials
@@ -1199,7 +1199,7 @@ Each item was added because it is needed to understand IAM permissions at a prac
 
 ### 8.5 Items We Could Not Verify
 
-We leave the items we could not verify as they are. Confirm them before stating anything definitive in class.
+The items below remain unverified. Confirm them before stating anything definitive in class.
 
 | Item | Status |
 |---|---|
