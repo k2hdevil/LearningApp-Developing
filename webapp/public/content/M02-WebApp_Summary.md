@@ -53,36 +53,17 @@
 
 Pollynotes는 인증된 사용자가 텍스트 노트를 만들고, 저장하고, 검색하고, 삭제하는 웹 애플리케이션입니다. 선택한 노트를 음성으로 변환해 재생하는 기능이 특징입니다. 전체 흐름은 다음과 같습니다.
 
-```text
-                          ┌─────────────────────── AWS 클라우드 ───────────────────────┐
-                          │                                                            │
-                          │   ┌──────────────┐                                         │
-      ┌──────────┐  인증  │   │ Amazon        │                                         │
-      │          │───────────▶│ Cognito       │ 사용자 풀 + 자격 증명 풀                 │
-      │  최종     │        │   └──────────────┘                                         │
-      │  사용자   │        │                                                            │
-      │          │  웹 UI │   ┌──────────────┐   정적 웹 사이트 + MP3                    │
-      │          │───────────▶│ Amazon S3     │◀──────────────┐                         │
-      └────┬─────┘        │   └──────────────┘               │                         │
-           │              │                                   │ MP3 저장                │
-           │ API 호출     │   ┌──────────────┐   ┌────────────┴───┐                     │
-           └──────────────────▶│ Amazon        │──▶│ AWS Lambda      │                    │
-                          │   │ API Gateway   │   │ (List/Search/   │                    │
-                          │   └──────────────┘   │  Delete/Create/ │                    │
-                          │                       │  Update/Dictate)│                    │
-                          │                       └───┬────────┬────┘                    │
-                          │                           │        │                         │
-                          │              노트 CRUD ┌───▼────┐  ┌▼──────────┐              │
-                          │                        │DynamoDB│  │Amazon Polly│ 텍스트→음성  │
-                          │                        └────────┘  └───────────┘              │
-                          │                                                            │
-                          │   ┌───────────────────────────────┐                        │
-                          │   │ Amazon CloudWatch · AWS X-Ray  │ 모니터링·추적           │
-                          │   └───────────────────────────────┘                        │
-                          │                                                            │
-                          │   IAM · AWS STS 로 모든 접근 제어 / AWS SAM 으로 배포          │
-                          └────────────────────────────────────────────────────────────┘
-```
+![Pollynotes 아키텍처: 최종 사용자가 Amazon Cognito로 인증하고 Amazon S3에서 웹 UI를 받고 Amazon API Gateway로 AWS Lambda를 호출하며, Lambda가 Amazon DynamoDB·Amazon Polly·Amazon S3를 사용합니다](/diagrams/m02-pollynotes-architecture.ko.png)
+
+1. 최종 사용자가 Amazon Cognito(사용자 풀 + 자격 증명 풀)로 인증합니다.
+2. 최종 사용자가 웹 UI를 Amazon S3(정적 웹 사이트 + MP3)에서 받습니다.
+3. 최종 사용자가 Amazon API Gateway로 API를 호출합니다.
+4. Amazon API Gateway가 AWS Lambda 함수(List/Search/Delete/Create/Update/Dictate)로 요청을 보냅니다.
+5. AWS Lambda가 노트 CRUD를 Amazon DynamoDB에서 처리합니다.
+6. AWS Lambda가 Amazon Polly로 텍스트를 음성으로 변환합니다.
+7. AWS Lambda가 MP3를 Amazon S3에 저장합니다.
+
+그림 안의 Amazon CloudWatch · AWS X-Ray는 모니터링·추적을, IAM · AWS STS는 모든 접근 제어를, AWS SAM은 배포를 맡습니다.
 
 ### 2.1 각 요소가 맡는 일
 

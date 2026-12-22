@@ -53,36 +53,17 @@ This module just sets the whole picture; the detail moves to the modules below.
 
 Pollynotes is a web application where authenticated users create, store, search, and delete text notes. Its signature feature is converting a selected note into speech and playing it back. The overall flow is as follows.
 
-```text
-                          ┌─────────────────────── AWS Cloud ──────────────────────────┐
-                          │                                                            │
-                          │   ┌──────────────┐                                         │
-      ┌──────────┐  auth  │   │ Amazon        │                                         │
-      │          │───────────▶│ Cognito       │ user pool + identity pool               │
-      │  End      │        │   └──────────────┘                                         │
-      │  user     │        │                                                            │
-      │          │  web UI│   ┌──────────────┐   static website + MP3                   │
-      │          │───────────▶│ Amazon S3     │◀──────────────┐                         │
-      └────┬─────┘        │   └──────────────┘               │                         │
-           │              │                                   │ store MP3               │
-           │ API call     │   ┌──────────────┐   ┌────────────┴───┐                     │
-           └──────────────────▶│ Amazon        │──▶│ AWS Lambda      │                    │
-                          │   │ API Gateway   │   │ (List/Search/   │                    │
-                          │   └──────────────┘   │  Delete/Create/ │                    │
-                          │                       │  Update/Dictate)│                    │
-                          │                       └───┬────────┬────┘                    │
-                          │                           │        │                         │
-                          │             note CRUD ┌───▼────┐  ┌▼──────────┐              │
-                          │                        │DynamoDB│  │Amazon Polly│ text→speech │
-                          │                        └────────┘  └───────────┘              │
-                          │                                                            │
-                          │   ┌───────────────────────────────┐                        │
-                          │   │ Amazon CloudWatch · AWS X-Ray  │ monitoring · tracing    │
-                          │   └───────────────────────────────┘                        │
-                          │                                                            │
-                          │   IAM · AWS STS control all access / AWS SAM deploys         │
-                          └────────────────────────────────────────────────────────────┘
-```
+![Pollynotes architecture: the end user authenticates with Amazon Cognito, gets the web UI from Amazon S3, and calls AWS Lambda through Amazon API Gateway, and Lambda uses Amazon DynamoDB, Amazon Polly, and Amazon S3](/diagrams/m02-pollynotes-architecture.en.png)
+
+1. The end user authenticates with Amazon Cognito (user pool + identity pool).
+2. The end user gets the web UI from Amazon S3 (static website + MP3).
+3. The end user calls the API through Amazon API Gateway.
+4. Amazon API Gateway sends the request to an AWS Lambda function (List/Search/Delete/Create/Update/Dictate).
+5. AWS Lambda handles note CRUD in Amazon DynamoDB.
+6. AWS Lambda converts text to speech with Amazon Polly.
+7. AWS Lambda stores the MP3 in Amazon S3.
+
+In the diagram, Amazon CloudWatch · AWS X-Ray handle monitoring and tracing, IAM · AWS STS control all access, and AWS SAM handles deployment.
 
 ### 2.1 What Each Element Is Responsible For
 
