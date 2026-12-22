@@ -39,8 +39,8 @@
 
 | 구분 | 내용 |
 |---|---|
-| 모듈 7 | 데이터베이스 시작하기 — Amazon DynamoDB 기본 개념 |
-| **모듈 8** | **데이터베이스 작업 처리** — 테이블 설계, 제어 영역·데이터 영역 작업, 상위 수준 인터페이스, DynamoDB 캐싱 |
+| 모듈 7 | 데이터베이스 시작하기: Amazon DynamoDB 기본 개념 |
+| **모듈 8** | **데이터베이스 작업 처리**: 테이블 설계, 제어 영역·데이터 영역 작업, 상위 수준 인터페이스, DynamoDB 캐싱 |
 | 실습 3 | Amazon DynamoDB를 사용한 솔루션 개발 |
 
 ### 이 모듈에서 다루는 것
@@ -63,8 +63,8 @@
 | 구분 | 작업 |
 |---|---|
 | 제어 영역 | `CreateTable`, `DescribeTable`, `ListTables`, `UpdateTable`, `DeleteTable` |
-| 데이터 영역 — 클래식 API | 생성: `PutItem`, `BatchWriteItem`(최대 25개) / 읽기: `GetItem`, `BatchGetItem`(최대 100개), `Query`, `Scan` / 업데이트: `UpdateItem` / 삭제: `DeleteItem`, `BatchWriteItem` |
-| 데이터 영역 — PartiQL 🆕 | `ExecuteStatement`, `BatchExecuteStatement` |
+| 데이터 영역: 클래식 API | 생성: `PutItem`, `BatchWriteItem`(최대 25개) / 읽기: `GetItem`, `BatchGetItem`(최대 100개), `Query`, `Scan` / 업데이트: `UpdateItem` / 삭제: `DeleteItem`, `BatchWriteItem` |
+| 데이터 영역: PartiQL 🆕 | `ExecuteStatement`, `BatchExecuteStatement` |
 | 트랜잭션 🆕 | `TransactWriteItems`, `TransactGetItems`, `ExecuteTransaction`(PartiQL) |
 | DynamoDB Streams | `ListStreams`, `DescribeStream`, `GetShardIterator`, `GetRecords` |
 
@@ -406,8 +406,8 @@ Java용 AWS SDK는 리소스가 원하는 상태로 전환될 때까지 대기�
 
 | 잘못 쓰기 쉬운 형태 | 올바른 형태 |
 |---|---|
-| `ddb.createTable("Notes")` — 문자열 리터럴 | `DynamoDbClient.createTable`은 **요청 객체 또는 빌더 `Consumer`** 를 받는 오버로드만 있으므로 `CreateTableRequest`를 넘깁니다 |
-| `dbWaiter.waitUntilTableExists("Notes")` — 문자열 리터럴 | **`DescribeTableRequest`를 구성하는 빌더**를 넘깁니다 |
+| `ddb.createTable("Notes")` (문자열 리터럴) | `DynamoDbClient.createTable`은 **요청 객체 또는 빌더 `Consumer`** 를 받는 오버로드만 있으므로 `CreateTableRequest`를 넘깁니다 |
+| `dbWaiter.waitUntilTableExists("Notes")` (문자열 리터럴) | **`DescribeTableRequest`를 구성하는 빌더**를 넘깁니다 |
 
 ```java
 // 표준 클라이언트를 waiter 에 넘겨 같은 리전을 쓰도록 한다.
@@ -1384,8 +1384,8 @@ DAX가 처리하는 작업은 다음과 같습니다.
 
 | 요청 유형 | 동작 |
 |---|---|
-| 최종 일관성 읽기 (기본) — 캐시 적중 | DynamoDB에 접근하지 않고 캐시에서 반환 |
-| 최종 일관성 읽기 (기본) — 캐시 미스 | DynamoDB로 요청을 전달하고 결과를 반환하면서 **프라이머리 노드 캐시에 기록** |
+| 최종 일관성 읽기 (기본), 캐시 적중 | DynamoDB에 접근하지 않고 캐시에서 반환 |
+| 최종 일관성 읽기 (기본), 캐시 미스 | DynamoDB로 요청을 전달하고 결과를 반환하면서 **프라이머리 노드 캐시에 기록** |
 | **강력한 일관성 읽기** | DynamoDB로 요청을 통과시키고 **그 결과를 캐시하지 않습니다** 🆕 |
 
 쓰기 요청의 처리 흐름(write-through):
