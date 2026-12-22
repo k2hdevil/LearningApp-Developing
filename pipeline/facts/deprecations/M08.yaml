@@ -20,6 +20,7 @@ verified_on: 2026-12-22
 #   dax-write-ops-missing-transactwriteitems, dotnet-document-model-null-assignment,
 #   listtables-no-pagination-mention, boto3-resource-interface-m08, legacy-conditional-parameters-m08
 # 또 java-createtableresult 는 changed 에서 incorrect 로, java-createtable-string-argument 는 둘로 나눴습니다.
+# 수정 라운드 1(2026-12-22): dotnet-document-model-key-missing-sortkey(incorrect) 추가, enhanced-client-note-class-inconsistency 의 replacement 를 Integer 로 정정.
 items:
   - id: java-sdk-v1-document-api
     module: M08
@@ -247,9 +248,26 @@ items:
       는 setNoteId(Integer noteId) 로 타입이 어긋나 컴파일되지 않습니다.
       ③ 슬라이드 42는 note.setNodeId("9") 로 존재하지 않는 메서드를 호출합니다
       (슬라이드 41 클래스에는 setNoteId 만 있음). 확장 클라이언트는 getter/setter 쌍으로
-      속성을 매핑하므로 타입이 일치해야 합니다.
-    replacement: 클래스 이름 Note 로 통일 · setNoteId(String noteId) · note.setNoteId("9")
+      속성을 매핑하므로 타입이 일치해야 합니다. 이 자료는 NoteId 를 N(숫자)으로 통일했으므로
+      (noteid-type-inconsistency) 필드·getter·setter 를 모두 Integer 로 맞춥니다. 슬라이드의 setter 가
+      Integer 였으므로 숫자 쪽이 교재 의도와도 맞습니다. 확장 클라이언트가 Integer 를 N 으로 저장한다는
+      문장은 문서에서 직접 찾지 못했습니다(본문 N.5).
+    replacement: '클래스 이름 Note 로 통일 · noteId 필드·getter·setter 를 모두 Integer 로 · note.setNoteId(9)'
     evidence: https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html
+  - id: dotnet-document-model-key-missing-sortkey
+    module: M08
+    state: incorrect
+    title: .NET 문서 모델 GetItem·Update 예제가 복합 기본 키의 정렬 키를 넘기지 않음
+    courseware_location: '슬라이드 44 ".NET: 문서 모델" 코드의 table.GetItem(StudentA, config) 와 note["UserId"] = StudentB 뒤 table.Update(note)'
+    detail: >-
+      교재의 Notes 테이블은 복합 기본 키(UserId, NoteId)입니다. GetItem API 문서는 복합 기본 키에서
+      파티션 키와 정렬 키 값을 모두 제공해야 한다고 밝히고, UpdateItem API 문서도 Key 에 기본 키의
+      모든 속성을 제공해야 한다고 밝힙니다. 그런데 교재 코드는 GetItem 에 파티션 키(StudentA)만,
+      Update 의 Document 에는 UserId 만 넘깁니다. 키 스키마가 맞지 않아 그대로는 동작하지 않는
+      코드입니다. 이 자료는 정렬 키(11, 23)를 더했습니다. 교재의 note["Favorite"] = null; 줄은
+      지우지 않았고 그 동작은 문서에서 확인하지 못했습니다(본문 N.5).
+    replacement: 'GetItemAsync("StudentA", 11, config) 와 note["NoteId"] = 23; (해시·레인지 키 모두 지정)'
+    evidence: https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html
   - id: query-cli-missing-brace
     module: M08
     state: incorrect

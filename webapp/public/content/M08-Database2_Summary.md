@@ -192,11 +192,11 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 온디맨드의 추가 성질: 🆕
 
 - 온디맨드 테이블도 프로비저닝과 **동일한 한 자릿수 밀리초 지연 시간, SLA, 보안**을 제공합니다.
-- 새 온디맨드 테이블은 초당 **쓰기 4,000건·읽기 12,000건**까지 즉시 처리하고, 직전 최고 트래픽의 **두 배**까지 즉시 수용합니다.
+- 온디맨드 테이블은 직전 최고 트래픽의 **두 배**까지 즉시 수용합니다. 새 테이블의 초기 처리량 수치는 모듈 7 3.7절에 있습니다.
 - 온디맨드 테이블·GSI에는 **최대 처리량(maximum throughput)** 을 선택적으로 설정해 비용을 제한할 수 있습니다.
 - 직전 최고치의 두 배를 30분 안에 초과하면 스로틀링이 발생할 수 있으므로, 사전 워밍(warm throughput)이나 30분에 걸친 점진적 증가를 권장합니다.
 
-> — 출처: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html)
+> — 출처: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html), [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 #### 용량 모드 전환 한도 🔄
 
@@ -213,7 +213,7 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 - 콘솔로 전환하면 Auto Scaling 설정이 **삭제**되고, AWS CLI·SDK로 전환하면 **보존**됩니다.
 - 온디맨드 → 프로비저닝으로 돌아가면 온디맨드 기간의 직전 최고치와 일치하는 처리량이 제공됩니다.
 
-> — 출처: [Considerations when switching capacity modes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html)
+> — 출처: [Considerations when switching capacity modes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 #### 버스트 용량과 적응형 용량 🆕
 
@@ -234,12 +234,12 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 
 | 항목 | 값 |
 |---|---|
-| 크기 단위 | DynamoDB의 모든 크기 측정은 **이진 단위**입니다(1KB = 1024바이트, 1MB = 1024KB) |
 | 테이블 크기 | 실질적인 상한이 없고 항목 수·바이트 수에 제약이 없습니다 |
-| 계정·리전당 테이블 수 | 초기 할당량 **2,500개**. 그 이상은 AWS 계정 팀을 통해 최대 10,000개까지, 10,000개를 넘으면 계정을 여러 개 두는 것이 권장 모범 사례 |
 | 테이블당 처리량 | 온디맨드·프로비저닝 모두 읽기 40,000단위·쓰기 40,000단위 |
 | 계정당 처리량 | 프로비저닝 읽기 80,000단위·쓰기 80,000단위. **온디맨드 테이블에는 계정 수준 할당량이 적용되지 않습니다** |
 | 테이블·GSI 최소 처리량 | 읽기 1단위·쓰기 1단위 |
+
+이진 단위와 계정·리전당 테이블 수 같은 그 밖의 할당량은 모듈 7의 3.4절과 3.7절에 있습니다.
 
 > — 출처: [Quotas in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html)
 
@@ -431,7 +431,7 @@ try (DynamoDbWaiter dbWaiter = DynamoDbWaiter.builder().client(ddb).build()) {
 
 `DynamoDbWaiter`는 `software.amazon.awssdk.services.dynamodb.waiters` 패키지에 있고 `waitUntilTableExists`와 `waitUntilTableNotExists`를 제공합니다.
 
-> — 출처: [Create a DynamoDB table if needed (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html)
+> — 출처: [Create a DynamoDB table if needed (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html), [DynamoDbClient (AWS SDK for Java 2.x API)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/dynamodb/DynamoDbClient.html)
 
 ### 3.6 테이블 업데이트·리스트·삭제 (Java) 🔄
 
@@ -1036,7 +1036,7 @@ DynamoDB 확장 클라이언트 API는 Java v1.x용 SDK의 `DynamoDBMapper` 클�
 | 잘못 쓰기 쉬운 형태 | 문제 | 올바른 방식 |
 |---|---|---|
 | `@DynamoDbPartition` | 공식 주석 목록에 **그런 이름이 없습니다** | `@DynamoDbPartitionKey` |
-| `public void setNoteId(Integer noteId)` | 필드는 `private String noteId`, getter는 `String`을 반환하는데 setter만 `Integer`라서 컴파일되지 않습니다 | `setNoteId(String noteId)` |
+| `public void setNoteId(Integer noteId)` | 필드는 `private String noteId`, getter는 `String`을 반환하는데 setter만 `Integer`라서 컴파일되지 않습니다 | 필드·getter·setter를 모두 `Integer`로 맞춥니다. 이 자료는 `Notes` 테이블의 `NoteId`를 숫자(`N`)로 통일했습니다 |
 | 클래스 이름을 `Note`·`NotesItems`·`NotesItem`로 섞어 씀 | 이름이 일관되지 않습니다 | `Note`로 통일 |
 | `@DynamoDbAttribute` 를 getter·setter 양쪽에 붙임 | 속성 수준 주석은 getter 또는 setter 중 **한쪽에만** 붙일 수 있습니다 | getter에만 (공식 가이드) |
 
@@ -1063,7 +1063,7 @@ DynamoDB 확장 클라이언트 API는 Java v1.x용 SDK의 `DynamoDBMapper` 클�
 @DynamoDbBean // 클래스 수준 주석
 public static class Note {    // Notes 테이블의 열에 해당하는 데이터 멤버를 설정
     private String userId;
-    private String noteId;
+    private Integer noteId;
     private String notes;
 
     @DynamoDbPartitionKey // 파티션 키에 대한 속성 수준 주석 (@DynamoDbPartition 이 아니다)
@@ -1073,9 +1073,9 @@ public static class Note {    // Notes 테이블의 열에 해당하는 데이�
 
     @DynamoDbSortKey // 정렬 키에 대한 속성 수준 주석
     @DynamoDbAttribute("NoteId")
-    public String getNoteId() { return this.noteId; }
-    // 필드·getter 와 타입을 맞춘다. setNoteId(Integer) 로 쓰면 컴파일되지 않는다.
-    public void setNoteId(String noteId) { this.noteId = noteId; }
+    public Integer getNoteId() { return this.noteId; }
+    // 필드·getter·setter 타입을 모두 Integer 로 맞춘다. 테이블의 NoteId 가 숫자(N)이므로 String 이 아니다.
+    public void setNoteId(Integer noteId) { this.noteId = noteId; }
 
     @DynamoDbAttribute("Notes")
     public String getNotes() { return notes; }
@@ -1090,13 +1090,15 @@ public static class Note {    // Notes 테이블의 열에 해당하는 데이�
 
 🆕 `@DynamoDbAttribute("UserId")`가 필요한 이유가 있습니다. 데이터 클래스로부터 테이블을 생성하면 **테이블 속성 이름이 소문자로 시작**하므로, 대문자로 시작하게 하려면 `@DynamoDbAttribute(NAME)`로 이름을 지정해야 합니다.
 
-> — 출처: [Data class annotations (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html)
+`NoteId`는 `Integer`처럼 객체 타입으로 선언합니다. 개발자 안내서는 데이터 클래스 속성에 `int`·`long` 같은 기본형이 아니라 `Integer`·`Long` 같은 객체 타입을 쓰라고 하고, `Integer`·`String` 같은 여러 타입에 기본 변환기가 있다고 설명합니다.
+
+> — 출처: [Data class annotations (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html), [Learn the basics of the DynamoDB Enhanced Client API](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-use.html)
 
 ### 7.3 Java: 확장 클라이언트로 항목 작업 🔄
 
 `DynamoDbEnhancedClient`의 `table` 메서드에 테이블 이름과 테이블 스키마를 넘겨 `DynamoDbTable` 객체를 인스턴스화합니다. 이 객체로 테이블 작업(`createTable()`, `deleteTable()`, `describeTable()`)과 CRUD 작업(scan, query, getItem, putItem, updateItem 등)을 모두 수행할 수 있습니다.
 
-데이터 클래스에는 `setNodeId`가 아니라 `setNoteId`가 있으므로 항목을 만들 때 `setNoteId`를 호출합니다.
+데이터 클래스에는 `setNodeId`가 아니라 `setNoteId`가 있으므로 항목을 만들 때 `setNoteId`를 호출합니다. `NoteId`는 7.2절에서 `Integer`로 선언했으므로 숫자를 넘깁니다.
 
 ```java
 // 확장 클라이언트 인스턴스화
@@ -1109,7 +1111,7 @@ static final DynamoDbTable<Note> notesTable = enhancedClient
 // 새 노트
 Note note = new Note();
 note.setUserId("UserA");
-note.setNoteId("9");        // setNodeId 가 아니라 setNoteId
+note.setNoteId(9);          // setNodeId 가 아니라 setNoteId
 note.setNotes("This is a note");
 
 // 항목 넣기
@@ -1117,7 +1119,7 @@ notesTable.putItem(note);
 
 // 항목 가져오기
 Note found = notesTable.getItem(
-        Key.builder().partitionValue("UserA").sortValue("9").build());
+        Key.builder().partitionValue("UserA").sortValue(9).build());
 ```
 
 🆕 확장 클라이언트로 테이블을 만들 때 빌더를 생략하고 `notesTable.createTable()`만 호출하면 프로비저닝된 처리량 값이 설정되지 않고 테이블의 **청구 모드가 온디맨드로** 설정됩니다. 이는 [2.5절](#25-초기-처리량-선택)의 "온디맨드가 기본이자 권장"과 같은 방향입니다.
@@ -1189,8 +1191,11 @@ GetItemOperationConfig config = new GetItemOperationConfig()
     AttributesToGet = new List<string>() { "UserId", "Notes" },
     ConsistentRead = true
 };
-Document doc = await table.GetItemAsync("StudentA", config);
+// Notes 테이블은 복합 기본 키이므로 파티션 키("StudentA")와 정렬 키(11)를 모두 넘긴다
+Document doc = await table.GetItemAsync("StudentA", 11, config);
 ```
+
+`Notes` 테이블은 복합 기본 키(`UserId`, `NoteId`)입니다. `GetItem` API는 복합 기본 키에서 파티션 키와 정렬 키 값을 모두 제공해야 한다고 밝히므로 두 값을 모두 넘깁니다. 해시 키와 레인지 키를 받는 `GetItemAsync(hashKey, rangeKey)` 형태는 .NET SDK 개발자 안내서의 문서 모델 예제로 확인했습니다. `config`를 함께 받는 오버로드의 시그니처는 문서로 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목)).
 
 🆕 문서 모델 문서는 DynamoDB의 null 유형에 **`DynamoDBNull`** 을 쓰도록 안내하고, 문자열 유형의 빈 문자열 값과 List·Map 안의 빈 문자열 값은 **쓰기 요청에서 제거된다**고 설명합니다. 속성을 제거하는 방법으로는 하위 수준 `UpdateExpression`의 `REMOVE` 절을 쓸 수 있습니다.
 
@@ -1198,7 +1203,11 @@ Document doc = await table.GetItemAsync("StudentA", config);
 Table table = Table.LoadTable(client, "Notes");
 var note = new Document();
 // 업데이트하려는 속성을 설정합니다.
-note["UserId"] = "StudentB"; // 기본 키
+note["UserId"] = "StudentB"; // 파티션 키
+note["NoteId"] = 23;         // 정렬 키. 복합 기본 키이므로 함께 지정한다
+// 기존 Favorite 속성을 삭제합니다.
+// 주의: null 대입이 속성을 삭제하는지는 문서로 확인하지 못했다(9.5절). 확실한 방법은 아래 REMOVE 절이다
+note["Favorite"] = null;
 note["Notes"] = "Updated";
 await table.UpdateItemAsync(note);
 ```
@@ -1213,7 +1222,7 @@ aws dynamodb update-item \
 
 문서 모델은 DynamoDB의 Boolean·null·list·map 유형을 각각 `DynamoDBBool`, `DynamoDBNull`, `DynamoDBList`, `Document`로 매핑합니다.
 
-> — 출처: [Working with the .NET object persistence model and DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html), [Working with the .NET document model in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html), [Using update expressions in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html)
+> — 출처: [Working with the .NET object persistence model and DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html), [Working with the .NET document model in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html), [Using update expressions in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html), [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html), [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html), [Using Amazon DynamoDB NoSQL databases](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/dynamodb-intro.html)
 
 ### 7.5 두 가지 인터페이스: PartiQL과 트랜잭션 🆕
 
@@ -1232,9 +1241,9 @@ Amazon DynamoDB는 SQL 호환 쿼리 언어인 **PartiQL**을 지원해 데이�
 SELECT UserId, Notes FROM Notes WHERE UserId = 'StudentA'
 ```
 
-PartiQL이 SQL처럼 보이더라도 파티션 키를 지정하지 않으면 내부적으로 전체 스캔이 되는 성질은 변하지 않습니다. [2.2절](#22-nosql-설계-주요-개념)의 액세스 패턴 설계가 여전히 먼저입니다.
+`SELECT` 문의 `WHERE` 절에 파티션 키에 대한 등호(`=`) 또는 `IN` 조건이 없으면 전체 테이블 스캔이 될 수 있습니다. [2.2절](#22-nosql-설계-주요-개념)의 액세스 패턴 설계가 여전히 먼저입니다.
 
-> — 출처: [PartiQL - a SQL-compatible query language for Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html)
+> — 출처: [PartiQL - a SQL-compatible query language for Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html), [PartiQL select statements for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.select.html)
 
 #### 트랜잭션
 
@@ -1317,11 +1326,6 @@ Amazon DynamoDB는 규모와 성능을 고려하여 설계되었습니다. **대
 |---|---|
 | 지원 엔진 | **Valkey, Memcached, Redis OSS** 세 엔진과 함께 작동합니다 |
 | 배포 형식 | **서버리스 캐시**와 노드 기반 클러스터 두 형식으로 운영할 수 있습니다 |
-
-| 형식 | 내용 |
-|---|---|
-| 서버리스 캐시 | 1분 이내에 고가용성 캐시를 만들 수 있고 인스턴스 프로비저닝이나 노드·클러스터 구성이 필요하지 않습니다. Valkey 7.2 이상, Memcached 1.6.22 이상, Redis OSS 7.1과 호환됩니다 |
-| 노드 기반 클러스터 | 노드 유형, 노드 수, 가용 영역별 노드 배치를 직접 선택하고 클러스터 모드 사용 여부를 고릅니다. 노드 기반 Valkey 클러스터에서는 분산 멀티 AZ 트랜잭션 로그에 데이터를 유지하는 durability를 활성화할 수 있습니다 |
 
 이 모듈은 DAX에 초점을 맞춥니다.
 
@@ -1424,13 +1428,12 @@ DAX를 쓰는 애플리케이션은 **최종 일관성 데이터를 허용하도
 
 ### 8.5 DAX 클러스터 구성 🆕
 
-실제로 DAX 클러스터를 만들 때 필요한 값은 다음과 같습니다.
+DAX 클러스터를 설계할 때 판단에 필요한 항목은 다음과 같습니다.
 
 | 항목 | 내용 |
 |---|---|
 | 노드 | 클러스터의 최소 구성 단위. 각 노드가 DAX 소프트웨어 인스턴스를 실행하고 캐시된 데이터의 복제본 하나를 유지합니다 |
 | 확장 방법 | ① 노드를 추가해 전체 읽기 처리량을 늘립니다 ② 더 큰 노드 유형을 씁니다(새 클러스터를 만들어야 함) |
-| 노드 유형 | 클러스터 내 **모든 노드는 같은 노드 유형**입니다 |
 | 프라이머리 노드 | 캐시된 데이터 요청 처리, **DynamoDB 쓰기 처리**, 축출 정책에 따른 캐시 축출 |
 | 읽기 복제본 | 캐시된 데이터 요청 처리와 캐시 축출. **DynamoDB에 쓰지 않습니다** |
 | 클러스터 최대 노드 수 | **11개** (프라이머리 1개 + 읽기 복제본 최대 10개) |
@@ -1438,19 +1441,9 @@ DAX를 쓰는 애플리케이션은 **최종 일관성 데이터를 허용하도
 | 1~2개 노드 클러스터 | 개발·테스트용. **내결함성이 없습니다.** 소프트웨어·하드웨어 오류 시 클러스터가 사용 불가가 되거나 캐시 데이터를 잃을 수 있습니다 |
 | 클러스터당 테이블 수 | 최대 **500개**. 초과하면 가용성·성능이 저하될 수 있습니다 |
 | 리전 | 리전 내 DAX 클러스터는 **같은 리전의** DynamoDB 테이블만 상호 작용합니다. 다른 리전에 테이블이 있으면 그 리전에도 클러스터를 띄워야 합니다 |
-| 네트워크 | VPC에서 실행되며 보안 그룹 인그레스 규칙에 **TCP 포트 8111**을 열어야 합니다 |
 | 페일오버 | 프라이머리 노드 장애 시 DAX가 읽기 복제본으로 자동 페일오버하고 새 프라이머리로 지정합니다 |
-| 런타임 설정 | 캐시 TTL 정책 등은 **파라미터 그룹**으로 관리해 클러스터 내 모든 노드를 동일하게 구성합니다 |
 
-클러스터 엔드포인트를 쓰면 애플리케이션이 개별 노드의 호스트 이름과 포트를 알 필요가 없습니다.
-
-```text
-# 전송 중 암호화를 쓰지 않는 클러스터 엔드포인트
-dax://my-cluster.l6fzcv.dax-clusters.us-east-1.amazonaws.com
-
-# 전송 중 암호화를 쓰는 클러스터 엔드포인트
-daxs://my-encrypted-cluster.l6fzcv.dax-clusters.us-east-1.amazonaws.com
-```
+보안 그룹 포트, 엔드포인트 형식, 파라미터 그룹 같은 운영 값은 [DAX 클러스터 구성 요소 문서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html)를 참고합니다.
 
 > — 출처: [DAX cluster components](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html)
 
@@ -1463,13 +1456,7 @@ DAX는 두 계열의 인스턴스를 제공합니다.
 | 고정 성능 | R4, R5, R7 | 지속적으로 높은 CPU 성능이 필요한 데이터베이스에 권장 |
 | 버스트 가능 성능 | T2, T3 | 기준 CPU 성능을 제공하고 필요할 때 기준을 넘어 버스트. 기준 성능과 버스트 능력은 **CPU 크레딧**으로 관리 |
 
-| 구분 | DAX T2 | DAX T3 |
-|---|---|---|
-| 모드 | **표준(standard) 모드** | **무제한(unlimited) 모드** |
-| 크레딧 소진 후 | CPU 사용률이 기준 수준으로 점차 낮아집니다 | 크레딧 잔액이 0이어도 기준을 넘어 버스트할 수 있습니다(추가 요금) |
-| 용도 | 가격 예측 가능성이 필요한 테스트·개발 워크로드 | 중간 정도 CPU 사용에 일시적 급증이 있는 워크로드 |
-
-예를 들어 `dax.t3.small`은 시간당 24 CPU 크레딧을 받아 CPU 코어의 **20%** 에 해당하는 기준 성능을 제공하고 최대 **576 CPU 크레딧**까지 적립합니다. CPU 크레딧 1개는 풀 CPU 코어 1분의 성능에 해당합니다.
+T2는 **표준(standard) 모드**, T3는 **무제한(unlimited) 모드**로 동작합니다. CPU 크레딧 수치와 모드별 동작 차이는 [DAX T3/T2 burstable instances](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html) 문서를 참고합니다.
 
 > — 출처: [DAX T3/T2 burstable instances](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html)
 
@@ -1496,12 +1483,13 @@ DAX는 두 계열의 인스턴스를 제공합니다.
 | 필터 표현식의 효과 | "둘을 결합하면 필요한 것보다 많은 항목을 읽지 않고도 구체화된 데이터 세트를 얻을 수 있습니다" | DynamoDB는 반환 데이터 양이 아니라 **항목 크기**를 기준으로 용량을 계산하며 `FilterExpression` 사용 여부와 무관하게 소비 용량이 같습니다. `Scan`도 동일합니다. 읽는 양은 `KeyConditionExpression`·`Limit`·보조 인덱스로 줄입니다 | [Query API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) |
 | 조건 표현식 구문 | `--condition-expression "Favorite NOT yes"` | 조건 표현식 문법에서 `NOT`은 **조건 하나를 부정하는 논리 연산자**이므로 이항 비교로 쓸 수 없고, `yes` 같은 값은 리터럴로 쓸 수 없어 표현식 속성 값으로 넘겨야 합니다. 또 값 파일에 조건에 필요한 값이 있어야 합니다 | [조건·필터 표현식 연산자와 함수](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html) |
 | `@DynamoDbPartition` | 코드의 파티션 키 주석 | 공식 데이터 클래스 주석 목록에 그런 이름은 없습니다. 정확한 이름은 **`@DynamoDbPartitionKey`** 입니다 | [데이터 클래스 주석](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html) |
-| `ddb.createTable("Notes")` | 문자열 리터럴을 전달 | `DynamoDbClient.createTable`은 요청 객체 또는 빌더 `Consumer`를 받는 오버로드만 있으므로 `CreateTableRequest`를 넘깁니다 | [테이블 생성 예제 (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
+| `ddb.createTable("Notes")` | 문자열 리터럴을 전달 | `DynamoDbClient.createTable`은 요청 객체 또는 빌더 `Consumer`를 받는 오버로드만 있으므로 `CreateTableRequest`를 넘깁니다 | [테이블 생성 예제 (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html), [DynamoDbClient (Java 2.x API)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/dynamodb/DynamoDbClient.html) |
 | `waitUntilTableExists("Notes")` | 문자열 리터럴을 전달 | 공식 예제는 `waiter.waitUntilTableExists(b -> b.tableName("Notes").build())` 처럼 `DescribeTableRequest`를 구성하는 빌더를 넘깁니다 | [테이블 생성 예제 (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
 | `NoteId` 속성 유형 | 예제마다 `S`와 `N`이 엇갈림 | `AttributeType` 유효값은 `S`·`N`·`B`이므로 둘 다 문법적으로 가능하지만 하나의 `Notes` 테이블에 두 정의가 공존할 수는 없습니다. CLI 예제가 `N`이므로 이 자료는 `N`으로 통일했습니다 | [AttributeDefinition](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeDefinition.html) |
 | .NET 코드 오타 | `AttributeName = "NoteId",I` 와 `},,` | 잉여 문자와 쉼표 중복으로 컴파일되지 않습니다. 코드 자체의 오타이므로 AWS 문서 근거 없이 코드만 교정했습니다 | — ([9.5절](#95-검증하지-못한-항목)) |
 | query CLI JSON | `'{":userid":{"S":"StudentA"}'` | 닫는 중괄호가 하나 빠져 JSON 파싱에 실패합니다 | — ([9.5절](#95-검증하지-못한-항목)) |
-| 확장 클라이언트 예제 | 클래스 이름 혼용, `setNoteId(Integer)`, `note.setNodeId("9")` | 클래스 이름이 섞여 있고, 필드·getter는 `String`인데 setter만 `Integer`라서 컴파일되지 않고, `setNodeId`는 존재하지 않는 메서드입니다 | — ([9.5절](#95-검증하지-못한-항목)) |
+| 확장 클라이언트 예제 | 클래스 이름 혼용, `setNoteId(Integer)`, `note.setNodeId("9")` | 클래스 이름이 섞여 있고, 필드·getter는 `String`인데 setter만 `Integer`라서 컴파일되지 않고, `setNodeId`는 존재하지 않는 메서드입니다. 이 자료는 `NoteId`를 `N`으로 통일했으므로 필드·getter·setter를 모두 `Integer`로 맞추고 `note.setNoteId(9)`로 호출합니다 | — ([9.5절](#95-검증하지-못한-항목)) |
+| .NET 문서 모델 `GetItem`·`Update` 예제의 키 | `table.GetItem(StudentA, config);` 그리고 `note["UserId"] = StudentB; // 기본 키` 뒤 `table.Update(note);` | `Notes` 테이블은 복합 기본 키(`UserId`, `NoteId`)입니다. `GetItem`·`UpdateItem` API는 복합 기본 키에서 파티션 키와 정렬 키 값을 모두 제공해야 한다고 밝힙니다. 교재 코드는 파티션 키만 넘기므로 이 자료는 정렬 키(`11`, `23`)를 더했습니다. 교재 코드의 `note["Favorite"] = null;` 줄은 그대로 두었고 그 동작은 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목)) | [GetItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html), [UpdateItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html) |
 | `CreateTableResult` | `CreateTableResult result = ddb.createTable(request);` | AWS SDK for Java 2.x의 반환 형식은 **`CreateTableResponse`** 이고 `tableDescription()`으로 테이블 속성을 반환합니다. `CreateTableResult`는 1.x 클래스 이름이어서 2.x 코드에서는 컴파일되지 않습니다 | [CreateTableResponse (Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/dynamodb/model/CreateTableResponse.html) |
 
 ### 9.2 동작·기본값이 변경된 항목
@@ -1510,7 +1498,7 @@ DAX는 두 계열의 인스턴스를 제공합니다.
 |---|---|---|---|
 | 프로비저닝 처리량 감소 횟수 | "언제든 하루에 최대 4번 줄일 수 있습니다" | 하루(UTC)를 4회로 시작하고 **매시간 1회 보충**, 동시 보유 최대 4회, 24시간 합계 최대 **27회**. 테이블과 GSI 한도는 분리되지만 한 요청이 둘을 함께 줄이며 어느 한쪽이 한도를 넘으면 요청 전체가 거부 | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | 용량 모드 전환 | "24시간마다 한 번씩 읽기 및 쓰기 용량 모드를 전환할 수 있습니다" | 프로비저닝 → 온디맨드는 **24시간 롤링 윈도 내 최대 4회**, 온디맨드 → 프로비저닝은 **언제든** | [용량 모드 전환 고려 사항](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html) |
-| 테이블 생성 시 용량 | "AWS CLI 또는 AWS SDK를 사용하여 테이블을 생성할 때 테이블의 용량을 프로비저닝해야 합니다" | `CreateTable`의 `BillingMode`는 필수가 아니고 `PAY_PER_REQUEST`를 쓰면 `ProvisionedThroughput`을 지정할 수 없습니다. 문서는 온디맨드를 **기본이자 권장 처리량 옵션**으로 기술하고 프로비저닝은 예측 가능한 성장세의 안정적 워크로드용으로 설명합니다. 확장 클라이언트에서 빌더 없이 `createTable()`을 호출하면 청구 모드가 온디맨드로 설정됩니다 | [온디맨드 용량 모드](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
+| 테이블 생성 시 용량 | "AWS CLI 또는 AWS SDK를 사용하여 테이블을 생성할 때 테이블의 용량을 프로비저닝해야 합니다" | `CreateTable`의 `BillingMode`는 필수가 아니고 `PAY_PER_REQUEST`를 쓰면 `ProvisionedThroughput`을 지정할 수 없습니다. 문서는 온디맨드를 **기본이자 권장 처리량 옵션**으로 기술하고 프로비저닝은 예측 가능한 성장세의 안정적 워크로드용으로 설명합니다. 확장 클라이언트에서 빌더 없이 `createTable()`을 호출하면 청구 모드가 온디맨드로 설정됩니다 | [온디맨드 용량 모드](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
 | .NET 동기 메서드 | `client.CreateTable` / `UpdateTable` / `DeleteTable` / `ListTables` | 현재 공식 .NET(v4) DynamoDB 코드 예제는 **비동기 메서드**(`CreateTableAsync` 등)를 사용하고 `BillingMode.PAY_PER_REQUEST`를 지정합니다. .NET 8 이상 빌드와 .NET Standard 2.0 빌드의 서비스 클라이언트는 비동기 호출만 지원하고, .NET Framework 4.7.2 빌드는 동기·비동기를 모두 지원합니다 | [CreateTable 코드 예제](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html), [.NET v4 지원 플랫폼](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html) |
 | ElastiCache 엔진 | "Memcached 또는 Redis 프로토콜을 준수하는 서버 노드" | **Valkey, Memcached, Redis OSS** 세 엔진. 노드 기반 클러스터 외에 **서버리스 캐시** 형식도 있습니다 | [What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) |
 
@@ -1526,24 +1514,24 @@ DAX는 두 계열의 인스턴스를 제공합니다.
 |---|---|---|---|
 | PartiQL | 교재는 클래식 API만 다뤄 SQL 호환 쿼리 경로가 비어 있음 | SQL 호환 쿼리 언어. `ExecuteStatement`·`BatchExecuteStatement`·`ExecuteTransaction`. 콘솔·NoSQL Workbench·CLI·API로 실행. DynamoDB는 하위 집합만 지원하고 Amazon Ion은 미지원 | [PartiQL for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html) |
 | 트랜잭션 | 여러 항목·테이블에 걸친 all-or-nothing이 필요한 경우가 있는데 교재에 없음 | `TransactWriteItems`(최대 100 액션, 서로 다른 100 항목, 요청 크기 4MB), `TransactGetItems`(최대 100 액션, 항목 크기 합계 4MB). 액션은 `Put`·`Update`·`Delete`·`ConditionCheck`. 인덱스 대상 불가, 같은 항목 중복 불가, 클라이언트 토큰 10분, `TransactionCanceledException`, SERIALIZABLE 격리 | [DynamoDB 트랜잭션](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) |
-| 보조 인덱스 할당량 | 인덱스를 설계할 때 부딪히는 개수·크기 한도가 교재에 없음 | LSI 테이블당 최대 5개, GSI 테이블당 기본 할당량 20개(조정 가능). 프로젝션 속성은 모든 인덱스 합쳐 100개(`INCLUDE`에만 적용). LSI는 파티션 키 값당 10GB | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
+| 보조 인덱스 할당량 | 인덱스를 설계할 때 부딪히는 개수·크기 한도가 교재에 없음 | LSI 테이블당 최대 5개, GSI 테이블당 기본 할당량 20개(조정 가능). 프로젝션 속성은 모든 인덱스 합쳐 100개(`INCLUDE`에만 적용). LSI는 파티션 키 값당 10GB | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [로컬 보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html) |
 | GSI·LSI의 일관성 차이 | GSI에 강력한 일관성 읽기를 지정하면 오류가 나는 함정을 짚어야 함 | GSI는 최종 일관성 읽기만 지원하며 `ConsistentRead=true`를 지정하면 `ValidationException` | [Query API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) |
-| 기타 테이블 할당량 | 교재가 값 없이 링크만 두어 실제 한도를 알 수 없음 | 이진 단위(1KB=1024B), 테이블 크기 상한 없음, 계정·리전당 테이블 초기 할당량 2,500개, 테이블당 처리량 40,000/40,000, 계정당 프로비저닝 80,000/80,000 | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
+| 기타 테이블 할당량 | 교재가 값 없이 링크만 두어 실제 한도를 알 수 없음 | 테이블 크기 상한 없음, 테이블당 처리량 40,000/40,000, 계정당 프로비저닝 80,000/80,000. 이진 단위와 계정·리전당 테이블 수는 모듈 7(3.4절·3.7절)에 있음 | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | 버스트·적응형 용량의 값 | 교재가 개념만 언급하고 구체적 수치를 다루지 않음 | 버스트는 미사용 용량 최대 5분(300초) 보유. 적응형 용량은 자동·무료. 파티션 한계는 읽기 3,000회·쓰기 1,000회. LSI가 있으면 항목 컬렉션을 분할하지 않음 | [버스트·적응형 용량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html) |
-| 온디맨드 초기 처리량 | 온디맨드 스케일링의 즉시 수용 범위·스로틀링 조건을 알아야 함 | 새 온디맨드 테이블은 초당 쓰기 4,000·읽기 12,000까지 즉시 처리. 직전 최고치의 두 배까지 즉시 수용. 최대 처리량 설정으로 비용 제한 가능 | [온디맨드 용량 모드](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
+| 온디맨드 즉시 수용 범위 | 온디맨드 스케일링의 즉시 수용 범위·스로틀링 조건을 알아야 함 | 직전 최고치의 두 배까지 즉시 수용. 최대 처리량 설정으로 비용 제한 가능. 새 테이블의 초기 처리량 수치는 모듈 7 3.7절에 있음 | [온디맨드 용량 모드](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
 | `CreateTable` 비동기 동작 | 생성 직후 읽기·쓰기가 안 되는 이유를 알아야 함 | `CREATING` → `ACTIVE`, `ACTIVE`에서만 읽기·쓰기. 테이블 이름은 리전 내 고유, 보조 인덱스가 있는 테이블은 한 번에 하나만 `CREATING` | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
 | `BatchWriteItem` 세부 동작 | 배치 쓰기의 원자성·재시도·한도는 실무에서 자주 부딪히나 교재에 없음 | 저장 후 400KB와 JSON 전송 표현 크기의 차이, `UnprocessedItems` + 지수 백오프, 개별 조건 지정 불가, 키 길이 상한(파티션 2,048B·정렬 1,024B) | [BatchWriteItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) |
 | `BatchGetItem` 세부 동작 | 부분 결과와 순서 미보장을 모르면 배치 읽기 로직이 어긋남 | 100개 초과 시 `ValidationException`, 파티션당 1MB 초과 요청 시 부분 결과, `UnprocessedKeys`, 반환 순서 보장 없음, 같은 키 중복 시 `ValidationException` | [BatchGetItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) |
 | `Scan`의 `ScannedCount`·`Count` | 두 카운터를 구분해야 비효율적 스캔을 진단할 수 있음 | `ScannedCount`는 필터 전 평가 항목 수, `Count`는 필터 후 남은 수. 전자가 크고 후자가 작으면 비효율. LSI 스캔은 기본 테이블 용량을, GSI 스캔은 인덱스 용량을 소비 | [Scan 문서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
 | 병렬 스캔 세그먼트 할당 | 세그먼트를 늘려도 항상 빨라지지 않는 이유를 알아야 함 | 파티션 키 해시로 세그먼트를 할당하므로 같은 파티션 키는 항상 같은 세그먼트. 분포가 고르지 않을 수 있어 세그먼트 수를 늘려도 성능 향상이 보장되지 않음 | [Scan 문서 — Parallel scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
-| Java 2.x의 세 인터페이스 | 교재가 확장 클라이언트만 제시해 나머지 두 인터페이스가 비어 있음 | 하위 수준 / 확장 클라이언트 / Document(`EnhancedDocument`, `fromJson`·`toJson`). `@DynamoDbImmutable`로 불변 클래스 매핑. `queryPaginator`·`scanPaginator` 자동 페이지 매김 | [Java 2.x로 DynamoDB 프로그래밍](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ProgrammingWithJava.html) |
+| Java 2.x의 세 인터페이스 | 교재가 확장 클라이언트만 제시해 나머지 두 인터페이스가 비어 있음 | 하위 수준 / 확장 클라이언트 / Document(`EnhancedDocument`, `fromJson`·`toJson`). `@DynamoDbImmutable`로 불변 클래스 매핑 | [Java 2.x로 DynamoDB 프로그래밍](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ProgrammingWithJava.html) |
 | 확장 클라이언트 주석 목록 | 자동 생성·버전 관리용 주석은 실무에서 유용하나 교재에 없음 | `@DynamoDbAtomicCounter`, `@DynamoDbAutoGeneratedTimestampAttribute`, `@DynamoDbAutoGeneratedUuid`, `@DynamoDbVersionAttribute`, `@DynamoDbUpdateBehavior`, `@DynamoDbFlatten` 등. 속성 주석은 getter 또는 setter 한쪽에만 | [데이터 클래스 주석](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html) |
 | 확장 클라이언트 속성 이름 규칙 | 테이블 속성 이름이 소문자로 시작하는 함정을 알아야 함 | 데이터 클래스로부터 테이블을 만들면 속성 이름이 소문자로 시작. 대문자로 시작하려면 `@DynamoDbAttribute(NAME)` | [테이블 생성 예제 (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
 | .NET 객체 지속성 모델의 낙관적 잠금 | 동시 업데이트 충돌을 막는 수단인데 교재에 없음 | 업데이트 시 최신 사본을 갖고 있는지 확인하는 optimistic locking 지원 | [.NET 객체 지속성 모델](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html) |
 | DAX 강력한 일관성 읽기 처리 | 강력한 일관성 읽기가 캐시되지 않는다는 점을 모르면 오해가 생김 | 강력한 일관성 읽기는 DynamoDB로 통과하고 **캐시되지 않습니다.** DAX는 테이블 관리 작업을 인식하지 않습니다 | [DAX: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html) |
 | DAX의 두 캐시 | 항목 캐시와 쿼리 캐시가 독립이라는 점이 캐시 동작 이해에 필요함 | 항목 캐시(TTL 기본 5분)와 쿼리 캐시가 분리되어 독립 동작. 항목 캐시 쓰기는 쿼리 캐시에 영향 없음. LRU는 항상 활성 | [DAX: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html) |
-| DAX 클러스터 구성 | 교재가 DAX를 개념 수준으로만 다뤄 실제 구성 값이 없음 | 클러스터당 최대 11개 노드(프라이머리 1 + 복제본 10), 프로덕션 최소 3개 노드·다중 AZ, 클러스터당 테이블 500개, TCP 포트 8111, `dax://`·`daxs://` 엔드포인트, 파라미터 그룹 | [DAX 클러스터 구성 요소](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html) |
-| DAX 노드 유형 | 클러스터 사이징에 필요한 인스턴스 계열·모드가 교재에 없음 | 고정 성능(R4·R5·R7)과 버스트 가능(T2 표준 모드·T3 무제한 모드). `dax.t3.small`은 시간당 24 크레딧, 기준 20%, 최대 576 크레딧 | [DAX T3/T2 버스트 인스턴스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html) |
+| DAX 클러스터 구성 | 교재가 DAX를 개념 수준으로만 다뤄 실제 구성 값이 없음 | 클러스터당 최대 11개 노드(프라이머리 1 + 복제본 10), 프로덕션 최소 3개 노드·다중 AZ, 클러스터당 테이블 500개, 같은 리전의 테이블만 상호 작용, 프라이머리 장애 시 자동 페일오버 | [DAX 클러스터 구성 요소](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html) |
+| DAX 노드 유형 | 클러스터 사이징에 필요한 인스턴스 계열·모드가 교재에 없음 | 고정 성능(R4·R5·R7)과 버스트 가능(T2 표준 모드·T3 무제한 모드). CPU 크레딧 수치는 문서 참조 | [DAX T3/T2 버스트 인스턴스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html) |
 | DAX 운영 제약 | 플랫폼·적중률·암호화 같은 운영 전제를 알아야 도입을 판단함 | EC2-VPC 전용, 캐시 적중률 90% 초과 시 최적, 최상위 속성 이름 메타데이터를 무기한 유지, 저장 중·전송 중 암호화 지원, Go·Java·Node.js·Python·.NET 지원 | [DAX 개요](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html) |
 | 보조 인덱스의 GSI·LSI 비교 | 인덱스 종류를 고를 때 쿼리 범위·처리량·프로젝션 차이가 필요하며, 모듈 7이 이 비교를 이 모듈로 연결함 | GSI는 테이블 전체, LSI는 지정한 파티션 키 값의 단일 파티션을 쿼리. 처리량은 GSI가 인덱스별 설정, LSI가 기본 테이블 공유. 프로젝션되지 않은 속성은 GSI에서 요청 불가, LSI에서 자동 조회. GSI는 추가·삭제 가능, LSI는 테이블 생성 때만 | [보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html) |
 | `LastEvaluatedKey`의 의미 | 키가 있으면 일치 항목이 남았다고 읽으면 필터를 쓸 때 어긋남 | 비어 있지 않은 키는 페이지 경계(1MB 또는 `Limit`)에서 멈췄다는 뜻일 뿐이며 일치 항목이 남았다는 보장이 아님. 필터를 쓰면 일치 항목 0개 페이지도 키를 포함할 수 있고, 끝은 키가 비는 것으로만 알 수 있음 | [쿼리 결과 페이지 매김](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html) |
@@ -1565,16 +1553,17 @@ DAX는 두 계열의 인스턴스를 제공합니다.
 | 항목 | 상태 |
 |---|---|
 | `CreateTable`에서 `BillingMode`를 생략했을 때 적용되는 값 | 확인한 것은 두 가지입니다. `BillingMode`가 `CreateTable`의 필수 파라미터가 아니라는 점(CreateTable API 문서), 그리고 온디맨드가 "기본이자 권장 처리량 옵션"이라는 서술(온디맨드 용량 모드 문서)입니다. 다만 **API 호출에서 `BillingMode`를 아예 생략했을 때 어떤 값이 적용된다고 명시한 문장은 찾지 못했습니다.** 확장 클라이언트에서 빌더 없이 `createTable()`을 호출하면 온디맨드가 된다는 것은 Java 개발자 안내서로 확인했지만, 이는 SDK 상위 수준 동작이므로 API 기본값과 같다고 단정할 수 없습니다. 실무에서는 `BillingMode`를 **명시**하는 것이 안전합니다 |
-| DAX 노드 유형 전체 목록과 사양 | 고정 성능 계열(R4·R5·R7)과 버스트 가능 계열(T2·T3)의 존재, 두 계열의 모드 차이, `dax.t3.small`의 크레딧 수치는 DAX T3/T2 문서로 확인했습니다. **사용 가능한 노드 유형의 전체 목록은 문서가 요금 페이지를 가리키고 있어 이 문서에서는 조회하지 않았습니다.** 클러스터 사이징이 필요하면 요금 페이지를 직접 확인하세요 |
+| DAX 노드 유형 전체 목록과 사양 | 고정 성능 계열(R4·R5·R7)과 버스트 가능 계열(T2·T3)의 존재, 두 계열의 모드 차이는 DAX T3/T2 문서로 확인했습니다. **사용 가능한 노드 유형의 전체 목록은 문서가 요금 페이지를 가리키고 있어 이 문서에서는 조회하지 않았습니다.** 클러스터 사이징이 필요하면 요금 페이지를 직접 확인하세요 |
 | DAX 클라이언트 배포 사이트 | DAX 문서는 여러 언어용 클라이언트를 별도 배포 사이트에서 제공한다고 안내합니다. 그 사이트는 HTTP 전용 주소이고 이 프로젝트의 인용 가능 도메인 목록에 없어 **조회하지 않았습니다.** 문서에 링크가 있다는 사실만 확인했습니다 |
 | .NET 코드 오타 (`,I`, `},,`) | 컴파일되지 않는 표기 오류입니다. AWS 문서로 확인할 성질의 사실이 아니라 코드 자체의 오타이므로 코드만 교정하고 근거 인용은 붙이지 않았습니다 |
 | query CLI의 닫는 중괄호 누락 | 같은 이유로 문서 검증 대상이 아닙니다. JSON 파싱이 실패하는 표기 오류이며 중괄호만 보완했습니다 |
-| 확장 클라이언트 예제의 이름·타입 불일치 | 클래스 이름 혼용, `setNoteId(Integer)` 타입 불일치, `setNodeId` 오타는 모두 코드 내부 불일치입니다. 외부 문서로 검증할 대상이 아니므로 이름과 타입만 맞췄습니다 |
+| 확장 클라이언트 예제의 이름·타입 불일치 | 클래스 이름 혼용, `setNoteId(Integer)` 타입 불일치, `setNodeId` 오타는 모두 코드 내부 불일치입니다. 외부 문서로 검증할 대상이 아니므로 이름과 타입만 맞췄습니다. 다만 확장 클라이언트가 `Integer`를 DynamoDB `N`으로 저장한다고 적은 문서 문장은 찾지 못했습니다(개발자 안내서는 `Integer`·`String` 같은 타입에 기본 변환기가 있다고만 적습니다). `Key.builder().sortValue(9)`처럼 숫자를 받는 오버로드도 문서에서 직접 확인하지 못했습니다. 7.2·7.3절의 `Integer` 매핑은 테이블의 `N` 정의에 맞춘 코드 선택이며 변환 규칙을 문서로 확인한 것은 아닙니다 |
 | `NoteId`를 `S`와 `N` 중 무엇으로 정의해야 하는가 | `AttributeType` 유효값이 `S`·`N`·`B`이고 기본 키 속성이 문자열·숫자·이진 중 하나여야 한다는 것은 확인했습니다. **어느 쪽이 이 애플리케이션의 '올바른' 설계인지는 AWS 문서로 판별할 수 없습니다.** 이 자료는 .NET 예제와 모든 CLI 예제가 `N`을 쓴다는 다수 근거로 `N`을 택했습니다 |
 | .NET 문서 모델의 동기 메서드 지원 여부 | 이 문서의 .NET 예제는 공식 .NET(v4) DynamoDB 코드 예제가 비동기를 쓰는 것에 맞춰 `GetItemAsync`·`UpdateItemAsync`로 적었습니다. v4 지원 플랫폼 문서는 서비스 클라이언트가 .NET Framework 4.7.2 빌드에서 동기도 지원한다고 밝히지만, **문서 모델의 `Table` 클래스가 동기 `GetItem`·`Update`를 노출하는지는 별도로 확인하지 않았습니다.** 문서 모델 문서는 제공 메서드 이름을 `PutItem`·`GetItem`·`DeleteItem`으로 표기합니다 |
+| .NET 문서 모델 `GetItemAsync`의 `config` 오버로드 | .NET SDK 개발자 안내서(v4) 예제는 해시 키와 레인지 키를 받는 `GetItemAsync(hashKey, rangeKey)` 형태만 보여 줍니다. **`GetItemAsync(hashKey, rangeKey, config)`처럼 `GetItemOperationConfig`를 함께 받는 오버로드의 시그니처는 문서로 확인하지 못했습니다.** 7.4절 예제는 교재 코드의 `config`를 유지하기 위해 이 형태를 썼습니다 |
 | 실습 3 워크플로 | 원본 자료에 다이어그램만 있고 텍스트가 없습니다. 요약할 원문이 없어 이 자료에서는 다루지 않았습니다 |
 | 조건이 실패한 쓰기가 소비하는 용량 | 항목 다루기 안내서(기존 항목 크기 기준, 기존 항목이 없으면 1)와 읽기·쓰기 작업 안내서(기존 항목 또는 시도한 새 항목 크기, 예시는 310KB)가 서로 다르게 서술합니다. **어느 쪽이 현재 동작인지 문서만으로 판별하지 못했습니다.** 6.2절은 두 서술을 나란히 적고 항목 크기에 좌우된다는 공통점까지만 단정했습니다 |
 | `UpdateItem`으로 기본 키 속성을 바꿀 수 있는지 | `Key`에 기본 키 속성을 모두 지정해야 한다는 서술은 확인했지만 **기본 키 속성을 업데이트할 수 없다고 명시한 문장은 찾지 못했습니다.** 6.1절은 그 서술을 쓰지 않습니다 |
-| .NET 문서 모델에서 `note["Favorite"] = null;`의 동작 | 문서 모델 문서는 null 유형에 `DynamoDBNull`을 쓰고 문자열 유형의 빈 문자열은 쓰기 요청에서 제거된다고만 적습니다. **null을 대입하면 속성이 삭제되는지는 문서에서 확인하지 못했습니다.** 7.4절은 속성 제거 방법으로 `REMOVE`를 안내했습니다 |
+| .NET 문서 모델에서 `note["Favorite"] = null;`의 동작 | 문서 모델 문서는 null 유형에 `DynamoDBNull`을 쓰고 문자열 유형의 빈 문자열은 쓰기 요청에서 제거된다고만 적습니다. **null을 대입하면 속성이 삭제되는지는 문서에서 확인하지 못했습니다.** 7.4절은 교재 코드의 이 줄을 그대로 두고 동작을 확인하지 못했다는 주석을 붙였으며, 속성 제거 방법으로 `REMOVE`를 안내했습니다 |
 | `BatchWriteItem` 문서의 `PutRequest` 빈 값 서술 | `BatchWriteItem` 문서는 `PutRequest`의 `Item`에 대해 속성 값이 null이면 안 되고 문자열·이진 값은 길이가 0보다 커야 하며 세트는 비어 있으면 안 된다고 적어, 키가 아닌 속성의 빈 문자열·빈 이진 값을 허용한다는 `PutItem` 문서와 표현이 다릅니다. **배치 쓰기에서 어느 쪽이 현재 동작인지 확인하지 못했습니다** |
-| GSI의 다중 속성 키 | `CreateTable` 문서는 GSI가 파티션 키 최대 4개와 정렬 키 최대 4개를 지원한다고 적습니다. 도입 시점과 쿼리 방법은 확인하지 않아 2.4절 표에는 반영하지 않았습니다 |
+| GSI의 다중 속성 키 | `CreateTable` 문서는 GSI가 파티션 키 최대 4개와 정렬 키 최대 4개를 지원한다고 적습니다. DynamoDB 문서 이력에 '보조 인덱스의 다중 속성 키' 항목(2026년 4월 16일)이 있는 것은 확인했습니다. 쿼리 방법은 확인하지 않았고 모듈 7 N.4가 같은 `CreateTable` 근거로 이 기능을 다루므로 2.4절 표에는 반영하지 않았습니다 |

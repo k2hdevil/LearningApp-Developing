@@ -192,11 +192,11 @@ The current documentation presents **on-demand as the default and recommended op
 Additional facts about on-demand: 🆕
 
 - On-demand tables deliver **the same single-digit millisecond latency, SLA, and security** as provisioned mode.
-- New on-demand tables sustain up to **4,000 writes and 12,000 reads per second** immediately, and instantly accommodate up to **double** the previous peak traffic.
+- On-demand tables instantly accommodate up to **double** the previous peak traffic. The initial throughput figures for new tables are in Section 3.7 of Module 7.
 - You can optionally configure **maximum throughput** for individual on-demand tables and GSIs to keep costs bounded.
 - Throttling can occur if you exceed double your previous peak within 30 minutes, so pre-warming (warm throughput) or spacing growth over at least 30 minutes is recommended.
 
-> — Source: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html)
+> — Source: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html), [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 #### Capacity Mode Switching Limits 🔄
 
@@ -213,7 +213,7 @@ Things to know about switching: 🆕
 - If you switch using the console, Auto Scaling settings are **deleted**; if you use the AWS CLI or an SDK, they are **preserved**.
 - Switching back from on-demand to provisioned delivers throughput consistent with the previous peak reached during on-demand.
 
-> — Source: [Considerations when switching capacity modes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html)
+> — Source: [Considerations when switching capacity modes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 #### Burst and Adaptive Capacity 🆕
 
@@ -234,12 +234,12 @@ The other table quota values are as follows.
 
 | Item | Value |
 |---|---|
-| Size units | All size measurements in DynamoDB use **binary-based units** (1 KB = 1024 bytes, 1 MB = 1024 KB) |
 | Table size | No practical limit; unconstrained in number of items or bytes |
-| Tables per account per Region | Initial quota of **2,500**. Beyond that, reach out to your AWS account team for up to 10,000; for more than 10,000, the recommended best practice is multiple accounts |
 | Throughput per table | 40,000 read units and 40,000 write units, for both on-demand and provisioned |
 | Throughput per account | 80,000 read and 80,000 write capacity units for provisioned. **No account-level quotas apply to on-demand tables** |
 | Minimum throughput for a table or GSI | 1 read capacity unit and 1 write capacity unit |
+
+Other quotas such as the binary size units and the number of tables per account per Region are in Sections 3.4 and 3.7 of Module 7.
 
 > — Source: [Quotas in Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html)
 
@@ -431,7 +431,7 @@ try (DynamoDbWaiter dbWaiter = DynamoDbWaiter.builder().client(ddb).build()) {
 
 `DynamoDbWaiter` lives in the `software.amazon.awssdk.services.dynamodb.waiters` package and provides `waitUntilTableExists` and `waitUntilTableNotExists`.
 
-> — Source: [Create a DynamoDB table if needed (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html)
+> — Source: [Create a DynamoDB table if needed (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html), [DynamoDbClient (AWS SDK for Java 2.x API)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/dynamodb/DynamoDbClient.html)
 
 ### 3.6 Update, List, and Delete a Table (Java) 🔄
 
@@ -1036,7 +1036,7 @@ Four problems are common when writing an enhanced client data class, with their 
 | Easy to get wrong | Problem | Correct form |
 |---|---|---|
 | `@DynamoDbPartition` | **No such name exists** in the official annotation list | `@DynamoDbPartitionKey` |
-| `public void setNoteId(Integer noteId)` | The field is `private String noteId` and the getter returns `String`, but only the setter takes `Integer`, so it does not compile | `setNoteId(String noteId)` |
+| `public void setNoteId(Integer noteId)` | The field is `private String noteId` and the getter returns `String`, but only the setter takes `Integer`, so it does not compile | Make the field, getter, and setter all `Integer`. This material unified `NoteId` of the `Notes` table as a number (`N`) |
 | Mixing class names `Note`, `NotesItems`, and `NotesItem` | The names are inconsistent | Standardize on `Note` |
 | Placing `@DynamoDbAttribute` on both getter and setter | You can apply an attribute-level annotation to the getter **or** the setter, but not both | On the getter only (official guide) |
 
@@ -1063,7 +1063,7 @@ The main entries in the current official annotation list are as follows.
 @DynamoDbBean // class-level annotation
 public static class Note {    // data members corresponding to the columns of the Notes table
     private String userId;
-    private String noteId;
+    private Integer noteId;
     private String notes;
 
     @DynamoDbPartitionKey // attribute-level annotation for the partition key (not @DynamoDbPartition)
@@ -1073,9 +1073,9 @@ public static class Note {    // data members corresponding to the columns of th
 
     @DynamoDbSortKey // attribute-level annotation for the sort key
     @DynamoDbAttribute("NoteId")
-    public String getNoteId() { return this.noteId; }
-    // Match the field and getter types. setNoteId(Integer) would not compile.
-    public void setNoteId(String noteId) { this.noteId = noteId; }
+    public Integer getNoteId() { return this.noteId; }
+    // Make the field, getter, and setter all Integer. The table's NoteId is a number (N), not a String.
+    public void setNoteId(Integer noteId) { this.noteId = noteId; }
 
     @DynamoDbAttribute("Notes")
     public String getNotes() { return notes; }
@@ -1090,13 +1090,15 @@ public static class Note {    // data members corresponding to the columns of th
 
 🆕 There is a reason `@DynamoDbAttribute("UserId")` is needed. When a table is generated from a data class, **its attribute names begin with a lowercase letter**, so to have an attribute name begin with an uppercase letter you must supply the name with `@DynamoDbAttribute(NAME)`.
 
-> — Source: [Data class annotations (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html)
+Declare `NoteId` as an object type such as `Integer`. The developer guide says the properties of a data class should be object types such as `Integer` and `Long`, not primitives such as `int` and `long`, and that converters are provided by default for many types such as `Integer` and `String`.
+
+> — Source: [Data class annotations (AWS SDK for Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html), [Learn the basics of the DynamoDB Enhanced Client API](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-use.html)
 
 ### 7.3 Java: Working with Items Using the Enhanced Client 🔄
 
 Use the `table` method of `DynamoDbEnhancedClient`, passing the table name and table schema, to instantiate a `DynamoDbTable` object. With that object you can perform both table operations (`createTable()`, `deleteTable()`, `describeTable()`) and CRUD operations (scan, query, getItem, putItem, updateItem, and so on).
 
-The data class has no `setNodeId`, only `setNoteId`, so call `setNoteId` when building an item.
+The data class has no `setNodeId`, only `setNoteId`, so call `setNoteId` when building an item. `NoteId` is declared as `Integer` in Section 7.2, so pass a number.
 
 ```java
 // Instantiate the enhanced client
@@ -1109,7 +1111,7 @@ static final DynamoDbTable<Note> notesTable = enhancedClient
 // A new note
 Note note = new Note();
 note.setUserId("UserA");
-note.setNoteId("9");        // setNoteId, not setNodeId
+note.setNoteId(9);          // setNoteId, not setNodeId
 note.setNotes("This is a note");
 
 // Put the item
@@ -1117,7 +1119,7 @@ notesTable.putItem(note);
 
 // Get the item
 Note found = notesTable.getItem(
-        Key.builder().partitionValue("UserA").sortValue("9").build());
+        Key.builder().partitionValue("UserA").sortValue(9).build());
 ```
 
 🆕 When you create a table with the enhanced client and skip the builder by calling `notesTable.createTable()` alone, values for provisioned throughput are not set and the table's **billing mode is set to on-demand.** This points the same direction as "on-demand is the default and recommended option" in [Section 2.5](#25-choosing-initial-throughput).
@@ -1189,8 +1191,11 @@ GetItemOperationConfig config = new GetItemOperationConfig()
     AttributesToGet = new List<string>() { "UserId", "Notes" },
     ConsistentRead = true
 };
-Document doc = await table.GetItemAsync("StudentA", config);
+// The Notes table has a composite primary key, so pass both the partition key ("StudentA") and the sort key (11)
+Document doc = await table.GetItemAsync("StudentA", 11, config);
 ```
+
+The `Notes` table has a composite primary key (`UserId`, `NoteId`). The `GetItem` API says that for a composite primary key you must provide values for both the partition key and the sort key, so the example passes both. The `GetItemAsync(hashKey, rangeKey)` form that takes a hash key and a range key is shown in the document model example of the AWS SDK for .NET developer guide. We could not confirm the signature of the overload that also takes `config` ([Section 9.5](#95-items-we-could-not-verify)).
 
 🆕 The document model documentation says to use **`DynamoDBNull`** for the DynamoDB null type, and explains that empty string attribute values of string type and empty string values contained within List or Map type are **dropped from write requests.** To remove an attribute, you can use the `REMOVE` clause of the low-level `UpdateExpression`.
 
@@ -1198,7 +1203,11 @@ Document doc = await table.GetItemAsync("StudentA", config);
 Table table = Table.LoadTable(client, "Notes");
 var note = new Document();
 // Set the attributes you want to update.
-note["UserId"] = "StudentB"; // primary key
+note["UserId"] = "StudentB"; // partition key
+note["NoteId"] = 23;         // sort key. Specify it too because the primary key is composite
+// Delete the existing Favorite attribute.
+// Caution: we could not confirm in the documentation whether assigning null deletes the attribute (Section 9.5). The reliable way is the REMOVE clause below
+note["Favorite"] = null;
 note["Notes"] = "Updated";
 await table.UpdateItemAsync(note);
 ```
@@ -1213,7 +1222,7 @@ aws dynamodb update-item \
 
 The document model maps DynamoDB's Boolean, null, list, and map types to `DynamoDBBool`, `DynamoDBNull`, `DynamoDBList`, and `Document` respectively.
 
-> — Source: [Working with the .NET object persistence model and DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html), [Working with the .NET document model in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html), [Using update expressions in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html)
+> — Source: [Working with the .NET object persistence model and DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html), [Working with the .NET document model in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKMidLevel.html), [Using update expressions in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html), [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html), [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html), [Using Amazon DynamoDB NoSQL databases](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/dynamodb-intro.html)
 
 ### 7.5 Two Interfaces: PartiQL and Transactions 🆕
 
@@ -1232,9 +1241,9 @@ Amazon DynamoDB supports **PartiQL**, a SQL-compatible query language, to select
 SELECT UserId, Notes FROM Notes WHERE UserId = 'StudentA'
 ```
 
-Even though PartiQL looks like SQL, the fact that omitting the partition key turns into a full scan internally does not change. The access pattern design in [Section 2.2](#22-key-nosql-design-concepts) still comes first.
+A `SELECT` statement can result in a full table scan if the `WHERE` clause has no equality (`=`) or `IN` condition on the partition key. The access pattern design in [Section 2.2](#22-key-nosql-design-concepts) still comes first.
 
-> — Source: [PartiQL - a SQL-compatible query language for Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html)
+> — Source: [PartiQL - a SQL-compatible query language for Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html), [PartiQL select statements for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.select.html)
 
 #### Transactions
 
@@ -1317,11 +1326,6 @@ There are two caching options, DAX and Amazon ElastiCache. ElastiCache has expan
 |---|---|
 | Supported engines | ElastiCache works with the **Valkey, Memcached, and Redis OSS** engines |
 | Deployment formats | You can operate ElastiCache in two formats: a **serverless cache** or a node-based cluster |
-
-| Format | Content |
-|---|---|
-| Serverless cache | Creates a highly available cache in under a minute with no instance provisioning and no node or cluster configuration. Compatible with Valkey 7.2 and higher, Memcached 1.6.22 and above, and Redis OSS 7.1 |
-| Node-based cluster | You choose the node type, number of nodes, and node placement across Availability Zones, and whether to run in cluster mode. For node-based Valkey clusters you can enable durability to persist data in a distributed Multi-AZ transactional log |
 
 This module focuses on DAX.
 
@@ -1424,13 +1428,12 @@ Applications that use DAX should be designed **to tolerate eventually consistent
 
 ### 8.5 DAX Cluster Configuration 🆕
 
-The values you actually need when creating a DAX cluster are as follows.
+The items you need to weigh when designing a DAX cluster are as follows.
 
 | Item | Content |
 |---|---|
 | Node | The smallest building block of a cluster. Each node runs an instance of the DAX software and maintains a single replica of the cached data |
 | Ways to scale | (1) Add more nodes to increase overall read throughput (2) Use a larger node type (which requires creating a new cluster) |
-| Node type | **Every node within a cluster is of the same node type** |
 | Primary node | Fulfills requests for cached data, **handles write operations to DynamoDB**, and evicts data according to the cluster's eviction policy |
 | Read replicas | Fulfill requests for cached data and evict data. **They do not write to DynamoDB** |
 | Maximum nodes per cluster | **11** (the primary node plus a maximum of 10 read replicas) |
@@ -1438,19 +1441,9 @@ The values you actually need when creating a DAX cluster are as follows.
 | One- and two-node clusters | For development and test workloads. **Not fault-tolerant.** Software or hardware errors can make the cluster unavailable or lose cached data |
 | Tables per cluster | A maximum of **500**. Going beyond that may degrade availability and performance |
 | Region | A DAX cluster in a Region can only interact with DynamoDB tables **in the same Region.** If you have tables in other Regions you must launch clusters there too |
-| Networking | Runs in a VPC; add a security group ingress rule for **TCP port 8111** |
 | Failover | On primary node failure, DAX automatically fails over to a read replica and designates it as the new primary |
-| Runtime settings | Settings such as cache TTL policy are managed with **parameter groups** so that all nodes in a cluster are configured identically |
 
-Using the cluster endpoint means your application does not need to know the hostnames and port numbers of individual nodes.
-
-```text
-# Cluster endpoint without encryption in transit
-dax://my-cluster.l6fzcv.dax-clusters.us-east-1.amazonaws.com
-
-# Cluster endpoint configured to use encryption in transit
-daxs://my-encrypted-cluster.l6fzcv.dax-clusters.us-east-1.amazonaws.com
-```
+For operational values such as the security group port, the endpoint format, and parameter groups, see the [DAX cluster components documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html).
 
 > — Source: [DAX cluster components](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html)
 
@@ -1463,13 +1456,7 @@ DAX offers two instance families.
 | Fixed performance | R4, R5, R7 | Recommended for databases that need consistently high CPU performance |
 | Burstable performance | T2, T3 | Provide a baseline CPU performance with the ability to burst above it when needed. Baseline performance and burst capability are governed by **CPU credits** |
 
-| Aspect | DAX T2 | DAX T3 |
-|---|---|---|
-| Mode | **Standard mode** | **Unlimited mode** |
-| After credits are exhausted | CPU utilization is gradually lowered to the baseline level | Can burst above the baseline even when the CPU credit balance is zero (for an additional charge) |
-| Intended for | Test and development workloads that need price predictability | Workloads with moderate CPU usage that experience temporary spikes |
-
-For example, a `dax.t3.small` instance receives 24 CPU credits per hour, giving baseline performance equivalent to **20%** of a CPU core, and stores up to **576 CPU credits.** One CPU credit provides the performance of a full CPU core for one minute.
+T2 runs in **standard mode** and T3 runs in **unlimited mode**. For the CPU credit figures and the differences between the modes, see the [DAX T3/T2 burstable instances](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html) documentation.
 
 > — Source: [DAX T3/T2 burstable instances](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html)
 
@@ -1496,12 +1483,13 @@ Since learners may have the official courseware in front of them, this section g
 | Effect of a filter expression | "Combining the two gives you a refined dataset without reading more items than necessary" | DynamoDB calculates capacity from **item size**, not the amount of data returned, and consumed capacity is the same whether or not a `FilterExpression` is used. The same applies to `Scan`. What reduces the amount read is `KeyConditionExpression`, `Limit`, and secondary indexes | [Query API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) |
 | Condition expression syntax | `--condition-expression "Favorite NOT yes"` | In the condition expression grammar, `NOT` is a **logical operator that negates a single condition**, so it cannot be used as a binary comparison, and a value such as `yes` cannot be a literal and must be passed as an expression attribute value. The values file must also contain the value the condition needs | [Condition and filter expressions, operators, and functions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html) |
 | `@DynamoDbPartition` | The partition key annotation in the code | No such name exists in the official data class annotation list. The correct name is **`@DynamoDbPartitionKey`** | [Data class annotations](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html) |
-| `ddb.createTable("Notes")` | Passes a string literal | `DynamoDbClient.createTable` has only overloads that take a request object or a builder `Consumer`, so pass a `CreateTableRequest` | [Create a DynamoDB table if needed (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
+| `ddb.createTable("Notes")` | Passes a string literal | `DynamoDbClient.createTable` has only overloads that take a request object or a builder `Consumer`, so pass a `CreateTableRequest` | [Create a DynamoDB table if needed (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html), [DynamoDbClient (Java 2.x API)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/dynamodb/DynamoDbClient.html) |
 | `waitUntilTableExists("Notes")` | Passes a string literal | The official example uses `waiter.waitUntilTableExists(b -> b.tableName("Notes").build())`, passing a builder that constructs a `DescribeTableRequest` | [Create a DynamoDB table if needed (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
 | `NoteId` attribute type | The examples alternate between `S` and `N` | Valid `AttributeType` values are `S`, `N`, and `B`, so either is syntactically possible, but two definitions cannot coexist for one `Notes` table. Since the CLI examples use `N`, this material standardizes on `N` | [AttributeDefinition](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeDefinition.html) |
 | .NET code typos | `AttributeName = "NoteId",I` and `},,` | A stray character and a duplicated comma mean the code does not compile. These are code typos, so the code was corrected without an AWS documentation source | — (see [Section 9.5](#95-items-we-could-not-verify)) |
 | query CLI JSON | `'{":userid":{"S":"StudentA"}'` | A missing closing brace makes JSON parsing fail | — (see [Section 9.5](#95-items-we-could-not-verify)) |
-| Enhanced client example | Mixed class names, `setNoteId(Integer)`, `note.setNodeId("9")` | Class names are inconsistent; the field and getter are `String` while only the setter is `Integer`, so it does not compile; and `setNodeId` is a nonexistent method | — (see [Section 9.5](#95-items-we-could-not-verify)) |
+| Enhanced client example | Mixed class names, `setNoteId(Integer)`, `note.setNodeId("9")` | Class names are inconsistent; the field and getter are `String` while only the setter is `Integer`, so it does not compile; and `setNodeId` is a nonexistent method. This material unified `NoteId` as `N`, so the field, getter, and setter are all `Integer` and the call is `note.setNoteId(9)` | — (see [Section 9.5](#95-items-we-could-not-verify)) |
+| Keys in the .NET document model `GetItem` and `Update` example | `table.GetItem(StudentA, config);` and `note["UserId"] = StudentB; // primary key` followed by `table.Update(note);` | The `Notes` table has a composite primary key (`UserId`, `NoteId`). The `GetItem` and `UpdateItem` APIs say that for a composite primary key you must provide values for both the partition key and the sort key. The courseware code passes only the partition key, so this material adds the sort key (`11`, `23`). The `note["Favorite"] = null;` line of the courseware code is kept as is, and we could not confirm its behavior ([Section 9.5](#95-items-we-could-not-verify)) | [GetItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html), [UpdateItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html) |
 | `CreateTableResult` | `CreateTableResult result = ddb.createTable(request);` | The AWS SDK for Java 2.x return type is **`CreateTableResponse`**, with `tableDescription()` returning the table properties. `CreateTableResult` is the 1.x class name, so this line does not compile in 2.x code | [CreateTableResponse (Java 2.x)](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/dynamodb/model/CreateTableResponse.html) |
 
 ### 9.2 Changed Behavior and Defaults
@@ -1510,7 +1498,7 @@ Since learners may have the official courseware in front of them, this section g
 |---|---|---|---|
 | Provisioned throughput decreases | "You can decrease up to four times per day, at any time" | A day (UTC) starts with 4 decreases and **1 is replenished each hour**, with a maximum of 4 available at any time, allowing up to **27** over 24 hours. Table and GSI limits are decoupled, but if a single request decreases both and either exceeds its limit the entire request is rejected | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | Capacity mode switching | "You can switch read/write capacity mode once every 24 hours" | Provisioned → on-demand is limited to **four times in a 24-hour rolling window**; on-demand → provisioned can be done **at any time** | [Considerations when switching capacity modes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html) |
-| Capacity at table creation | "You must provision the table's capacity when you create a table using the AWS CLI or an AWS SDK" | `BillingMode` on `CreateTable` is not required, and with `PAY_PER_REQUEST` you cannot specify `ProvisionedThroughput`. The documentation describes on-demand as the **default and recommended throughput option** and provisioned as suited to steady workloads with predictable growth. Calling `createTable()` without a builder on the enhanced client sets the billing mode to on-demand | [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
+| Capacity at table creation | "You must provision the table's capacity when you create a table using the AWS CLI or an AWS SDK" | `BillingMode` on `CreateTable` is not required, and with `PAY_PER_REQUEST` you cannot specify `ProvisionedThroughput`. The documentation describes on-demand as the **default and recommended throughput option** and provisioned as suited to steady workloads with predictable growth. Calling `createTable()` without a builder on the enhanced client sets the billing mode to on-demand | [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
 | .NET synchronous methods | `client.CreateTable` / `UpdateTable` / `DeleteTable` / `ListTables` | The current official .NET (v4) DynamoDB code examples use **asynchronous methods** (`CreateTableAsync` and so on) and specify `BillingMode.PAY_PER_REQUEST`. Service clients in the .NET 8 and later builds and in the .NET Standard 2.0 build support only asynchronous calls, while the .NET Framework 4.7.2 build supports both synchronous and asynchronous calls | [CreateTable code examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html), [.NET v4 supported platforms](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html) |
 | ElastiCache engines | "Server nodes compliant with the Memcached or Redis protocol" | **Valkey, Memcached, and Redis OSS** — three engines. In addition to node-based clusters there is a **serverless cache** format | [What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) |
 
@@ -1526,24 +1514,24 @@ Since learners may have the official courseware in front of them, this section g
 |---|---|---|---|
 | PartiQL | The courseware covers only the classic APIs, leaving the SQL-compatible query path blank | A SQL-compatible query language. `ExecuteStatement`, `BatchExecuteStatement`, `ExecuteTransaction`. Runs from the console, NoSQL Workbench, CLI, and APIs. DynamoDB supports only a subset and does not support Amazon Ion | [PartiQL for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html) |
 | Transactions | All-or-nothing across multiple items or tables is sometimes needed but absent from the courseware | `TransactWriteItems` (up to 100 actions, 100 distinct items, 4 MB request size) and `TransactGetItems` (up to 100 actions, 4 MB aggregate item size). Actions are `Put`, `Update`, `Delete`, `ConditionCheck`. No index targets, no duplicate items, 10-minute client token, `TransactionCanceledException`, serializable isolation | [DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) |
-| Secondary index quotas | The count and size limits you hit when designing indexes are absent from the courseware | Up to 5 LSIs per table; default quota of 20 GSIs per table (adjustable). Projected attributes limited to 100 across all indexes (`INCLUDE` only). LSIs have a 10 GB limit per partition key value | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
+| Secondary index quotas | The count and size limits you hit when designing indexes are absent from the courseware | Up to 5 LSIs per table; default quota of 20 GSIs per table (adjustable). Projected attributes limited to 100 across all indexes (`INCLUDE` only). LSIs have a 10 GB limit per partition key value | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [Local secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html) |
 | Consistency difference between GSI and LSI | Specifying a strongly consistent read on a GSI errors, a trap worth stating | GSIs support eventually consistent reads only; specifying `ConsistentRead=true` raises `ValidationException` | [Query API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) |
-| Other table quotas | The courseware links only, leaving the actual limits unknown | Binary units (1 KB = 1024 B), no table size limit, initial quota of 2,500 tables per account per Region, 40,000/40,000 throughput per table, 80,000/80,000 provisioned per account | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
+| Other table quotas | The courseware links only, leaving the actual limits unknown | No table size limit, 40,000/40,000 throughput per table, 80,000/80,000 provisioned per account. Binary units and the number of tables per account per Region are in Module 7 (Sections 3.4 and 3.7) | [DynamoDB quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | Values for burst and adaptive capacity | The courseware mentions the concept only, without concrete values | Burst retains up to five minutes (300 seconds) of unused capacity. Adaptive capacity is automatic and free. Partition limits are 3,000 reads and 1,000 writes. Item collections are not split when an LSI exists | [Burst and adaptive capacity](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html) |
-| On-demand initial throughput | You need the instant-accommodation range and throttling conditions of on-demand scaling | New on-demand tables sustain 4,000 writes and 12,000 reads per second immediately, and instantly accommodate double the previous peak. Maximum throughput settings bound costs | [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
+| On-demand instant accommodation range | You need the instant-accommodation range and throttling conditions of on-demand scaling | Instantly accommodates double the previous peak. Maximum throughput settings bound costs. The initial throughput figures for new tables are in Section 3.7 of Module 7 | [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
 | `CreateTable` asynchronous behavior | You need to know why reads and writes fail right after creation | `CREATING` → `ACTIVE`, reads and writes only on `ACTIVE`. Table names unique within a Region; only one table with secondary indexes can be `CREATING` at a time | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
 | `BatchWriteItem` details | Batch write atomicity, retries, and limits come up often in practice but are absent from the courseware | The difference between 400 KB once stored and the JSON representation in transit, `UnprocessedItems` plus exponential backoff, no per-request conditions, key length limits (partition 2,048 B, sort 1,024 B) | [BatchWriteItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) |
 | `BatchGetItem` details | Not knowing partial results and no ordering throws off batch-read logic | `ValidationException` beyond 100 items, partial results when more than 1 MB per partition is requested, `UnprocessedKeys`, no ordering guarantee, `ValidationException` on duplicate keys | [BatchGetItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) |
 | `ScannedCount` and `Count` for `Scan` | Distinguishing the two counters lets you diagnose an inefficient scan | `ScannedCount` is the pre-filter evaluated count and `Count` the post-filter count; a large former with a small latter is inefficient. Scanning an LSI consumes base table capacity, and a GSI consumes index capacity | [Scan documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
 | Parallel scan segment assignment | You need to know why adding segments does not always speed things up | Segments are assigned by partition key hash, so the same partition key always lands in the same segment. Distribution can be uneven, so more segments do not guarantee better performance | [Scan documentation — Parallel scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
-| The three interfaces in Java 2.x | The courseware presents only the enhanced client, leaving the other two blank | Low-level / enhanced client / Document (`EnhancedDocument`, `fromJson`, `toJson`). `@DynamoDbImmutable` for immutable classes. `queryPaginator` and `scanPaginator` for automatic pagination | [Programming DynamoDB with the AWS SDK for Java 2.x](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ProgrammingWithJava.html) |
+| The three interfaces in Java 2.x | The courseware presents only the enhanced client, leaving the other two blank | Low-level / enhanced client / Document (`EnhancedDocument`, `fromJson`, `toJson`). `@DynamoDbImmutable` for immutable classes | [Programming DynamoDB with the AWS SDK for Java 2.x](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ProgrammingWithJava.html) |
 | Enhanced client annotation list | Annotations for auto-generation and versioning are useful in practice but absent from the courseware | `@DynamoDbAtomicCounter`, `@DynamoDbAutoGeneratedTimestampAttribute`, `@DynamoDbAutoGeneratedUuid`, `@DynamoDbVersionAttribute`, `@DynamoDbUpdateBehavior`, `@DynamoDbFlatten`, and more. Attribute annotations go on the getter or the setter, not both | [Data class annotations](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html) |
 | Enhanced client attribute naming rule | You need to know the trap of table attribute names starting lowercase | Tables generated from a data class have attribute names beginning with a lowercase letter. Use `@DynamoDbAttribute(NAME)` to begin with an uppercase letter | [Create a DynamoDB table if needed (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
 | Optimistic locking in the .NET object persistence model | A means of preventing concurrent update conflicts, absent from the courseware | Supports optimistic locking to ensure you have the latest copy of the item you are about to update | [.NET object persistence model](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DotNetSDKHighLevel.html) |
 | DAX handling of strongly consistent reads | Not knowing strongly consistent reads are not cached leads to misunderstanding | Strongly consistent reads pass through to DynamoDB and are **not cached.** DAX does not recognize table management operations | [DAX: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html) |
 | The two DAX caches | Knowing the item and query caches are independent is needed to understand cache behavior | The item cache (TTL 5 minutes by default) and the query cache are separate and operate independently. Item cache writes do not affect the query cache. LRU is always enabled | [DAX: How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html) |
-| DAX cluster configuration | The courseware covers DAX only conceptually, without the real configuration values | Up to 11 nodes per cluster (1 primary + 10 replicas), at least 3 nodes across AZs for production, 500 tables per cluster, TCP port 8111, `dax://` and `daxs://` endpoints, parameter groups | [DAX cluster components](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html) |
-| DAX node types | The instance families and modes needed for cluster sizing are absent from the courseware | Fixed performance (R4, R5, R7) and burstable (T2 standard mode, T3 unlimited mode). `dax.t3.small` gets 24 credits per hour, 20% baseline, up to 576 credits | [DAX T3/T2 burstable instances](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html) |
+| DAX cluster configuration | The courseware covers DAX only conceptually, without the real configuration values | Up to 11 nodes per cluster (1 primary + 10 replicas), at least 3 nodes across AZs for production, 500 tables per cluster, interacts only with tables in the same Region, automatic failover when the primary fails | [DAX cluster components](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html) |
+| DAX node types | The instance families and modes needed for cluster sizing are absent from the courseware | Fixed performance (R4, R5, R7) and burstable (T2 standard mode, T3 unlimited mode). CPU credit figures are in the documentation | [DAX T3/T2 burstable instances](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html) |
 | DAX operational constraints | You need the platform, hit-rate, and encryption premises to judge adoption | EC2-VPC only, best above a 90% cache hit rate, top-level attribute name metadata retained indefinitely, encryption at rest and in transit supported, Go, Java, Node.js, Python, and .NET supported | [DAX overview](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html) |
 | GSI and LSI comparison | You need query scope, throughput, and projection differences to choose an index type, and Module 7 points to this module for the comparison | A GSI queries the whole table; an LSI queries the single partition of the given partition key value. Throughput: a GSI has its own settings per index, an LSI shares the base table's. Attributes not projected: not requestable on a GSI, fetched automatically on an LSI. A GSI can be added or deleted later; an LSI only when the table is created | [Secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html) |
 | Meaning of `LastEvaluatedKey` | Reading the key as "matching items remain" goes wrong when you use a filter | A non-empty key only means the request stopped at a page boundary (1 MB or `Limit`); it is not a guarantee that matching items remain. With a filter, a page with zero matching items can still include the key, and the end is known only when the key is empty | [Paginating table query results](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html) |
@@ -1565,16 +1553,17 @@ We record these honestly. Confirm them before stating them definitively in class
 | Item | Status |
 |---|---|
 | The value applied when `BillingMode` is omitted from `CreateTable` | Two things were confirmed: that `BillingMode` is not a required parameter of `CreateTable` (CreateTable API documentation), and that on-demand is described as "the default and recommended throughput option" (on-demand capacity mode documentation). However, **we did not find a sentence stating which value applies when `BillingMode` is omitted entirely from an API call.** That calling `createTable()` without a builder on the enhanced client yields on-demand was confirmed in the Java developer guide, but that is SDK high-level behavior and cannot be assumed identical to the API default. In practice it is safer to **state `BillingMode` explicitly** |
-| The full list of DAX node types and their specifications | The existence of the fixed performance family (R4, R5, R7) and the burstable family (T2, T3), the mode difference between them, and the `dax.t3.small` credit figures were confirmed in the DAX T3/T2 documentation. **The full list of available node types is pointed to the pricing page by the documentation and was not retrieved for this document.** Check the pricing page directly when sizing a cluster |
+| The full list of DAX node types and their specifications | The existence of the fixed performance family (R4, R5, R7) and the burstable family (T2, T3), and the mode difference between them were confirmed in the DAX T3/T2 documentation. **The full list of available node types is pointed to the pricing page by the documentation and was not retrieved for this document.** Check the pricing page directly when sizing a cluster |
 | The DAX client distribution site | The DAX documentation notes that clients for various languages are available on a separate distribution site. That site is an HTTP-only address and is not on this project's list of citable domains, so **it was not retrieved.** Only the fact that the documentation links to it was confirmed |
 | .NET code typos (`,I`, `},,`) | Notation errors that prevent compilation. These are not the kind of fact you verify against AWS documentation but code typos, so only the code was corrected and no source citation was attached |
 | The missing closing brace in the query CLI | Not a documentation verification target for the same reason. It is a notation error that breaks JSON parsing, and only the brace was restored |
-| Name and type inconsistencies in the enhanced client example | The mixed class names, the `setNoteId(Integer)` type mismatch, and the `setNodeId` typo are all internal code inconsistencies. They are not verifiable against external documentation, so only the names and types were aligned |
+| Name and type inconsistencies in the enhanced client example | The mixed class names, the `setNoteId(Integer)` type mismatch, and the `setNodeId` typo are all internal code inconsistencies. They are not verifiable against external documentation, so only the names and types were aligned. However, we found no documentation sentence stating that the enhanced client stores an `Integer` as DynamoDB `N` (the developer guide says only that default converters exist for types such as `Integer` and `String`). We also could not confirm directly in the documentation the numeric overload used in `Key.builder().sortValue(9)`. The `Integer` mapping in Sections 7.2 and 7.3 is a code choice aligned with the table's `N` definition, not a conversion rule confirmed in the documentation |
 | Whether `NoteId` should be defined as `S` or `N` | We confirmed that valid `AttributeType` values are `S`, `N`, and `B` and that primary key attributes must be string, number, or binary. **Which one is the "correct" design for this application cannot be determined from AWS documentation.** This material chose `N` on the majority evidence that the CLI examples use `N` |
 | Whether the .NET document model still supports synchronous methods | The .NET examples in this document use `GetItemAsync` and `UpdateItemAsync`, matching the official .NET (v4) DynamoDB code examples that use async. The v4 supported-platforms documentation says service clients also support synchronous calls in the .NET Framework 4.7.2 build, but **we did not separately confirm whether the document model's `Table` class exposes synchronous `GetItem` and `Update`.** The document model documentation names the provided methods as `PutItem`, `GetItem`, and `DeleteItem` |
+| The `config` overload of `GetItemAsync` in the .NET document model | The AWS SDK for .NET (v4) developer guide example shows only the `GetItemAsync(hashKey, rangeKey)` form that takes a hash key and a range key. **We could not confirm the signature of an overload such as `GetItemAsync(hashKey, rangeKey, config)` that also takes a `GetItemOperationConfig`.** The Section 7.4 example uses this form to keep the `config` of the courseware code |
 | Lab 3 workflow | The original material has only a diagram with no text. There was no source text to summarize, so this material does not cover it |
 | Write capacity consumed by a failed conditional write | The Working with items page (based on the existing item size, 1 when no item exists) and the read and write operations page (the existing item or the new item being attempted, with a 310 KB example) describe it differently. **We could not determine from the documentation which is the current behavior.** Section 6.2 sets the two descriptions side by side and asserts only what they share: the amount depends on item size |
 | Whether `UpdateItem` can change primary key attributes | We confirmed that `Key` must include all primary key attributes, but **we did not find a sentence stating that primary key attributes cannot be updated.** Section 6.1 does not make that statement |
-| Behavior of `note["Favorite"] = null;` in the .NET document model | The document model documentation says only that `DynamoDBNull` is used for the null type and that empty strings of string type are dropped from write requests. **We could not confirm in the documentation whether assigning null deletes the attribute.** Section 7.4 points to `REMOVE` as the way to remove an attribute |
+| Behavior of `note["Favorite"] = null;` in the .NET document model | The document model documentation says only that `DynamoDBNull` is used for the null type and that empty strings of string type are dropped from write requests. **We could not confirm in the documentation whether assigning null deletes the attribute.** Section 7.4 keeps this line of the courseware code with a comment that its behavior is unconfirmed, and points to `REMOVE` as the way to remove an attribute |
 | Empty-value wording for `PutRequest` in the `BatchWriteItem` documentation | For the `Item` of a `PutRequest`, the `BatchWriteItem` documentation says attribute values must not be null, string and binary values must have a length greater than zero, and sets must not be empty. That differs from the `PutItem` documentation, which allows empty string and binary values on non-key attributes. **We could not confirm which is the current behavior for batch writes** |
-| Multi-attribute keys on a GSI | The `CreateTable` documentation says each GSI supports up to 4 partition keys and up to 4 sort keys. We did not confirm when it was introduced or how to query it, so it is not reflected in the table in Section 2.4 |
+| Multi-attribute keys on a GSI | The `CreateTable` documentation says each GSI supports up to 4 partition keys and up to 4 sort keys. We confirmed that the DynamoDB document history has a "Multi-attribute keys for secondary indexes" entry dated April 16, 2026. We did not confirm how to query it, and Module 7 N.4 covers this feature from the same `CreateTable` documentation, so it is not reflected in the table in Section 2.4 |
