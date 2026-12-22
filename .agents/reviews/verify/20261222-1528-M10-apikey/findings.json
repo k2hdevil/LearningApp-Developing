@@ -1,0 +1,20 @@
+{
+  "module": "M10",
+  "commit": "c7c41dc",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 3},
+  "findings": [
+    {"severity": "note", "code": "R3", "file": "webapp/public/content/M10-Gateway_Summary.md",
+     "line": 136, "quote": "문서는 API 액세스를 제어하는 인증·권한 부여에 API 키를 쓰지 말라고 안내하며, 액세스 제어에는 IAM 역할, Lambda 권한 부여자, Amazon Cognito 사용자 풀을 쓰라고 합니다",
+     "evidence": "webapp/public/content/M10-Gateway_Summary.md:1178, :1398 (en 같은 줄)",
+     "suggestion": "유지. 한 문장이고 7.6절 상호 참조가 있어 반복 비용이 작다."},
+    {"severity": "note", "code": "record-duplicate", "file": "pipeline/facts/citations/M10.json",
+     "line": null, "quote": "apikey-not-for-authn-authz",
+     "evidence": "pipeline/facts/citations/M10.json usage-plans-api-keys (같은 URL, 같은 두 절, 같은 모범 사례 문장)",
+     "suggestion": "고치지 않아도 된다. 정리한다면 재집계 때 기존 항목으로 합치고 README 수치를 함께 맞춘다."},
+    {"severity": "note", "code": "L6-hold", "file": "webapp/public/content/en/M10-Gateway_Summary.md",
+     "line": 104, "quote": "The documentation does not recommend one over the other; it tells you to choose based on which features you need.",
+     "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html ; ko 104행 '문서는 필요한 기능 유무로 고르라고 안내합니다'",
+     "suggestion": "판단 보류, 이번 변경 범위 밖. 영어 윤문 때 ko에 맞춰 앞 구절을 빼는 것을 검토."}
+  ]
+}

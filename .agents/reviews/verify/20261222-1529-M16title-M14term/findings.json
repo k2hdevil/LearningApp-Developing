@@ -1,0 +1,32 @@
+{
+  "module": "M16+M14",
+  "scope": "일관성만",
+  "commit": "c7c41dc",
+  "target_commits": ["0490339", "41c5725", "950c9b6"],
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 0, "note": 3},
+  "machine_checks": {
+    "validate": "34개 대상 검사 완료 · 통과 34 · 실패 0",
+    "check_parity": "17개 모듈 · 일치 17 · 불일치 0",
+    "check_consistency": "집계 검사: 불일치 0건"
+  },
+  "findings": [
+    {"severity": "note", "code": "C6", "file": ".kiro/agents/content-builder.md",
+     "line": 5, "quote": "교재 이후 신규 기능 추가",
+     "evidence": "M16 제목 인용이 아니라 재검증 작업 내용을 설명하는 일반 문구",
+     "suggestion": "고치지 않아도 됨. 원하면 메인 에이전트가 '교재에 없는 기능 추가'로 변경(.kiro는 builder 범위 밖)"},
+    {"severity": "note", "code": "C6", "file": ".kiro/skills/no-ai-slop/SKILL.md",
+     "line": 31, "quote": "sees what changed since the courseware",
+     "evidence": "영어 윤문 스킬의 목표 서술, M16 제목 인용 아님",
+     "suggestion": "고치지 않아도 됨"},
+    {"severity": "note", "code": "C6", "file": "_workspace/m14-diagrams/00_source.ko.md",
+     "line": 556, "quote": "월 클럭 창",
+     "evidence": ".gitignore:68 (_workspace/ 무시), 이전 작업 사본",
+     "suggestion": "게시물 영향 없음. 다음 작업 입력은 현재 본문에서 새로 만들 것"}
+  ],
+  "deferred": [
+    {"code": "C6", "item": "README 모듈 표 M16 🆕 vs M16 H1·내비게이션 🆕 없음",
+     "reason": "변경 전(153a31e)부터 같은 표기이고 사용자가 🆕 표기 현행 유지로 결정"}
+  ],
+  "unverifiable": []
+}
