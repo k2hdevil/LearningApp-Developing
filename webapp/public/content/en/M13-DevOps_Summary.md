@@ -1583,17 +1583,11 @@ The standard workflow has four steps. **As a production path those four steps ar
 
 The four steps as a flow:
 
-```text
-sam init  ─▶  sam build  ─▶  sam local invoke  ─▶  sam deploy --guided
-  init         build            local test              deploy
-```
+![The standard AWS SAM workflow: sam init, sam build, sam local invoke, then sam deploy --guided](/diagrams/m13-sam-workflow.en.png)
 
 After the deploy step, the flow from template to real resources is:
 
-```text
-AWS SAM template  ─▶  AWS CloudFormation  ─▶  change set  ─▶  stack  ─▶  AWS Cloud
-                       (serverless transform)   (pre-deploy review)
-```
+![An AWS SAM template passes through AWS CloudFormation's serverless transform and a change set to become a stack in the AWS Cloud](/diagrams/m13-template-to-cloud.en.png)
 
 🆕 **A successful `sam build` prints the commands to use next.**
 

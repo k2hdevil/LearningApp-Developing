@@ -1578,17 +1578,11 @@ sam remote invoke
 
 네 단계를 흐름으로 보면 이렇습니다.
 
-```text
-sam init  ─▶  sam build  ─▶  sam local invoke  ─▶  sam deploy --guided
-  초기화        빌드              로컬 테스트              배포
-```
+![AWS SAM 표준 워크플로: sam init, sam build, sam local invoke, sam deploy --guided 순서](/diagrams/m13-sam-workflow.ko.png)
 
 배포 단계 이후 템플릿이 실제 리소스가 되기까지의 흐름은 다음과 같습니다.
 
-```text
-AWS SAM 템플릿  ─▶  AWS CloudFormation  ─▶  변경 세트  ─▶  스택  ─▶  AWS 클라우드
-                     (서버리스 변환)         (배포 전 검토)
-```
+![AWS SAM 템플릿이 AWS CloudFormation의 서버리스 변환과 변경 세트를 거쳐 스택이 되고 AWS 클라우드에 배포되는 흐름](/diagrams/m13-template-to-cloud.ko.png)
 
 🆕 **`sam build` 성공 출력은 다음에 쓸 명령을 안내합니다.**
 
