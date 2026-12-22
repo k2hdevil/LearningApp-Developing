@@ -7,7 +7,9 @@ ASCII 원본에서 간선 없이 상자·문구로만 있었으므로 간선 없
 배치 결정:
 - direction="LR". 사용자 → (Cognito, S3, API Gateway) → Lambda → (DynamoDB, Polly) 순으로 놓습니다.
 - MP3 저장(⑦)은 Lambda에서 S3로 되돌아가는 간선이라 constraint="false"로 순위에 관여하지 않게 합니다.
-- 관측, 접근 제어, 배포 노드는 간선이 없으므로 보이지 않는 간선으로 아래쪽에 고정합니다.
+- 관측, 접근 제어, 배포 노드는 간선이 없으므로 Lambda와 같은 열에 세로로 모읍니다(fn에서 보이지 않는 간선 minlen=0).
+  예전에는 이 노드를 minlen 기본값 1의 보이지 않는 간선으로 이어 열이 5개 더 생겼고 PNG 폭이 3,055px 였습니다.
+  지금은 ranksep 0.5, nodesep 0.5로 폭을 1,720px(ko)·1,769px(en)로 줄였습니다(목표 2,200px 이하).
 예시값: 없음.
 """
 from diagrams.aws.compute import LambdaFunction
@@ -21,7 +23,7 @@ from diagrams.aws.security import Cognito, IAM
 from diagrams.aws.storage import SimpleStorageServiceS3Bucket
 from aws_diagram_kit import style as s
 from aws_diagram_kit.labels import bi
-with s.diagram(direction="LR", ranksep="1.6", nodesep="0.7"):
+with s.diagram(direction="LR", ranksep="0.5", nodesep="0.5"):
     user = s.node(Users, "최종 사용자", "End user")
     with s.aws_cloud():
         cognito = s.node(Cognito, "Amazon Cognito\n사용자 풀 + 자격 증명 풀", "Amazon Cognito\nUser pool + identity pool")
@@ -45,7 +47,7 @@ with s.diagram(direction="LR", ranksep="1.6", nodesep="0.7"):
     fn >> s.request(bi("⑤ 노트 CRUD", "⑤ Note CRUD")) >> table
     fn >> s.request(bi("⑥ 텍스트→음성", "⑥ Text to speech")) >> polly
     fn >> s.request(bi("⑦ MP3 저장", "⑦ Store MP3"), constraint="false") >> bucket
-    cognito >> s.invisible() >> cw
-    cw >> s.invisible() >> xray
-    xray >> s.invisible() >> iam
-    iam >> s.invisible() >> sam
+    fn >> s.invisible(minlen="0") >> sam
+    sam >> s.invisible(minlen="0") >> iam
+    iam >> s.invisible(minlen="0") >> xray
+    xray >> s.invisible(minlen="0") >> cw
