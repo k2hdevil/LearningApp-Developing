@@ -26,7 +26,7 @@ This module is not a technical module. It is a **course administration module**.
 
 ### Course Objectives
 
-By the end of the course you will be able to do the following three things.
+By the end of the course you will be able to do three things.
 
 | # | Objective |
 |---|---|
@@ -46,7 +46,7 @@ The course assumes you already have the following.
 |---|---|
 | Prerequisite course | Complete AWS Cloud Practitioner Essentials |
 | Prerequisite course | Complete AWS Technical Essentials |
-| Languages | Working knowledge of a top-tier programming language — Python, .NET, Java |
+| Languages | Working knowledge of a top-tier programming language: Python, .NET, Java |
 
 You choose the lab language from **Python · .NET (C#) · Java**. This choice determines the lab IDE and SDK, so it is best settled on the morning of the first day. `.NET` is a platform and `C#` is a language on that platform (see [Section 5.1](#51-courseware-statements-that-do-not-match-the-facts)).
 
@@ -57,13 +57,13 @@ Both courses still exist under those names. What changed is **how you reach them
 | Course | What we verified |
 |---|---|
 | AWS Cloud Practitioner Essentials | According to an AWS blog post published on June 24, 2025, the course was updated and is now organized as **13 modules** centered on cloud concepts (Module 1 Introduction to the Cloud through Module 13 Well-Architected Solutions). New lessons cover AI, machine learning, and data analytics, and the update added instructor demos in the AWS Management Console plus "Cloud in Real Life" segments. It is taken on AWS Skill Builder and is also available on Coursera and edX |
-| AWS Technical Essentials | Covers the fundamental concepts of compute, database, storage, networking, monitoring, and security. The classroom course is one day and includes six labs in a live AWS environment; the self-paced digital course is four hours. Note that the blog post we verified this from was **published in June 2021**, so it does not guarantee the course structure as of today |
+| AWS Technical Essentials | Covers the fundamental concepts of compute, database, storage, networking, monitoring, and security. The classroom course is one day and includes six labs in a live AWS environment; the self-paced digital course is four hours. Note that the blog post we verified this from was **published in June 2021**, so it does not guarantee the current course structure |
 
 > — Source: [Step into the cloud: The new AWS Cloud Practitioner Essentials is here!](https://aws.amazon.com/blogs/training-and-certification/new-aws-cloud-practitioner-essentials/)
 
 > — Source: [Propel your technical career with AWS Technical Essentials course](https://aws.amazon.com/blogs/training-and-certification/propel-your-technical-career-with-aws-technical-essentials-course/)
 
-**Where the course pages live.** The classroom course pages on `aws.amazon.com` now **move you to AWS Skill Builder.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) all redirect (HTTP 301) to the course page on Skill Builder, and that page answers with HTTP 200. We verified the response code and the redirect target, and no further: these pages are client-rendered, so we could not read their body (see [Section 5.5](#55-items-we-could-not-verify)).
+**Where the course pages live.** The classroom course pages on `aws.amazon.com` now **move you to AWS Skill Builder.** [AWS Cloud Practitioner Essentials](https://aws.amazon.com/training/classroom/aws-cloud-practitioner-essentials/) · [AWS Technical Essentials](https://aws.amazon.com/training/classroom/aws-technical-essentials/) · [Developing on AWS](https://aws.amazon.com/training/classroom/developing-on-aws/) all redirect (HTTP 301) to the course page on Skill Builder, and that page answers with HTTP 200. We verified only the response code and the redirect target: these pages are client-rendered, so we could not read their body (see [Section 5.5](#55-items-we-could-not-verify)).
 
 ---
 
@@ -83,7 +83,7 @@ This is the application you build up through the labs over three days.
 
 ### 3.2 What Makes Up the Architecture
 
-These are the elements in the full architecture diagram. You see the same drawing again on the last afternoon of the course.
+These are the elements in the full architecture diagram. You see the same drawing again on the first and last days of the course.
 
 | Category | Elements |
 |---|---|
@@ -96,7 +96,7 @@ These are the elements in the full architecture diagram. You see the same drawin
 
 ### 3.3 What Each Service Does Now 🆕
 
-Here is a one-line summary of each service above, based on current official documentation. Later modules cover them one by one, so for now just get a feel for the role each one plays in the whole picture. Three of them have moved or widened since the class (see [Section 3.4](#34-three-things-that-have-changed-since-the-class)).
+Here is a one-line summary of each service above, based on current official documentation. Later modules cover them one by one, so for now just get a feel for the role each one plays in the whole picture. Three of them have moved or widened since the class (see [Section 3.4](#34-three-points-that-differ-now)).
 
 | Service | What the current documentation says | Source |
 |---|---|---|
@@ -106,9 +106,9 @@ Here is a one-line summary of each service above, based on current official docu
 | AWS Security Token Service (AWS STS) | Creates a new session with **temporary security credentials** that include an access key pair and a session token. Session permissions are the intersection of the role's policies and the session policies | [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) |
 | Amazon Cognito | An **identity platform** for web and mobile apps. Made up of user pools (authentication and authorization) and identity pools (temporary credentials for AWS resource access); each works independently of the other | [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) |
 | Amazon API Gateway | A service for creating, publishing, maintaining, monitoring, and securing **REST, HTTP, and WebSocket APIs** at any scale | [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
-| AWS Lambda | A serverless compute service that runs code without provisioning or managing servers. What changed is in [Section 3.4](#34-three-things-that-have-changed-since-the-class) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| AWS Lambda | A serverless compute service that runs code without provisioning or managing servers. What changed is in [Section 3.4](#34-three-points-that-differ-now) | [What is AWS Lambda?](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
 | Amazon Polly | A cloud service that converts text into lifelike speech. You pay only for the text you synthesize, and caching and replaying generated speech costs nothing extra | [What Is Amazon Polly?](https://docs.aws.amazon.com/polly/latest/dg/what-is.html) |
-| AWS X-Ray | Traces the requests an application handles. What changed is in [Section 3.4](#34-three-things-that-have-changed-since-the-class) | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
+| AWS X-Ray | Traces the requests an application handles. What changed is in [Section 3.4](#34-three-points-that-differ-now) | [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html) |
 | Amazon CloudWatch | Monitors AWS resources and applications in real time. Metrics, alarms, and dashboards, APM, infrastructure monitoring, logs, and OpenTelemetry support | [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 | AWS Serverless Application Model (AWS SAM) | An **open-source framework** for building serverless applications with infrastructure as code. Made up of the AWS SAM CLI and the AWS SAM template, an extension of CloudFormation | [What is the AWS Serverless Application Model (AWS SAM)?](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) |
 | AWS CloudFormation | Models and provisions AWS resources from templates. The documentation body uses `CloudFormation` without the prefix | [What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
@@ -116,7 +116,7 @@ Here is a one-line summary of each service above, based on current official docu
 
 > — Source: [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
 
-### 3.4 Three Things That Have Changed Since the Class 🔄
+### 3.4 Three Points That Differ Now 🔄
 
 These are the points that trip you up when you redo a lab or carry the work into production.
 
@@ -173,7 +173,7 @@ Diagram fragment: developer → AWS software development kit (AWS SDK) → Amazo
 | Lab 3 | Developing Solutions with Amazon DynamoDB | Configure a DynamoDB database to store data for the web application |
 | Module 9 | Processing Your Application Logic | Compare the feature sets and use cases of the available AWS compute solutions. Build an AWS Lambda function to store the web application's data in DynamoDB |
 
-Diagram fragment: DynamoDB inside the AWS Cloud — Notes table and global secondary index, data query and access.
+Diagram fragment: DynamoDB inside the AWS Cloud (Notes table and global secondary index, data query and access).
 
 ### 4.4 Day 2 Afternoon
 
@@ -208,7 +208,7 @@ On this site, modules 11 and 12 are titled "Building a Modern Application" and "
 
 Diagram fragment: the same set of labels as the full Pollynotes architecture from Section 3. The last half day returns to the picture you started with.
 
-**The trace view for lab 7 is also available in the CloudWatch console under `X-Ray traces` → `Trace Map`.** 🔄 AWS is no longer developing the X-Ray console (see [Section 3.4](#34-three-things-that-have-changed-since-the-class)).
+**The trace view for lab 7 is also available in the CloudWatch console under `X-Ray traces` → `Trace Map`.** 🔄 AWS is no longer developing the X-Ray console (see [Section 3.4](#34-three-points-that-differ-now)).
 
 > — Source: [Use a console (X-Ray)](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html)
 
@@ -262,7 +262,7 @@ There are no **end-of-support** items in this module.
 
 ### 5.5 Items We Could Not Verify
 
-Left here honestly. Check these before stating them as fact in class.
+These items are listed as unverified. Check these before stating them as fact in class.
 
 | Item | Status |
 |---|---|
