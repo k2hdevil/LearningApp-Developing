@@ -188,7 +188,7 @@ The AWS SDKs let your application use AWS services in your preferred programming
 | Built-in resilience | Retry, error, and timeout logic |
 | Pagination support | Use a paginator in a single line. You do not write the continuation-token, loop, and multiple-API-call logic yourself |
 
-In short: **familiar tools + efficiency + consistency.**
+The benefits come down to **familiar tools, efficiency, and consistency.**
 
 ### 3.2 The AWS SDKs by Language and Their Support Status 🔄
 
@@ -260,7 +260,7 @@ Dependencies (OS, language runtimes, third-party libraries) are supported for **
 
 High-level API classes provide methods to retrieve data about a resource, invoke actions on it, and retrieve links to other related resources. For example, when uploading a file to an S3 bucket, the high-level API looks at the file size and decides whether to upload in a single operation or in multiple parts.
 
-> **🔄 Important**: The high-level resource API is easy to reach for out of simplicity, but **the AWS Python SDK team has no plans to add new features to the boto3 resource interface.** The existing interface keeps working for the boto3 lifecycle, but the latest service features are delivered through the **client interface**. Write new code against the client interface.
+> **🔄 Important**: The high-level resource API is easy to reach for out of simplicity, but **the AWS Python SDK team has no plans to add new features to the boto3 resource interface.** The existing interface keeps working for the boto3 lifecycle, but, as of the documentation checked on December 22, 2026, the latest service features are delivered through the **client interface**. Write new code against the client interface.
 >
 > 🆕 An additional constraint: **resource instances are not thread-safe.** Do not share them across threads or processes; create a new session and resource per thread.
 >
@@ -268,7 +268,7 @@ High-level API classes provide methods to retrieve data about a resource, invoke
 
 ### 3.5 Example: Connecting to a Service with an API (Python)
 
-Low-level API (recommended) — list the objects in a bucket
+Low-level API (recommended): list the objects in a bucket
 
 ```python
 # The return type is a dict. Retrieving the objects themselves needs additional API calls.
@@ -279,7 +279,7 @@ def listClient():
         print(content['Key'], content['LastModified'])
 ```
 
-High-level API — list the objects in a bucket 🔄
+High-level API: list the objects in a bucket 🔄
 
 ```python
 # A resource represents an object-oriented interface to AWS. It provides a higher
@@ -362,7 +362,7 @@ You can download the AWS CLI from the [AWS Command Line Interface web page](http
 
 ### 4.2 AWS CLI v1 and v2 🆕
 
-Which version you install matters.
+Behavior and features differ depending on which AWS CLI version you install.
 
 | Item | AWS CLI v1 | AWS CLI v2 |
 |---|---|---|
@@ -472,7 +472,7 @@ Credentials have a **recommended order**, and IAM user long-term credentials are
 
 #### 🆕 The aws configure family of commands
 
-It is not just `aws configure`; there are several subcommands.
+`aws configure` has several subcommands.
 
 | Command | Use |
 |---|---|
@@ -556,7 +556,7 @@ AWS deprecates a runtime when a major component reaches end of community long-te
 | **Synchronous / Blocking** | The client makes a request and waits for the command to complete. It blocks program progress until it receives a response from the service |
 | **Asynchronous / Non-Blocking** | The client makes a request but does not wait for completion. It returns control before the service returns a response, which is effective for long-latency operations |
 
-In an asynchronous call, the application receives a response indicating the **request was received**, and does not know right away whether it will succeed. So you need a way to retrieve the response when it is ready or to check for failure, and it assumes error and retry resilience is built into the client side.
+In an asynchronous call, the application receives a response indicating the **request was received**, and does not know right away whether it will succeed. So you need a way to retrieve the response when it is ready or to check for failure, and error and retry resilience is assumed to live on the client side.
 
 | Service/operation | Call style |
 |---|---|
@@ -736,7 +736,7 @@ Exceptions you meet in Boto3 come from two places.
 | **botocore** | Exceptions defined statically in the botocore package. Related to client-side behavior, configuration, and validation problems. For example `ClientError`, `NoCredentialsError`, `ParamValidationError`, `ProfileNotFound`, `WaiterError` |
 | **AWS services** | Caught with the underlying botocore exception **`ClientError`**. After catching it, parse the response to find details including service-specific exceptions |
 
-Know that beyond `ClientError`, **botocore's own exceptions exist separately** for credentials and parameter validation.
+Beyond `ClientError`, **botocore has its own exceptions** for credentials and parameter validation.
 
 > — Source: [Boto3 Error handling](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html)
 
@@ -797,12 +797,12 @@ Make your system observable. You can enable metrics and logs from the SDK or the
 
 ### 6.1 Why Use an IDE
 
-An integrated development environment (IDE) lets you write, run, and debug the code for your application. Having the developer tools you need within a single application improves productivity. Syntax highlighting and autocomplete/hints improve readability, and a compiler or interpreter plus debugging features deepen your understanding of the code.
+An integrated development environment (IDE) lets you write, run, and debug the code for your application. Having the developer tools you need within a single application improves productivity. Syntax highlighting and autocomplete/hints improve readability, and a compiler or interpreter plus debugging features help you understand the code.
 
 An IDE can be installed locally or be cloud-based. Benefits of a cloud-based IDE:
 
 - Access it through a web browser from any computer or OS.
-- Backed by more compute power than a local machine.
+- Run on more compute power than a local machine offers.
 - Quickly spin up a preconfigured development environment.
 - Collaborate with multiple developers on the same code at once.
 - Use platform-specific SDKs.
@@ -847,13 +847,13 @@ With a toolkit you can work with AWS Lambda functions, AWS CloudFormation stacks
 | New customers | **Cannot use it.** You cannot create a new Cloud9 environment in your own account |
 | Alternatives | The AWS IDE toolkits ([Section 6.2](#62-aws-ide-toolkits)) or **AWS CloudShell** |
 
-Know that a lab environment may have Cloud9 deployed, but you cannot create it anew in your own account.
+A lab environment may have Cloud9 deployed, but you cannot create a new Cloud9 environment in your own account.
 
 > — Source: [What is AWS Cloud9?](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html)
 
 ### 6.4 Amazon Q Developer and the End of Support for IDE Plugins 🆕
 
-**AWS will end support for the Amazon Q Developer IDE plugins on April 30, 2027.** For similar capabilities (the latest models and features, including agentic coding, chat, and MCP support), it directs you to Kiro. If you have been using Amazon Q Developer in an IDE, the features you rely on now, such as inline suggestions, chat, and code generation, are all available in Kiro.
+**AWS will end support for the Amazon Q Developer IDE plugins on April 30, 2027.** The documentation checked on December 22, 2026 directs you to Kiro for similar capabilities (the latest models and features, including agentic coding, chat, and MCP support). If you have been using Amazon Q Developer in an IDE, the features you rely on now, such as inline suggestions, chat, and code generation, are all available in Kiro.
 
 The IDEs and features Amazon Q Developer supports until end of support:
 
@@ -886,7 +886,7 @@ Kiro is **AWS's agentic development system**, designed to accelerate software de
 
 #### Spec-driven development
 
-It connects conceptual product requirements with technical implementation details. Three files form the layered understanding that lets an AI agent work intelligently.
+It connects conceptual product requirements with technical implementation details. Three files form a layered understanding that guides the AI agent's work.
 
 | File | Question it answers | Role |
 |---|---|---|
@@ -907,7 +907,7 @@ It connects conceptual product requirements with technical implementation detail
 | Feature | Description |
 |---|---|
 | Agent steering | Creates project-specific intelligence with configuration files that guide behavior and decisions, customizing the AI agent to a domain |
-| Dual operating modes | **Autopilot** — the AI agent completes an entire feature on its own / **Supervised** — a human controls the important decisions |
+| Dual operating modes | **Autopilot**: the AI agent completes an entire feature on its own / **Supervised**: a human controls the important decisions |
 | Model Context Protocol (MCP) | Extends capabilities through specialized modules |
 | Multimodal context handling | Handles context across files, terminal output, and documents for a richer understanding of the codebase |
 
@@ -1017,12 +1017,12 @@ Each item was added because it is needed to understand the development foundatio
 | Added item | Why it was added | Source |
 |---|---|---|
 | The five-phase SDK major version lifecycle | You need to know the support phases to decide which SDK version to start on. Developer Preview → GA (at least 24 months) → Maintenance Announcement (announced at least 6 months ahead) → Maintenance (12 months by default) → End-of-Support | [SDK maintenance policy](https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html) |
-| SigV4a | Added because it is the signing method you meet with multi-Region API requests. An ECDSA-based asymmetric signature that the SDKs and CLI switch to automatically when you invoke functionality that requires multi-Region signing | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
-| AWS CLI v2-only features | Which version you install shapes the lab experience, so we added it. Bundled Python, wizards, auto-prompt, IAM Identity Center authentication, `ddb`, `logs tail`, and so on | [CLI v2 new features](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
+| SigV4a | It is the signing method you meet with multi-Region API requests. An ECDSA-based asymmetric signature that the SDKs and CLI switch to automatically when you invoke functionality that requires multi-Region signing | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
+| AWS CLI v2-only features | Which version you install shapes the lab experience. Bundled Python, wizards, auto-prompt, IAM Identity Center authentication, `ddb`, `logs tail`, and so on | [CLI v2 new features](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
 | Access key prefix distinction | Practical knowledge for telling at a glance whether a credential is long-term or temporary. `AKIA` is long-term, `ASIA` is STS temporary | [Programmatic access](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
 | The `aws wait` command structure | The standard way to wait on an asynchronous operation from the CLI | [Command structure](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-commandstructure.html) |
 | Credential cache locations | To understand the automatic refresh of assume-role and SSO credentials, you need to know the cache locations. `~/.aws/cli/cache` and `~/.aws/sso/cache` | [Configuration and credential file settings](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
-| The list of individual JetBrains toolkit IDEs | Added so you can decide which toolkit to install for which IDE. CLion, GoLand, IntelliJ, WebStorm, Rider, PhpStorm, PyCharm, RubyMine, DataGrip | [AWS Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
+| The list of individual JetBrains toolkit IDEs | Needed to decide which toolkit to install for which IDE. CLion, GoLand, IntelliJ, WebStorm, Rider, PhpStorm, PyCharm, RubyMine, DataGrip | [AWS Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
 | The Amazon Q Developer supported-IDE matrix | You need the per-IDE feature differences of a tool approaching end of support. Inline chat is unsupported on Visual Studio, transformations on Eclipse | [Amazon Q Developer in the IDE](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE.html) |
 | The rationale for spec-driven development | Added to explain why Kiro's approach is valid: a specification separates agent behavior from its author, documentation is produced as a by-product, and the upfront investment is recovered later | [Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsus03-bp03.html) |
 | MCP primitives and benefits | Added so MCP is understood as an actual structure, not a one-line concept. That it is an open protocol introduced by Anthropic, the three primitives Resources, Tools, and Prompts, plus standardization, discoverability, security, maintainability, and scalability | [What is MCP?](https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-deployment-patterns-on-aws/what-is-the-model-context-protocol-mcp.html) |
@@ -1036,7 +1036,7 @@ Each item was added because it is needed to understand the development foundatio
 
 ### 8.5 Items We Could Not Verify
 
-We leave these here honestly. Confirm them before stating anything definitive in class.
+These items could not be confirmed, or were only partly confirmed. Confirm them before stating anything definitive in class.
 
 | Item | Status |
 |---|---|
