@@ -55,7 +55,7 @@
 | 권한 | 모듈 4 |
 | 애플리케이션 저장 및 호스팅 | 모듈 5–6 |
 
-이 모듈부터는 애플리케이션의 데이터 계층을 다룹니다. 애플리케이션 사용자는 하루에 여러 번 노트를 읽고, 추가하고, 업데이트하고, 삭제합니다. DynamoDB는 이러한 상호 작용을 저장할 수 있는 실행 가능한 솔루션을 제공합니다.
+이 모듈부터는 애플리케이션의 데이터 계층을 다룹니다. 애플리케이션 사용자는 하루에 여러 번 노트를 읽고, 추가하고, 업데이트하고, 삭제합니다. DynamoDB에 이러한 상호 작용을 저장할 수 있습니다.
 
 ---
 
@@ -154,7 +154,7 @@ DynamoDB는 DynamoDB 트랜잭션을 통해 ACID를 지원합니다. 여러 항�
 { "UserId": "StudentC", "NoteId": "12", "Note": "Thanks for all…" }
 ```
 
-관계형 표현에서는 `Favorite` 열이 모든 행에 존재하고 값이 없으면 `No`로 채워집니다. NoSQL 표현에서는 **`Favorite` 속성이 필요한 항목에만 존재**합니다. 이것이 "동적 스키마"의 실제 모습입니다.
+관계형 표현에서는 `Favorite` 열이 모든 행에 존재하고 값이 없으면 `No`로 채워집니다. NoSQL 표현에서는 **`Favorite` 속성이 필요한 항목에만 존재**합니다. 이런 구조를 "동적 스키마"라고 합니다.
 
 ### 2.4 애플리케이션 아키텍처에서의 위치
 
@@ -444,7 +444,7 @@ DynamoDB를 키 값 스토어와 문서 스토어로 모두 사용할 수 있습
 
 ### 3.8 온디맨드 테이블의 최대 처리량 🆕
 
-온디맨드 테이블에서 **개별 테이블과 그에 연결된 GSI에 대해 초당 최대 읽기·쓰기 처리량을 선택적으로 지정**할 수 있습니다. 예측하지 못한 트래픽 급증으로 비용이 튀는 것을 막는 안전장치입니다.
+온디맨드 테이블에서 **개별 테이블과 그에 연결된 GSI에 대해 초당 최대 읽기·쓰기 처리량을 선택적으로 지정**할 수 있습니다. 예측하지 못한 트래픽 급증으로 비용이 치솟는 것을 막는 안전장치입니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -768,7 +768,7 @@ aws dynamodb put-item --table-name Notes --item '{"UserId":{"S":"StudentA"},"Not
 
 ### 4.6 NoSQL Workbench 실습으로 확인하기
 
-[4.2절](#42-nosql-workbench)의 두 도구(데이터 모델러, 작업 빌더)를 직접 화면으로 다뤄 보면 이해가 굳어집니다.
+[4.2절](#42-nosql-workbench)의 두 도구(데이터 모델러, 작업 빌더)를 직접 화면으로 다뤄 보면 이해에 도움이 됩니다.
 
 ---
 
@@ -1007,7 +1007,7 @@ DynamoDbClient client = DynamoDbClient.create();
 
 #### 클라이언트 수명 관리 🆕
 
-클라이언트 수명 관리는 실무에서 바로 문제가 되는 부분입니다.
+클라이언트 수명 관리에서 알아 둘 점은 다음과 같습니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -1196,7 +1196,7 @@ X-Amz-Target: DynamoDB_20120810.DescribeTable
 | 응답 필드 | `TableStatus`, `KeySchema`, `ItemCount`, `TableSizeBytes`, `BillingModeSummary` 등. 전체 목록은 DescribeTable API 문서를 참조하세요 |
 | 오류 | `InternalServerError`(HTTP 500), `ResourceNotFoundException`(HTTP 400) |
 
-두 가지 함정이 있습니다.
+주의할 점이 두 가지 있습니다.
 
 - **`CreateTable` 직후 `DescribeTable` 을 호출하면 `ResourceNotFoundException` 이 반환될 수 있습니다.** `DescribeTable` 이 최종 일관성 쿼리를 사용하므로 그 시점에 테이블 메타데이터를 아직 사용할 수 없기 때문입니다. 몇 초 기다린 뒤 다시 요청해야 합니다.
 - `DescribeTable` 이 반환하는 각 보조 인덱스의 **스토리지 크기와 항목 수는 실시간으로 갱신되지 않고 약 6시간마다** 새로 고쳐집니다.
@@ -1316,7 +1316,7 @@ boto3에서 상위 수준에 해당하는 것이 바로 이 리소스 인터페�
 
 | 항목 | 왜 더했는가 | 요약 | 근거 |
 |---|---|---|---|
-| 온디맨드 테이블의 최대 처리량 | 온디맨드에서 예상치 못한 트래픽으로 비용이 튀는 것을 막는 안전장치인데 교재에 없음 | 개별 테이블과 GSI에 초당 최대 읽기·쓰기 처리량을 지정. 초과 시 `ThrottlingException`. 기본적으로 미적용 | [온디맨드 최대 처리량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode-max-throughput.html) |
+| 온디맨드 테이블의 최대 처리량 | 온디맨드에서 예상치 못한 트래픽으로 비용이 치솟는 것을 막는 안전장치인데 교재에 없음 | 개별 테이블과 GSI에 초당 최대 읽기·쓰기 처리량을 지정. 초과 시 `ThrottlingException`. 기본적으로 미적용 | [온디맨드 최대 처리량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode-max-throughput.html) |
 | 벡터 인덱스 | 생성형 AI 워크로드에서 쓰는 인덱스 계열이고 문서 이력에 2026년 8월 5일 항목으로 추가되어 개념을 알아 둘 가치가 있음 | 벡터 임베딩 유사도 검색용 인덱스 계열. `Query`·`Scan` 이 아니라 `SearchVectors` 로 읽음. 테이블당 기본 5개(최대 20개까지 조정 가능), 최대 차원 4,096 | [보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html), [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [문서 이력](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html) |
 | 용량 모드 전환 횟수 규칙 | 모드 전환에 횟수 제한이 있어 운영 계획에 영향을 주는데 교재에 없음 | 프로비저닝 → 온디맨드는 24시간 롤링 윈도우 안에서 최대 4회, 온디맨드 → 프로비저닝은 언제든 | [DynamoDB 제약](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html) |
 | AWS 계정 기반 엔드포인트 | 갱신된 SDK가 자동으로 새 엔드포인트를 쓰므로 동작 변화를 알아야 함 | `https://(account-id).ddb.(region).amazonaws.com`. Java V1부터 2024년 9월 4일 배포 시작. 갱신된 SDK가 자동 사용 | [SDK 지원 개요](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKOverview.html) |
@@ -1333,7 +1333,7 @@ boto3에서 상위 수준에 해당하는 것이 바로 이 리소스 인터페�
 
 ### 9.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래는 확인하지 못한 항목입니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
