@@ -131,8 +131,8 @@ The secret access key **can only be downloaded at creation time.** If you lose i
 
 🆕 Alternatives for local development:
 
-- **`aws login`** — In AWS CLI version 2, get short-term credentials from console credentials to run CLI commands.
-- **AWS CloudShell** — A browser-based **pre-authenticated** shell that launches straight from the console. The AWS credentials you used to sign in to the console are used automatically in the new shell session, so you do not need to configure credentials to work with AWS services using AWS CLI version 2. It provides 1 GB of persistent storage per Region in your home directory.
+- **`aws login`**: In AWS CLI version 2, get short-term credentials from console credentials to run CLI commands.
+- **AWS CloudShell**: A browser-based **pre-authenticated** shell that launches straight from the console. The AWS credentials you used to sign in to the console are used automatically in the new shell session, so you do not need to configure credentials to work with AWS services using AWS CLI version 2. It provides 1 GB of persistent storage per Region in your home directory.
 
 > — Source: [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html), [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html), [What is AWS CloudShell?](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html)
 
@@ -182,7 +182,7 @@ AWS supports **ten** policy types. In order of how often they are used:
 | 🆕 Session policy | Role sessions, federated user sessions | ❌ Restricts | Passed at the moment of assuming a role or federating. Restricts the permissions of that session |
 | 🆕 Scope down policy | Temporary credentials created with `GetScopedCredentials` | ❌ Restricts | Passed when you call AWS STS `GetScopedCredentials`. Further narrows the permissions of existing temporary credentials. Even if normal policy evaluation allows a request, it is implicitly denied unless the scope down policy has an applicable `Allow` for the action and resource |
 
-In summary, the policies that **grant permissions** are identity-based, resource-based, ACL, and RAM share, and the rest are policies that **cut down the ceiling of already-granted permissions.** Do not attach only a ceiling policy and expect permissions to appear.
+The policies that **grant permissions** are identity-based, resource-based, ACL, and RAM share, and the rest are policies that **cut down the ceiling of already-granted permissions.** Do not attach only a ceiling policy and expect permissions to appear.
 
 > — Source: [Policies and permissions in AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)
 
@@ -338,7 +338,7 @@ When you manage multiple accounts with AWS Organizations, there are two kinds of
 | Restricts | **Principals** in an account (IAM users and roles) | **Resources** in an account |
 | Attachment points | Organization root, OU, account | Organization root, OU, account |
 | Grants permissions | ❌ Does not | ❌ Does not |
-| Root user | Restricts the requests of all principals **including a member account's root user** | Affects the effective permissions on resources, including identities **including the root user**, regardless of organization membership |
+| Root user | Restricts the requests of all principals **including a member account's root user** | Affects the effective permissions on resources and applies to identities **including the root user**, regardless of organization membership |
 | Prerequisite | All features enabled in the organization | All features enabled in the organization |
 
 AWS recommendation: separate workloads across multiple accounts, and set principal guardrails with SCPs and resource guardrails with RCPs. **But SCPs and RCPs alone do not grant permissions.** To grant permissions, you must attach an identity-based or resource-based policy.
@@ -376,7 +376,7 @@ There are cases where you must temporarily delegate access to a user or service 
 | Identity-based policy | Attach a policy to the user that allows the `sts:AssumeRole` call (as long as the role's trust policy trusts that account) |
 | Role trust policy | Add the user directly as a principal in the role's trust policy |
 
-This is because the role trust policy acts as an IAM resource-based policy. When a resource-based policy grants access to a principal in the **same account**, no additional identity-based policy is needed.
+Adding the user directly to the trust policy works because the role trust policy acts as an IAM resource-based policy. When a resource-based policy grants access to a principal in the **same account**, no additional identity-based policy is needed.
 
 > — Source: [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
 
@@ -388,7 +388,7 @@ IAM roles also allow cross-account access.
 - A user attached to a group is granted permission to switch roles within the development account to request access to a role in the production account.
 - The user **switches (console)** or **assumes (AWS CLI)** the role, gets temporary credentials, and changes the production environment.
 
-The flow (a development account user → a role in the production account):
+The flow of a development account user reaching a role in the production account:
 
 ```text
   1) user credentials
@@ -397,12 +397,12 @@ The flow (a development account user → a role in the production account):
   4) update the S3 bucket in the production account with the role credentials
 ```
 
-🆕 With cross-account, **allowing on one side alone is not enough.** The actual requirements are as follows.
+🆕 With cross-account access, **both accounts must allow the request.** The requirements are as follows.
 
 | Account | Role | What is needed |
 |---|---|---|
-| Trusted account A — where the principal is | Requester | The **identity-based policy** must allow the request to the resource in account B |
-| Trusting account B — where the resource is | Resource owner | The **resource-based policy** must name the principal in account A and allow access |
+| Trusted account A (where the principal is) | Requester | The **identity-based policy** must allow the request to the resource in account B |
+| Trusting account B (where the resource is) | Resource owner | The **resource-based policy** must name the principal in account A and allow access |
 
 AWS evaluates a cross-account request **twice** and allows it **only when both evaluations are `Allow`.**
 
@@ -514,7 +514,7 @@ The intent, authenticating with an external IdP without writing custom login cod
 - If there is no allow statement, the final decision is deny.
 - Any action not explicitly allowed is denied, and any action explicitly denied is always denied.
 
-> 🔄 This is sometimes summarized as "when there is a conflict, the most restrictive policy applies," but the precise rule is "**an explicit deny wins.**" It is not a matter of comparing the scope of two allow policies and choosing the narrower one; if there is even one `Deny` at any layer, the final decision is fixed as deny at that point. For the detailed order, see [Section 5.4](#54-the-evaluation-order-of-the-aws-enforcement-code).
+> 🔄 The precise rule when policies conflict is "**an explicit deny wins.**" Evaluation does not compare the scope of two allow policies and choose the narrower one. If there is even one `Deny` at any layer, the final decision is fixed as deny at that point. For the detailed order, see [Section 5.4](#54-the-evaluation-order-of-the-aws-enforcement-code).
 
 ### 5.4 The Evaluation Order of the AWS Enforcement Code 🆕
 
@@ -561,7 +561,7 @@ But **within AWS Organizations this is not so.**
 
 Also, in member accounts managed with AWS Organizations you can remove the root credentials themselves. Once removed, that member account cannot sign in as root or recover the root password ([Section 2.5](#25-mandatory-root-user-mfa)).
 
-In short, the root user's full access is **true in a single account**, but in a member account of an organization, SCPs and RCPs can restrict the root user too.
+The root user's full access is **true in a single account**, but in a member account of an organization, SCPs and RCPs can restrict the root user too.
 
 > — Source: [Policies and permissions in AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html), [How AWS enforcement code logic evaluates requests to allow or deny access](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
 
@@ -573,7 +573,7 @@ In short, the root user's full access is **true in a single account**, but in a 
 
 This demo confirms with the CLI how a permissions boundary cuts down a group policy. `userwithpermissionboundary` is a member of the developer group, and the group allows S3 bucket creation through `PowerUserAccess`. But this user has a permissions boundary attached that does not support Amazon S3 access.
 
-Prerequisite — the AWS CLI must be configured with multiple profiles.
+Prerequisite: the AWS CLI must be configured with multiple profiles.
 
 | Category | Value |
 |---|---|
@@ -746,7 +746,7 @@ Values adjusted so this demo can actually run:
 | `Arn` | The ARN of the calling entity. An IAM user is `arn:aws:iam::111122223333:user/Alice`, an assumed role is `arn:aws:sts::111122223333:assumed-role/my-role-name/my-role-session-name` |
 | `UserId` | The unique identifier of the calling entity |
 
-That is why it is a good first command when debugging a permissions problem. It runs even without permissions, and you can immediately confirm whether the role was assumed from the shape of the `Arn`.
+This makes it a good first command when debugging a permissions problem. It runs even without permissions, and you can immediately confirm whether the role was assumed from the shape of the `Arn`.
 
 > — Source: [GetCallerIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html), [General purpose bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html), [Programmatic access with AWS security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html)
 
@@ -883,7 +883,7 @@ The AWS CLI supports **six** formats.
 | 🆕 `table` | A table with cell borders made from `+|-` characters. Easy for humans to read but unsuitable for program processing |
 | 🆕 `off` | Suppresses all stdout output. Useful for automation scripts and CI/CD pipelines that only need the exit code |
 
-There are three ways to set the format, and lower items win: the `output` key in the `config` file → the `AWS_DEFAULT_OUTPUT` environment variable → the command-line `--output` option.
+There are three ways to set the format, and later items win. The order is the `output` key in the `config` file, the `AWS_DEFAULT_OUTPUT` environment variable, and the command-line `--output` option.
 
 🆕 The output format changes `--query` behavior. `--output text` paginates **before** applying `--query` and runs the query per page, so the first matching element of each page is all included, which can produce more output than expected. `json`, `yaml`, and `yaml-stream` process the whole thing as one structure and then run the query **only once.**
 
@@ -996,7 +996,7 @@ The sources an SDK checks in order to find valid credentials. **When it finds va
 | Process credential provider | Obtains credentials from an external source or process. Includes IAM Roles Anywhere |
 | IMDS credential provider | **The EC2 instance profile.** Delivers the role's temporary credentials through the instance metadata service |
 
-🆕 With standardized credential providers, **the SDK refreshes credentials automatically on expiry.** No extra code is needed. It means the SDK handles for you the part where a new set must be requested when temporary credentials expire.
+🆕 With standardized credential providers, **the SDK refreshes credentials automatically on expiry.** No extra code is needed.
 
 🆕 For providers that return refreshable credentials (IMDS, container, assume role, IAM Identity Center, login, and Amazon Cognito), the SDK caches the temporary credentials and refreshes them as they near expiration. The advisory refresh window is 5 minutes before expiration for credentials with a lifetime of 20 minutes or less, 15 minutes before for lifetimes of more than 20 and less than 90 minutes, and 60 minutes before for 90 minutes or more. The mandatory refresh window is 1 minute before expiration regardless of lifetime, and the SDK blocks the request until the refresh attempt completes. If a refresh fails temporarily, the SDK keeps signing with the cached credentials (static stability) and tries again after a randomized delay of 1 to 10 minutes. This behavior is always on, and each SDK has a minimum version (see the support table in the documentation). The SDK for Kotlin does not support it.
 
@@ -1122,9 +1122,9 @@ Network components such as DNS servers, switches, and load balancers can produce
 
 The lab starts by connecting to a sandbox environment and confirming that the right tools are installed and configured to access AWS services. You examine a specific IDE, learn how the AWS Toolkit works, and understand how permissions work with AWS IAM.
 
-The lab environment may use AWS Cloud9 as the development environment, and there is something to know. **AWS Cloud9 has not been available to new customers since July 25, 2024.** Existing AWS Cloud9 customers can continue to use the service normally, and AWS points to **the AWS IDE toolkits or AWS CloudShell** as the migration path.
+The lab environment may use AWS Cloud9 as the development environment. **AWS Cloud9 has not been available to new customers since July 25, 2024.** Existing AWS Cloud9 customers can continue to use the service normally, and AWS points to **the AWS IDE toolkits or AWS CloudShell** as the migration path.
 
-Practical implications:
+What this means for the lab:
 
 - In an account that does not use Cloud9, you cannot follow the Cloud9-based procedure as-is. You need to confirm whether the lab environment is provided through an existing-customer account.
 - For labs that need only the CLI, you can substitute AWS CloudShell. It runs straight from the console and is pre-authenticated, so the credential-configuration step disappears ([Section 2.4](#24-iam-users-and-long-term-access-keys)).
@@ -1199,7 +1199,7 @@ Each item was added because it is needed to understand IAM permissions at a prac
 
 ### 8.5 Items We Could Not Verify
 
-We leave these here honestly. Confirm them before stating anything definitive in class.
+We leave the items we could not verify as they are. Confirm them before stating anything definitive in class.
 
 | Item | Status |
 |---|---|
