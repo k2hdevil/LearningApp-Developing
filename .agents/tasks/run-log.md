@@ -63,3 +63,6 @@
 | 40 | M15 | 보관 처리된 Lambda 백서(2017년 11월 판): deprecations에 등재하지 않고 본문 읽을거리 표에 "2017년 11월 판, AWS 보관(archived)" 표시만 하며 9.5에 근거 기록 방식이 없어 등재하지 않았다고 적음 (verifier 의견 (b)) | PDF를 읽은 도구(curl+pdftotext)가 `fetched_with` 허용 값에 없음 |
 | 41 | M15 | tier1 시험 가이드(docs.aws.amazon.com/aws-certification/)를 근거로 새로 채택 | tier1 우선 규칙, 새 도메인 등재 필요 없음 |
 | 42 | M15 | Advanced Networking – Specialty 종료(2026-12-31)는 N.4 유지. `ended` 등재는 하지 않음. 최종 보고의 후속 항목 | 종료일 전이라 교재 배지 서술이 아직 참 |
+| 43 | M14 | 1차 검증 FAIL(차단 1: 6.5절 DynamoDB 경보 누락 데이터 설명 L1, 권고 12). 차단과 권고 모두 builder가 수정. 참고 중 차단과 같은 근거인 "DynamoDB 기본 ignore" 판단 보류(두 tier1 문서가 다름)는 함께 맞추고, 참고 2(레이어 권장 범위)도 같이 반영 | 자율 진행 방침 |
+| 44 | M14 | 12.1절 HTTP API X-Ray 미지원은 근거를 새로 조회해 한 줄로 쓰고 13.5 행을 뺌(M10 2.3절과 서술 맞춤). 9.3절 무한 루프 설명은 M09 6.7절 참조로 줄임 | 모듈 간 중복·불일치 해소(권고 8·9) |
+| 45 | M14 | 1차 수정 후 재검증 PASS, 다이어그램 2개(m14-three-pillars, m14-trace-structure) 변환·검증 PASS(권고 1: trace 그림에서 List 세그먼트 포함 관계가 alt "거쳐"로만 표현됨, 남은 권고로 기록) | 자율 진행 방침 |

@@ -1,0 +1,55 @@
+{
+  "module": "M14",
+  "scope": "바뀐 절만 (다이어그램 변환: 3.1 m14-three-pillars, 11.1 m14-trace-structure)",
+  "commit": "822fce3",
+  "base_commit": "fed8a50",
+  "change_commit": "c7407f2",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 1, "note": 2},
+  "sources_rechecked": 2,
+  "machine_checks": {
+    "validate": "pass (ko, en)",
+    "check_parity": "일치",
+    "check_consistency": "불일치 32건 (M16·README 집계, 이번 변경과 무관, 묶음 6 재집계 대상, 판단 보류)",
+    "png_width_max": 1841
+  },
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "R9",
+      "file": "webapp/public/content/M14-Observability_Summary.md",
+      "line": 1161,
+      "also": ["webapp/public/content/en/M14-Observability_Summary.md:1205", "pipeline/diagrams/src/m14-trace-structure.py:25-29"],
+      "quote": "최종 사용자의 요청이 API/PROD 세그먼트, AWS::Lambda, listFunction 세그먼트, List 하위 세그먼트를 거쳐 Notes 테이블 쿼리로 이어지는 트레이스 구조",
+      "evidence": "ASCII 원본(git show fed8a50:webapp/public/content/M14-Observability_Summary.md 1166~1171행)의 들여쓰기는 List가 listFunction 세그먼트 안의 하위 세그먼트임을 보였다. https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html Subsegments: 'A segment can break down the data about the work done into subsegments'. 그림은 ④ List를 ③과 ⑤ 사이 독립 단계로 그리고 alt가 '거쳐'/'passes through'로 써서 포함 관계가 사라졌다",
+      "suggestion": "(a) s.group()으로 '③ listFunction 세그먼트' 그룹을 만들어 ④를 그 안에 넣거나, (b) 그림은 두고 alt를 'listFunction 트레이스에서 최종 사용자, API/PROD 세그먼트, AWS::Lambda, listFunction 세그먼트, 그 안의 List 하위 세그먼트, Notes 테이블이 상위에서 하위로 이어지는 구조'(en: 'In the listFunction trace, the end user, the API/PROD segment, AWS::Lambda, the listFunction segment, the List subsegment inside it, and the Notes table follow from parent to child')로 바꾸고 번호 목록 4에 '③ 세그먼트 안에 기록됩니다.'(en: 'It is recorded inside segment ③.')를 더한다"
+    },
+    {
+      "severity": "note",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m14-trace-structure.ko.png",
+      "line": null,
+      "also": ["webapp/public/diagrams/m14-trace-structure.en.png", "webapp/public/diagrams/m14-three-pillars.ko.png", "webapp/public/diagrams/m14-three-pillars.en.png"],
+      "quote": "노드 라벨 첫 줄이 아이콘 아래 가장자리와 수 px 간격",
+      "evidence": "확대본 확인. 겹침·잘림·한글 깨짐 없음. 키트 기본 배치",
+      "suggestion": "고치지 않아도 됨"
+    },
+    {
+      "severity": "note",
+      "code": "L9",
+      "file": "webapp/public/diagrams/m14-three-pillars.ko.png",
+      "line": null,
+      "also": ["webapp/public/diagrams/m14-three-pillars.en.png"],
+      "quote": "CloudwatchLogs 아이콘만 배경 사각형이 없는 선 그림",
+      "evidence": "diagrams 패키지 아이콘 그대로. 의미는 맞음",
+      "suggestion": "고치지 않아도 됨"
+    }
+  ],
+  "unverifiable": [],
+  "deferred": [
+    "m14-trace-structure ③→④→⑤ 체인의 L8(차단) 해당 여부: 방향은 ASCII와 같아 틀린 관계로 단정하지 않고 R9 권고로 둠",
+    "check:render 최소 축소율 값이 제공되지 않음(m14-trace-structure 폭 1,841px)",
+    "check_consistency.py 불일치 32건: 이번 변경과 무관, M16 재집계 대상",
+    "아이콘 이용 조건 미확인(LICENSE-NOTES.md)"
+  ]
+}

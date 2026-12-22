@@ -1,0 +1,42 @@
+{
+  "module": "M14",
+  "scope": "바뀐 절만",
+  "base_commit": "3f78d82",
+  "commit": "c5443d9",
+  "head": "fed8a50",
+  "verdict": "PASS",
+  "sources_reread": 31,
+  "counts": {"block": 0, "advise": 1, "note": 4},
+  "previous_findings": {
+    "block_resolved": ["L1 6.5절 DynamoDB 경보 누락 데이터 설명"],
+    "advise_resolved": 12,
+    "note_resolved": [1, 2, 3, 5]
+  },
+  "findings": [
+    {"severity": "advise", "code": "L3", "file": "webapp/public/content/M14-Observability_Summary.md",
+     "line": 602,
+     "quote": "`ConsumedWriteCapacityUnits` 의 `SampleCount` 는 트래픽이 없는 테이블에서도 정기적으로 게시되고 그 값은 항상 0 입니다.",
+     "evidence": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (ConsumedWriteCapacityUnits: \"Even tables with zero traffic will have the SampleCount emitted regularly, but the sample values will always be zero.\")",
+     "suggestion": "\"…정기적으로 게시되지만 샘플 값은 항상 0 입니다.\"로 고친다. en 630행은 원문 범위와 같아 그대로 둔다."},
+    {"severity": "note", "code": "style", "file": "webapp/public/content/en/M14-Observability_Summary.md",
+     "line": 1006,
+     "quote": "Roughly 16 invocations in the same chain of requests, then the next invocation is stopped.",
+     "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html",
+     "suggestion": "영어 윤문 때 \"If the function is invoked roughly 16 times in the same chain of requests, Lambda stops the next invocation.\" 정도로 완전한 문장으로 고친다."},
+    {"severity": "note", "code": "C4", "file": "webapp/public/content/M14-Observability_Summary.md",
+     "line": 1833,
+     "quote": "13.4 이 자료에서 더한 점 (12.1절 HTTP API X-Ray 미지원 행 없음)",
+     "evidence": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+     "suggestion": "판단 보류. 13.4 에 'API Gateway HTTP API 의 X-Ray 트레이싱 미지원 / 12.1절 / http-api-vs-rest' 행을 더할지 builder 가 정한다(ko·en, en 1903 이하)."},
+    {"severity": "note", "code": "xref", "file": "webapp/public/content/M14-Observability_Summary.md",
+     "line": 1877,
+     "quote": "MTTR 만 Application Insights 문서에서 쓰이는 것을 확인했습니다([11.7절](#117-운영-지표-약어))",
+     "evidence": "webapp/public/content/M14-Observability_Summary.md 9.1절(출처 줄 있음), 11.7절(9.1절 참조 한 줄)",
+     "suggestion": "링크를 [9.1절](#91-무엇을-하는가)로 바꾼다(en 1947, #91-what-it-does)."},
+    {"severity": "note", "code": "cross-module", "file": "webapp/public/content/M14-Observability_Summary.md",
+     "line": 967,
+     "quote": "9.3절 SAM RecursiveLoop 예제 삭제",
+     "evidence": "webapp/public/content/M09-Compute_Summary.md 6.7절; cross-module-notes M14-4",
+     "suggestion": "M09 몫(메모 M14-4에 이미 있음). M14 에서 할 일 없음."}
+  ]
+}
