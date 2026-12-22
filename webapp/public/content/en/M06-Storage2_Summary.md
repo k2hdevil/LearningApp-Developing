@@ -686,20 +686,11 @@ All objects and buckets are private by default. Presigned URLs are useful when y
 
 The flow for issuing and using a presigned URL:
 
-```text
-                    (1) request a link
-   ┌──────────┐  ────────────────▶  ┌────────────────────────┐
-   │  Client   │                     │  Application (EC2, etc.) │
-   │          │  ◀────────────────  │  generates a presigned   │
-   └────┬─────┘  (3) return presigned │  URL with IAM creds (2)  │
-        │         URL (PUT/GET, expiry, └────────────────────────┘
-        │          single object)
-        │  (4) GET/PUT directly with the presigned URL
-        └────────────────────────────────────▶  ┌──────────────┐
-                                                 │  Amazon S3    │
-                                                 │  target object │
-                                                 └──────────────┘
-```
+![A client asks an application for a link, then uses the presigned URL the application generated to GET or PUT an Amazon S3 object directly](/diagrams/m06-presigned-url-flow.en.png)
+1. The client requests a link from the application (EC2, etc.).
+2. The application generates a presigned URL with its IAM credentials.
+3. The application returns the presigned URL (PUT/GET, expiry, single object) to the client.
+4. The client uses the presigned URL to GET or PUT the target object in Amazon S3 directly.
 
 What you specify when creating the URL:
 
