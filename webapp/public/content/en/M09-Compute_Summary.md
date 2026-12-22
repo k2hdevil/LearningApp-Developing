@@ -171,13 +171,7 @@ As data flows through your application, Lambda can run code in response to obser
 
 The overall flow: an event source invokes Lambda, the function code runs, and the code interacts with other AWS services or the internet before optionally returning a response.
 
-```text
-  ┌──────────────┐  invoke  ┌────────────────────────┐  ──────▶  services
-  │  event source  │ ───────▶ │  AWS Lambda (function    │  ──────▶  internet
-  │  (S3, DynamoDB, │          │   code)                 │  ◀──────  optional response
-  │   API GW ...)   │          └────────────────────────┘
-  └──────────────┘
-```
+![An event source invokes Lambda, and the function code interacts with services and the internet before optionally returning a response](/diagrams/m09-event-source-flow.en.png)
 
 | Event source type | Examples |
 |---|---|
@@ -516,20 +510,7 @@ The DLQ message attributes are `RequestID`, `ErrorCode` (the HTTP status code), 
 
 The execution environment moves through these stages. The first two are the **cold start** and the invoke stage is the **warm start**.
 
-```text
-  download code
-      │
-      ▼
-  initialize environment      ┐
-  (extensions, bootstrap       │ cold start
-   runtime, function init)     ┘
-      │
-      ▼
-  invoke (run function handler)  ← warm start (environment reused)
-      │
-      ▼
-  shut down (notify extensions, remove environment)
-```
+![The execution environment lifecycle: download code and initialize environment (cold start), invoke (warm start), then shut down](/diagrams/m09-execution-lifecycle.en.png)
 
 Here are the current phase names and details.
 
@@ -734,12 +715,7 @@ In the same account you may not need to add a separate resource-based policy, bu
 
 In the push model, an event source pushes the event to Lambda or invokes the function directly. Three permission elements are involved in this path.
 
-```text
-event source ──(1. push event / direct invoke)──▶ [resource-based policy] ──▶ Lambda
-                                                                              │
-                                            (2. process the event)           │
-   services ◀──── [IAM execution role + permissions policy] ◀────────────────┘
-```
+![Push model: an event source reaches Lambda through the resource-based policy, and Lambda reaches services through the IAM execution role and permissions policy](/diagrams/m09-push-model.en.png)
 
 | Element | Role |
 |---|---|
@@ -856,13 +832,7 @@ aws iam attach-role-policy --role-name lambda-ex \
 
 In the pull model, Lambda polls the event source to fetch events and sends processing results to other services. An **IAM execution role** is involved in both directions.
 
-```text
-Lambda ──(1. poll the event source)──▶ event source
-   │
-   └──(2. process the event)──▶ services
-   ▲
-   └── IAM execution role (required on both sides)
-```
+![Polling model: Lambda polls the event source and sends results to services, with the IAM execution role used in both directions](/diagrams/m09-polling-model.en.png)
 
 When you use an event source mapping to invoke your function, Lambda uses the **execution role to read event data.** So you must grant the execution role permission to read from the stream or queue.
 
