@@ -45,7 +45,7 @@ After completing this module, you should be able to do the following.
 
 ### What This Topic Broadens Into
 
-The second objective says "**modern** development", yet the core tools are just two, CloudWatch and
+The second objective says "**modern** development", yet the core tools are CloudWatch and
 X-Ray. Turning the objectives into lab work takes the following topics as well.
 
 | Additional topic | Why it matters | Where this document covers it |
@@ -54,9 +54,9 @@ X-Ray. Turning the objectives into lab work takes the following topics as well.
 | Log **retention** | Log groups share the same retention, and the default is indefinite, so an unattended log group bills forever | [Section 7.3](#73-retention-and-log-classes) |
 | X-Ray **sampling** | This governs tracing cost and overhead | [Section 11.4](#114-sampling) |
 | The **settings** that turn tracing on | Instrumented code alone is not enough; you also have to enable tracing on Lambda and API Gateway | [Section 12.1](#121-the-settings-that-turn-tracing-on) |
-| How to **publish** custom metrics | Seeing "custom data" as an arrow leaves out how you actually publish it with `PutMetricData` | [Section 5.4](#54-publishing-custom-metrics) |
-| **Dashboards** | A mention that CloudWatch dashboards are "created automatically" is not enough to understand dashboards themselves | [Section 4.3](#43-dashboards-and-cross-account-observability) |
-| The **currently recommended** instrumentation | It is easy to learn the X-Ray SDK as the only path. OpenTelemetry is the recommended path now | [Section 12.3](#123-the-move-to-opentelemetry) |
+| How to **publish** custom metrics | How to publish custom data with `PutMetricData` has to be learned separately | [Section 5.4](#54-publishing-custom-metrics) |
+| **Dashboards** | Dashboards are a feature in their own right and have to be understood separately | [Section 4.3](#43-dashboards-and-cross-account-observability) |
+| The **currently recommended** instrumentation | The X-Ray SDK is in maintenance mode, and the recommended path is OpenTelemetry | [Section 12.3](#123-the-move-to-opentelemetry) |
 
 ### Where This Module Sits
 
@@ -79,7 +79,7 @@ AWS X-Ray added in this module.
 
 ### 2.1 What Is the Difference
 
-This is the one sentence stressed most in this module.
+The difference between monitoring and observability comes down to one sentence.
 
 > Monitoring tells you that a problem **exists**.
 > Observability tells you **why** the problem happened.
@@ -211,7 +211,7 @@ based on those metrics. Store custom metrics and you retrieve statistics about t
 
 ### 4.2 What an Alarm Can Do 🔄
 
-The targets are often known as stopping and terminating EC2 instances, EC2 Auto Scaling, and
+The list of alarm action targets goes beyond stopping and terminating EC2 instances, EC2 Auto Scaling, and
 Amazon SNS. The current list is broader, and **starting an EC2 instance is not on it.**
 
 | Target | ARN form |
@@ -230,8 +230,8 @@ An alarm action array holds at most 5 items. The EC2 actions are `stop`, `termin
 
 ### 4.3 Dashboards and Cross-Account Observability 🆕
 
-Dashboards are easy to overlook when they come up only in the context of Application Insights
-creating them automatically. They are a feature in their own right.
+Application Insights can create dashboards automatically, but dashboards are a feature in their
+own right.
 
 | Feature | Content |
 |---|---|
@@ -274,7 +274,7 @@ the top right of every page that supports this functionality.
 Think of a metric as the variable to monitor and the data points as the values of that variable
 over time.
 
-**Time stamp constraints** 🆕 — A data point's time stamp can be up to two weeks in the past and
+**Time stamp constraints** 🆕: A data point's time stamp can be up to two weeks in the past and
 up to two hours into the future. Omit it and CloudWatch stamps it with the time of receipt.
 Alarms check metrics against the current time in UTC, so custom metrics sent with time stamps
 other than current UTC can leave an alarm showing `INSUFFICIENT_DATA` or make it fire late.
@@ -283,7 +283,7 @@ other than current UTC can leave an alarm showing `INSUFFICIENT_DATA` or make it
 
 ### 5.2 Retention and Resolution 🆕
 
-The first thing you hit in practice. Metric retention **varies by period.**
+Metric retention **varies by period.**
 
 | Data point period | Retention |
 |---|---|
@@ -348,7 +348,7 @@ dimensions for you. **It does not do that aggregation for your custom metrics.**
 
 ### 5.4 Publishing Custom Metrics 🆕
 
-"Custom data" is easy to see as just an arrow on a diagram. Here is how you actually publish it.
+Here is how you publish custom data.
 
 ```bash
 # Publish a single data point
@@ -371,7 +371,7 @@ The `--timestamp` values are examples. A time stamp can be at most two weeks in 
 in the future (Section 5.1), so change them to values near the present or omit them when you run
 the commands.
 
-**The dimension syntax differs per command.** Miss this and you will get caught by it once.
+**The dimension syntax differs per command.** The two formats are easy to mix up.
 
 | Command | Form | With several |
 |---|---|---|
@@ -460,7 +460,7 @@ Take an alarm with a threshold of 3 and a minimum of 3 breaching periods. It beh
 | Period | Value | State |
 |---|---|---|
 | 1–2 | Within threshold | `OK` |
-| 3–5 | Three consecutive periods breaching | `ALARM` — action invoked |
+| 3–5 | Three consecutive periods breaching | `ALARM`: action invoked |
 | 6 | Falls back below threshold | `OK` |
 | 9 | Breaches again but only one period | Stays `OK` |
 
@@ -469,8 +469,8 @@ periods exceed the threshold, so the action is invoked."
 
 ### 6.2 The Real Evaluation Is M out of N 🆕
 
-It is easy to read this as "three **consecutive** periods". The real behavior is more flexible, and
-missing this difference leads to badly designed alarms.
+An alarm behaves more flexibly than "three **consecutive** periods", and
+missing this leads to badly designed alarms.
 
 | Parameter | Meaning |
 |---|---|
@@ -570,7 +570,7 @@ A few operational facts are worth knowing too.
 | Maximum evaluation period | 7 days for alarms with a period of at least 1 hour (3600 seconds), 1 day for shorter periods |
 | Evaluation window | Choose a sliding window (default) or a wall clock window |
 
-**Sliding versus wall clock window** 🆕 — A sliding window advances each time the alarm is
+**Sliding versus wall clock window** 🆕: A sliding window advances each time the alarm is
 evaluated, forming a rolling time window. A wall clock window aligns to the clock boundary that
 matches the period (the top of the hour, midnight, the start of the week), and does not query
 additional data points from farther back (so the wider evaluation range from Section 6.2 does not
@@ -731,7 +731,7 @@ logs accumulate and keep billing.
 | Marked for deletion | Events that reach the retention setting are marked for deletion and stop adding to archival storage cost from that point. They are also excluded from `storedBytes` |
 | Account-level retention policy | Sets retention for all log groups in the account, or for log groups whose names share a prefix, in one step. It overrides the log group's own setting (even when the log group's is longer), allows up to 20 per Region, and has a 30-day minimum retention period. It takes effect 24 hours after you create it |
 
-There is one trap when you **increase** retention. If a log group contains events that are past
+There is one thing to watch when you **increase** retention. If a log group contains events that are past
 their expiration date but not yet actually deleted, and you lengthen the retention setting, those
 events take **up to another 72 hours after the new retention date is reached** to be deleted. To be
 sure data is permanently gone, keep the log group at the lower retention setting until 72 hours
@@ -804,7 +804,7 @@ You need to know the **limits**.
 | Log group creation time | Events with time stamps that pre-date the log group's creation time cannot be accessed |
 | Charging | Based on the amount of **uncompressed log data scanned**, regardless of query language |
 
-The fact that charging is by scan volume matters. Field indexes and a narrow time range reduce
+Charging is by scan volume, so field indexes and a narrow time range reduce
 cost directly.
 
 In an environment where web sockets are blocked you cannot reach the Logs Insights portion of the
@@ -832,9 +832,9 @@ OpenTelemetry (OTLP) metrics are the recommended path for new workloads
 already have EMF instrumentation, or on ephemeral compute such as Lambda where you want to publish
 metrics by writing structured logs to standard output without running a separate collector.
 
-**You must know the cardinality trap.** By design EMF creates **one custom metric per unique
+**Watch the cardinality.** By design EMF creates **one custom metric per unique
 dimension combination.** Put a field like `requestId`, whose value is nearly always different, into
-a dimension and you generate as many metrics as you have requests, and the bill explodes. Only
+a dimension and you generate as many metrics as you have requests, and the bill grows sharply. Only
 fields with a limited set of values belong in dimensions. The documentation also says OpenTelemetry
 metrics are not suited to very high cardinality values such as per-request IDs.
 
@@ -870,8 +870,8 @@ logging messages and send them to CloudWatch Logs on a background thread.
 
 ### 7.7 Lambda Logging Is Now a Setting 🆕
 
-It is easy to treat structured logs as something the application has to produce itself. Now you
-can set the format and level **in the function configuration.**
+You can set the format and level **in the function configuration**, so the application does
+not have to produce structured logs itself.
 
 | Setting | Values |
 |---|---|
@@ -879,8 +879,7 @@ can set the format and level **in the function configuration.**
 | Log level | For JSON structured logs: `FATAL`, `ERROR`, `WARN`, `INFO`, `DEBUG`, `TRACE` |
 | Log group | Choose the CloudWatch log group the function sends logs to |
 
-**You can choose the destination too.** It is easy to assume CloudWatch Logs alone, but there are
-more options.
+**You can choose the destination too.** There are three options.
 
 | Destination | When to use it |
 |---|---|
@@ -1075,7 +1074,7 @@ The basic path is `client → X-Ray daemon → X-Ray API → X-Ray console`, wit
 ### 10.3 The Trace Map 🔄
 
 This diagram is also called the **service map**, and the current X-Ray overview documentation calls it
-the **trace map**. It is not only the name that changed. **The location changed too.**
+the **trace map**. Both the name and **the location changed.**
 
 | Item | Verified |
 |---|---|
@@ -1130,7 +1129,7 @@ When an exception occurs, the X-Ray SDK records details about it, including the 
 
 ### 10.5 The X-Ray Console Is No Longer Being Developed 🔄
 
-The documentation is unambiguous. **AWS is no longer developing the X-Ray console.** It does not give
+According to the X-Ray documentation, **AWS is no longer developing the X-Ray console.** The documentation does not give
 a date for this. The CloudWatch
 console includes new X-Ray functionality redesigned from the X-Ray console, and it contains **all of
 the functionality** of the X-Ray console.
@@ -1232,7 +1231,7 @@ code.
 
 **Segment documents can be up to 64 kB.** 🆕 Trace data is retained for **30 days**.
 
-**Client IP on forwarded requests** 🆕 — If a load balancer or other intermediary forwards a
+**Client IP on forwarded requests** 🆕: If a load balancer or other intermediary forwards a
 request, X-Ray takes the client IP from the `X-Forwarded-For` header rather than the source IP in the
 IP packet. That value **can be forged, so it should not be trusted.**
 
@@ -1241,7 +1240,7 @@ IP packet. That value **can be forged, so it should not be trusted.**
 ### 11.2 Inferred Segments 🆕
 
 The trace structure above has a DynamoDB `Notes table` node. But **DynamoDB does not send its own
-segments.** It is worth spelling out where that node comes from.
+segments.** We need to look at where that node comes from.
 
 | Situation | What gets created |
 |---|---|
@@ -1289,7 +1288,7 @@ Annotations and metadata are aggregated at the trace level and can be added to a
 subsegment. You view them in the segment or subsegment details window on the trace details page in
 **the CloudWatch console**.
 
-**Filter expressions and groups** 🆕 — Even with sampling, a complex application generates a lot of
+**Filter expressions and groups** 🆕: Even with sampling, a complex application generates a lot of
 data. Filter expressions find traces related to specific paths or users. Define a **group** with a
 filter expression and you can generate a per-group service graph, trace summaries, and CloudWatch
 metrics, with a metric for the number of traces matching each criteria published to CloudWatch
@@ -1306,7 +1305,7 @@ Groups come with two cautions.
 
 ### 11.4 Sampling 🆕
 
-**This governs tracing cost and overhead.**
+**Sampling governs tracing cost and overhead.**
 
 The X-Ray SDK applies a sampling algorithm to determine which requests get traced. The defaults are
 as follows.
@@ -1344,11 +1343,11 @@ has no effect.
 - So your rules only take effect on services where no sampling decision has been made yet. That is
   usually the entry point of your application (an API Gateway, a load balancer, or the first
   instrumented microservice) or an asynchronous process or worker that starts a brand new trace
-- **The common pitfall**: create a strict rule for "Service B" and it will almost never apply if
+- **One thing to watch**: create a strict rule for "Service B" and it will almost never apply if
   Service B is always called by Service A. It simply follows A's decision. To change the sampling for
   this workflow you must configure the rule on the **root service (A)**
 
-**Where you put the rules matters.**
+**Rule behavior depends on where you put the rules.**
 
 | Location | Drawback or benefit |
 |---|---|
@@ -1394,8 +1393,8 @@ decisions to their requests, your application can remove `X-Amzn-Trace-Id` from 
 
 ### 11.6 Lambda's Segment Structure 🔄
 
-Some diagrams draw the Lambda cold start as three steps, `container download → runtime bootstrap → run
-code` (where `code-start` appears, it is a typo for `cold start`). The documentation breaks the phases
+The Lambda cold start is sometimes described as three steps, `container download → runtime bootstrap → run
+code`. The documentation breaks the phases
 down as follows.
 
 **Lambda records 2 segments per trace.**
@@ -1605,7 +1604,7 @@ Instrumenting with the X-Ray SDK is no longer the recommended path.
 | Maintenance mode | February 25, 2026 onward | **Only releases that address security issues.** No new feature enhancements |
 
 The maintenance-mode end date in the support timeline table is N/A. **The SDKs have not stopped
-working.** They just do not receive new capabilities. The X-Ray document history has an August 22, 2025
+working.** They receive no new capabilities. The X-Ray document history has an August 22, 2025
 entry announcing that support for the SDKs and daemon would end on February 25, 2027, and a
 November 26, 2025 entry that updated the timeline to the table above (maintenance mode on
 February 25, 2026). The timeline has changed before, so check the support timeline table again before
@@ -1878,9 +1877,9 @@ command is in [Section 6.5](#65-creating-an-alarm-from-the-cli).
 
 | Item | Status | Replacement | Source |
 |---|---|---|---|
-| The **X-Ray SDK** as an instrumentation method | Discouraged — in maintenance mode since February 25, 2026. Only security-fix releases are provided and there are no new feature enhancements. The maintenance-mode end date in the support timeline table is N/A, and the documentation recommends migrating to OpenTelemetry | AWS Distro for OpenTelemetry, CloudWatch Application Signals, CloudWatch OTel endpoint | [X-Ray SDK and Daemon Support timeline](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html) · [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
-| The **X-Ray daemon** | Discouraged — it follows the same support timeline table as the SDKs and has been in maintenance mode since February 25, 2026. The documentation guides migration | The CloudWatch agent or the OpenTelemetry Collector | [X-Ray SDK and Daemon Support timeline](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html) · [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
-| **AWS SDK for Java 1.x** (the `AmazonDynamoDBClientBuilder` used by the Java item on slide 33) | **End of support** — December 31, 2025 | AWS SDK for Java 2.x. For X-Ray instrumentation, `TracingInterceptor` with 2.2 and later ([Section 12.4](#124-per-language-x-ray-sdk-configuration)) | [AWS SDK for Java 1.x Document History](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/document-history.html) · [Tracing AWS SDK calls with the X-Ray SDK for Java](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-java-awssdkclients.html) |
+| The **X-Ray SDK** as an instrumentation method | Discouraged: in maintenance mode since February 25, 2026. Only security-fix releases are provided and there are no new feature enhancements. The maintenance-mode end date in the support timeline table is N/A, and the documentation recommends migrating to OpenTelemetry | AWS Distro for OpenTelemetry, CloudWatch Application Signals, CloudWatch OTel endpoint | [X-Ray SDK and Daemon Support timeline](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html) · [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
+| The **X-Ray daemon** | Discouraged: it follows the same support timeline table as the SDKs and has been in maintenance mode since February 25, 2026. The documentation guides migration | The CloudWatch agent or the OpenTelemetry Collector | [X-Ray SDK and Daemon Support timeline](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html) · [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
+| **AWS SDK for Java 1.x** (the `AmazonDynamoDBClientBuilder` used by the Java item on slide 33) | **End of support**: December 31, 2025 | AWS SDK for Java 2.x. For X-Ray instrumentation, `TracingInterceptor` with 2.2 and later ([Section 12.4](#124-per-language-x-ray-sdk-configuration)) | [AWS SDK for Java 1.x Document History](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/document-history.html) · [Tracing AWS SDK calls with the X-Ray SDK for Java](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-java-awssdkclients.html) |
 
 > **This table is the most important thing in the module.** The courseware presents the X-Ray SDK and
 > daemon as an instrumentation path. Following it verbatim teaches a method that is no longer
@@ -1912,7 +1911,7 @@ Items the class did not cover that this document filled in from official documen
 | That the default log retention is indefinite, the 72-hour deletion delay, and account-level retention policies | [Section 7.3](#73-retention-and-log-classes) | It is a cost leak in a lab account when left alone | [Amazon CloudWatch Logs concepts](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html) · [Working with log groups and log streams](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html) |
 | Log group classes (Standard, Essentials (formerly Infrequent Access), Delivery) and deletion protection | [Section 7.3](#73-retention-and-log-classes) | It is a property you choose when creating a log group, and the name changed | [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html) · [Amazon CloudWatch Logs concepts](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html) |
 | CloudWatch Logs Insights in full (three query languages, field indexes, limits, scan-volume charging) | [Section 7.4](#74-cloudwatch-logs-insights) | Without querying and analyzing logs, one pillar of observability is empty | [Analyzing log data with CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html) |
-| The embedded metric format (EMF) and its cardinality trap, and the recommendation of OpenTelemetry metrics for new workloads | [Section 7.5](#75-turning-logs-into-metrics-emf) | It turns structured logs into metrics, and the trap is what prevents a bill explosion | [Embedding metrics within logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html) |
+| The embedded metric format (EMF) and its cardinality trap, and the recommendation of OpenTelemetry metrics for new workloads | [Section 7.5](#75-turning-logs-into-metrics-emf) | It turns structured logs into metrics, and it covers how to keep the bill from growing sharply | [Embedding metrics within logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html) |
 | Setting a Lambda function's log format, level, and group in its configuration (advanced logging controls), and the S3 and Firehose destinations | [Section 7.7](#77-lambda-logging-is-now-a-setting) | The application does not have to produce structured logs itself, and you can choose the destination | [Working with Lambda Event Function logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html) |
 | Dashboards and cross-account observability | [Section 4.3](#43-dashboards-and-cross-account-observability) | Dashboards are a feature in their own right and crossing Region/account boundaries is needed | [Using Amazon CloudWatch dashboards](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html) |
 | The CloudWatch agent's scope (containers, traces), its three configuration models, and OpenTelemetry trace collection in version 1.300025.0 and later | [Section 8.2](#82-the-cloudwatch-agent) | The agent can take over the X-Ray daemon's role, and the configuration model changes how metrics are handled | [Collect metrics, logs, and traces using the CloudWatch agent](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html) · [Migrating from X-Ray instrumentation to OpenTelemetry instrumentation](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
