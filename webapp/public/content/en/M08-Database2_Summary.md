@@ -39,8 +39,8 @@ After completing this module, you should be able to do the following:
 
 | Item | Content |
 |---|---|
-| Module 7 | Getting started with databases — Amazon DynamoDB core concepts |
-| **Module 8** | **Processing your database operations** — Table design, control plane and data plane operations, higher-level interfaces, DynamoDB caching |
+| Module 7 | Getting started with databases: Amazon DynamoDB core concepts |
+| **Module 8** | **Processing your database operations**: Table design, control plane and data plane operations, higher-level interfaces, DynamoDB caching |
 | Lab 3 | Developing a solution with Amazon DynamoDB |
 
 ### What This Module Covers
@@ -63,8 +63,8 @@ Control plane operations let you create and manage DynamoDB tables, and also wor
 | Category | Operations |
 |---|---|
 | Control plane | `CreateTable`, `DescribeTable`, `ListTables`, `UpdateTable`, `DeleteTable` |
-| Data plane — classic APIs | Create: `PutItem`, `BatchWriteItem` (up to 25) / Read: `GetItem`, `BatchGetItem` (up to 100), `Query`, `Scan` / Update: `UpdateItem` / Delete: `DeleteItem`, `BatchWriteItem` |
-| Data plane — PartiQL 🆕 | `ExecuteStatement`, `BatchExecuteStatement` |
+| Data plane: classic APIs | Create: `PutItem`, `BatchWriteItem` (up to 25) / Read: `GetItem`, `BatchGetItem` (up to 100), `Query`, `Scan` / Update: `UpdateItem` / Delete: `DeleteItem`, `BatchWriteItem` |
+| Data plane: PartiQL 🆕 | `ExecuteStatement`, `BatchExecuteStatement` |
 | Transactions 🆕 | `TransactWriteItems`, `TransactGetItems`, `ExecuteTransaction` (PartiQL) |
 | DynamoDB Streams | `ListStreams`, `DescribeStream`, `GetShardIterator`, `GetRecords` |
 
@@ -160,7 +160,7 @@ Inputs to consider when choosing a table's initial throughput: item size / expec
 
 #### Capacity Unit Calculation 🔄
 
-Saying that reading one 2 KB item is charged 1 RCU **omits the read consistency model.**
+The RCU charged for reading one 2 KB item **depends on the read consistency model.**
 
 | Read type | One item up to 4 KB |
 |---|---|
@@ -175,7 +175,7 @@ Saying that reading one 2 KB item is charged 1 RCU **omits the read consistency 
 
 - Item sizes for reads are **rounded up to the next 4 KB multiple**. Reading a 3,500-byte item consumes the same throughput as reading a 4 KB item.
 - Item sizes for writes are **rounded up to the next 1 KB multiple**. Writing a 500-byte item is the same as writing a 1 KB item.
-- So reading one 2 KB item costs 1 RCU with a strongly consistent read and **0.5 RCU with the default eventually consistent read**. A 2 KB write costs 2 WCU.
+- Reading one 2 KB item costs 1 RCU with a strongly consistent read and **0.5 RCU with the default eventually consistent read**. A 2 KB write costs 2 WCU.
 - 🆕 **Read throughput is consumed even when you read an item that does not exist.** For `Query` and `Scan`, you are still charged additional read throughput based on read consistency and the number of partitions searched, even if no data exists.
 
 > — Source: [DynamoDB read and write operations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html)
@@ -202,10 +202,10 @@ Additional facts about on-demand: 🆕
 
 Watch two things about table creation and capacity mode switching.
 
-| Common misconception | Actual behavior |
+| Item | Actual behavior |
 |---|---|
-| You must provision the table's capacity when creating a table | `BillingMode` on `CreateTable` is **not required.** Valid values are `PROVISIONED` and `PAY_PER_REQUEST`, and if you choose `PAY_PER_REQUEST` you **cannot** specify `ProvisionedThroughput`. The documentation recommends `PAY_PER_REQUEST` for most workloads |
-| You can switch capacity mode only once every 24 hours | Provisioned → on-demand is limited to **four times in a 24-hour rolling window**; on-demand → provisioned can be done **at any time** |
+| Whether you must provision capacity when creating a table | `BillingMode` on `CreateTable` is **not required.** Valid values are `PROVISIONED` and `PAY_PER_REQUEST`, and if you choose `PAY_PER_REQUEST` you **cannot** specify `ProvisionedThroughput`. The documentation recommends `PAY_PER_REQUEST` for most workloads |
+| How often you can switch capacity mode | Provisioned → on-demand is limited to **four times in a 24-hour rolling window**; on-demand → provisioned can be done **at any time** |
 
 Things to know about switching: 🆕
 
@@ -251,7 +251,7 @@ Other quotas such as the binary size units and the number of tables per account 
 
 Build the key schema and attribute definitions, then build a `CreateTableRequest`. One thing to watch in the example below is the response type.
 
-| Common mistake | Correct form |
+| Easy to get wrong | Correct form |
 |---|---|
 | `CreateTableResult result = ddb.createTable(request);` | The 2.x return type is **`CreateTableResponse`**, and `tableDescription()` returns the table properties. `CreateTableResult` is the 1.x class name. AWS SDK for Java 1.x reached end-of-support on December 31, 2025 (see [Section 3.6](#36-update-list-and-delete-a-table-java)) |
 
@@ -394,7 +394,7 @@ aws dynamodb create-table \
   --billing-mode PAY_PER_REQUEST
 ```
 
-Note that by design, developers **do not need to declare non-key attributes** on a DynamoDB table. Other than the primary key (and index keys), neither the attributes nor their data types need to be defined beforehand.
+By design, developers **do not need to declare non-key attributes** on a DynamoDB table. Other than the primary key (and index keys), neither the attributes nor their data types need to be defined beforehand.
 
 > — Source: [Core components of Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
 
@@ -406,8 +406,8 @@ Watch two argument forms in the example below.
 
 | Easy to get wrong | Correct form |
 |---|---|
-| `ddb.createTable("Notes")` — a string literal | `DynamoDbClient.createTable` has only overloads that take a **request object or a builder `Consumer`**, so pass a `CreateTableRequest` |
-| `dbWaiter.waitUntilTableExists("Notes")` — a string literal | Pass a **builder that constructs a `DescribeTableRequest`** |
+| `ddb.createTable("Notes")` (a string literal) | `DynamoDbClient.createTable` has only overloads that take a **request object or a builder `Consumer`**, so pass a `CreateTableRequest` |
+| `dbWaiter.waitUntilTableExists("Notes")` (a string literal) | Pass a **builder that constructs a `DescribeTableRequest`** |
 
 ```java
 // Pass the standard client to the waiter so the same Region is used.
@@ -505,7 +505,7 @@ Throughput increases have loose constraints.
 | Increase scope | In a single call you can increase throughput for a table, its GSIs, or any combination |
 | Effective time | The new settings do not take effect until the `UpdateTable` operation is complete |
 
-Decreases are not "up to four times per day at any time" but follow this rule.
+Decreases follow this rule.
 
 | Item | Content |
 |---|---|
@@ -723,7 +723,7 @@ The accurate list of operators usable in a sort key condition is as follows.
 
 #### A Filter Expression Does Not Reduce What Is Read 🔄
 
-It is easy to assume a filter expression "reduces how much you read," but that is not the case.
+A filter expression does not reduce how much you read. The verified details are as follows.
 
 | Item | Verified content |
 |---|---|
@@ -733,7 +733,7 @@ It is easy to assume a filter expression "reduces how much you read," but that i
 | When it is applied | `FilterExpression` is applied after `Query` finishes but before the results are returned |
 | Constraint | A `Query`'s `FilterExpression` **cannot contain partition key or sort key attributes.** Those go in `KeyConditionExpression` |
 
-In short, what reduces the amount read is **`KeyConditionExpression`, `Limit`, and secondary indexes**; a filter only screens the returned results.
+What reduces the amount read is **`KeyConditionExpression`, `Limit`, and secondary indexes**; a filter only screens the returned results.
 
 #### Other `Query` Behavior 🆕
 
@@ -775,7 +775,7 @@ DynamoDB paginates `Query` results into pages of **1 MB or less**. An applicatio
 
 The procedure is: (1) check whether the result contains a `LastEvaluatedKey`; (2) if it does, construct a new `Query` with the same `KeyConditionExpression` and use that value as `ExclusiveStartKey`; (3) run it; (4) repeat.
 
-There is one important caveat here. 🆕
+Detecting the last page has a caveat. 🆕
 
 A non-empty `LastEvaluatedKey` only means the previous `Query` **stopped at a page boundary** (the 1 MB page-size limit or a `Limit` value); it is **not a guarantee** that more matching items remain. In particular, when you use a `FilterExpression`, the 1 MB/`Limit` cap applies to the items read **before** the filter is applied, so a page can return zero matching items and still include a `LastEvaluatedKey`. The only way to know you have reached the end of the result set is when `LastEvaluatedKey` is empty.
 
@@ -833,7 +833,7 @@ What consumes the capacity also differs. 🆕
 | Query | Finds items based on primary key values |
 | Scan | Reads **every item** in a table or secondary index |
 
-A scan is less efficient than a query, but it is often the only solution. The key guidance is this: **avoid using a Scan operation with a filter that removes many results on a large table.** As a table grows, the scan takes longer and consumes more capacity.
+A scan is less efficient than a query, but it is often the only solution. The key guidance is as follows: **avoid using a Scan operation with a filter that removes many results on a large table.** As a table grows, the scan takes longer and consumes more capacity.
 
 The consumed-capacity rule in [Section 5.4](#54-scanning-data-scan) explains why. A filter that removes many results means **you have already spent the read capacity and are simply getting fewer items back.**
 
@@ -856,7 +856,7 @@ How segments are assigned: 🆕
 - Because segment assignment is based solely on the partition key hash, **segments can be unevenly distributed.** Some segments might contain no items while others contain many partition keys with large item collections.
 - Therefore **increasing the number of segments does not guarantee faster scan performance**, particularly when partition keys are not uniformly distributed across the keyspace.
 
-One caution applies. A parallel scan with a large number of workers can easily consume all of the provisioned throughput for the table or index being scanned, so avoid such scans if the table or index is also incurring heavy read or write activity from other applications. Use the `Limit` parameter to control the amount of data returned per request.
+A parallel scan with a large number of workers can easily consume all of the provisioned throughput for the table or index being scanned, so avoid such scans if the table or index is also incurring heavy read or write activity from other applications. Use the `Limit` parameter to control the amount of data returned per request.
 
 > — Source: [Scanning tables in DynamoDB — Parallel scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html)
 
@@ -1088,7 +1088,7 @@ public static class Note {    // data members corresponding to the columns of th
 }
 ```
 
-🆕 There is a reason `@DynamoDbAttribute("UserId")` is needed. When a table is generated from a data class, **its attribute names begin with a lowercase letter**, so to have an attribute name begin with an uppercase letter you must supply the name with `@DynamoDbAttribute(NAME)`.
+🆕 `@DynamoDbAttribute("UserId")` is needed because, when a table is generated from a data class, **its attribute names begin with a lowercase letter**. To have an attribute name begin with an uppercase letter, you must supply the name with `@DynamoDbAttribute(NAME)`.
 
 Declare `NoteId` as an object type such as `Integer`. The developer guide says the properties of a data class should be object types such as `Integer` and `Long`, not primitives such as `int` and `long`, and that converters are provided by default for many types such as `Integer` and `String`.
 
@@ -1384,8 +1384,8 @@ How read requests flow:
 
 | Request type | Behavior |
 |---|---|
-| Eventually consistent read (default) — cache hit | Returned from the cache without accessing DynamoDB |
-| Eventually consistent read (default) — cache miss | The request passes through to DynamoDB, and the results are returned while also being **written to the cache on the primary node** |
+| Eventually consistent read (default), cache hit | Returned from the cache without accessing DynamoDB |
+| Eventually consistent read (default), cache miss | The request passes through to DynamoDB, and the results are returned while also being **written to the cache on the primary node** |
 | **Strongly consistent read** | DAX passes the request through to DynamoDB and **does not cache the results** 🆕 |
 
 How write requests flow (write-through):
@@ -1500,7 +1500,7 @@ Since learners may have the official courseware in front of them, this section g
 | Capacity mode switching | "You can switch read/write capacity mode once every 24 hours" | Provisioned → on-demand is limited to **four times in a 24-hour rolling window**; on-demand → provisioned can be done **at any time** | [Considerations when switching capacity modes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html) |
 | Capacity at table creation | "You must provision the table's capacity when you create a table using the AWS CLI or an AWS SDK" | `BillingMode` on `CreateTable` is not required, and with `PAY_PER_REQUEST` you cannot specify `ProvisionedThroughput`. The documentation describes on-demand as the **default and recommended throughput option** and provisioned as suited to steady workloads with predictable growth. Calling `createTable()` without a builder on the enhanced client sets the billing mode to on-demand | [On-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html), [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) |
 | .NET synchronous methods | `client.CreateTable` / `UpdateTable` / `DeleteTable` / `ListTables` | The current official .NET (v4) DynamoDB code examples use **asynchronous methods** (`CreateTableAsync` and so on) and specify `BillingMode.PAY_PER_REQUEST`. Service clients in the .NET 8 and later builds and in the .NET Standard 2.0 build support only asynchronous calls, while the .NET Framework 4.7.2 build supports both synchronous and asynchronous calls | [CreateTable code examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/example_dynamodb_CreateTable_section.html), [.NET v4 supported platforms](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-supported-platforms.html) |
-| ElastiCache engines | "Server nodes compliant with the Memcached or Redis protocol" | **Valkey, Memcached, and Redis OSS** — three engines. In addition to node-based clusters there is a **serverless cache** format | [What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) |
+| ElastiCache engines | "Server nodes compliant with the Memcached or Redis protocol" | **Valkey, Memcached, and Redis OSS**: three engines. In addition to node-based clusters there is a **serverless cache** format | [What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) |
 
 ### 9.3 Discouraged and End-of-Support Items
 
@@ -1523,7 +1523,7 @@ Since learners may have the official courseware in front of them, this section g
 | `BatchWriteItem` details | Batch write atomicity, retries, and limits come up often in practice but are absent from the courseware | The difference between 400 KB once stored and the JSON representation in transit, `UnprocessedItems` plus exponential backoff, no per-request conditions, key length limits (partition 2,048 B, sort 1,024 B) | [BatchWriteItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html) |
 | `BatchGetItem` details | Not knowing partial results and no ordering throws off batch-read logic | `ValidationException` beyond 100 items, partial results when more than 1 MB per partition is requested, `UnprocessedKeys`, no ordering guarantee, `ValidationException` on duplicate keys | [BatchGetItem API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) |
 | `ScannedCount` and `Count` for `Scan` | Distinguishing the two counters lets you diagnose an inefficient scan | `ScannedCount` is the pre-filter evaluated count and `Count` the post-filter count; a large former with a small latter is inefficient. Scanning an LSI consumes base table capacity, and a GSI consumes index capacity | [Scan documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
-| Parallel scan segment assignment | You need to know why adding segments does not always speed things up | Segments are assigned by partition key hash, so the same partition key always lands in the same segment. Distribution can be uneven, so more segments do not guarantee better performance | [Scan documentation — Parallel scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
+| Parallel scan segment assignment | You need to know why adding segments does not always speed things up | Segments are assigned by partition key hash, so the same partition key always lands in the same segment. Distribution can be uneven, so more segments do not guarantee better performance | [Scan documentation: Parallel scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html) |
 | The three interfaces in Java 2.x | The courseware presents only the enhanced client, leaving the other two blank | Low-level / enhanced client / Document (`EnhancedDocument`, `fromJson`, `toJson`). `@DynamoDbImmutable` for immutable classes | [Programming DynamoDB with the AWS SDK for Java 2.x](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ProgrammingWithJava.html) |
 | Enhanced client annotation list | Annotations for auto-generation and versioning are useful in practice but absent from the courseware | `@DynamoDbAtomicCounter`, `@DynamoDbAutoGeneratedTimestampAttribute`, `@DynamoDbAutoGeneratedUuid`, `@DynamoDbVersionAttribute`, `@DynamoDbUpdateBehavior`, `@DynamoDbFlatten`, and more. Attribute annotations go on the getter or the setter, not both | [Data class annotations](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-anno-index.html) |
 | Enhanced client attribute naming rule | You need to know the trap of table attribute names starting lowercase | Tables generated from a data class have attribute names beginning with a lowercase letter. Use `@DynamoDbAttribute(NAME)` to begin with an uppercase letter | [Create a DynamoDB table if needed (Java 2.x)](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-gs-ddbtable.html) |
@@ -1548,7 +1548,7 @@ Since learners may have the official courseware in front of them, this section g
 
 ### 9.5 Items We Could Not Verify
 
-We record these honestly. Confirm them before stating them definitively in class.
+The items below could not be confirmed against AWS documentation, or are not facts that documentation verifies. Confirm them before stating them definitively in class.
 
 | Item | Status |
 |---|---|
