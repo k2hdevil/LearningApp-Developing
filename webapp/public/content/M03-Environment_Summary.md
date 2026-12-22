@@ -188,7 +188,7 @@ AWS SDK를 통해 애플리케이션에서 선호하는 프로그래밍 언어�
 | 기본 탑재된 복원력 | 재시도·오류·시간 제한 로직 |
 | 페이지 매김 지원 | 코드 한 줄로 paginator 사용. 계속 토큰·루프·여러 API 호출 로직을 직접 작성하지 않아도 됨 |
 
-요약하면 **익숙한 도구 + 효율성 + 일관성** 입니다.
+정리하면 **익숙한 도구, 효율성, 일관성**이 이점입니다.
 
 ### 3.2 언어별 AWS SDK와 지원 상태 🔄
 
@@ -260,7 +260,7 @@ AWS SDK와 도구의 메이저 버전은 5단계를 거칩니다. 어떤 SDK 버
 
 상위 수준 API의 클래스는 리소스에 대한 데이터 검색, 리소스에서 수행할 수 있는 작업 호출, 다른 관련 리소스에 대한 링크 검색 메서드를 제공합니다. 예를 들어 S3 버킷에 파일을 업로드할 때 상위 수준 API는 파일 크기를 보고 단일 작업으로 업로드할지 여러 부분으로 나눌지 결정합니다.
 
-> **🔄 중요**: 간편성 때문에 상위 수준 리소스 API를 먼저 떠올리기 쉽지만, **AWS Python SDK 팀은 boto3 리소스 인터페이스에 새 기능을 추가할 계획이 없습니다.** 기존 인터페이스는 boto3 수명 주기 동안 계속 동작하지만, 최신 서비스 기능은 **클라이언트 인터페이스**로 제공됩니다. 신규 코드는 클라이언트 인터페이스를 기준으로 작성하세요.
+> **🔄 중요**: 간편성 때문에 상위 수준 리소스 API를 먼저 떠올리기 쉽지만 **AWS Python SDK 팀은 boto3 리소스 인터페이스에 새 기능을 추가할 계획이 없습니다.** 기존 인터페이스는 boto3 수명 주기 동안 계속 동작하지만 2026년 12월 22일 확인한 문서 기준으로 서비스의 최신 기능은 **클라이언트 인터페이스**로 제공됩니다. 신규 코드는 클라이언트 인터페이스를 기준으로 작성하세요.
 >
 > 🆕 추가 제약: **리소스 인스턴스는 스레드 안전하지 않습니다.** 스레드·프로세스 간에 공유하면 안 되고, 스레드마다 새 세션과 리소스를 만들어야 합니다.
 >
@@ -362,7 +362,7 @@ AWS CLI는 [AWS Command Line Interface 웹 페이지](https://aws.amazon.com/cli
 
 ### 4.2 AWS CLI v1과 v2 🆕
 
-어느 버전을 설치하는지가 중요합니다.
+설치하는 AWS CLI 버전에 따라 동작과 기능이 달라집니다.
 
 | 항목 | AWS CLI v1 | AWS CLI v2 |
 |---|---|---|
@@ -472,7 +472,7 @@ aws <command> wait <subcommand> [options and parameters]
 
 #### 🆕 aws configure 계열 명령
 
-`aws configure` 하나만이 아니라 하위 명령이 여러 개 있습니다.
+`aws configure`에는 하위 명령이 여러 개 있습니다.
 
 | 명령 | 용도 |
 |---|---|
@@ -556,7 +556,7 @@ AWS는 런타임의 주요 구성 요소가 커뮤니티 장기 지원을 종료
 | **동기식 / Blocking** | 클라이언트가 요청을 하고 명령이 완료되기를 기다립니다. 서비스에서 응답을 받을 때까지 프로그램 진행을 차단합니다 |
 | **비동기식 / Non-Blocking** | 클라이언트가 요청을 하지만 완료를 기다리지 않습니다. 서비스가 응답을 반환하기 전에 컨트롤을 돌려주므로 대기 시간이 긴 작업에 효과적입니다 |
 
-비동기식 호출에서 애플리케이션은 **요청이 수신되었음**을 나타내는 응답을 받고, 성공 여부는 곧바로 알지 못합니다. 따라서 응답이 준비되면 가져오거나 실패 여부를 확인하는 방법이 필요하고, 오류·재시도 처리 복원력이 클라이언트 측에 있다고 가정합니다.
+비동기식 호출에서 애플리케이션은 **요청이 수신되었음**을 나타내는 응답을 받고, 성공 여부는 곧바로 알지 못합니다. 그래서 응답이 준비되면 가져오거나 실패 여부를 확인하는 방법이 필요하고 오류와 재시도를 처리하는 복원력은 클라이언트 측에 있다고 가정합니다.
 
 | 서비스·작업 | 호출 방식 |
 |---|---|
@@ -736,7 +736,7 @@ Boto3에서 만나는 예외는 두 곳에서 옵니다.
 | **botocore** | botocore 패키지에 정적으로 정의된 예외. 클라이언트 측 동작·구성·검증 문제와 관련됩니다. 예: `ClientError`, `NoCredentialsError`, `ParamValidationError`, `ProfileNotFound`, `WaiterError` |
 | **AWS 서비스** | 하위 botocore 예외인 **`ClientError`** 로 잡습니다. 잡은 뒤 응답을 파싱해 서비스별 예외를 포함한 세부 정보를 확인합니다 |
 
-`ClientError` 외에 자격 증명·파라미터 검증 같은 **botocore 자체 예외가 별도로 존재**한다는 점을 알아 두세요.
+`ClientError` 외에 자격 증명·파라미터 검증 같은 **botocore 자체 예외**도 있습니다.
 
 > — 출처: [Boto3 Error handling](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html)
 
@@ -797,12 +797,12 @@ export AWS_MAX_ATTEMPTS=6
 
 ### 6.1 IDE를 사용하는 이유
 
-통합 개발 환경(IDE)을 사용하면 애플리케이션용 코드를 작성·실행·디버깅할 수 있습니다. 단일 애플리케이션 안에서 필요한 개발자 도구에 접근할 수 있어 생산성이 높아집니다. 구문 강조, 자동 완성·힌트로 코드 가독성이 좋아지고, 컴파일러·인터프리터와 디버깅 기능으로 코드 이해를 돕습니다.
+통합 개발 환경(IDE)을 사용하면 애플리케이션용 코드를 작성·실행·디버깅할 수 있습니다. 단일 애플리케이션 안에서 필요한 개발자 도구에 접근할 수 있어 생산성이 높아집니다. 구문 강조, 자동 완성·힌트로 코드 가독성이 좋아지고 컴파일러·인터프리터와 디버깅 기능은 코드를 이해하는 데 도움이 됩니다.
 
 IDE는 로컬에 설치하거나 클라우드 기반일 수 있습니다. 클라우드 기반 IDE의 이점:
 
 - 어떤 컴퓨터·OS에서도 웹 브라우저로 접근할 수 있습니다.
-- 로컬 머신보다 강력한 컴퓨팅 파워로 지원됩니다.
+- 로컬 머신보다 강력한 컴퓨팅 파워를 쓸 수 있습니다.
 - 미리 구성된 개발 환경을 빠르게 가져올 수 있습니다.
 - 여러 개발자가 동일한 코드에서 동시에 작업하는 협업이 가능합니다.
 - 플랫폼별 SDK를 사용합니다.
@@ -853,7 +853,7 @@ AWS Toolkit은 여러 IDE에서 쓸 수 있으며, AWS를 사용한 애플리케
 
 ### 6.4 Amazon Q Developer와 IDE 플러그인 지원 종료 🆕
 
-**AWS는 2027년 4월 30일 Amazon Q Developer IDE 플러그인 지원을 중단합니다.** 유사 기능(에이전틱 코딩, 채팅, MCP 지원을 포함한 최신 모델과 기능)을 위해서는 Kiro를 살펴보도록 안내합니다. IDE에서 Amazon Q Developer를 써 왔다면 인라인 제안·채팅·코드 생성 등 지금 의존하는 기능이 모두 Kiro에서 제공됩니다.
+**AWS는 2027년 4월 30일 Amazon Q Developer IDE 플러그인 지원을 중단합니다.** 2026년 12월 22일 확인한 문서는 유사 기능(에이전틱 코딩, 채팅, MCP 지원을 포함한 최신 모델과 기능)을 위해서는 Kiro를 살펴보도록 안내합니다. IDE에서 Amazon Q Developer를 써 왔다면 인라인 제안·채팅·코드 생성 등 지금 의존하는 기능이 모두 Kiro에서 제공됩니다.
 
 지원 종료 전까지 Amazon Q Developer가 지원하는 IDE와 기능:
 
@@ -886,7 +886,7 @@ Kiro는 소프트웨어 개발을 가속화하도록 설계된 **AWS의 에이�
 
 #### 스펙 기반 개발
 
-개념적 제품 요구 사항과 기술 구현 세부 사항을 연결합니다. 세 가지 파일이 AI 에이전트가 지능적으로 작업하도록 계층적 이해를 형성합니다.
+개념적 제품 요구 사항과 기술 구현 세부 사항을 연결합니다. 세 가지 파일이 계층적 이해를 형성해 AI 에이전트의 작업을 이끕니다.
 
 | 파일 | 답하는 질문 | 역할 |
 |---|---|---|
@@ -1016,27 +1016,27 @@ AWS SDK로 AWS에 액세스하려면 AWS 계정과 AWS 보안 인증 정보가 �
 
 | 더한 항목 | 왜 더했는가 | 근거 |
 |---|---|---|
-| SDK 메이저 버전 수명 주기 5단계 | 어느 SDK 버전으로 시작할지 판단하려면 지원 단계를 알아야 하므로 더했습니다. Developer Preview → GA(최소 24개월) → Maintenance Announcement(최소 6개월 전 발표) → Maintenance(기본 12개월) → End-of-Support | [SDK 유지 관리 정책](https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html) |
-| SigV4a | 다중 리전 API 요청에서 만나는 서명 방식이라 더했습니다. ECDSA 기반 비대칭 서명으로, 다중 리전 서명이 필요한 기능을 호출하면 SDK·CLI가 자동으로 사용합니다 | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
-| AWS CLI v2 전용 기능 | 어느 버전을 설치하느냐가 실습 경험을 좌우하므로 더했습니다. Python 내장, 위저드, 자동 프롬프트, IAM Identity Center 인증, `ddb`·`logs tail` 등 | [CLI v2 신규 기능](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
-| 액세스 키 접두사 구분 | 자격 증명이 장기인지 임시인지 한눈에 구분하는 실무 지식이라 더했습니다. `AKIA`는 장기, `ASIA`는 STS 임시 | [프로그래밍 방식 액세스](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
-| `aws wait` 명령 구조 | 비동기 작업을 CLI에서 기다리는 표준 방법이라 더했습니다 | [Command structure](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-commandstructure.html) |
-| 자격 증명 캐시 위치 | 역할 수임·SSO 자격 증명의 자동 갱신을 이해하려면 캐시 위치를 알아야 하므로 더했습니다. `~/.aws/cli/cache`·`~/.aws/sso/cache` | [구성·자격 증명 파일 설정](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
-| JetBrains 도구 키트의 개별 IDE 목록 | 어떤 IDE에 어떤 도구 키트를 설치할지 정하도록 더했습니다. CLion, GoLand, IntelliJ, WebStorm, Rider, PhpStorm, PyCharm, RubyMine, DataGrip | [AWS Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
-| Amazon Q Developer 지원 IDE 매트릭스 | 지원 종료를 앞둔 도구의 IDE별 기능 차이를 알아야 하므로 더했습니다. 인라인 채팅은 Visual Studio 미지원, 변환은 Eclipse 미지원 | [IDE의 Amazon Q Developer](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE.html) |
+| SDK 메이저 버전 수명 주기 5단계 | 어느 SDK 버전으로 시작할지 판단하려면 지원 단계를 알아야 합니다. Developer Preview → GA(최소 24개월) → Maintenance Announcement(최소 6개월 전 발표) → Maintenance(기본 12개월) → End-of-Support | [SDK 유지 관리 정책](https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html) |
+| SigV4a | 다중 리전 API 요청에서 만나는 서명 방식입니다. ECDSA 기반 비대칭 서명으로, 다중 리전 서명이 필요한 기능을 호출하면 SDK·CLI가 자동으로 사용합니다 | [AWS SigV4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) |
+| AWS CLI v2 전용 기능 | 어느 버전을 설치하느냐가 실습 경험을 좌우합니다. Python 내장, 위저드, 자동 프롬프트, IAM Identity Center 인증, `ddb`·`logs tail` 등 | [CLI v2 신규 기능](https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html) |
+| 액세스 키 접두사 구분 | 자격 증명이 장기인지 임시인지 한눈에 구분하는 실무 지식입니다. `AKIA`는 장기, `ASIA`는 STS 임시 | [프로그래밍 방식 액세스](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds-programmatic-access.html) |
+| `aws wait` 명령 구조 | 비동기 작업을 CLI에서 기다리는 표준 방법입니다 | [Command structure](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-commandstructure.html) |
+| 자격 증명 캐시 위치 | 역할 수임·SSO 자격 증명의 자동 갱신을 이해하려면 캐시 위치를 알아야 합니다. `~/.aws/cli/cache`·`~/.aws/sso/cache` | [구성·자격 증명 파일 설정](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
+| JetBrains 도구 키트의 개별 IDE 목록 | 어떤 IDE에 어떤 도구 키트를 설치할지 정하는 데 필요합니다. CLion, GoLand, IntelliJ, WebStorm, Rider, PhpStorm, PyCharm, RubyMine, DataGrip | [AWS Toolkit for JetBrains](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
+| Amazon Q Developer 지원 IDE 매트릭스 | 지원 종료를 앞둔 도구의 IDE별 기능 차이를 알아야 합니다. 인라인 채팅은 Visual Studio 미지원, 변환은 Eclipse 미지원 | [IDE의 Amazon Q Developer](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE.html) |
 | 스펙 기반 개발의 근거 | Kiro의 접근이 왜 유효한지 설명하려고 더했습니다. 사양이 에이전트 동작을 작성자로부터 분리하고, 문서가 개발의 부산물로 생성되며, 초기 투자가 이후에 회수됨 | [Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsus03-bp03.html) |
 | MCP 프리미티브와 이점 | MCP를 개념 한 줄이 아니라 실제 구성으로 이해하도록 더했습니다. Anthropic이 도입한 오픈 프로토콜이라는 출처, Resources·Tools·Prompts 세 프리미티브, 표준화·검색 가능성·보안·유지 관리성·확장성 | [MCP란?](https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-deployment-patterns-on-aws/what-is-the-model-context-protocol-mcp.html) |
 | botocore 자체 예외 | Boto3 오류 처리를 `ClientError` 하나로만 알면 자격 증명·검증 오류를 놓치므로 더했습니다. `NoCredentialsError`, `ParamValidationError`, `ProfileNotFound`, `WaiterError` 등 | [Boto3 오류 처리](https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html) |
-| DynamoDB `CreateTable` 제약과 S3→Lambda 루프 주의 | 비동기 패턴을 실제로 쓸 때 걸리는 함정이라 더했습니다. 보조 인덱스 테이블은 순차 생성, 자기 트리거 버킷은 루프 발생 | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html), [S3 이벤트 알림 처리](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html) |
+| DynamoDB `CreateTable` 제약과 S3→Lambda 루프 주의 | 비동기 패턴을 실제로 쓸 때 걸리는 함정입니다. 보조 인덱스 테이블은 순차 생성, 자기 트리거 버킷은 루프 발생 | [CreateTable API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html), [S3 이벤트 알림 처리](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html) |
 | 자동 재시도 모드 | 재시도 동작을 "구현되어 있다" 한 줄로만 알면 기본값 차이에 놀라므로 더했습니다. `standard`·`legacy`·`adaptive` 세 모드와 AWS CLI v2(`standard`)·v1(`legacy`)의 기본값 | [AWS CLI retries](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html) |
-| `aws configure` 하위 명령과 구성 파일 섹션 | 프로파일·SSO 설정을 명령으로 다루려면 필요해서 더했습니다. `set`·`get`·`import`·`list`·`list-profiles`·`mfa-login`·`sso`·`sso-session`·`export-credentials`, 그리고 `sso-session`·`services` 섹션 | [구성·자격 증명 파일 설정](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
+| `aws configure` 하위 명령과 구성 파일 섹션 | 프로파일·SSO 설정을 명령으로 다루려면 필요합니다. `set`·`get`·`import`·`list`·`list-profiles`·`mfa-login`·`sso`·`sso-session`·`export-credentials`, 그리고 `sso-session`·`services` 섹션 | [구성·자격 증명 파일 설정](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) |
 | Kiro의 세 가지 제공 형태 | Kiro를 IDE 하나로만 알면 CLI·웹 에이전트 선택지를 놓치므로 더했습니다. IDE, CLI, 자율 웹 에이전트 | [Kiro](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html) |
-| AWS CLI v1에서 v2로 옮기는 도구 | v1 사용자가 이전을 준비하는 방법이라 더했습니다. v1 1.44.0의 upgrade debug mode와 AWS CLI v1-to-v2 Migration Tool | [CLI v1 유지 관리 모드 공지](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/) |
-| AWS SDK for Python v4(Developer Preview) | Python 개발자가 Boto3 외의 선택지와 그 한계를 알아야 하므로 더했습니다. 개발자 안내서 최초 릴리스는 2026년 8월 26일이고, 프로덕션에는 Boto3를 씁니다 | [Choosing the right AWS SDK for Python](https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html), [문서 이력](https://docs.aws.amazon.com/sdk-for-python/v4/guide/doc-history.html) |
+| AWS CLI v1에서 v2로 옮기는 도구 | v1 사용자가 이전을 준비하는 방법입니다. v1 1.44.0의 upgrade debug mode와 AWS CLI v1-to-v2 Migration Tool | [CLI v1 유지 관리 모드 공지](https://aws.amazon.com/blogs/developer/cli-v1-maintenance-mode-announcement/) |
+| AWS SDK for Python v4(Developer Preview) | Python 개발자가 Boto3 외의 선택지와 그 한계를 알아야 합니다. 개발자 안내서 최초 릴리스는 2026년 8월 26일이고 프로덕션에는 Boto3를 씁니다 | [Choosing the right AWS SDK for Python](https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html), [문서 이력](https://docs.aws.amazon.com/sdk-for-python/v4/guide/doc-history.html) |
 
 ### 8.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래 항목은 확인하지 못했거나 일부만 확인했습니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
