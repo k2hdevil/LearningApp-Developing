@@ -778,14 +778,7 @@ Working through the two tools from [Section 4.2](#42-nosql-workbench) — the da
 
 Requests and responses flow in both directions from the application through the AWS SDK to DynamoDB and back.
 
-```text
-  ┌──────────────┐  request  ┌────────────────────────────────┐   HTTP(S)   ┌──────────────┐
-  │  Application  │ ────────▶ │  AWS SDK                        │ ──────────▶ │  DynamoDB     │
-  │              │           │  · object persistence interface  │  REST API   │  (AWS Cloud)  │
-  │              │ ◀──────── │  · document interface            │ ◀────────── │              │
-  └──────────────┘  response │  · low-level interface           │             └──────────────┘
-                             └────────────────────────────────┘
-```
+![How a request flows from the application through the AWS SDK to DynamoDB and the response returns](/diagrams/m07-sdk-request-flow.en.png)
 
 | Step | Content |
 |---|---|
