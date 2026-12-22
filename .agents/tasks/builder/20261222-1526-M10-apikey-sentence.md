@@ -3,7 +3,7 @@
 ## 1. 대상, 작업 종류, 커밋
 - 대상: M10-Gateway_Summary.md (ko·en), pipeline/facts/citations/M10.json, README 숫자 줄
 - 작업 종류: 내용 추가 (사용자 결정). 기준 커밋 153a31e
-- 커밋: 아래 "커밋" 줄 참조
+- 커밋: b934d83
 
 ## 2. 근거 확인 (실제 조회)
 `https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html` 을 MCP `read_sections` 로 읽었습니다.
@@ -16,7 +16,7 @@
   - ko: "표의 API 키는 사용량 계획이 클라이언트를 식별하는 값입니다. 문서는 … 쓰지 말라고 안내하며, 액세스 제어에는 IAM 역할, Lambda 권한 부여자, Amazon Cognito 사용자 풀을 쓰라고 합니다(7.6절)."
   - en: 같은 내용. em dash 없음.
 - 2.3절 출처 줄에 사용량 계획 문서 URL 추가(ko·en 같은 URL 집합).
-- citations: M10.json 에 `apikey-not-for-authn-authz` 1건 추가(mcp, verified/rechecked 2026-12-22, confirmed). 58→... 전체 949건(전: 948건 기준 README).
+- citations: M10.json 에 `apikey-not-for-authn-authz` 1건 추가(mcp, verified/rechecked 2026-12-22, confirmed). M10 citations 59→60건. 전체 948→949건.
 - README: 숫자 3곳만 변경(본문 1,952→1,954건, 로케일별 976→977건, citations 948→949건). 다른 줄은 건드리지 않음.
 
 ## 4. 이미 있던 같은 취지의 서술 (중복 판단)
