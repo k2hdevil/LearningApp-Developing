@@ -549,13 +549,13 @@ OpsItem·인시던트 생성은 됩니다.
 | 경보 이력 | 30일간 보존됩니다 |
 | 작업 호출 시점 | 경보는 **상태가 바뀔 때만** 작업을 호출합니다. 예외는 Auto Scaling 작업으로, 새 상태를 유지하는 동안 1분에 한 번씩 계속 호출합니다 |
 | 최대 평가 기간 | 기간이 1시간(3600초) 이상인 경보는 7일, 그보다 짧으면 1일 |
-| 평가 창 | 슬라이딩 창(기본)과 월 클럭 창(wall clock window)을 선택할 수 있습니다 |
+| 평가 창 | 슬라이딩 창(기본)과 벽시계 창(wall clock window)을 선택할 수 있습니다 |
 
-**슬라이딩 창과 월 클럭 창** 🆕 — 슬라이딩 창은 경보를 평가할 때마다 앞으로 밀리는 롤링
-시간 창입니다. 월 클럭 창은 기간에 맞는 시계 경계(정시, 자정, 한 주의 시작)에 정렬되고, 더 과거
-데이터를 추가로 조회하지 않습니다(즉 6.2절의 넓은 평가 범위가 적용되지 않습니다). 월 클럭 창은
+**슬라이딩 창과 벽시계 창** 🆕 — 슬라이딩 창은 경보를 평가할 때마다 앞으로 밀리는 롤링
+시간 창입니다. 벽시계 창은 기간에 맞는 시계 경계(정시, 자정, 한 주의 시작)에 정렬되고, 더 과거
+데이터를 추가로 조회하지 않습니다(즉 6.2절의 넓은 평가 범위가 적용되지 않습니다). 벽시계 창은
 기간이 1분, 5분, 1시간, 1일, 1주일일 때만 쓸 수 있고 10·20·30초 고해상도 경보와 PromQL 경보에는
-쓸 수 없습니다. 문서는 Auto Scaling 작업을 하는 경보에는 월 클럭 창을 권장하지 않는다고 안내합니다.
+쓸 수 없습니다. 문서는 Auto Scaling 작업을 하는 경보에는 벽시계 창을 권장하지 않는다고 안내합니다.
 
 > — 출처: [Using Amazon CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html)
 
@@ -1838,7 +1838,7 @@ public async Task RunSqlQueryAsync(string connectionString)
 | 경보 작업 대상의 확장(Lambda 함수, Systems Manager OpsItem·대응 계획, Amazon Q Developer 운영 조사, 작업 배열 최대 5개) | [4.2절](#42-경보로-할-수-있는-조치) | 경보로 할 수 있는 조치가 EC2·Auto Scaling·SNS 밖에도 있어서 | [PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html) |
 | 누락 데이터 처리 네 가지 옵션과 기본값 `missing` | [6.3절](#63-누락-데이터-처리) | 지표 성질에 맞는 옵션을 고르지 않으면 경보가 오작동해서 | [Configuring how CloudWatch alarms treat missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html) |
 | M out of N 평가, 평가 범위, 조급한 경보 전환 방지 논리. M out of N 경보는 문서 이력 2017년 12월 8일 항목 | [6.2절](#62-실제-평가-방식은-m-out-of-n-입니다) | "연속 3개"라는 이해만으로는 실제 평가 동작과 어긋나서 | [Configuring how CloudWatch alarms treat missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html) · [Document history](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html) |
-| 경보 종류(지표 경보의 지표 math 결과, PromQL 경보, 로그 경보, 복합 경보)와 평가 창(슬라이딩·월 클럭) | [6.4절](#64-경보의-종류) | 단일 지표 경보만 알면 경보 노이즈 감소·로그 기반 경보·시계 경계 평가를 설계할 수 없어서 | [Using Amazon CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html) · [Alarm evaluation window](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html) |
+| 경보 종류(지표 경보의 지표 math 결과, PromQL 경보, 로그 경보, 복합 경보)와 평가 창(슬라이딩·벽시계) | [6.4절](#64-경보의-종류) | 단일 지표 경보만 알면 경보 노이즈 감소·로그 기반 경보·시계 경계 평가를 설계할 수 없어서 | [Using Amazon CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html) · [Alarm evaluation window](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html) |
 | 로그 보존 기간 기본값이 무기한이라는 사실, 72시간 삭제 지연, 계정 수준 보존 정책 | [7.3절](#73-보존-기간과-로그-클래스) | 방치 시 계속 과금되는 실습 계정의 비용 누수 지점이라서 | [Amazon CloudWatch Logs concepts](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html) · [Working with log groups and log streams](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html) |
 | 로그 그룹 클래스(Standard, Essentials(이전 이름 Infrequent Access), Delivery)와 삭제 보호 | [7.3절](#73-보존-기간과-로그-클래스) | 로그 그룹을 만들 때 고르는 속성이고 이름이 바뀌었기 때문에 | [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html) · [Amazon CloudWatch Logs concepts](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.html) |
 | CloudWatch Logs Insights 전체 (세 가지 쿼리 언어, 필드 인덱스, 제약, 스캔량 과금) | [7.4절](#74-cloudwatch-logs-insights) | 로그를 조회·분석하지 못하면 관측가능성의 한 축이 비어서 | [Analyzing log data with CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html) |
