@@ -39,7 +39,7 @@ After completing this module, you should be able to do the following:
 
 | Item | Content |
 |---|---|
-| **Module 7** | **Getting started with databases** — Compare AWS database options, learn DynamoDB core concepts, access methods, SDK dependencies, and requests and responses |
+| **Module 7** | **Getting started with databases**: Compare AWS database options, learn DynamoDB core concepts, access methods, SDK dependencies, and requests and responses |
 | Module 8 | Processing your database operations |
 | Lab 3 | Developing a solution with Amazon DynamoDB |
 | Module 9 | Processing your application logic |
@@ -55,7 +55,7 @@ This module covers Amazon DynamoDB, tables and global secondary indexes, and how
 | Permissions | Module 4 |
 | Storing and hosting the application | Modules 5–6 |
 
-From this module on, the focus is the application's data tier. Application users read, add, update, and delete notes several times a day. DynamoDB provides a viable solution for storing those interactions.
+From this module on, the focus is the application's data tier. Application users read, add, update, and delete notes several times a day. DynamoDB can store those interactions.
 
 ---
 
@@ -154,7 +154,7 @@ Seeing the same Notes data side by side as rows and columns and as JSON document
 { "UserId": "StudentC", "NoteId": "12", "Note": "Thanks for all…" }
 ```
 
-In the relational representation the `Favorite` column exists on every row and is filled with `No` when there is no value. In the NoSQL representation the **`Favorite` attribute exists only on the items that need it.** That is what a "dynamic schema" looks like in practice.
+In the relational representation the `Favorite` column exists on every row and is filled with `No` when there is no value. In the NoSQL representation the **`Favorite` attribute exists only on the items that need it.** This structure is called a "dynamic schema."
 
 ### 2.4 Where DynamoDB Sits in the Application Architecture
 
@@ -768,7 +768,7 @@ The `put-item` command itself was not verified against the AWS CLI documentation
 
 ### 4.6 Try It in NoSQL Workbench
 
-Working through the two tools from [Section 4.2](#42-nosql-workbench) — the data modeler and the operation builder — on screen helps the material stick.
+Working through the two tools from [Section 4.2](#42-nosql-workbench) (the data modeler and the operation builder) on screen helps you understand the material.
 
 ---
 
@@ -931,7 +931,7 @@ In boto3 the higher-level equivalent is the **resources interface** (`boto3.reso
 
 ### 6.4 .NET Dependencies 🔄
 
-.NET has three layers — low-level, document model, and object persistence — each with its own namespace.
+.NET has three layers (low-level, document model, and object persistence), each with its own namespace.
 
 | Layer | Namespace | Key elements |
 |---|---|---|
@@ -1007,7 +1007,7 @@ DynamoDbClient client = DynamoDbClient.create();
 
 #### Managing the Client Lifecycle 🆕
 
-Client lifecycle management is immediately relevant in production.
+Here is what to know about client lifecycle management.
 
 | Item | Content |
 |---|---|
@@ -1167,7 +1167,7 @@ Date: <Date>
 
 | Element | Role |
 |---|---|
-| Status line | `HTTP/1.1 200 OK` — the operation succeeded |
+| Status line | `HTTP/1.1 200 OK`: the operation succeeded |
 | `x-amzn-RequestId` | The request ID. Provide it to AWS Support when troubleshooting |
 | `x-amz-crc32` | A checksum of the payload |
 | Payload | The operation's result in JSON |
@@ -1196,7 +1196,7 @@ X-Amz-Target: DynamoDB_20120810.DescribeTable
 | Response fields | `TableStatus`, `KeySchema`, `ItemCount`, `TableSizeBytes`, `BillingModeSummary`, and others. See the DescribeTable API documentation for the full list |
 | Errors | `InternalServerError` (HTTP 500) and `ResourceNotFoundException` (HTTP 400) |
 
-There are two traps here.
+There are two points to watch for here.
 
 - **Calling `DescribeTable` immediately after `CreateTable` can return a `ResourceNotFoundException`.** `DescribeTable` uses an eventually consistent query, so the table metadata may not be available at that moment. Wait a few seconds and try again.
 - The **storage size and item count** `DescribeTable` returns for each secondary index are not updated in real time; they are **refreshed roughly every six hours.**
@@ -1310,7 +1310,7 @@ Since learners may have the official courseware in front of them, this section g
 | Amazon Timestream for LiveAnalytics | **New customer access closed effective June 20, 2025**. Existing customers can continue to use it | Amazon Timestream for InfluxDB (the documentation recommends that new customers evaluate it) | [Timestream for LiveAnalytics availability change](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html) |
 | The boto3 resources interface (`boto3.resource('dynamodb')`, `dynamodb.Table`) | No new features planned. Existing interfaces continue to operate for the lifecycle of boto3 | The client interface `boto3.client('dynamodb')` | [Boto3 Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html) |
 
-The resources interface is exactly what corresponds to the higher level in boto3 (see [Section 6.3](#63-python-boto3-dependencies)).
+The resources interface is the higher-level interface in boto3 (see [Section 6.3](#63-python-boto3-dependencies)).
 
 ### 9.4 What This Material Adds
 
@@ -1333,7 +1333,7 @@ The resources interface is exactly what corresponds to the higher level in boto3
 
 ### 9.5 Items That Could Not Be Verified
 
-Recorded honestly. Confirm these before stating them definitively in class.
+These items could not be confirmed. Confirm these before stating them definitively in class.
 
 | Item | Status |
 |---|---|
