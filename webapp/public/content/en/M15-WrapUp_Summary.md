@@ -254,7 +254,7 @@ Certifications that have been retired or are announced to retire.
 The reason the 2024 retirement notice gave is **reducing the number of specialty certifications and
 enhancing the offerings at the foundational, associate, and professional levels.** For Advanced Networking we confirmed only the label on the listing page, and the individual certification page has no retirement notice ([Section 9.5](#95-items-we-could-not-verify)).
 
-Three things you have to know.
+You need to know the following.
 
 - **A certification you already earned stays.** For the three certifications retired in 2024 and for Machine Learning – Specialty, it remains active for three years from the date you earned it and you can still display your Credly digital badge.
 - **You cannot recertify after the last day.** The exam is no longer offered. Machine Learning – Specialty could be recertified by retaking the exam through March 31, 2026.
@@ -336,8 +336,8 @@ provisioned AWS environment it assesses your ability to:
 
 ## 6. The Certification That Matches This Course
 
-Knowing only the certification levels does not tell you **which exam to take**. It is the first
-question students ask, so this chapter answers it.
+Knowing only the certification levels does not tell you **which exam to take**. This chapter covers
+the exam that matches this course.
 
 ### 6.1 AWS Certified Developer – Associate 🆕
 
@@ -366,7 +366,7 @@ The CloudOps Engineer page says the new name applies only to people who pass the
 
 ### 6.2 Validity and Recertification 🆕
 
-**The most important thing after you earn it.** Not knowing it means letting it expire.
+A certification expires when its validity period ends, so you need to know **how to renew it**.
 
 | Item | Content |
 |---|---|
@@ -429,7 +429,7 @@ The blog says a credential earned with DVA-C02 remains active through its origin
 
 ### 6.4 What Changes in DVA-C03 🆕
 
-Particularly relevant if you have just finished this course. According to the comparison page of the exam guide, **the four domains are kept, and the domain weights and the name of Domain 3 change.**
+According to the comparison page of the exam guide, **the four domains are kept, and the domain weights and the name of Domain 3 change.**
 
 | Domain | DVA-C02 weight | DVA-C03 weight |
 |---|---|---|
@@ -442,7 +442,7 @@ Particularly relevant if you have just finished this course. According to the co
 
 | Item | Content |
 |---|---|
-| New Task 2.3 — AI security (5 skills) | Access management for AI services, data privacy controls (VPC endpoints, ensuring inputs and outputs are not used to train AI models), content filtering and prompt injection protection, AI agent interaction security (tool-use authorization, session isolation, human-in-the-loop approval flows), and protecting sensitive content in monitoring logs |
+| New Task 2.3: AI security (5 skills) | Access management for AI services, data privacy controls (VPC endpoints, ensuring inputs and outputs are not used to train AI models), content filtering and prompt injection protection, AI agent interaction security (tool-use authorization, session isolation, human-in-the-loop approval flows), and protecting sensitive content in monitoring logs |
 | AI-assisted development (all domains) | Code generation and automated review (Domain 1), test automation and regression testing (Domain 3), CI/CD workflow support including automated deployment approvals (Domain 3), error analysis and troubleshooting suggestions (Domain 4), and performance optimization recommendations (Domain 4) |
 | Container management | Building and managing container images with Amazon ECR and deploying containerized applications with Amazon ECS, Amazon EKS, and AWS Fargate |
 | New in-scope services | Amazon Bedrock, Amazon Bedrock AgentCore, Kiro, Amazon Data Firehose, AWS PrivateLink, and Amazon Q. The blog writes Amazon Q, and the exam guide's in-scope service list puts Amazon Quick in the same place |
@@ -498,7 +498,7 @@ You access the discount in your AWS Certification Account.
 
 The detail of each step.
 
-**Step 1 — Get familiar with the exam's focus areas and question style.**
+**Step 1: Get familiar with the exam's focus areas and question style.**
 
 | # | Content |
 |---|---|
@@ -506,7 +506,7 @@ The detail of each step.
 | 2 | Sign up for AWS Skill Builder |
 | 3 | Enroll in and work through the AWS Certification Official Practice Question Set |
 
-**Step 2 — Use AWS Skill Builder training.**
+**Step 2: Use AWS Skill Builder training.**
 
 | # | Content |
 |---|---|
@@ -514,14 +514,14 @@ The detail of each step.
 | 2 | Enroll in the self-paced digital courses you need |
 | 3 | Access AWS Builder Lab and apply skills in the AWS Management Console |
 
-**Step 3 — Study with exam prep materials on Skill Builder.**
+**Step 3: Study with exam prep materials on Skill Builder.**
 
 | # | Content |
 |---|---|
 | 1 | Skill Builder offers courses across every AWS service and skill level |
 | 2 | Prepare with game-based learning in AWS Cloud Quest |
 
-**Step 4 — Confirm your readiness.** Characteristics of the official practice exam.
+**Step 4: Confirm your readiness.** Characteristics of the official practice exam.
 
 | Item | Content |
 |---|---|
@@ -604,7 +604,7 @@ partner, follow that partner's instructions.
 
 ## 9. Changes from the Courseware
 
-Because this module is a guide to the training program rather than technical content, most of the
+Because this module is a guide to the training program, most of the
 changes are **URLs and program structure**. There are 9 items in total: 3 courseware errors, 5
 changes, 0 discouraged items, and 1 end-of-delivery item.
 
@@ -652,9 +652,9 @@ An item where a figure changed.
 
 | Item | Status | Replacement | Source |
 |---|---|---|---|
-| AWS Certified Machine Learning – Specialty | **No longer delivered** — last day March 31, 2026 | AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate, Generative AI Developer – Professional | [AWS expands AI certification portfolio](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/) |
+| AWS Certified Machine Learning – Specialty | **No longer delivered**, last day March 31, 2026 | AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate, Generative AI Developer – Professional | [AWS expands AI certification portfolio](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/) |
 
-A point about retired certifications, again. **A certification you hold stays valid for three years
+If you already earned a retired certification, **it stays valid for three years
 from the date you earned it and the Credly badge still displays. But you cannot recertify after the last day** ([Section 5.3](#53-retired-certifications)).
 
 ### 9.4 What This Material Adds
@@ -693,7 +693,7 @@ from the date you earned it and the Credly badge still displays. But you cannot 
 | That the Serverless Architectures with AWS Lambda whitepaper is archived | On December 22, 2026 we saw on the PDF cover that it is the November 2017 edition and carries the notice "This paper has been archived". We confirmed the archived label on the PDF cover, but none of the sourcing methods (`mcp`, `web_fetch`, `link_check`) covers reading a PDF cover, so we did not list it as a change from the courseware and only marked it in the reading table ([Chapter 3](#3-additional-resources)) |
 | The retirement date of Advanced Networking – Specialty | We confirmed only the label on the certification listing page ("retires December 31, 2026"), and the individual certification page has no retirement notice ([Section 5.3](#53-retired-certifications)) |
 | Whether the exam prep materials for Machine Learning – Specialty retired | We confirmed the prep materials for the three certifications retired in 2024 from their retirement notice, but found no notice for this certification |
-| The current DVA-C03 exam overview (duration, cost, languages, delivery) and the "Coming soon" label on the certification listing page | We confirmed the schedule, the number of questions, and the passing score in the exam guide, but the guide does not give the duration, cost, languages, or delivery, so we included only the values the blog announced. The individual certification page did not contain an exam overview table, and the certification listing page placed Developer – Associate under "Coming soon", which conflicts with the exam guide. We could not confirm which is more current ([Section 6.3](#63-the-exam-revision-schedule)) |
+| The current DVA-C03 exam overview (duration, cost, languages, delivery) and the "Coming soon" label on the certification listing page | We confirmed the schedule, the number of questions, and the passing score in the exam guide, but the guide does not give the duration, cost, languages, or delivery, so we included only the values the blog announced. The individual certification page did not contain an exam overview table, and the certification listing page placed Developer – Associate under "Coming soon", which conflicts with the exam guide. We could not confirm which one is correct ([Section 6.3](#63-the-exam-revision-schedule)) |
 | The conditions for sitting the exam at a test center | The documentation we verified describes online proctoring. We could not confirm the test center conditions ([Section 8.1](#81-online-proctored-exams)) |
 | The statement that AWS does not publish a list of every service covered, and the "exams are updated frequently" wording | We did not find the same wording on the certification pages and blogs we read this time, so we left it out ([Section 5.2](#52-how-to-determine-an-exams-scope)) |
 | That the official practice exam has the same number of questions as the real exam, its three ways to sit it, how the practice set questions are produced, and the number of self-paced labs in Builder Lab | We could not confirm these on the exam preparation page and the Skill Builder page we read, so we removed them from [Section 7.1](#71-the-four-steps) |
