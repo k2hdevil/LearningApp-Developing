@@ -20,9 +20,9 @@
 >
 > - 🆕 강의에서 다루지 않은 내용. AWS 공식 문서로 확인해 더한 항목입니다.
 > - 🔄 강의 당시와 달라져 교정한 항목입니다. 무엇이 어떻게 달라졌는지는 [9장](#9-교재-대비-변경-사항)에 모아 두었습니다.
-> - 검증일: 2026년 8월 25일. 교육·자격증 프로그램은 기술 문서보다 자주 바뀝니다. **시험 등록 전에는 반드시 링크된 원문에서 일정을 다시 확인하세요.**
+> - 검증일: 2026년 12월 22일. 교육·자격증 프로그램은 기술 문서보다 자주 바뀝니다. **시험 등록 전에는 반드시 링크된 원문에서 일정을 다시 확인하세요.**
 > - 이 모듈은 기술 내용이 아니라 **교육 프로그램 안내**입니다. 그래서 근거가 대부분 `docs.aws.amazon.com` 이 아니라 `aws.amazon.com` 에 있습니다. 이 프로젝트는 AWS 가 직접 운영하는 도메인만 근거로 씁니다.
-> - **가장 중요한 사실 하나를 앞에 둡니다.** 이 과정에 대응하는 자격증 시험 **AWS Certified Developer – Associate 가 DVA-C03 으로 개정됩니다.** 현재 버전 DVA-C02 의 마지막 응시일은 **2026년 11월 30일**이고, DVA-C03 은 2026년 12월 1일부터 제공됩니다([6.3절](#63-시험-개정-일정)).
+> - **가장 중요한 사실 하나를 앞에 둡니다.** 이 과정에 대응하는 자격증 시험 **AWS Certified Developer – Associate 는 DVA-C03 으로 개정하는 것으로 안내되었습니다.** AWS 블로그(2026년 9월)가 밝힌 DVA-C02 마지막 응시일은 **2026년 11월 30일**, DVA-C03 제공 시작일은 **2026년 12월 1일**입니다. 두 날짜는 이 자료의 검증일보다 앞서고, 이 자료는 개정이 그 일정대로 진행되었는지 확인하지 못했습니다([6.3절](#63-시험-개정-일정)).
 > - 이 과정과 관련된 URL 여러 개가 리디렉션되거나 옮겨졌습니다. 어느 것이 어디로 갔는지는 [9.2절](#92-변경된-url-과-이름)에 표로 정리했습니다.
 
 ---
@@ -39,7 +39,7 @@
 
 ### 이 세 줄로는 부족합니다
 
-세 줄은 14개 모듈과 7개 실습을 대표하기에 너무 짧습니다. 수강생이 "그래서 내가 무엇을 할 수
+세 줄은 14개 모듈을 대표하기에 너무 짧습니다. 수강생이 "그래서 내가 무엇을 할 수
 있게 되었나"를 설명해야 할 때 쓸 수 있는 지도를 [2장](#2-이-과정이-다룬-것)에 붙였습니다.
 
 ---
@@ -92,12 +92,6 @@
 
 모듈 13이 과정 목표 2번의 "배포"에, 모듈 14가 목표 3번(모니터링 및 유지 관리)에 대응합니다.
 
-### 그리고 이 자료가 덧붙인 것
-
-이 사이트의 각 모듈 문서에는 **`N. 교재 대비 변경 사항`** 장이 있습니다. 원본 교육 자료가
-2023년 기준이라 지금과 다른 부분이 모듈마다 20~40건씩 있어, 공식 교재를 함께 볼 때 대조할 수
-있게 모았습니다.
-
 ---
 
 ## 3. 추가 리소스
@@ -123,34 +117,34 @@
 
 ### 다음 단계 (후속 과정)
 
-이 과정을 마친 뒤의 후속 과정 네 가지입니다. 등록 경로가 모두 AWS Skill Builder 로 옮겨졌습니다
-([9.2절](#92-변경된-url-과-이름)).
+이 과정을 마친 뒤의 후속 과정 네 가지입니다. 강의식 두 과정의 `aws.amazon.com` 경로는
+AWS Skill Builder 로 리디렉션됩니다([9.4절](#94-이-자료에서-더한-점)).
 
 | 과정 | 성격 | 현재 경로 |
 |---|---|---|
 | Advanced Developing on AWS | 강의식 | [aws.amazon.com/training/classroom/advanced-developing-on-aws](https://aws.amazon.com/training/classroom/advanced-developing-on-aws/) |
 | Developing Serverless Solutions on AWS | 강의식 | [aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws](https://aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws/) |
-| Getting Started with DevOps on AWS | 디지털 | 이전 경로는 `www.aws.training/Details/eLearning?id=66768` 입니다 |
-| AWS Cloud Development Kit Primer | 디지털 | 이전 경로는 `www.aws.training/Details/Curriculum?id=64511` 입니다 |
+| Getting Started with DevOps on AWS | 디지털 | `www.aws.training/Details/eLearning?id=66768` 가 응답합니다. `aws.amazon.com` 경로는 확인하지 못했습니다 |
+| AWS Cloud Development Kit Primer | 디지털 | `www.aws.training/Details/Curriculum?id=64511` 가 응답합니다. `aws.amazon.com` 경로는 확인하지 못했습니다 |
 
-두 강의식 과정의 이전 `www.aws.training/SessionSearch?...` URL 은 위 경로로 대체되고,
-그 경로가 다시 Skill Builder 로 리디렉션됩니다. 디지털 과정 두 개는 `www.aws.training` 경로가
-아직 응답하지만, 이 프로젝트의 근거 도메인 규칙상 인용 대상이 아니어서 코드로만 적었습니다.
-현재 위치는 [AWS Skill Builder](https://aws.amazon.com/training/digital/)에서 과정 이름으로
-검색하는 것이 가장 확실합니다.
+두 강의식 과정은 `www.aws.training/SessionSearch?...` 주소도 2026년 12월 22일에 응답했습니다.
+이 프로젝트는 AWS 소유 도메인 중 근거 목록에 있는 곳만 인용하므로 `aws.amazon.com` 경로를 적었고,
+`www.aws.training` 경로는 코드로만 적었습니다. 디지털 과정 두 개의 `aws.amazon.com` 쪽 위치는
+확인하지 못했으므로 [AWS Skill Builder](https://aws.amazon.com/training/digital/)에서 과정
+이름으로 검색하는 것을 권합니다.
 
 > — 출처: [AWS Classroom Training](https://aws.amazon.com/training/classroom/advanced-developing-on-aws/)
 
-### 새로 생긴 후속 과정 🆕
+### 생성형 AI 후속 과정 🆕
 
-이 과정을 마친 개발자에게 지금 새로 생긴 갈래가 있습니다.
+이 과정을 마친 개발자를 위한 후속 과정이 하나 더 있습니다.
 
 | 과정 | 내용 |
 |---|---|
 | Advanced Generative AI Development on AWS | 파운데이션 모델 구현, Amazon Bedrock Knowledge Bases 를 사용한 검색 증강, Bedrock AgentCore 를 사용한 에이전틱 AI 개발, 엔터프라이즈 통합 패턴. **3일 실습 형식** |
 
-이 과정은 뒤에 나오는 `AWS Certified Generative AI Developer – Professional` 자격증과
-짝을 이룹니다([5.4절](#54-이후-추가된-자격증)).
+AWS 블로그는 이 과정을 `AWS Certified Generative AI Developer – Professional` 자격증이 겨냥한
+직무(프로덕션급 솔루션)에 맞춰 기술 격차를 메우는 용도로 소개합니다([5.4절](#54-ai와-데이터-계열-자격증)).
 
 > — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)
 
@@ -160,19 +154,18 @@
 
 ### 4.1 무엇인가
 
-AWS 의 온라인 학습 센터입니다. 예전에는 "600여 개의 디지털 과정"으로 소개됐지만 지금은 규모가
-달라졌습니다.
+AWS 의 온라인 학습 센터입니다. 규모는 다음과 같습니다.
 
-| 항목 | 이전 값 | 확인된 현재 값 |
-|---|---|---|
-| 무료 자습형 디지털 과정 | 600개 이상 | **900개가 넘습니다** |
-| 무료 학습 리소스 전체 | (언급 없음) | **1,000개가 넘습니다** |
+| 항목 | 값 |
+|---|---|
+| 무료 자습형 디지털 과정 | **900개가 넘습니다** |
+| 무료 학습 리소스 전체 | **1,000개가 넘습니다** |
 
 > — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)
 
-### 4.2 학습 방식 세 갈래 🔄
+### 4.2 학습 방식 세 갈래 🆕
 
-예전에는 "무료 디지털 교육"과 "강의식 교육" 두 갈래였지만 현재는 셋입니다.
+Skill Builder 의 학습 방식은 세 갈래입니다.
 
 | 방식 | 내용 | 제공 조건 |
 |---|---|---|
@@ -206,16 +199,18 @@ AWS 의 온라인 학습 센터입니다. 예전에는 "600여 개의 디지털 
 
 ### 5.1 네 레벨
 
-AWS Certification 의 네 레벨입니다.
+AWS Certification 자격증 목록 페이지가 안내하는 네 레벨입니다.
 
-| 레벨 | 성격 | 권장 경험 |
+| 레벨 | 성격 | 경험 안내 |
 |---|---|---|
-| Foundational | 지식 기반. AWS Cloud 기본 사항 | 기초 AWS 클라우드 경험 및 업계 지식 6개월. **이전 경험은 필요하지 않습니다** |
-| Associate | 역할 기반. 지식과 기술을 보여 줍니다 | AWS 클라우드를 통한 문제 해결 및 솔루션 구현 경험 1년 |
-| Professional | 직무 기반. 고급 기술과 지식을 검증합니다 | AWS 클라우드를 통한 솔루션 설계·운영·문제 해결 경험 2년 |
-| Specialty | 구체적인 주제에 중점 | 시험 가이드에 지정된 도메인에서의 기술 경험. 권장 수준은 다양합니다 |
+| Foundational | AWS 클라우드와 AI 의 기초 지식과 핵심 개념을 검증합니다 | **사전 경험이 필요하지 않습니다** |
+| Associate | 핵심 AWS 기술을 검증합니다 | 클라우드 또는 IT 사전 경험을 권장합니다 |
+| Professional | 고급 AWS 아키텍처와 솔루션을 다룹니다 | AWS 경험 2년 이상이 필요하다고 안내합니다 |
+| Specialty | 특정 AWS 기술과 서비스의 전문성을 보여 줍니다 | 자격증마다 다릅니다. 예를 들어 Advanced Networking 은 네트워킹 경험 5년 이상을 권장합니다 |
 
-문서로 확인한 실제 값과 대조하면 이 레벨 설명은 맞습니다.
+같은 페이지는 이 네 레벨과 별도로 Business certifications 범주도 싣고, 그 아래에 AWS Certified AI Business Strategist 베타 시험을 안내합니다. 이 범주는 기술 경험이 필요하지 않다고 소개합니다.
+
+자격증별 권장 경험은 각 자격증 페이지 기준으로 다음과 같습니다.
 
 | 자격증 | 확인된 권장 경험 |
 |---|---|
@@ -223,64 +218,64 @@ AWS Certification 의 네 레벨입니다.
 | AWS Certified Developer – Associate | AWS 서비스로 애플리케이션을 개발·유지 관리한 실무 경험 **1년 이상** |
 | AWS Certified DevOps Engineer – Professional | AWS 환경을 프로비저닝·운영·관리한 경험 **2년 이상**. 소프트웨어 개발 수명 주기와 프로그래밍 또는 스크립팅 경험도 권장 |
 
+> — 출처: [AWS Certification](https://aws.amazon.com/certification/)
+
 > — 출처: [AWS Certified Cloud Practitioner](https://aws.amazon.com/certification/certified-cloud-practitioner/)
 
 > — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)
 
 > — 출처: [AWS Certified DevOps Engineer – Professional](https://aws.amazon.com/certification/certified-devops-engineer-professional/)
 
+> — 출처: [AWS Certified Advanced Networking – Specialty](https://aws.amazon.com/certification/certified-advanced-networking-specialty/)
+
 ### 5.2 시험 범위를 확인하는 방법
 
-AWS 가 밝힌 중요한 원칙이 있습니다.
+시험 범위는 해당 시험의 **시험 가이드**로 확인합니다. 자격증 페이지는 권장 경험을 "시험 가이드 기준"으로 안내하고, AWS 블로그는 개정 시험의 태스크 상세를 시험 가이드로 공개한다고 밝힙니다. 이 사이트의 요약은 시험 범위를 대신하지 않습니다.
 
-> AWS는 자격증 시험에서 다루는 모든 서비스 또는 기능의 목록을 게시하지 않습니다. 그러나 각
-> 시험의 시험 가이드에는 시험에서 다루는 현재 주제 영역 및 목표가 나열되어 있습니다.
+시험과 자격증 목록은 실제로 바뀝니다([5.3절](#53-종료된-자격증), [5.4절](#54-ai와-데이터-계열-자격증), [6.3절](#63-시험-개정-일정)).
 
-그래서 **시험 가이드가 유일한 공식 범위 문서**입니다. "이 서비스가 시험에 나오나요"라는 질문에
-대한 답은 시험 가이드에 있는 도메인과 태스크 문장입니다.
+> — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)
 
-AWS 는 이렇게도 안내합니다.
+> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
 
-> 시험은 자주 업데이트되며 제공되는 시험과 각 시험의 테스트 항목에 관한 세부 정보는 변경될
-> 수 있습니다.
+### 5.3 종료된 자격증 🔄
 
-**이 안내대로 되었습니다.** 이후 자격증 목록이 여러 번 바뀌었습니다
-([5.3절](#53-이후-종료된-자격증), [5.4절](#54-이후-추가된-자격증)).
+종료되었거나 종료 예정으로 안내된 자격증입니다.
 
-### 5.3 이후 종료된 자격증 🔄
-
-예전 목록은 지금과 다릅니다.
-
-| 자격증 | 마지막 응시일 | 대체 경로 |
+| 자격증 | 마지막 응시일 | AWS 안내 |
 |---|---|---|
-| AWS Certified Data Analytics – Specialty | 2024년 4월 8일 | AWS Certified Data Engineer – Associate |
+| AWS Certified Data Analytics – Specialty | 2024년 4월 8일 | 같은 공지가 AWS Certified Data Engineer – Associate 출시를 같은 방향의 예로 듭니다 |
 | AWS Certified Database – Specialty | 2024년 4월 29일 | — |
 | AWS Certified: SAP on AWS – Specialty | 2024년 4월 29일 | — |
-| AWS Certified Machine Learning – Specialty | **2026년 3월 31일** | AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate, Generative AI Developer – Professional |
+| AWS Certified Machine Learning – Specialty | **2026년 3월 31일** | AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate, Generative AI Developer – Professional 로 이어 가도록 소개합니다 |
+| AWS Certified Advanced Networking – Specialty | **2026년 12월 31일 종료 예정**(자격증 목록 페이지의 표기) | — |
 
-AWS 가 밝힌 이유는 **Specialty 자격증 수를 줄이고 Foundational · Associate · Professional
-레벨의 제공을 강화**하는 것입니다.
+2024년 은퇴 공지가 밝힌 이유는 **Specialty 자격증 수를 줄이고 Foundational · Associate · Professional 레벨의 제공을 강화**하는 것입니다. Advanced Networking 의 종료 예정일은 목록 페이지의 표기만 확인했고 개별 자격증 페이지에는 종료 안내가 없습니다([9.5절](#95-검증하지-못한-항목)).
 
 세 가지를 알아 두어야 합니다.
 
-- **이미 취득한 자격증은 유지됩니다.** 취득일로부터 3년간 활성 상태로 남고 Credly 디지털 배지도
-  계속 표시할 수 있습니다.
-- **재인증은 불가능합니다.** 종료일 이후에는 시험을 제공하지 않기 때문입니다.
-- **시험 준비 자료도 함께 종료되었습니다.** Official Practice Question Sets, Official Practice
-  Exams, Exam Prep 과정이 모두 포함됩니다.
+- **이미 취득한 자격증은 유지됩니다.** 2024년에 은퇴한 세 자격증과 Machine Learning – Specialty 모두 취득일로부터 3년간 활성 상태로 남고 Credly 디지털 배지도 계속 표시할 수 있습니다.
+- **종료일 이후에는 재인증할 수 없습니다.** 시험을 더 제공하지 않기 때문입니다. Machine Learning – Specialty 는 2026년 3월 31일까지 시험을 다시 봐서 재인증할 수 있었습니다.
+- **2024년에 은퇴한 세 자격증의 시험 준비 자료도 함께 종료되었습니다.** Official Practice Question Sets, Official Practice Exams, Exam Prep 과정이 모두 포함되고 마지막 이용일은 각각 4월 8일과 4월 29일이었습니다.
 
 > — 출처: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)
 
 > — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)
 
-### 5.4 이후 추가된 자격증 🆕
+> — 출처: [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)
+
+> — 출처: [AWS Certification](https://aws.amazon.com/certification/)
+
+### 5.4 AI와 데이터 계열 자격증 🆕
+
+Machine Learning – Specialty 종료 안내가 이어 가는 경로로 소개한 자격증과, 개발자를 겨냥한 자격증입니다.
 
 | 자격증 | 레벨 | 내용 |
 |---|---|---|
 | AWS Certified Data Engineer – Associate | Associate | 2024년 3월 12일부터 예약·응시 가능. 핵심 데이터 관련 AWS 서비스의 기술과 지식을 검증합니다 |
-| AWS Certified AI Practitioner | Foundational | ML Specialty 종료 안내에서 대체 경로로 제시됩니다 |
-| AWS Certified Machine Learning Engineer – Associate | Associate | ML 워크로드를 프로덕션에 구현하고 운영화하는 기술을 검증합니다. **MLA-C02 로 개정 중**입니다 |
-| AWS Certified Generative AI Developer – Professional | Professional | **개발자에게 가장 직접적인 다음 단계입니다.** 파운데이션 모델을 애플리케이션과 비즈니스 워크플로에 통합하는 능력을 검증합니다 |
+| AWS Certified AI Practitioner | Foundational | AI, ML, 생성형 AI 개념의 기초 지식을 보여 줍니다 |
+| AWS Certified Machine Learning Engineer – Associate | Associate | ML 워크로드를 프로덕션에 구현하고 운영화하는 기술을 검증합니다. **MLA-C02 로 개정 중**입니다. 영어 베타 등록은 2026년 9월 1일에 열렸고 GA 제공은 2027년 1월 14일에 시작될 예정입니다. 한국어로는 그때까지 MLA-C01 을 볼 수 있다고 안내합니다 |
+| AWS Certified Generative AI Developer – Professional | Professional | 개발자가 파운데이션 모델을 애플리케이션과 비즈니스 워크플로에 통합하는 능력을 검증합니다 |
 
 **AWS Certified Generative AI Developer – Professional** 의 시험 정보입니다.
 
@@ -293,9 +288,7 @@ AWS 가 밝힌 이유는 **Specialty 자격증 수를 줄이고 Foundational · 
 | 응시 방식 | Pearson VUE 시험 센터 또는 온라인 감독 시험 |
 | 제공 언어 | 영어, 일본어, **한국어**, 중국어 간체 |
 
-권장 경험은 AWS 또는 오픈 소스 기술로 프로덕션급 애플리케이션을 만든 경험 2년 이상, 일반적인
-AI/ML 또는 데이터 엔지니어링 경험, 그리고 생성형 AI 솔루션 구현 실무 경험 1년입니다. 베타
-버전의 마지막 응시일은 2026년 3월 31일이었고 표준 버전 등록이 열려 있습니다.
+권장 경험은 AWS 또는 오픈 소스 기술로 프로덕션급 애플리케이션을 만든 경험 2년 이상, 일반적인 AI/ML 또는 데이터 엔지니어링 경험, 그리고 생성형 AI 솔루션 구현 실무 경험 1년입니다. 2026년 3월 17일에 수정된 AWS 블로그는 표준 버전 등록이 열렸고 베타 버전의 마지막 응시일이 2026년 3월 31일이라고 안내합니다.
 
 > — 출처: [AWS Certified Generative AI Developer – Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)
 
@@ -303,23 +296,24 @@ AI/ML 또는 데이터 엔지니어링 경험, 그리고 생성형 AI 솔루션 
 
 > — 출처: [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/)
 
+> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
+
+> — 출처: [AWS Certification](https://aws.amazon.com/certification/)
+
 ### 5.5 마이크로크리덴셜 🆕
 
-예전에는 검증 수단이 자격증뿐이었지만 지금은 하나 더 있습니다.
+자격증과 마이크로크리덴셜은 검증하는 대상이 다릅니다.
 
 | 구분 | 무엇을 검증하는가 |
 |---|---|
 | Certification | 폭넓은 **기술 지식과 이해** |
 | 마이크로크리덴셜 | AWS 환경에서 문제를 **식별·해결하고 솔루션을 구현하는 능력** |
 
-마이크로크리덴셜은 **라이브 AWS 환경에서 실시간 평가**로 실무 기술을 검증합니다. 현재 주제는
-서버리스, 에이전틱 AI, 애플리케이션 네트워킹, 인시던트 대응이고 주제가 더 추가될 예정입니다.
-**AWS Skill Builder 구독이 필요하지 않습니다.**
+마이크로크리덴셜은 **라이브 AWS 환경에서 실시간 평가**로 실무 기술을 검증합니다. 주제는 서버리스, 에이전틱 AI, 애플리케이션 네트워킹, 인시던트 대응이고, 페이지는 주제가 더 추가될 것이라고 안내합니다. **AWS Skill Builder 구독이 필요하지 않습니다.**
 
 둘을 함께 취득하면 "아는 것"과 "할 수 있는 것"을 모두 검증합니다.
 
-개발자와 관련이 깊은 것은 **AWS Agentic AI Demonstrated** 마이크로크리덴셜입니다. 프로비저닝된
-AWS 환경에서 다음을 평가합니다.
+개발자와 관련이 깊은 것은 **AWS Agentic AI Demonstrated** 마이크로크리덴셜입니다. 프로비저닝된 AWS 환경에서 다음을 평가합니다.
 
 - AWS 서비스로 AI 솔루션을 구현하는 능력
 - 실제 시나리오에서 문제를 식별하고 해결하는 능력
@@ -351,11 +345,15 @@ AWS 환경에서 다음을 평가합니다.
 
 | 자격증 | 어떤 역할로 가는가 |
 |---|---|
-| AWS Certified SysOps Administrator – Associate | 클라우드 DevOps 엔지니어, 소프트웨어 개발 엔지니어 |
+| AWS Certified SysOps Administrator – Associate (SOA-C03 시험부터 AWS Certified CloudOps Engineer – Associate) | 클라우드 DevOps 엔지니어, 소프트웨어 개발 엔지니어 |
 | AWS Certified DevOps Engineer – Professional | 같은 방향. **이것을 취득하면 Developer – Associate 가 자동으로 재인증됩니다** |
 | AWS Certified Data Engineer – Associate | 머신 러닝 엔지니어 방향 |
 
+CloudOps Engineer 페이지는 SOA-C03 시험에 합격한 사람에게만 새 이름이 적용되고, SysOps Administrator – Associate 보유자의 자격증 이름은 소급해서 바뀌지 않는다고 안내합니다. Developer – Associate 페이지는 아직 SysOps Administrator 이름을 씁니다.
+
 > — 출처: [AWS Certified Developer – Associate](https://aws.amazon.com/certification/certified-developer-associate/)
+
+> — 출처: [AWS Certified CloudOps Engineer – Associate](https://aws.amazon.com/certification/certified-cloudops-engineer-associate/)
 
 ### 6.2 유효 기간과 재인증 🆕
 
@@ -389,16 +387,17 @@ Cloud Practitioner` 게임 기반 학습을 완료하면 됩니다. 만료 6개�
 
 ### 6.3 시험 개정 일정 🆕
 
-**시험은 코드로 개정됩니다.** 준비한 범위와 실제로 보는 시험이 어긋나지 않게 일정을 알아야
-합니다.
+**시험은 코드로 개정됩니다.** AWS Training and Certification 블로그(2026년 9월)가 Developer – Associate 의 개정 일정을 다음과 같이 안내했습니다.
 
-| 날짜 | 무슨 일 |
+| 날짜 | 안내된 내용 |
 |---|---|
 | 2026년 10월 27일 | DVA-C03 **등록 시작** (모든 언어) |
 | 2026년 11월 30일 | DVA-C02 **마지막 응시일** |
 | 2026년 12월 1일 | DVA-C03 **GA 제공 시작** |
 
-**DVA-C03 시험 정보**입니다.
+세 날짜는 모두 이 자료의 검증일(2026년 12월 22일)보다 앞섭니다. 블로그는 일정을 앞으로 있을 일로 썼고, 이 자료는 실제로 그 일정대로 진행되었는지 확인하는 AWS 페이지를 찾지 못했습니다. 같은 날 조회한 자격증 목록 페이지는 Developer – Associate 를 "곧 제공(Coming soon)" 항목에 두고 있었습니다([9.5절](#95-검증하지-못한-항목)). 응시 전에 [AWS Certified Developer – Associate 페이지](https://aws.amazon.com/certification/certified-developer-associate/)에서 현재 제공되는 시험 코드를 확인하세요.
+
+블로그가 안내한 **DVA-C03 GA 시험 정보**입니다.
 
 | 항목 | 값 |
 |---|---|
@@ -409,19 +408,15 @@ Cloud Practitioner` 게임 기반 학습을 완료하면 됩니다. 만료 6개�
 | 제공 언어 | 출시 시점에 현재 지원되는 모든 언어 |
 | 응시 방식 | Pearson VUE (시험 센터 또는 온라인 감독) |
 
-**어느 쪽을 볼지 정하는 기준**입니다.
-
-| 선택 | 언제 |
-|---|---|
-| DVA-C02 (2026년 11월 30일까지) | 이미 준비가 되어 지금 자격증을 얻고 싶을 때. 취득한 자격증은 원래 만료일까지 유효합니다 |
-| DVA-C03 (등록 2026년 10월 27일부터) | AI 지원 개발 기술과 AI 서비스의 최신 보안 관행까지 검증하고 싶을 때 |
+DVA-C02 로 취득한 자격증은 원래 만료일까지 유효하다고 블로그가 밝힙니다.
 
 > — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
 
+> — 출처: [AWS Certification](https://aws.amazon.com/certification/)
+
 ### 6.4 DVA-C03 에서 무엇이 바뀌나 🆕
 
-이 과정을 막 마친 사람에게 특히 중요합니다. **도메인 구조는 그대로**이고 안에 들어가는 내용이
-바뀝니다.
+이 과정을 막 마친 사람에게 특히 중요합니다. 블로그는 **도메인 구조는 그대로**이고 안에 들어가는 내용이 바뀐다고 안내합니다.
 
 | 도메인 | 비중 |
 |---|---|
@@ -439,7 +434,7 @@ Cloud Practitioner` 게임 기반 학습을 완료하면 됩니다. 만료 6개�
 | 컨테이너 관리 | Amazon ECR 로 컨테이너 이미지를 빌드·관리하고 Amazon ECS · Amazon EKS · AWS Fargate 로 컨테이너 애플리케이션을 배포 |
 | 새로 범위에 들어오는 서비스 | Amazon Bedrock, Amazon Bedrock AgentCore, Amazon Q, Kiro, Amazon Data Firehose, AWS PrivateLink |
 
-AWS 의 표현은 명확합니다. **AI 지원 개발은 선택 사항이 아니라 핵심 역량이 되었습니다.**
+블로그는 AI 지원 개발이 이제 핵심 역량이고 선택 사항이 아니라고 밝힙니다.
 
 **통합되는 것**입니다. 이 과정에서 배운 주제가 여기에 들어 있습니다.
 
@@ -455,7 +450,7 @@ AWS 의 표현은 명확합니다. **AI 지원 개발은 선택 사항이 아니
 Amazon SageMaker AI, AI 거버넌스 프레임워크 설계입니다. AI 가 들어왔다고 해서 AI 자체를
 설계하는 능력을 묻지는 않습니다.
 
-**권장 경험**도 바뀝니다.
+**DVA-C03 권장 경험**입니다.
 
 - AWS 서비스를 사용해 애플리케이션을 개발·유지 관리한 실무 경험 1년 이상
 - 고급 프로그래밍 언어 하나 이상에 능숙함
@@ -494,9 +489,6 @@ Amazon SageMaker AI, AI 거버넌스 프레임워크 설계입니다. AI 가 들
 | 2 | AWS Skill Builder 에 가입합니다 |
 | 3 | 등록하고 AWS Certification 공식 연습 문제 모음을 풀어봅니다 |
 
-연습 세트의 문제는 실제 시험에 나올 수 있는 문제와 **동일한 프로세스**에 따라 생성되고, 자세한
-피드백과 권장 리소스가 포함되어 있습니다.
-
 **2단계 — AWS Skill Builder 교육을 사용합니다.**
 
 | # | 내용 |
@@ -509,36 +501,35 @@ Amazon SageMaker AI, AI 거버넌스 프레임워크 설계입니다. AI 가 들
 
 | # | 내용 |
 |---|---|
-| 1 | Skill Builder 는 모든 도메인에 걸쳐 과정을 제공합니다 |
-| 2 | AWS Builder Lab 에는 수백 개의 자습형 실습(SPL)이 포함되어 있습니다 |
-| 3 | AWS Cloud Quest 의 게임 방식 학습으로 시험을 준비합니다 |
+| 1 | Skill Builder 는 모든 AWS 서비스와 기술 수준에 걸쳐 과정을 제공합니다 |
+| 2 | AWS Cloud Quest 의 게임 방식 학습으로 시험을 준비합니다 |
 
 **4단계 — 실전 시험 준비 상태를 확인합니다.** 공식 연습 시험의 특징입니다.
 
 | 항목 | 내용 |
 |---|---|
-| 문제 수 | 실제 시험과 **동일한 수** |
-| 난이도 | 자격증 시험과 동일한 문제 스타일·난이도, 같은 수준의 엄격함 |
+| 난이도 | 자격증 시험과 같은 문제 스타일과 엄격함 |
 | 채점 | 시험 방식의 채점과 통과·실패 판정 |
 | 피드백 | 각 문제의 선택 답안에 대한 피드백과 권장 리소스 |
-| 응시 방식 | 제한 시간이 있고 끝난 뒤에만 정답이 공개되는 모의시험, 제한 시간 없는 시험, 또는 문제마다 답을 제출할 때 정답이 공개되는 시험 |
 
 일부 자료에는 **AWS Skill Builder 구독이 필요합니다.**
 
-### 7.2 현재의 Exam Prep Plan 🔄
+> — 출처: [AWS Certification exam preparation](https://aws.amazon.com/certification/certification-prep/)
 
-단계 수는 넷 그대로인데 **단계 이름과 쓰는 도구가 달라졌습니다.**
+> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)
 
-| 단계 | 현재 내용 | 예전과의 차이 |
+### 7.2 현재의 Exam Prep Plan 🆕
+
+AWS Certified Generative AI Developer – Professional 페이지가 안내하는 Exam Prep Plan 도 네 단계입니다. 7.1 과 달리 **Official Pretest 가 2단계에 있고 AWS Jam 과 AWS SimuLearn 이 들어 있습니다.**
+
+| 단계 | 현재 내용 | 7.1 과의 차이 |
 |---|---|---|
 | 1 | 시험 스타일 문제로 시험을 파악합니다 | 같습니다 |
-| 2 | 부족한 부분에 맞는 디지털 과정에 등록하고 **AWS Builder Labs · AWS Cloud Quest · AWS Jam** 으로 연습합니다 | **예전에는 AWS Jam 이 없었습니다** |
-| 3 | 시험 범위와 도메인별 주제를 검토하고, 강사의 문제 풀이와 응시 전략을 따라가며 **AWS SimuLearn** 으로 계속 연습합니다 | **예전에는 AWS SimuLearn 이 없었습니다** |
-| 4 | **AWS Certification Official Pretest** 로 준비 상태를 평가합니다 | 예전에는 "공식 연습 시험(Official Practice Exam)"이었습니다 |
+| 2 | **AWS Certification Official Pretest** 로 부족한 부분을 파악하고, 그 부분의 디지털 과정에 등록해 **AWS Builder Labs · AWS Cloud Quest · AWS Jam** 으로 연습합니다 | Pretest 와 AWS Jam 이 있습니다 |
+| 3 | 시험 범위와 도메인별 주제를 검토하고, 강사의 문제 풀이와 응시 전략을 따라가며 **AWS SimuLearn** 으로 계속 연습합니다 | AWS SimuLearn 이 있습니다 |
+| 4 | **AWS Certification Official Practice Exam** 으로 준비 상태를 평가합니다 | 같습니다 |
 
-Official Exam Prep 전체 구성도 넓어졌습니다. **question sets, pretests, exam prep courses,
-Escape Room, SimuLearn, practice exams** 입니다. 예전에는 "공식 연습 문제 모음"과 "공식 연습
-시험" 두 가지뿐이었습니다.
+Official Exam Prep 전체 구성은 **question sets, pretests, exam prep courses, Escape Room, SimuLearn, practice exams** 입니다. 이 계획이 다른 자격증의 Exam Prep Plan 과 같은 구성인지는 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목)).
 
 > — 출처: [AWS Certified Generative AI Developer – Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)
 
@@ -576,7 +567,7 @@ Escape Room, SimuLearn, practice exams** 입니다. 예전에는 "공식 연습 
 
 ### 8.3 과정 피드백
 
-과정 평가를 남기는 절차입니다.
+과정 평가를 남기는 절차입니다. 로그인이 필요해 이 절차가 지금도 같은지는 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목)).
 
 | 단계 | 내용 |
 |---|---|
@@ -585,13 +576,8 @@ Escape Room, SimuLearn, practice exams** 입니다. 예전에는 "공식 연습 
 | 3 | Archived 탭을 선택합니다 |
 | 4 | 완료한 과정을 선택하고 Evaluate 를 선택합니다 |
 
-> **원본 자료의 오류.** 4번 단계는 원문에서 "완료한 **Architecting on AWS** 교육 과정을
-> 선택하고"라고 합니다. 이 과정은 **Developing on AWS** 인데 원문은 Architecting on AWS 를
-> 가리켜, 다른 과정 자료에서 옮겨 온 것으로 보입니다. 위 표에서는 과정 이름을 뺐습니다
-> ([9.1절](#91-교재-기술이-사실과-다른-항목)).
-
-이 절차는 AWS 내부·프리랜서 강사에게만 적용되고, AWS 교육 파트너는 자기 학습
-관리 시스템의 정보로 바꿔 안내합니다. **지금 이 과정을 어디서 들었는지에 따라 피드백 경로가
+이 절차는 AWS 내부·프리랜서 강사가 진행하는 과정에 적용되고, AWS 교육 파트너는 자기 학습
+관리 시스템의 정보로 바꿔 안내합니다. **이 과정을 어디서 들었는지에 따라 피드백 경로가
 다릅니다.** 교육 파트너를 통해 수강했다면 그 파트너의 안내를 따르세요.
 
 ---
@@ -599,30 +585,22 @@ Escape Room, SimuLearn, practice exams** 입니다. 예전에는 "공식 연습 
 ## 9. 교재 대비 변경 사항
 
 이 모듈은 기술 내용이 아니라 교육 프로그램 안내이므로, 변경 사항이 대부분 **URL 과 프로그램
-구성**입니다. 총 24건이며 유형별로 교재 기술 오류 7건, 변경 12건, 비권장 1건, 제공 종료 4건입니다.
+구성**입니다. 총 9건이며 유형별로 교재 기술 오류 3건, 변경 5건, 비권장 0건, 제공 종료 1건입니다.
 
 ### 9.1 교재 기술이 사실과 다른 항목
 
-| 교재 기재 | 확인된 내용 | 근거 |
-|---|---|---|
-| "600여 개의 디지털 과정" / "600개가 넘는 온디맨드 디지털 과정" | 현재 900개가 넘는 무료 자습형 디지털 과정, 온라인 학습 센터 전체로는 1,000개가 넘는 무료 학습 리소스 | [AWS Skill Builder](https://aws.amazon.com/training/digital/) |
-| 소개된 "현재 제공되는 AWS Certification 목록" | 이후 Specialty 네 개가 종료되고 네 개가 새로 추가되었습니다([5.3절](#53-이후-종료된-자격증), [5.4절](#54-이후-추가된-자격증)) | [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/) |
-
-교재 안에서 어긋나는 항목입니다. 외부 문서와의 불일치가 아니므로 🆕 · 🔄 표기를 붙이지
-않았습니다.
+외부 문서로 확인한 교재 기술 오류는 없고, 아래 세 항목은 교재 안에서 어긋나는 것입니다. 외부 문서와의 불일치가 아니므로 🆕 · 🔄 표기를 붙이지 않았고, 2026년 12월 22일에 원본 덱의 추출 텍스트와 다시 대조했습니다.
 
 | 어긋나는 지점 | 내용 | 이 문서의 처리 |
 |---|---|---|
-| 과정 이름 | 과정 평가 절차의 4번 단계가 "완료한 **Architecting on AWS** 교육 과정을 선택하고"라고 합니다. 이 과정은 Developing on AWS 입니다 | 과정 이름을 빼고 절차만 실었습니다([8.3절](#83-과정-피드백)) |
-| 제목 누락 | 레벨 소개 화면은 제목 자리가 비어 있고 본문 텍스트 박스에 "AWS Certification 레벨"이라고만 적혀 있습니다 | 그 문구를 절 제목으로 썼습니다([5.1절](#51-네-레벨)) |
-| 문장 중복 | 원본 노트가 "시험은 자주 업데이트되며 …" 문장을 "그러나"로 이어 **두 번** 반복합니다 | 한 번만 실었습니다([5.2절](#52-시험-범위를-확인하는-방법)) |
+| 과정 이름 | 과정 평가 절차의 4번 단계가 "완료한 **Architecting on AWS** 교육 과정을 선택하고"라고 합니다. 이 과정은 Developing on AWS 입니다. 다른 과정 자료에서 옮겨 온 것으로 보입니다 | 과정 이름을 빼고 절차만 실었습니다([8.3절](#83-과정-피드백)) |
+| 문장 중복 | 원본 노트가 "시험은 자주 업데이트되며 …" 문장을 "그러나"로 이어 **두 번** 반복합니다 | 이 문장을 실지 않았습니다([9.5절](#95-검증하지-못한-항목)) |
 | 주의사항 중복 | 원본 노트가 구독 필요 안내를 표현만 바꿔 **두 번** 적습니다 | 한 번만 실었습니다([7.1절](#71-기본-4단계)) |
-| 링크 라벨 누락 | 후속 과정 안내의 "다음 단계"에서 `Advanced Developing on AWS` 뒤에 URL 두 개가 연달아 나오고 두 번째(`courseId=53785`)에 과정 이름이 없습니다 | 본문 목록과 대조해 `Developing Serverless Solutions on AWS` 로 판단하고 그렇게 실었습니다([3장](#3-추가-리소스)) |
 
 ### 9.2 변경된 URL 과 이름
 
 교재의 URL 중 여러 개가 옮겨졌습니다. 리디렉션되므로 눌러도 도착은 하지만, 인쇄물에서 손으로
-옮겨 적을 때 틀리기 쉽습니다.
+옮겨 적을 때 틀리기 쉽습니다. 2026년 12월 22일에 네 주소를 모두 다시 열어 도착 주소를 확인했습니다.
 
 | 대상 | 교재 URL | 현재 위치 |
 |---|---|---|
@@ -630,9 +608,6 @@ Escape Room, SimuLearn, practice exams** 입니다. 예전에는 "공식 연습 
 | AWS Builder Labs | `aws.amazon.com/training/digital/aws-builder-labs` | `aws.amazon.com/training/digital/immersive-learning/` |
 | Tech Talks | `aws.amazon.com/events/online-tech-talks/on-demand` | `aws.amazon.com/events/online-tech-talks/` |
 | 요금제 백서 | `docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/welcome.html` | 같은 경로의 디렉터리 (`welcome.html` 없이) |
-| Skill Builder 학습 페이지 | `explore.skillbuilder.aws/learn` | Skill Builder 최상위 도메인으로 리디렉션. AWS 소유 진입점은 `aws.amazon.com/training/digital/` |
-| AWS Workshops | `workshops.aws` | AWS Builder Center 의 워크숍 경로로 리디렉션 |
-| 후속 과정 등록 | `www.aws.training/SessionSearch?...&courseId=...` | `aws.amazon.com/training/classroom/<과정-이름>/` (다시 Skill Builder 로 리디렉션) |
 
 > — 출처: [AWS Certification](https://aws.amazon.com/certification/)
 
@@ -640,59 +615,65 @@ Escape Room, SimuLearn, practice exams** 입니다. 예전에는 "공식 연습 
 
 > — 출처: [Online Tech Talks](https://aws.amazon.com/events/online-tech-talks/)
 
-프로그램 구성이 바뀐 항목입니다.
+> — 출처: [How AWS Pricing Works](https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/)
+
+수치가 달라진 항목입니다.
 
 | 항목 | 교재 | 확인된 현재 내용 |
 |---|---|---|
-| Skill Builder 학습 방식 | 무료 디지털 교육과 강의식 교육 두 갈래 | 자습형 Digital Courses, 자습형 Digital Classroom, 라이브 AWS Classroom Training 세 갈래([4.2절](#42-학습-방식-세-갈래)) |
-| 시험 준비 4단계 | 4단계가 "공식 연습 시험(Official Practice Exam)" | 4단계가 **AWS Certification Official Pretest**([7.2절](#72-현재의-exam-prep-plan)) |
-| 시험 준비 도구 | 공식 연습 문제 모음, 자습형 디지털 과정, AWS Builder Lab, AWS Cloud Quest, 공식 연습 시험 | **AWS Jam** 과 **AWS SimuLearn** 이 추가되고 Official Exam Prep 구성이 question sets, pretests, exam prep courses, Escape Room, SimuLearn, practice exams 로 넓어짐 |
-| Developer – Associate 시험 | 시험 코드와 개정 일정을 다루지 않음 | **DVA-C03 으로 개정.** DVA-C02 마지막 응시일 2026년 11월 30일([6.3절](#63-시험-개정-일정)) |
-| Security – Specialty | 이름만 언급 | **SCS-C03 으로 개정.** 생성형 AI 와 ML 보안을 별도로 다루고 탐지와 인시던트 대응을 각각 별개 섹션으로 재구성. SCS-C02 응시 기한은 2025년 12월 1일이었습니다 |
+| Skill Builder 의 디지털 과정 수 | 슬라이드 본문 "600여 개의 디지털 과정" | 무료 자습형 디지털 과정 **900개가 넘고**, 온라인 학습 센터 전체로는 무료 학습 리소스가 **1,000개가 넘습니다**([4.1절](#41-무엇인가)) |
 
-> — 출처: [Certification updates from AWS Training and Certification: September 2026](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
-
-> — 출처: [AWS expands AI certification portfolio and updates security certification](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/)
+> — 출처: [AWS Skill Builder](https://aws.amazon.com/training/digital/)
 
 ### 9.3 비권장 및 지원 종료된 항목
 
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
-| `www.aws.training` 포털 | 비권장 — AWS 가 안내하는 현재 학습 진입점은 AWS Skill Builder 입니다. 이 과정 자료가 제시한 강의식 과정 경로는 Skill Builder 로 리디렉션됩니다. `www.aws.training` 자체는 아직 응답하지만 이 프로젝트의 근거 도메인 허용 목록에 없어 인용 대상이 아닙니다 | [AWS Skill Builder](https://aws.amazon.com/training/digital/) | [AWS Classroom Training](https://aws.amazon.com/training/classroom/advanced-developing-on-aws/) |
 | AWS Certified Machine Learning – Specialty | **제공 종료** — 마지막 응시일 2026년 3월 31일 | AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate, Generative AI Developer – Professional | [AWS expands AI certification portfolio](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/) |
-| AWS Certified Data Analytics – Specialty | **제공 종료** — 마지막 응시일 2024년 4월 8일 | AWS Certified Data Engineer – Associate | [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/) |
-| AWS Certified Database – Specialty | **제공 종료** — 마지막 응시일 2024년 4월 29일 | — | [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/) |
-| AWS Certified: SAP on AWS – Specialty | **제공 종료** — 마지막 응시일 2024년 4월 29일 | — | [AWS Certification retirements and launches](https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/) |
 
-종료된 자격증에 대해 세 가지를 다시 강조합니다. **보유한 자격증은 3년간 유효하고 Credly 배지도
-계속 표시됩니다. 다만 재인증은 불가능하고, Skill Builder 의 시험 준비 자료도 함께 종료되었습니다.**
+종료된 자격증에 대해 다시 강조합니다. **보유한 자격증은 취득일로부터 3년간 유효하고 Credly 배지도 계속 표시됩니다. 다만 종료일 이후에는 재인증할 수 없습니다**([5.3절](#53-종료된-자격증)).
 
-### 9.4 교재 이후 추가된 항목
+### 9.4 이 자료에서 더한 점
 
-| 항목 | 이 문서의 위치 |
-|---|---|
-| 이 과정에 대응하는 자격증이 무엇인지 | [6.1절](#61-aws-certified-developer-associate) |
-| 자격증 유효 기간 3년과 재인증 두 방식(갱신 3년 / 유지 1년) | [6.2절](#62-유효-기간과-재인증) |
-| DVA-C03 개정 일정, 시험 정보, 바뀌는 내용 | [6.3절](#63-시험-개정-일정) · [6.4절](#64-dva-c03-에서-무엇이-바뀌나) |
-| 자격증 취득 후 다음 시험 50% 할인 | [6.5절](#65-시험-응시료-할인) |
-| 마이크로크리덴셜과 AWS Agentic AI Demonstrated | [5.5절](#55-마이크로크리덴셜) |
-| 이후 추가된 자격증 네 개 | [5.4절](#54-이후-추가된-자격증) |
-| 온라인 감독 시험의 실제 조건과 언어별 가능 시간 | [8.1절](#81-온라인-감독-시험) · [8.2절](#82-감독-언어와-가능-시간) |
-| 현지화된 시험에서 영어로 문제를 볼 수 있는 토글 | [8.2절](#82-감독-언어와-가능-시간) |
-| Skills Profile | [4.3절](#43-실습과-성과-표시) |
-| Advanced Generative AI Development on AWS 과정 | [3장](#3-추가-리소스) |
-| 이 과정 14개 모듈의 지도 | [2장](#2-이-과정이-다룬-것) |
+| 항목 | 내용 | 이 문서의 위치 |
+|---|---|---|
+| 이 과정에 대응하는 자격증 | Developer – Associate 의 권장 경험과 다음 단계 자격증. 교재는 시험 코드와 개정 일정을 다루지 않음 | [6.1절](#61-aws-certified-developer-associate) |
+| 자격증 유효 기간과 재인증 | 유효 기간 3년, 재인증 두 방식(갱신 3년 / 유지 1년) | [6.2절](#62-유효-기간과-재인증) |
+| DVA-C03 개정 일정, 시험 정보, 바뀌는 내용 | 2026년 9월 블로그가 안내한 일정과 도메인 변경 | [6.3절](#63-시험-개정-일정) · [6.4절](#64-dva-c03-에서-무엇이-바뀌나) |
+| 자격증 취득 후 다음 시험 50% 할인 | Developer – Associate 페이지의 FAQ | [6.5절](#65-시험-응시료-할인) |
+| 마이크로크리덴셜과 AWS Agentic AI Demonstrated | 라이브 AWS 환경 평가 | [5.5절](#55-마이크로크리덴셜) |
+| AI·데이터 계열 자격증 | Data Engineer – Associate(2024년 3월 12일부터 응시 가능), AI Practitioner, Machine Learning Engineer – Associate(MLA-C02 개정), Generative AI Developer – Professional | [5.4절](#54-ai와-데이터-계열-자격증) |
+| 2024년에 은퇴한 Specialty 세 개와 Advanced Networking 종료 예정 | Data Analytics · Database · SAP on AWS, 그리고 목록 페이지가 2026년 12월 31일 종료 예정으로 표기한 Advanced Networking | [5.3절](#53-종료된-자격증) |
+| CloudOps Engineer – Associate 이름 | SysOps Administrator – Associate 가 SOA-C03 부터 이 이름. 문서에 변경 날짜는 없음 | [6.1절](#61-aws-certified-developer-associate) |
+| Security – Specialty 개정 | SCS-C03 으로 개정. 생성형 AI 와 ML 보안을 별도로 다루고 탐지와 인시던트 대응을 각각 별개 섹션으로 재구성. SCS-C02 응시 기한은 2025년 12월 1일 | 본문 없음. [AWS expands AI certification portfolio](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/) |
+| Skill Builder 학습 방식 세 갈래 | Digital Courses, Digital Classroom, AWS Classroom Training. 교재는 무료 디지털 교육과 강의식 교육 두 갈래로 소개 | [4.2절](#42-학습-방식-세-갈래) |
+| 시험 준비 도구 | Official Pretest, AWS Jam, AWS SimuLearn, Escape Room. 교재의 도구 목록에 없음 | [7.2절](#72-현재의-exam-prep-plan) |
+| 후속 강의식 두 과정의 경로 | `aws.amazon.com/training/classroom/<과정>/` 가 Skill Builder 로 리디렉션. 교재의 `www.aws.training/SessionSearch` 주소는 2026년 12월 22일에도 응답 | [3장](#3-추가-리소스) |
+| Skills Profile | 자격증, 배지, 실습 성과를 한 프로필에 모음 | [4.3절](#43-실습과-성과-표시) |
+| Advanced Generative AI Development on AWS 과정 | 3일 실습 형식 후속 강의식 과정 | [3장](#3-추가-리소스) |
+| 온라인 감독 시험의 실제 조건과 언어별 가능 시간 | Pearson VUE 원격 감독 | [8.1절](#81-온라인-감독-시험) · [8.2절](#82-감독-언어와-가능-시간) |
+| 현지화된 시험에서 영어로 문제를 볼 수 있는 토글 | 시험 중 토글 | [8.2절](#82-감독-언어와-가능-시간) |
+| 레벨 소개 슬라이드의 제목 | 제목 자리가 비어 있고 텍스트 상자에 "AWS Certification 레벨"만 있어 그 문구를 절 제목으로 씀 | [5.1절](#51-네-레벨) |
+| 이 과정 14개 모듈의 지도 | 모듈별 학습 성과 | [2장](#2-이-과정이-다룬-것) |
 
 ### 9.5 검증하지 못한 항목
 
 | 항목 | 왜 확인하지 못했는가 |
 |---|---|
 | 과정 목표 세 항목이 현재 과정 설명 페이지의 목표와 일치하는지 | Developing on AWS 과정 페이지가 Skill Builder 로 리디렉션되고, Skill Builder 는 이 프로젝트의 근거 도메인 허용 목록에 없어 목표 문구를 인용할 수 없습니다. 교재 문구를 그대로 실었습니다 |
-| Getting Started with DevOps on AWS 와 AWS Cloud Development Kit Primer 의 현재 위치 | 교재가 제시한 `www.aws.training` 경로는 응답하지만 허용 목록 밖이고, `aws.amazon.com` 쪽 대응 경로를 확인하지 못했습니다. Skill Builder 에서 과정 이름으로 검색하는 것을 권합니다([3장](#3-추가-리소스)) |
-| 현재 제공되는 AWS Certification **전체** 목록 | 자격증 페이지가 동적으로 렌더링되어 전체 목록을 그대로 가져오지 못했습니다. 개별 자격증 페이지와 AWS Training and Certification 블로그로 확인한 범위만 실었습니다([5.3절](#53-이후-종료된-자격증) · [5.4절](#54-이후-추가된-자격증)) |
-| DVA-C02 의 현재 시험 시간·문항 수·응시료 | 개별 자격증 페이지에서 시험 개요 표를 가져오지 못했습니다. DVA-C03 의 값은 2026년 9월 블로그로 확인했습니다([6.3절](#63-시험-개정-일정)) |
+| Getting Started with DevOps on AWS 와 AWS Cloud Development Kit Primer 의 현재 위치 | 교재가 제시한 `www.aws.training` 경로는 2026년 12월 22일에도 응답하지만 허용 목록 밖이고, `aws.amazon.com` 쪽 대응 경로를 확인하지 못했습니다. Skill Builder 에서 과정 이름으로 검색하는 것을 권합니다([3장](#3-추가-리소스)) |
+| 후속 과정 목록의 두 번째 `www.aws.training` 주소(`courseId=53785`)가 Developing Serverless Solutions on AWS 인지 | 노트에 과정 이름이 없어 본문 목록의 순서로 판단했습니다. `aws.amazon.com/training/classroom/developing-serverless-solutions-on-aws/` 경로가 있다는 것은 확인했습니다 |
+| `explore.skillbuilder.aws/learn` 과 `workshops.aws` 의 이동 | 2026년 12월 22일에 각각 `skillbuilder.aws` 와 AWS Builder Center 의 워크숍 경로로 이동하는 것을 확인했지만, 도착 도메인이 근거 허용 목록에 없어 근거로 기록하지 않았습니다. AWS 소유 진입점은 `aws.amazon.com/training/digital/` 입니다 |
+| 현재 제공되는 AWS Certification **전체** 목록 | 자격증 목록 페이지의 Professional 범주가 동적으로 로딩되어 읽지 못했습니다. 그 밖의 범주와 개별 자격증 페이지, AWS Training and Certification 블로그로 확인한 범위만 실었습니다([5.3절](#53-종료된-자격증) · [5.4절](#54-ai와-데이터-계열-자격증)) |
+| Advanced Networking – Specialty 의 종료 예정일 | 자격증 목록 페이지의 표기("retires December 31, 2026")만 확인했고 개별 자격증 페이지에는 종료 안내가 없습니다([5.3절](#53-종료된-자격증)) |
+| Machine Learning – Specialty 의 시험 준비 자료가 종료되었는지 | 2024년에 은퇴한 세 자격증의 준비 자료는 종료 공지로 확인했지만 이 자격증에 대한 안내는 찾지 못했습니다 |
+| DVA-C03 개정이 안내된 일정대로 진행되었는지, DVA-C03 의 현재 시험 개요 | 개별 자격증 페이지는 시험 개요 표를 담고 있지 않았고, 자격증 목록 페이지는 Developer – Associate 를 "곧 제공(Coming soon)" 항목에 두고 있었습니다. 블로그가 안내한 일정만 실었습니다([6.3절](#63-시험-개정-일정)) |
 | 시험 센터 응시(오프라인)의 조건 | 확인한 문서는 온라인 감독 시험을 설명합니다. 시험 센터 응시 조건은 확인하지 못했습니다([8.1절](#81-온라인-감독-시험)) |
+| 시험 범위를 설명하는 "시험 목록을 게시하지 않는다"는 안내와 "시험은 자주 업데이트된다"는 문구 | 이번에 조회한 자격증 페이지와 블로그에서 같은 문구를 찾지 못해 실지 않았습니다([5.2절](#52-시험-범위를-확인하는-방법)) |
+| 공식 연습 시험의 문항 수가 실제 시험과 같다는 서술과 세 가지 응시 방식, 연습 문제 모음의 생성 방식, Builder Lab 의 자습형 실습 수 | 조회한 시험 준비 페이지와 Skill Builder 페이지에서 확인하지 못해 [7.1절](#71-기본-4단계)에서 뺐습니다 |
+| 다른 자격증의 Exam Prep Plan 이 7.2 와 같은 구성인지 | Generative AI Developer – Professional 페이지만 읽었습니다([7.2절](#72-현재의-exam-prep-plan)) |
 | AWS Jam, AWS SimuLearn, Escape Room 각각의 상세 구성 | Exam Prep Plan 설명에서 이름과 역할만 확인했고 각 도구의 상세는 확인하지 못했습니다([7.2절](#72-현재의-exam-prep-plan)) |
+| 과정 평가 절차(8.3절)가 지금도 같은지 | `www.aws.training` 은 응답하지만 로그인 이후 화면은 확인할 수 없습니다 |
 
 ---
 
