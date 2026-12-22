@@ -72,11 +72,11 @@
 
 ### 1.1 먼저 알아 둘 여섯 가지 🆕
 
-실습에서 가장 먼저 마주칠 여섯 가지를 미리 짚어 둡니다. 각 항목의 근거는 해당 절에 있습니다.
+실습에서 가장 먼저 마주칠 여섯 가지를 미리 정리해 둡니다. 각 항목의 근거는 해당 절에 있습니다.
 
 | 주제 | 알아 둘 점 |
 |---|---|
-| 기능 요금제 | 사용자 풀마다 **Lite · Essentials · Plus** 요금제가 있고 신규 사용자 풀의 기본값은 **Essentials** 입니다. 패스키·이메일 MFA·암호 이력·위협 보호·액세스 토큰 사용자 지정·refresh 토큰 교체가 요금제에 따라 갈립니다 ([3.5절](#35-기능-요금제-lite-essentials-plus)) |
+| 기능 요금제 | 사용자 풀마다 **Lite · Essentials · Plus** 요금제가 있고 신규 사용자 풀의 기본값은 **Essentials** 입니다. 패스키·이메일 MFA·암호 이력·위협 보호·액세스 토큰 사용자 지정·refresh 토큰 교체는 요금제에 따라 쓸 수 있는지가 달라집니다 ([3.5절](#35-기능-요금제-lite-essentials-plus)) |
 | 로그인 화면 | 브랜딩 버전이 두 개입니다. **managed login**(업데이트된 버전)과 **hosted UI (classic)**(1세대 버전. 더 단순한 디자인과 적은 기능) ([3.4절](#34-로그인-화면-managed-login-과-hosted-ui-classic)) |
 | 위협 보호 | 예전 이름은 **고급 보안 기능(advanced security features)** 입니다. **Plus 요금제** 전용입니다 ([3.8절](#38-위협-보호)) |
 | 인증 흐름 | 앱 클라이언트의 `ExplicitAuthFlows` 로 허용 흐름을 골라야 하고, **선택 기반 로그인(`USER_AUTH`)** 이 암호 없는 로그인·패스키의 유일한 진입 흐름입니다 ([4.7절](#47-인증-흐름)) |
@@ -118,7 +118,7 @@
 | 인증 체계 | 통합 인증(SSO) / 여러 공급자 통합 / 2FA·MFA / 페더레이션 사용자 | 애플리케이션을 지원할 수 있는 적절한 서비스를 선택하고 구성합니다 |
 | 프레임워크 | SAML 2.0 / OAuth 2.0 / OpenID Connect(OIDC) / 토큰(예: JWT) | 사용자 보안 솔루션을 구현하려면 서비스는 어떤 프로토콜과 방법을 사용해야 하는가? |
 
-이 세 영역은 솔루션을 구현할 때 개발자가 직면하는 보안 책임이자 당면 과제이고, Amazon Cognito가 바로 이 인증 및 권한 부여를 해결하는 솔루션입니다.
+이 세 영역은 솔루션을 구현할 때 개발자가 직면하는 보안 책임이고, Amazon Cognito는 이 인증 및 권한 부여를 맡는 서비스입니다.
 
 세 영역이 이 문서의 어디로 이어지는지는 다음과 같습니다.
 
@@ -198,7 +198,7 @@ Amazon Cognito는 웹·모바일 앱을 위한 **자격 증명 플랫폼(identit
 
 ### 3.2 두 구성 요소: 사용자 풀과 자격 증명 풀 🔄
 
-두 구성 요소는 질문으로 가를 수 있습니다.
+두 구성 요소는 질문으로 구분할 수 있습니다.
 
 | 질문 | 구성 요소 | 역할 |
 |---|---|---|
@@ -207,7 +207,7 @@ Amazon Cognito는 웹·모바일 앱을 위한 **자격 증명 플랫폼(identit
 
 > 자격 증명 풀이 발급하는 것은 **임시 AWS 자격 증명(temporary AWS credentials)** 입니다. "액세스 키"라고 부르면 IAM 사용자의 장기 액세스 키와 혼동될 수 있어 이 문서는 "임시 자격 증명"으로 씁니다.
 
-두 구성 요소의 기능을 문서의 비교 표 기준으로 정리하면 이렇습니다. 체크되는 쪽이 갈리는 지점이 곧 설계 판단 지점입니다.
+두 구성 요소의 기능을 문서의 비교 표 기준으로 정리하면 이렇습니다. 체크되는 쪽이 다른 항목이 곧 설계 판단 지점입니다.
 
 | 기능 | 사용자 풀 | 자격 증명 풀 |
 |---|---|---|
@@ -279,7 +279,7 @@ Amazon Cognito는 웹·모바일 앱을 위한 **자격 증명 플랫폼(identit
 
 ### 3.5 기능 요금제 Lite Essentials Plus 🆕
 
-이 모듈에서 다루는 기능 중 **여러 개가 요금제에 따라 쓸 수 있는지 갈립니다.** 사용자 풀을 만들기 전에 알아야 하는 선택입니다.
+이 모듈에서 다루는 기능 중 **여러 개는 요금제에 따라 쓸 수 있는지가 달라집니다.** 사용자 풀을 만들기 전에 알아야 하는 선택입니다.
 
 | 요금제 | 포함 범위 |
 |---|---|
@@ -360,7 +360,7 @@ Amazon Cognito의 규정 준수 정보에서 구분할 것이 두 가지 있습�
 | ISO 표준 | Amazon Cognito 문서가 명시하는 ISO 표준은 **ISO 27001**(정보 보안 관리 체계)입니다. ISO 9001은 품질 경영 시스템이고 Cognito 문서에는 나오지 않습니다 |
 | 표준 기반 인증과 MFA | 이 둘은 규정 준수 프로그램이 아니라 **서비스 기능**입니다. 규정 준수 목록에는 프로그램만 들어갑니다 |
 
-공동 책임 모델 관점으로 정리하면 다음과 같습니다. **"클라우드의 보안"과 "클라우드에서의 보안"이 갈리는 항목이 하나 있습니다.**
+공동 책임 모델 관점으로 정리하면 다음과 같습니다. **"클라우드의 보안"과 "클라우드에서의 보안"이 나뉘는 항목이 하나 있습니다.**
 
 | 구분 | 준수 범위 |
 |---|---|
@@ -386,7 +386,7 @@ Amazon Cognito의 규정 준수 정보에서 구분할 것이 두 가지 있습�
 
 모드가 두 가지입니다. **감사(audit) 모드**는 보안 완화를 적용하지 않고 감지된 위험 지표만 CloudWatch에 게시하고, **Full function 모드**는 구성한 자동 응답을 실제로 적용합니다.
 
-제약이 셋 있습니다. 실습에서 바로 부딪히는 지점입니다.
+제약이 셋 있습니다. 실습에서 바로 만나게 되는 제약입니다.
 
 | 제약 | 내용 |
 |---|---|
@@ -457,7 +457,7 @@ API 요청 속도 할당량은 적용 단위가 두 구성 요소에서 다릅�
 
 ### 4.1 사용자 흐름과 보안 요구 사항
 
-사용자 풀을 만들 때 정하는 것은 크게 두 갈래입니다.
+사용자 풀을 만들 때 정하는 것은 크게 두 가지입니다.
 
 | 사용자 흐름 정의 | 보안 요구 사항 지정 |
 |---|---|
@@ -694,7 +694,7 @@ aws cognito-idp update-user-pool-client \
 
 ### 4.9 앱 클라이언트 퍼블릭과 기밀 🔄
 
-앱 클라이언트는 사용자 풀에 액세스할 수 있는 고유한 클라이언트 ID와 선택적 클라이언트 보안 암호를 가집니다. **클라이언트 유형**에 따라 보안 암호 유무가 갈립니다.
+앱 클라이언트는 사용자 풀에 액세스할 수 있는 고유한 클라이언트 ID와 선택적 클라이언트 보안 암호를 가집니다. **클라이언트 유형**에 따라 보안 암호 유무가 달라집니다.
 
 | 유형 | 실행 위치 | 클라이언트 보안 암호 |
 |---|---|---|
@@ -717,7 +717,7 @@ aws cognito-idp update-user-pool-client \
 - **권한 부여 코드 그랜트 OAuth 흐름만 활성화**합니다([5.5절](#55-oauth-20-그랜트-세-가지)).
 - **PKCE를 구현**해 토큰 교환을 제한합니다([5.6절](#56-pkce)).
 
-속성 권한에도 함정이 있습니다. 앱 클라이언트를 만들고 속성 읽기·쓰기 권한을 사용자 지정하지 않으면 **모든 사용자 풀 속성에 읽기·쓰기 권한이 부여됩니다.** 필요한 최소 집합으로 제한하는 것이 모범 사례이고, `email_verified` · `phone_number_verified` 에는 앱 클라이언트 쓰기 권한을 줄 수 없습니다.
+속성 권한에도 주의할 점이 있습니다. 앱 클라이언트를 만들고 속성 읽기·쓰기 권한을 사용자 지정하지 않으면 **모든 사용자 풀 속성에 읽기·쓰기 권한이 부여됩니다.** 필요한 최소 집합으로 제한하는 것이 모범 사례이고, `email_verified` · `phone_number_verified` 에는 앱 클라이언트 쓰기 권한을 줄 수 없습니다.
 
 > — 출처: [App client types](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html)
 
@@ -725,7 +725,7 @@ aws cognito-idp update-user-pool-client \
 
 ### 4.10 SMS 와 이메일 전송 🔄
 
-실습에서 사용자를 여러 명 만들면 바로 부딪히는 한도가 있습니다.
+실습에서 사용자를 여러 명 만들면 바로 만나는 한도가 있습니다.
 
 **이메일**
 
@@ -748,7 +748,7 @@ aws cognito-idp update-user-pool-client \
 
 **SMS**
 
-문서는 **2024년 11월에 AWS가 Amazon SNS SMS 메시징을 AWS End User Messaging SMS로 대체했다**고 명시합니다. 현재 경로는 두 갈래이고 **상호 배타적**입니다. 한쪽을 설정하면 다른 쪽이 지워집니다.
+문서는 **2024년 11월에 AWS가 Amazon SNS SMS 메시징을 AWS End User Messaging SMS로 대체했다**고 명시합니다. 현재 경로는 두 가지이고 **상호 배타적**입니다. 한쪽을 설정하면 다른 쪽이 지워집니다.
 
 | 경로 | 호출 방식 | 필요한 권한 |
 |---|---|---|
@@ -955,7 +955,7 @@ SMS 다중 인증이 활성화되어 있으면 사용자는 전화번호를 제�
 
 먼저 전제입니다. 사용자 풀에 **도메인을 구성**하면 Amazon Cognito가 OAuth 2.0 권한 부여 서버와 가입·로그인 페이지를 프로비저닝하고, 토큰 엔드포인트와 managed login을 통한 OAuth 흐름에는 도메인이 필요합니다. 콘솔에서는 `Domain` 메뉴에서 리소스 서버를 만듭니다([3.4절](#34-로그인-화면-managed-login-과-hosted-ui-classic)). M2M 액세스 토큰은 `GetClientToken` 으로 도메인 없이 받을 수도 있습니다([5.5절](#55-oauth-20-그랜트-세-가지)).
 
-**리소스 서버**는 OAuth 2.0 API 서버입니다. 액세스 보호 리소스를 지키기 위해 사용자 풀의 액세스 토큰이 요청된 메서드·경로를 승인하는 범위를 담고 있는지 검증합니다. 검증의 세 축은 이렇습니다.
+**리소스 서버**는 OAuth 2.0 API 서버입니다. 액세스 보호 리소스를 지키기 위해 사용자 풀의 액세스 토큰이 요청된 메서드·경로를 승인하는 범위를 담고 있는지 검증합니다. 검증 항목은 세 가지입니다.
 
 | 무엇으로 | 무엇을 확인하는가 |
 |---|---|
@@ -973,7 +973,7 @@ SMS 다중 인증이 활성화되어 있으면 사용자는 전화번호를 제�
 
 범위 표기의 권장 형식은 **`리소스서버식별자/범위이름`** 입니다. 예를 들어 `scope=solar-system-data/asteroids.add` 처럼 요청합니다.
 
-🆕 **여기에 실습에서 바로 부딪히는 제약이 있습니다.** Amazon Cognito 사용자 풀 API 로그인(`InitiateAuth` · `AdminInitiateAuth`)으로 받은 액세스 토큰에는 **`aws.cognito.signin.user.admin` 범위만 담깁니다.** 이 두 작업은 사람이 상호 작용하는 인증용이기 때문입니다. 따라서 **API 로그인으로 받은 토큰으로는 사용자 지정 범위 기반 API 권한 부여를 할 수 없습니다.** 사용자 지정 범위가 담긴 액세스 토큰이 필요하면 토큰 엔드포인트를 거치는 OAuth 흐름을 써야 합니다. API Gateway 권한 부여자에 범위를 걸 때 직접 부딪히는 지점입니다([8장](#8-api-액세스-보안)).
+🆕 **여기에 실습에서 바로 만나는 제약이 있습니다.** Amazon Cognito 사용자 풀 API 로그인(`InitiateAuth` · `AdminInitiateAuth`)으로 받은 액세스 토큰에는 **`aws.cognito.signin.user.admin` 범위만 담깁니다.** 이 두 작업은 사람이 상호 작용하는 인증용이기 때문입니다. 따라서 **API 로그인으로 받은 토큰으로는 사용자 지정 범위 기반 API 권한 부여를 할 수 없습니다.** 사용자 지정 범위가 담긴 액세스 토큰이 필요하면 토큰 엔드포인트를 거치는 OAuth 흐름을 써야 합니다. API Gateway 권한 부여자에 범위를 걸 때 바로 만나는 제약입니다([8장](#8-api-액세스-보안)).
 
 범위 관리에서 알아 둘 점이 둘 더 있습니다.
 
@@ -1035,7 +1035,7 @@ SMS 다중 인증이 활성화되어 있으면 사용자는 전화번호를 제�
 
 ## 6. 토큰
 
-이 모듈의 핵심입니다.
+이 장은 사용자 풀이 발급하는 토큰을 다룹니다.
 
 ### 6.1 사용자 풀 로그인 흐름
 
@@ -1048,14 +1048,14 @@ SMS 다중 인증이 활성화되어 있으면 사용자는 전화번호를 제�
 | 3 | Amazon Cognito가 로그인 정보를 확인합니다 |
 | 4 | 성공하면 **세션을 만들어** 인증된 사용자를 위해 **ID · Access · Refresh 토큰을 반환**합니다 |
 
-4단계 뒤에 앱이 할 수 있는 일이 둘입니다. 이것이 이 모듈의 나머지 절반을 가릅니다.
+4단계 뒤에 앱이 할 수 있는 일이 둘입니다. 이 모듈의 나머지는 이 두 경로를 따라 이어집니다.
 
 | 경로 | 내용 | 이 문서 |
 |---|---|---|
 | 토큰을 그대로 쓴다 | Amazon API Gateway 같은 다운스트림 리소스·API에 액세스 권한을 부여합니다 | [8장](#8-api-액세스-보안) |
 | 토큰을 교환한다 | 다른 AWS 서비스에 액세스할 **임시 AWS 자격 증명**으로 교환합니다 | [7장](#7-자격-증명-풀) |
 
-문서도 같은 두 갈래를 제시합니다. 사용자 풀 토큰은 **OIDC 인증의 증거이자 리소스 액세스 요청 수단**이며 **토큰의 클레임이 사용자 정보**입니다.
+문서도 같은 두 경로를 제시합니다. 사용자 풀 토큰은 **OIDC 인증의 증거이자 리소스 액세스 요청 수단**이며 **토큰의 클레임이 사용자 정보**입니다.
 
 > — 출처: [Understanding user pool JSON web tokens (JWTs)](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html)
 
@@ -1117,7 +1117,7 @@ ID 토큰의 헤더 예시입니다.
 }
 ```
 
-🔄 **페이로드는 암호화되지 않습니다.** 이 모듈에서 가장 먼저 알아 둘 점입니다.
+🔄 **페이로드는 암호화되지 않습니다.**
 
 문서는 이렇게 설명합니다.
 
@@ -1126,7 +1126,7 @@ ID 토큰의 헤더 예시입니다.
 | ID 토큰 · Access 토큰 | Amazon Cognito가 **base64url 로 인코딩한 문자열**로 발급하고, **base64url 에서 평문 JSON 으로 디코딩할 수 있습니다** |
 | Refresh 토큰 | **암호화되어 있고** 사용자 풀 사용자·관리자에게 불투명하며 **사용자 풀만 읽을 수 있습니다** |
 
-위에 실은 페이로드 예시 자체가 평문 JSON입니다. 실무에서 이 차이가 만드는 결과는 분명합니다.
+위에 실은 페이로드 예시 자체가 평문 JSON입니다. 이 차이가 만드는 결과는 다음과 같습니다.
 
 - **페이로드에 비밀을 담아서는 안 됩니다.** 누구든 디코딩해 읽을 수 있습니다.
 - 무결성은 암호화가 아니라 **서명 검증**으로 보장합니다([6.8절](#68-jwt-검증)).
@@ -1226,7 +1226,7 @@ Essentials 또는 Plus 기능 요금제에서는 **pre token generation Lambda �
 | 유예 기간 | 재시도를 위해 원래 토큰에 **최대 60초** | — |
 | JWT 크기 | `origin_jti` 와 `jti` 가 액세스·ID 토큰에 추가되어 **커집니다** | — |
 
-🆕 **여기에 함정이 있습니다.** 교체는 **`REFRESH_TOKEN_AUTH` 인증 흐름과 호환되지 않습니다.** 따라서 앱 클라이언트에서 이 흐름을 비활성화하고 **`GetTokensFromRefreshToken` API 작업**으로 갱신 요청을 보내도록 애플리케이션을 설계해야 합니다([4.7절](#47-인증-흐름)).
+🆕 **여기에 주의할 점이 있습니다.** 교체는 **`REFRESH_TOKEN_AUTH` 인증 흐름과 호환되지 않습니다.** 따라서 앱 클라이언트에서 이 흐름을 비활성화하고 **`GetTokensFromRefreshToken` API 작업**으로 갱신 요청을 보내도록 애플리케이션을 설계해야 합니다([4.7절](#47-인증-흐름)).
 
 기기 기억(device remembering)을 켠 사용자 풀에서는 `GetTokensFromRefreshToken` 요청에 디바이스 키를 제공해야 합니다.
 
@@ -1320,7 +1320,7 @@ refresh 토큰을 폐기하면 **그 refresh 토큰이 이전에 발급한 모�
 | `GlobalSignOut` | 요청 사용자의 **모든** refresh·ID·액세스 토큰 | 사용자가 **자신의 액세스 토큰**으로 권한 부여하는 자체 서비스 작업 |
 | `AdminUserGlobalSignOut` | 대상 사용자의 **모든** refresh·ID·액세스 토큰 | 관리자가 **IAM 자격 증명**으로 권한 부여하는 서버 측 작업 |
 
-🆕 **여기가 API 권한 부여 설계에 직접 영향을 주는 지점입니다.** 사용자 풀 JWT는 생성 시점에 할당된 서명과 만료 시각을 담은 **자기 완결형(self-contained) 토큰**입니다. 따라서 **폐기된 토큰은 토큰을 요구하는 Amazon Cognito API 호출에는 쓸 수 없지만, 서명과 만료만 검증하는 JWT 라이브러리로 검증하면 여전히 유효하게 보입니다.**
+🆕 **이 동작은 API 권한 부여 설계에 직접 영향을 줍니다.** 사용자 풀 JWT는 생성 시점에 할당된 서명과 만료 시각을 담은 **자기 완결형(self-contained) 토큰**입니다. 따라서 **폐기된 토큰은 토큰을 요구하는 Amazon Cognito API 호출에는 쓸 수 없지만, 서명과 만료만 검증하는 JWT 라이브러리로 검증하면 여전히 유효하게 보입니다.**
 
 즉 "로그아웃하면 그 토큰은 못 쓴다"가 자동으로 성립하지 않습니다. 폐기를 실제 접근 차단으로 만들려면 검증 측에서 추가 확인이 필요합니다.
 
@@ -1474,7 +1474,7 @@ basic 흐름에서 `GetOpenIdToken` 이 반환하는 것은 **자격 증명 풀�
 
 ### 7.5 역할 선택 네 갈래 🆕
 
-자격 증명 풀이 역할을 정하는 방식은 **네 갈래**입니다.
+자격 증명 풀이 역할을 정하는 방식은 **네 가지**입니다.
 
 | 방식 | 무엇을 근거로 | 어디에 구성 |
 |---|---|---|
@@ -1704,7 +1704,7 @@ IAM 권한 부여를 활성화하면 클라이언트는 AWS 자격 증명으로 
 }
 ```
 
-🆕 **가장 중요한 한 줄입니다.** IAM 정책이 효력을 갖게 하려면 API 메서드의 **`authorizationType` 속성을 `AWS_IAM` 으로 설정해 IAM 인증을 활성화해야** 합니다. **그렇게 하지 않으면 해당 API 메서드가 퍼블릭으로 액세스 가능해집니다.** 정책만 써 두고 메서드 설정을 빠뜨리면 정책이 아무 일도 하지 않는 채로 API가 열립니다.
+🆕 **IAM 인증은 메서드에서 켭니다.** IAM 정책이 효력을 갖게 하려면 API 메서드의 **`authorizationType` 속성을 `AWS_IAM` 으로 설정해 IAM 인증을 활성화해야** 합니다. **그렇게 하지 않으면 해당 API 메서드가 퍼블릭으로 액세스 가능해집니다.** 정책만 써 두고 메서드 설정을 빠뜨리면 정책이 아무 일도 하지 않는 채로 API가 열립니다.
 
 프라이빗 API에는 **API Gateway 리소스 정책과 VPC 엔드포인트 정책**을 조합해 씁니다.
 
@@ -1823,7 +1823,7 @@ API 앞에 세울 수 있는 선택은 네 개입니다.
 
 ## 10. 애플리케이션과 실습 6
 
-이 모듈이 과정 전체의 마지막 조각을 끼우는 자리이고, 그대로 캡스톤 실습으로 이어집니다.
+이 모듈은 과정 전체의 마지막 부분이고, 그대로 캡스톤 실습으로 이어집니다.
 
 ### 10.1 애플리케이션 아키텍처
 
@@ -1860,7 +1860,7 @@ API 경로 표입니다.
 
 ### 10.3 애플리케이션에 통합하는 방법
 
-문서는 애플리케이션에 Amazon Cognito를 통합하는 방법을 네 갈래로 제시합니다.
+문서는 애플리케이션에 Amazon Cognito를 통합하는 방법을 네 가지로 제시합니다.
 
 | 방법 | 내용 | 노력 |
 |---|---|---|
@@ -1900,7 +1900,7 @@ API 경로 표입니다.
 
 ## 11. 교재 대비 변경 사항
 
-수강생이 공식 교재를 함께 볼 수 있으므로, 이 자료가 교재와 어디서 갈라지는지 한곳에 모았습니다. 앞 장에서 신규·교정으로 표시한 항목의 근거가 여기 있습니다.
+수강생이 공식 교재를 함께 볼 수 있으므로, 이 자료가 교재와 어디서 다른지 한곳에 모았습니다. 앞 장에서 신규·교정으로 표시한 항목의 근거가 여기 있습니다.
 
 ### 11.1 교재와 다른 점
 
@@ -1911,9 +1911,9 @@ API 경로 표입니다.
 | JWT 서명 알고리즘 | 헤더에 `alg: RS256` 을 적으면서 서명 줄은 `HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), {secret})` | `HMACSHA256` 은 공유 비밀 키를 쓰는 **대칭 HMAC**, `RS256` 은 SHA-256을 쓰는 **RSA 비대칭 서명**입니다. 한 예시 안에서 두 알고리즘이 섞여 있습니다. 문서는 사용자 풀이 **`RS256`** 을 사용한다고 명시하며, Amazon Cognito는 사용자 풀마다 RSA 키 페어를 **두 쌍** 만들어 액세스 토큰과 ID 토큰을 각각 다른 프라이빗 키로 서명합니다. 검증은 공유 비밀이 아니라 **공개 JWKS** 로 합니다 ([6.3절](#63-jwt-구조와-페이로드)) | [Understanding the identity (ID) token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.html) |
 | JWT 페이로드를 "암호화된 정보"로 기술 | 원본 자료가 여러 곳에서 "키의 클레임에 대한 암호화된 정보", "클레임: 암호화된 사용자 정보가 있는 페이로드"라고 서술 | Amazon Cognito는 토큰을 **base64url 로 인코딩한 문자열**로 발급하며 ID·액세스 토큰은 **평문 JSON 으로 디코딩할 수 있습니다.** 암호화되는 것은 **refresh 토큰**이며 사용자 풀만 읽을 수 있습니다. 원본 자료의 페이로드 예시 자체가 평문 JSON이므로 원본 자료 안에서도 어긋납니다 ([6.3절](#63-jwt-구조와-페이로드)) | [Understanding user pool JSON web tokens (JWTs)](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html) |
 | 규정 준수 표준 | `PCI DSS / SOC / ISO 9001 / 표준 기반 인증(OAuth 2.0, SAML 2.0, OIDC) / 다중 인증(MFA)` | Amazon Cognito 문서가 명시하는 ISO 표준은 **ISO 27001**(정보 보안 관리 체계)이며 ISO 9001(품질 경영)이 아닙니다. 공동 책임 모델의 "클라우드의 보안"은 SOC 1-3 · PCI DSS · ISO 27001 을 준수하고 HIPAA-BAA 대상이며, 고객이 설계하는 "클라우드에서의 보안"은 SOC 1-3 · ISO 27001 · HIPAA-BAA 로는 설계할 수 있으나 **PCI DSS 로는 그럴 수 없습니다.** 또 표준 기반 인증과 MFA는 규정 준수 프로그램이 아니라 **서비스 기능**이므로 서로 다른 범주가 한 목록에 섞였습니다 ([3.7절](#37-규정-준수)) | [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) |
-| 소셜 IdP 이름 | `Login for Amazon` | 공식 이름은 **`Login with Amazon`** 입니다. 같은 원본 자료의 다른 곳에서는 올바르게 표기하므로 원본 자료 안에서도 표기가 갈립니다 ([4.12절](#412-서드-파티-idp-페더레이션)) | [Using social identity providers with a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp.html) |
+| 소셜 IdP 이름 | `Login for Amazon` | 공식 이름은 **`Login with Amazon`** 입니다. 같은 원본 자료의 다른 곳에서는 올바르게 표기하므로 원본 자료 안에서도 표기가 서로 다릅니다 ([4.12절](#412-서드-파티-idp-페더레이션)) | [Using social identity providers with a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp.html) |
 | API 경로 파라미터 표기 | `/notes/(id)` — **소괄호** | API Gateway 경로 파라미터 표기는 **중괄호**입니다. 문서의 PetStore 샘플 API에서 개별 리소스 경로는 `/pets/{petId}` 이고 `get-resources` 응답의 `pathPart` 도 `{petId}` 입니다 ([10.1절](#101-애플리케이션-아키텍처)) | [Set up a method request in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-settings-method-request.html) |
-| 클레임 이름 표기 | 원본 자료가 `Sub` · `Aud` · `Jti` · `Scope` 로 **첫 글자를 대문자**로 표기 | JWT 클레임 이름은 **대소문자를 구분**하고 문서 표기는 모두 소문자(`sub` · `aud` · `jti` · `scope`)입니다. 원본 자료의 다른 줄과 본문 코드 예시는 소문자를 쓰므로 원본 자료 안에서도 갈립니다 ([6.4절](#64-id-토큰의-클레임)) | [Understanding the identity (ID) token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.html) |
+| 클레임 이름 표기 | 원본 자료가 `Sub` · `Aud` · `Jti` · `Scope` 로 **첫 글자를 대문자**로 표기 | JWT 클레임 이름은 **대소문자를 구분**하고 문서 표기는 모두 소문자(`sub` · `aud` · `jti` · `scope`)입니다. 원본 자료의 다른 줄과 본문 코드 예시는 소문자를 쓰므로 원본 자료 안에서도 표기가 서로 다릅니다 ([6.4절](#64-id-토큰의-클레임)) | [Understanding the identity (ID) token](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.html) |
 | refresh 토큰 기본 만료의 기준점 | "애플리케이션 사용자가 사용자 풀에 **가입**한 후 30일 후에 만료" | 문서 표현은 "사용자가 사용자 풀에 **로그인한 후**(signs into your user pool) 30일"이므로 기준은 가입이 아니라 **로그인**입니다. 설정 범위 60분~10년은 교재 서술과 일치합니다 ([6.6절](#66-토큰-유효-기간)) | [Refresh tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html) |
 | 사용자 지정 속성의 예 | `표준 속성(이메일, 이름) / 사용자 지정(닉네임, 그림)` | `nickname` 과 `picture` 는 OpenID Connect 명세에 근거한 **표준 속성 18개에 포함**되므로 사용자 지정 속성이 아닙니다. 실제 사용자 지정 속성은 이름에 **`custom:` 접두사**가 붙고 사용자 풀당 최대 **50개**이며 추가 후 제거·변경할 수 없습니다 ([5.1절](#51-속성)) | [Working with user attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html) |
 | 자격 증명 풀 흐름과 참조 문서의 불일치 | 원본 자료가 3단계로 `GetOpenIdToken` + `AssumeRoleWithWebIdentity` 를 제시하면서 참조 링크로 **Enhanced Flow** 블로그를 제시 | 두 API는 **basic(classic) 흐름**의 API이고 enhanced 흐름은 `GetId` → `GetCredentialsForIdentity` 두 단계입니다. 설명하는 흐름과 참조하는 문서가 서로 다른 흐름입니다. 참조 URL 자체는 살아 있으나 이 문서는 흐름에 관한 사실을 개발자 안내서에서 확인했습니다 ([7.4절](#74-enhanced-흐름과-basic-classic-흐름)) | [Identity pools authentication flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) |
@@ -1921,10 +1921,10 @@ API 경로 표입니다.
 | ID 토큰 헤더의 닫는 인용부호 | `{ "kid" : "1234example=“, "alg" : "RS256" }` — 닫는 인용부호가 **왼쪽 큰따옴표**(`“`) | 그대로는 JSON으로 파싱되지 않습니다. 원본 자료의 헤더 코드 블록도 `kid` 줄 끝의 쉼표가 보이지 않고 마지막 `alg` 줄 뒤에는 후행 쉼표가 남아 유효한 JSON이 아닙니다. 이 문서는 **파싱 가능한 JSON으로 교정**했습니다 ([6.3절](#63-jwt-구조와-페이로드)) | — ([11.5절](#115-검증하지-못한-항목)) |
 | 두 화면의 본문이 글자 단위로 동일 | 원본 자료에서 두 화면의 본문 텍스트가 같고 한쪽에만 "둘을 함께 사용할 수 있음" 상자가 추가됨 | 애니메이션 단계를 둘로 쪼갠 것으로 보입니다. 이 문서는 **한 절로 합치고** "함께 사용" 부분만 별도로 다뤘습니다 ([3.2절](#32-두-구성-요소-사용자-풀과-자격-증명-풀) · [3.3절](#33-둘을-함께-쓰는-흐름)) | — ([11.5절](#115-검증하지-못한-항목)) |
 | 제목과 본문의 항목 순서 | 제목은 "속성, **범위** 및 **그룹**" 순서인데 본문 열 배치와 서술은 모두 속성 → **그룹** → **범위** 순서 | 이 문서는 본문 순서를 따라 **속성 → 그룹 → 범위**로 정리하고 장 제목도 그 순서로 맞췄습니다 ([5장](#5-속성-그룹-범위)) | — ([11.5절](#115-검증하지-못한-항목)) |
-| JWT 정의의 오타 | "보안 정보 **고유**를 위한 JSON 객체를 정의합니다" | 원본 자료의 다른 곳은 같은 대상을 "보안 암호 **공유**를 위한 JSON 객체"라고 쓰므로 "고유"는 "공유"의 오타로 보입니다. OAuth 표기도 `OAuth2` 와 `OAuth 2.0` 으로 갈립니다. 이 문서는 JWT 정의를 공식 문서 서술로 교체하고 표기를 `OAuth 2.0` 으로 통일했습니다 ([2.4절](#24-용어-정리)) | — ([11.5절](#115-검증하지-못한-항목)) |
+| JWT 정의의 오타 | "보안 정보 **고유**를 위한 JSON 객체를 정의합니다" | 원본 자료의 다른 곳은 같은 대상을 "보안 암호 **공유**를 위한 JSON 객체"라고 쓰므로 "고유"는 "공유"의 오타로 보입니다. OAuth 표기도 `OAuth2` 와 `OAuth 2.0` 으로 서로 다릅니다. 이 문서는 JWT 정의를 공식 문서 서술로 교체하고 표기를 `OAuth 2.0` 으로 통일했습니다 ([2.4절](#24-용어-정리)) | — ([11.5절](#115-검증하지-못한-항목)) |
 | 모듈 목표 3번에 대응하는 내용이 없음 | 원본 자료가 "Amazon Cognito 구현 모범 사례 관찰"을 모듈 목표로 제시 | 원본 자료에 모범 사례를 제목으로 하는 부분이 없고 모범 사례를 열거하는 대목도 없습니다. 모듈 요약이 모듈 목표의 네 항목을 그대로 반복할 뿐입니다. 이 문서는 그 자리를 **공식 문서에서 명시적으로 모범 사례·권장으로 기술된 항목**으로 채웠습니다 ([9장](#9-구현-모범-사례)) | — ([11.5절](#115-검증하지-못한-항목)) |
 | 캡스톤 주제 목록이 불완전 | IDE 설정 / 애플리케이션 호스팅 / 데이터베이스 솔루션 / Lambda를 사용한 컴퓨팅 / Amazon API Gateway **다섯 개만** | 캡스톤인데 **이 모듈의 주제인 Amazon Cognito 와 모듈 11(모던 애플리케이션)** 이 빠져 있습니다 ([10.2절](#102-실습-6-캡스톤)) | — ([11.5절](#115-검증하지-못한-항목)) |
-| 용어 번역이 갈림 | 어떤 곳은 `authorization` 을 "승인"으로, 다른 곳은 "권한 부여"로 번역 | 같은 유형의 분기가 원본 자료 전체에 있습니다. 한 다이어그램은 "아이덴티티 풀", 다른 곳은 "자격 증명 풀"로 씁니다. 토큰을 "발행"이라고 하는 곳과 "발급"이라고 하는 곳이 갈리고, 토큰 3종 나열 순서도 "ID, Access 및 Refresh"와 "Refresh, Access 및 ID"로 뒤바뀝니다. 이 문서는 **권한 부여 · 자격 증명 풀 · 발급**으로 통일하고 토큰 순서를 **ID → Access → Refresh** 로 고정했습니다 | — ([11.5절](#115-검증하지-못한-항목)) |
+| 용어 번역이 갈림 | 어떤 곳은 `authorization` 을 "승인"으로, 다른 곳은 "권한 부여"로 번역 | 같은 유형의 분기가 원본 자료 전체에 있습니다. 한 다이어그램은 "아이덴티티 풀", 다른 곳은 "자격 증명 풀"로 씁니다. 토큰을 "발행"이라고 하는 곳과 "발급"이라고 하는 곳이 섞여 있고, 토큰 3종 나열 순서도 "ID, Access 및 Refresh"와 "Refresh, Access 및 ID"로 뒤바뀝니다. 이 문서는 **권한 부여 · 자격 증명 풀 · 발급**으로 통일하고 토큰 순서를 **ID → Access → Refresh** 로 고정했습니다 | — ([11.5절](#115-검증하지-못한-항목)) |
 | 다이어그램 레이블의 공백 누락 | `Amazon Cognito사용자 풀`, `Amazon Cognito토큰`, `Amazon APIGateway`, `애플리케이션API 호출`, `서버 측리소스`, `OpenID Connect(OIDC)사용자의` 처럼 공백이 빠짐 | 원본 다이어그램에서 줄바꿈이나 별개 텍스트 조각으로 나뉘어 있던 것이 합쳐진 결과로 보입니다. 정확한 서비스 이름은 **Amazon Cognito 사용자 풀**, **Amazon API Gateway** 입니다 | — ([11.5절](#115-검증하지-못한-항목)) |
 | `token_use` 값 표기 | 원본 자료가 값을 `ID`(ID 토큰)·`액세스`(Access 토큰)로 표기 | 원본 자료의 코드 블록은 `"token_use": "id"` 로 올바르게 표기합니다. `token_use` 는 **문자열 값을 대소문자 구분해 비교**하는 클레임이므로 값 자체를 한글이나 대문자로 적으면 수강생이 그대로 코드에 옮길 위험이 있습니다. 값은 **`id`** 와 **`access`** 입니다 ([6.2절](#62-토큰-세-가지-비교)) | — ([11.5절](#115-검증하지-못한-항목)) |
 | 같은 위치의 데이터 저장소를 다르게 표기 | 한 곳은 `DynamoDB`, 다른 곳은 같은 위치를 `노트` 로 표기 | 두 곳의 API 경로 표는 동일합니다. 이 문서는 **서비스 이름은 Amazon DynamoDB, 그 안의 대상은 노트 테이블**로 구분해 표기했습니다 ([10.1절](#101-애플리케이션-아키텍처)) | — ([11.5절](#115-검증하지-못한-항목)) |
@@ -1961,10 +1961,10 @@ API 경로 표입니다.
 | 디바이스 기억 세 옵션 | `Don't remember` / `Always remember` / `User opt-in`. 기억된 디바이스는 **MFA가 활성화된 사용자 풀에서만** MFA를 대체. 디바이스 키 형식은 `Region_UUID`. **신뢰 기간 만료는 애플리케이션이 직접 구현** | 기억된 디바이스가 MFA를 대체하는 조건과 신뢰 만료 구현 책임을 알아야 하기 때문입니다 | [Working with user devices in your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html) |
 | Lambda 트리거 전체 | 사용자 지정 인증 3종(Define/Create/Verify Auth Challenge), 인증 이벤트 3종(Pre/Post authentication, Pre token generation), 인바운드 페더레이션, 가입 3종(Pre sign-up, Post confirmation, Migrate user), Custom message, Custom sender. **Custom sender 를 제외하면 동기 호출이며 5초 안에 응답해야 하고 이 값은 변경 불가** | 어느 지점에 로직을 끼울 수 있는지와 5초 동기 응답 제약을 알아야 하기 때문입니다 | [Customizing user pool workflows with Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html) |
 | 표준 속성 18개와 사용자 지정 속성 제약 | 표준 18개, 확인 가능한 것은 `email`·`phone_number` 둘뿐. 사용자 지정 속성 최대 50개·2048자·추가 후 변경 불가·필수 불가·`custom:` 접두사·ID 토큰에는 문자열로만 기록. 필수 속성과 별칭·사용자 이름 속성은 **사용자 풀 생성 후 변경 불가** | 속성은 생성 후 바꿀 수 없는 것이 많아 설계 시점에 알아야 하기 때문입니다 | [Working with user attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html) |
-| 그룹 우선순위 동률 처리와 제한 | 같은 우선순위에 역할 ARN이 다르면 **`cognito:preferred_role` 이 설정되지 않음.** IdP별 자동 생성 그룹 `[사용자 풀 ID]_[IdP 이름]`. 중첩 불가, 그룹 내 사용자 검색 불가, 이름으로 그룹 검색 불가. 추가 비용 없음 | 동률일 때 역할이 정해지지 않는 함정과 그룹 검색 제약이 실무에서 걸리기 때문입니다 | [Adding groups to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html) |
+| 그룹 우선순위 동률 처리와 제한 | 같은 우선순위에 역할 ARN이 다르면 **`cognito:preferred_role` 이 설정되지 않음.** IdP별 자동 생성 그룹 `[사용자 풀 ID]_[IdP 이름]`. 중첩 불가, 그룹 내 사용자 검색 불가, 이름으로 그룹 검색 불가. 추가 비용 없음 | 동률일 때 역할이 정해지지 않는 동작과 그룹 검색 제약이 실무에서 걸리기 때문입니다 | [Adding groups to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html) |
 | 범위 세 종류와 리소스 서버 | 예약 `aws.cognito.signin.user.admin` / 사용자 지정(`식별자/범위이름`) / OIDC(`openid`·`profile`·`email`·`phone`). 토큰 엔드포인트와 managed login을 통한 OAuth 흐름에는 **도메인 필요**(M2M 액세스 토큰은 `GetClientToken` 으로 도메인 없이 가능). **`InitiateAuth` 로 받은 액세스 토큰에는 예약 범위만 담기므로 사용자 지정 범위 기반 API 권한 부여를 못 함.** 삭제한 범위는 비활성으로 남음 | 사용자 지정 범위로 API 권한을 부여하려는데 InitiateAuth 토큰에는 담기지 않는 함정이 있기 때문입니다 | [Scopes, M2M, and resource servers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html) |
 | enhanced 흐름과 basic 흐름의 구분 | enhanced는 `GetId` → `GetCredentialsForIdentity`(자격 증명 1시간), basic은 `GetId` → `GetOpenIdToken` → `AssumeRoleWithWebIdentity`. 공급자별 아티팩트(사용자 풀·OIDC는 ID 토큰, SAML은 어설션, 소셜은 액세스 토큰). enhanced는 같은 계정 역할만, basic은 다른 계정 역할도 가능 | 자격 증명 풀의 두 흐름은 호출 API와 교차 계정 역할 가능 여부가 달라 구분이 필요하기 때문입니다 | [Identity pools authentication flow](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html) |
-| 자격 증명 풀 역할 선택 네 갈래 | 기본 역할 / 토큰(`cognito:preferred_role`·`cognito:roles`) / 규칙 기반 매핑(`Equals`·`NotEqual`·`StartsWith`·`Contains`, 첫 일치 규칙 적용) / ABAC. `GetCredentialsForIdentity` 의 **`CustomRoleArn` 이 최우선**이고 `cognito:roles` 와 일치하지 않으면 액세스 거부. `iam:PassRole` 이 필요한 경우 있음 | 어떤 역할이 적용되는지 우선순위를 모르면 액세스 거부의 원인을 찾을 수 없기 때문입니다 | [Using role-based access control](https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html) |
+| 자격 증명 풀 역할 선택 네 가지 | 기본 역할 / 토큰(`cognito:preferred_role`·`cognito:roles`) / 규칙 기반 매핑(`Equals`·`NotEqual`·`StartsWith`·`Contains`, 첫 일치 규칙 적용) / ABAC. `GetCredentialsForIdentity` 의 **`CustomRoleArn` 이 최우선**이고 `cognito:roles` 와 일치하지 않으면 액세스 거부. `iam:PassRole` 이 필요한 경우 있음 | 어떤 역할이 적용되는지 우선순위를 모르면 액세스 거부의 원인을 찾을 수 없기 때문입니다 | [Using role-based access control](https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html) |
 | 속성 기반 액세스 제어(ABAC) | 토큰·어설션의 속성을 프린시펄 태그로 매핑하고 IAM 정책에서 `${aws:PrincipalTag/tagkey}` 조건으로 평가. 콘솔 옵션은 `Inactive` / `Use default mappings`(`sub`·`aud`) / `Use custom mappings` | 토큰 속성으로 세분화된 권한을 주는 방식이라 매핑 옵션을 알아야 하기 때문입니다 | [Using attributes for access control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html) |
 | 신뢰 정책 조건 키 | `cognito-identity.amazonaws.com:aud` **필수**(없으면 IAM이 저장 거부), `amr`(`authenticated`/`unauthenticated`/공급자), `sub`(identity ID, IdP의 `sub` 아님). **enhanced 흐름 역할에 `aws:SourceIp` 를 넣으면 절대 충족되지 않음** | `aud` 누락 시 저장 거부나 enhanced 흐름의 SourceIp 함정처럼 흔한 실수를 막기 위해서입니다 | [Role trust and permissions](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html) |
 | 개발자 인증 자격 증명 | `GetOpenIdTokenForDeveloperIdentity` 로 시작하고 관리 자격 증명으로 요청을 인증. `Logins` 맵 키가 토큰의 `iss` 와 정확히 일치해야 하며 불일치 시 `NotAuthorizedException`. **개발자 공급자 이름은 추가 후 변경·삭제 불가** | 자체 인증 시스템을 자격 증명 풀에 연결하는 경로이고 공급자 이름 변경 불가 제약이 있기 때문입니다 | [Developer-authenticated identities](https://docs.aws.amazon.com/cognito/latest/developerguide/developer-authenticated-identities.html) |
@@ -1993,14 +1993,14 @@ API 경로 표입니다.
 
 ### 11.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래는 확인하지 못한 항목입니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
 | 콘솔 사용자 풀 생성 마법사에서 기능 요금제를 고르는 지점 | 현재 콘솔 빠른 시작 문서에 **요금제 선택 단계가 없습니다.** 신규 사용자 풀의 기본값은 Essentials이고 요금제는 생성 후 `Settings → Feature plans` 탭 또는 API의 `UserPoolTier` 로 확인·변경합니다. 즉 "생성 단계에 없다"까지만 확인했고, 콘솔의 다른 경로에서 생성 중 선택이 가능한지는 확인하지 못했습니다 |
 | Amazon Cognito가 ISO 9001 범위에 포함되는지 **여부 자체** | 판정에는 `AWS services in scope by compliance program` 페이지 조회가 필요한데 **조회하지 않았습니다.** 확인한 것은 Amazon Cognito 문서가 명시하는 ISO 표준이 **ISO 27001** 이라는 점과 규정 준수 검증 페이지가 SOC · PCI · FedRAMP · HIPAA 를 나열한다는 점까지입니다. 교재의 ISO 9001 표기가 다른 근거를 가진 것인지는 판정하지 못했습니다 |
 | 요금 수치 | 과금 단위가 **월간 활성 사용자(MAU)** 라는 사실과 어떤 작업이 MAU에 기여하는지는 확인했습니다. **MAU 단가와 M2M 앱 클라이언트·토큰 요청 단가는 조회하지 않았습니다.** 수치가 필요하면 Amazon Cognito 요금 페이지를 직접 확인하세요 |
-| 실습 6(캡스톤)이 전제하는 기능 요금제 | **실습 가이드가 이 덱에 없습니다.** 실습이 패스키·이메일 MFA·위협 보호처럼 요금제에 따라 갈리는 기능을 쓰는지 확인할 수 없었습니다 |
+| 실습 6(캡스톤)이 전제하는 기능 요금제 | **실습 가이드가 이 덱에 없습니다.** 실습이 패스키·이메일 MFA·위협 보호처럼 요금제에 따라 달라지는 기능을 쓰는지 확인할 수 없었습니다 |
 | 원본 자료의 `iss` 예시 값이 사용자 풀 ID 형식 규칙에 맞는지 | 교재 예시는 `us-east-1_example` 이고 문서 예시는 `us-west-2_example` · `us-east-1_EXAMPLE` 형태입니다. **사용자 풀 ID의 형식 자체를 규정한 페이지를 찾지 못했습니다.** `sub` 에 대해서는 "형식을 엄격히 검증하지 말라"는 지침이 있으나 사용자 풀 ID 규칙은 미확인입니다 |
 | 교재 자체의 표기 오류 열 건 | 왼쪽 큰따옴표와 `token_use` 값 한글 표기, 두 화면 본문 중복, 제목 순서, JWT 정의 오타, 모듈 목표 3번 대응 내용 부재, 캡스톤 목록 누락, 용어 번역 분기, 다이어그램 레이블 공백 누락, 데이터 저장소 레이블은 모두 **교재 안에서 서로 다른 서술이 어긋나거나 추출 과정에서 표기가 깨진 것**입니다. AWS 문서로 확인할 성질의 사실이 아니므로 근거 인용을 붙이지 않고 표기만 교정했습니다 |
 | 도입일이 문서마다 다른 항목 | Amazon Cognito Sync 신규 고객 불가(What's new 2026년 7월 30일, 문서 이력 7월 31일), `GetClientToken`(문서 이력 7월 29일, What's new 8월 31일), 세션 관리(문서 이력 11월 5일, What's new 11월 11일). 이 문서는 날짜를 하나로 단정하지 않았습니다 |
