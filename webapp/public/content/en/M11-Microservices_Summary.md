@@ -546,21 +546,13 @@ The problem comes first.
 
 A representative example is a "publish note workflow." The flow is as follows.
 
-```text
-client --POST--> API Gateway --start--> workflow
-                                           |
-                     +-------- run in parallel --------+
-                     |                                 |
-               write log entry            sentiment detection (Comprehend)
-                     |                                 |
-                     +---------------+-----------------+
-                                     |
-                            [ good or bad? ]
-                              /            \
-                           good            bad
-                             |               |
-                    record transaction  notify admin (SES)
-```
+![A client POST goes through API Gateway to start a workflow that writes a log entry and runs sentiment detection in parallel, then either records a transaction or notifies an admin depending on the result](/diagrams/m11-notes-publish-workflow.en.png)
+
+1. The client sends a POST to API Gateway.
+2. API Gateway starts the workflow.
+3. The workflow runs log writing and sentiment detection (Comprehend) in parallel.
+4. Depending on whether the result is good or bad, the workflow records a transaction (good) or notifies an admin (bad, SES).
+
 
 The theme of this section, in one sentence: AWS Step Functions provides serverless orchestration of these interactions.
 
