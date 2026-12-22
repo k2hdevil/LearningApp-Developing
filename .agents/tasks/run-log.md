@@ -13,6 +13,9 @@
 | 2 | M05 | 5666366, e9b60ea | PASS (차단 0, 남은 권고 3) | 1 | 없음 |
 | 2 | M06 | b25cd51, b68a76e | PASS (차단 0, 남은 권고 1) | 1 | 없음 |
 | 2 | M07 | dff8d1d, 599c25a | PASS (차단 0, 남은 권고 2) | 1 | 없음 |
+| 3 | M08 | 02dc72c, 1c3ec68 | PASS (차단 0, 남은 권고 3) | 1 | 없음 |
+| 3 | M09 | a7f3f39 | PASS (차단 0, 남은 권고 18) | 0 | 없음 |
+| 3 | M10 | 66faf69, 55e9fbd | PASS (차단 0, 남은 권고 6) | 1 | 없음 |
 
 ## 메인 에이전트가 사용자 대신 내린 판단
 
@@ -34,3 +37,10 @@
 | 14 | M06 | `versioning-status-disabled` | `incorrect` 유지, 내용만 범위 축소 | `"Status": "Disabled"`는 지금도 유효값이 아님 |
 | 15 | M06 | 2.7 Java 예제 `getBucketLocation` | `headBucket().bucketRegion()`으로 교체 | `discouraged` 항목은 주 경로에서 뺌 |
 | 16 | M06 | `dotnet-sync-methods` | 상태 유지(판단 보류) | 근거가 생기기 전에는 바꾸지 않음 |
+| 17 | M10 | 통합 패스스루 `changed`, API 키 액세스 통제 `discouraged`, `$elem` 템플릿 `incorrect`, Stage Editor `changed` | 모두 deprecations에서 빼고 N.4(더한 점) 또는 9.5로 이동 (verifier 의견 H1~H3, B4) | 교재 서술이 지금도 참이거나 교재가 권하지 않은 항목이라 등재 근거 없음. M10 deprecations (14, 교재 오류 10, 변경 3, 비권장 1, 지원 종료 0) |
+| 18 | M08 | Java 확장 클라이언트 `NoteId` 유형 | 데이터 클래스 `noteId`를 숫자 타입으로 바꿔 테이블 `N`과 맞춤, N.1 행·deprecations replacement 함께 수정 (verifier 1-가) | 문서가 "N으로 통일"을 선언했고 교재 원문 setter도 `Integer` |
+| 19 | M08 | 7.4 교재 코드의 `note["Favorite"] = null;` | 줄을 되살리고 "문서로 동작을 확인하지 못함" 주석, `REMOVE` 대안 유지 (2-나) | 근거 없이 교재 코드를 지운 상태라 대조 불가 |
+| 20 | M08 | "흔한 오해" 표 구조(교재 문장을 인용해 부정) | 이번 수정에서는 두고, 윤문 단계에서 전 모듈 기준으로 처리 (3-나) | 사실 문제 아님 |
+| 21 | M08 | `dotnet-sync-dynamodb-methods`·`elasticache-memcached-redis-only` | `changed` 유지 (4-가) | 교재 서술의 적용 범위가 실제로 좁아짐, M07 ElastiCache 분류와 일치 |
+| 22 | 전체 | ASCII → AWS 다이어그램 변환 | 이번 진행에서는 하지 않음. 사용자가 다른 프로젝트에서 만든 도구를 가져온 뒤 그때 적용(사용자 결정). 윤문은 ASCII 코드 블록을 그대로 보호한 채 진행 | 도구 미정 |
+| 23 | M09 | verifier 1차 PASS(차단 0, 권고 18) | 추가 수정 없음, 남은 권고 18건은 최종 보고에 기록 | 차단 없는 모듈은 권고만으로 수정 라운드를 돌리지 않는 방침 |

@@ -1,0 +1,108 @@
+{
+  "module": "M08",
+  "scope": "바뀐 절만 (git diff 02dc72c..1c3ec68)",
+  "commit": "b304b46",
+  "content_commit": "1c3ec68",
+  "verdict": "PASS",
+  "counts": {"block": 0, "advise": 3, "note": 5},
+  "previous": {
+    "report": ".agents/reviews/verify/20261222-0907-M08/report.md",
+    "resolved": [
+      "block L2 7.5 PartiQL 전체 스캔",
+      "block L1·C8 7.4 .NET 문서 모델 복합 기본 키",
+      "block C8 7.2·7.3 Java 확장 클라이언트 NoteId 유형",
+      "advise L7 2.5 용량 모드 출처",
+      "advise L7 N.4 LSI 10GB 근거",
+      "advise R8 8.1·8.5·8.6 세부",
+      "advise C7 N.5 GSI 다중 속성 키"
+    ],
+    "partially_resolved": [
+      "advise R2 2.6 모듈 7 중복 (테이블 크기 행 남음)"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M08-Database2_Summary.md",
+      "line": 1198,
+      "also": ["webapp/public/content/M08-Database2_Summary.md:1563", "webapp/public/content/en/M08-Database2_Summary.md:1198", "webapp/public/content/en/M08-Database2_Summary.md:1563"],
+      "quote": "`config`를 함께 받는 오버로드의 시그니처는 문서로 확인하지 못했습니다",
+      "evidence": "https://docs.aws.amazon.com/sdkfornet/v4/apidocs/items/DynamoDBv2/MTableGetItemAsyncPrimitivePrimitiveGetItemOperationConfigCancellationToken.html",
+      "suggestion": ".NET v4 API 참조에 GetItemAsync(Primitive hashKey, Primitive rangeKey, GetItemOperationConfig config, CancellationToken) 가 있음. 7.4 문단 마지막 문장을 '이 오버로드는 .NET v4 API 참조에 있습니다'로 바꾸고 출처 줄에 API 참조 URL 추가, N.5 행 삭제 또는 N.4로 이동, citations 새 항목(mcp). ko·en 함께"
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M08-Database2_Summary.md",
+      "line": 1560,
+      "also": ["webapp/public/content/en/M08-Database2_Summary.md:1560", "pipeline/facts/deprecations/M08.yaml:enhanced-client-note-class-inconsistency.detail", "pipeline/facts/citations/M08.json:java-enhanced-client-attribute-types.claim"],
+      "quote": "확장 클라이언트가 `Integer`를 DynamoDB `N`으로 저장한다고 적은 문서 문장은 찾지 못했습니다 … `Key.builder().sortValue(9)`처럼 숫자를 받는 오버로드도 문서에서 직접 확인하지 못했습니다",
+      "evidence": "https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/enhanced/dynamodb/internal/converter/attribute/IntegerAttributeConverter.html ; https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/enhanced/dynamodb/Key.Builder.html ; https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/ddb-en-client-use.html",
+      "suggestion": "IntegerAttributeConverter 'This stores values in DynamoDB as a number', Key.Builder 'sortValue(Number sortValue) Numeric value to be used for the single sort key', ddb-en-client-use.html 예제 'sortValue(456)'. N.5 행의 두 '확인하지 못함' 문장 삭제, 7.2 또는 7.3 출처 줄에 API 참조 추가, citations claim·deprecations detail의 같은 문장 수정. ko·en 함께"
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M08-Database2_Summary.md",
+      "line": 237,
+      "also": ["webapp/public/content/M08-Database2_Summary.md:242", "webapp/public/content/M08-Database2_Summary.md:1519", "webapp/public/content/en/M08-Database2_Summary.md:237", "webapp/public/content/en/M08-Database2_Summary.md:242", "webapp/public/content/en/M08-Database2_Summary.md:1519"],
+      "quote": "| 테이블 크기 | 실질적인 상한이 없고 항목 수·바이트 수에 제약이 없습니다 |",
+      "evidence": "webapp/public/content/M07-Database1_Summary.md:315 (3.4절 '테이블 크기 | 실질적인 제한 없음')",
+      "suggestion": "builder 보고서의 '모듈 7에 없음'은 사실과 다름. 2.6 표에서 행을 빼고 242행 참조 문장에 '테이블 크기'를 더함. N.4 '기타 테이블 할당량' 행도 줄임. ko·en 함께"
+    },
+    {
+      "severity": "note",
+      "code": "C8",
+      "file": "webapp/public/content/M08-Database2_Summary.md",
+      "line": 1039,
+      "also": ["webapp/public/content/en/M08-Database2_Summary.md:1039"],
+      "quote": "| `public void setNoteId(Integer noteId)` | 필드는 `private String noteId`, getter는 `String`을 반환하는데 setter만 `Integer`라서 컴파일되지 않습니다 |",
+      "evidence": "같은 절 코드 ko:1078 'public void setNoteId(Integer noteId)'",
+      "suggestion": "판단 보류. 행 전체로는 모순이 아니나 첫 열만 보면 현재 코드가 '잘못된 형태'로 읽힘. 첫 열을 '`String` 필드·getter와 `setNoteId(Integer)` 혼용'으로. 윤문 단계의 흔한 오해 표 재작성(cross-module-notes 14)과 함께 처리 가능"
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "pipeline/facts/deprecations/M08.yaml",
+      "line": null,
+      "quote": "replacement: 'GetItemAsync(\"StudentA\", 11, config) 와 note[\"NoteId\"] = 23; (해시·레인지 키 모두 지정)'",
+      "evidence": "https://docs.aws.amazon.com/sdkfornet/v4/apidocs/items/DynamoDBv2/TTable.html",
+      "suggestion": "변경 불필요. 권고 1 반영 뒤에도 그대로 맞음"
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "webapp/public/content/M08-Database2_Summary.md",
+      "line": 1562,
+      "also": ["webapp/public/content/en/M08-Database2_Summary.md:1562"],
+      "quote": "문서 모델의 `Table` 클래스가 동기 `GetItem`·`Update`를 노출하는지는 별도로 확인하지 않았습니다",
+      "evidence": "https://docs.aws.amazon.com/sdkfornet/v4/apidocs/items/DynamoDBv2/TTable.html",
+      "suggestion": "TTable 메서드 목록에 동기 GetItem(Primitive, Primitive, GetItemOperationConfig) 등이 있음. 권고 1을 고칠 때 같은 페이지로 이 행을 좁힐 수 있음(필수 아님, 이번에 바뀌지 않은 행)"
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "pipeline/facts/citations/M08.json",
+      "line": null,
+      "quote": "capacity-modes claim: 새 온디맨드 테이블은 초당 쓰기 4,000건·읽기 12,000건",
+      "evidence": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html",
+      "suggestion": "본문은 모듈 7 참조로 줄였고 recheck_note에 근거 유지 이유가 있음. 그대로 둬도 됨"
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "README.md",
+      "line": null,
+      "quote": "M16 2.1 표 M08 행 문서 (25, 10, 12, 2, 1) / deprecations (19, 13, 5, 0, 1)",
+      "evidence": "python3 pipeline/check_consistency.py",
+      "suggestion": "M16 재집계 때(cross-module-notes M08-4)"
+    }
+  ],
+  "unverifiable": [],
+  "on_hold": [
+    "7.2 오해 표 첫 열 표기(C8로 올리지 않음)",
+    ".NET CancellationToken 인자 생략 호출(API 참조 구문에 기본값 미표시, 개발자 안내서가 같은 방식으로 호출)"
+  ],
+  "sources_reread": 28
+}

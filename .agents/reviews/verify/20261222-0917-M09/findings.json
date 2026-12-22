@@ -1,0 +1,337 @@
+{
+  "module": "M09",
+  "commit": "a7f3f39",
+  "verdict": "PASS",
+  "scope": "전체",
+  "sources_reread": 61,
+  "counts": {
+    "block": 0,
+    "advise": 18,
+    "note": 7
+  },
+  "user_decisions": [
+    {
+      "item": "본문 간접 교재 대조(R6) 정리 범위(8.4 '이전 값' 열 포함)",
+      "opinion": "권고 유지. PASS이므로 자율 진행 표상 남은 권고로 기록, 윤문 단계에서 문장 정리"
+    },
+    {
+      "item": "표기 설명·10장 '가장 큰 모듈'",
+      "opinion": "사실 아님(M06 24 > M09 22). 표기 설명은 윤문 대상 밖이라 수정 라운드나 M16 재집계 때 삭제 권고"
+    },
+    {
+      "item": "시간 제한 30분 채택",
+      "opinion": "유지(문서 7건 30분, M02 9.5와 같은 틀). '아직'만 삭제"
+    },
+    {
+      "item": "M11:503 15분",
+      "opinion": "M11 위임 프롬프트에 503행도 명시"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "advise",
+      "code": "L1",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 750,
+      "quote": "S3에서 알림을 구성하는 경우에는 Lambda API로 정책을 업데이트합니다.",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+      "suggestion": "S3 콘솔에서 Lambda 대상을 추가하면 S3 콘솔도 권한을 설정하고, S3 API·CLI·IaC로 구성할 때는 먼저 함수 리소스 기반 정책에 문장을 추가한다고 고친다(ko·en).",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:750"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L1",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 951,
+      "quote": "하위 세그먼트: Initialization, Invocation, Overhead(+ SnapStart는 Restore)",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
+      "suggestion": "구형·신형(Init 하위 세그먼트, Invocation 세그먼트 없음) 구조와 전환 안내를 함께 적고 citations xray-integration claim도 갱신한다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:951",
+        "pipeline/facts/citations/M09.json"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L4",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 1354,
+      "quote": "흔히 걸리는 두 가지 함정이 있습니다. 아래는 그 함정을 담은 형태입니다. (다음 코드 --runtime python3.8)",
+      "evidence": "content-rules 3-1; https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "suggestion": "코드 앞 문장에 python3.8이 2024-10-14 지원 종료된 런타임이라는 한 문장을 더한다(ko·en).",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:1354"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 297,
+      "quote": "폐기 이후에도 함수는 호출할 수 있지만 보안 패치와 기술 지원이 중단됩니다",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "suggestion": "'보안 패치가 더 이상 적용되지 않을 수 있고 기술 지원 대상에서 빠집니다'로 문서 범위(may no longer)에 맞춘다. 321행과 3.5 표 '폐기' 행도 같이.",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:321",
+        "webapp/public/content/en/M09-Compute_Summary.md:297",
+        "webapp/public/content/en/M09-Compute_Summary.md:321"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 811,
+      "quote": "SourceArn·SourceAccount로 반드시 제한해야 합니다",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/api/API_AddPermission.html",
+      "suggestion": "'…로 범위를 제한합니다'로 문서 표현(use … to limit, could potentially)에 맞춘다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:811"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 1031,
+      "quote": "예약된 동시성을 0으로 설정하는 조치와 CloudWatch 경보·청구 경보·AWS Cost Anomaly Detection을 병행하는 것이 문서의 권장입니다",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html; https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html",
+      "suggestion": "권장은 CloudWatch 경보, 청구 경보·Cost Anomaly Detection은 선택, 동시성 0은 모범 사례·감지 대응 절차로 근거를 나눠 쓴다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:1031"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 1886,
+      "quote": "서버리스 서비스 선택 안내서는 아직 15분이라고 적어",
+      "evidence": "같은 행·2.4·10.5의 '차이의 원인은 확인하지 못했습니다'",
+      "suggestion": "'아직'(en 'still', YAML function-timeout-15min detail '아직')을 뺀다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:1886",
+        "pipeline/facts/deprecations/M09.yaml"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L3",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 25,
+      "quote": "이 모듈은 이 과정에서 강의 당시와 현재의 차이가 가장 큰 모듈입니다",
+      "evidence": "check_consistency.py: deprecations M06 24건 > M09 22건",
+      "suggestion": "25행과 1868행('delta가 가장 큰 모듈')에서 최상급 비교를 빼고 바뀐 항목만 적는다(ko·en).",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:1868",
+        "webapp/public/content/en/M09-Compute_Summary.md:25",
+        "webapp/public/content/en/M09-Compute_Summary.md:1868"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 647,
+      "quote": "출처: with-eventbridge-scheduler.html / (1167) csharp-handler.html",
+      "evidence": "citations/M09.json에 두 URL 항목 없음(csharp-handler는 link_check 기록뿐). 두 페이지는 다시 읽어 내용 확인함",
+      "suggestion": "두 URL을 fetched_with: mcp 항목으로 citations에 더한다.",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:1167",
+        "webapp/public/content/en/M09-Compute_Summary.md:647",
+        "webapp/public/content/en/M09-Compute_Summary.md:1167",
+        "pipeline/facts/citations/M09.json"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 449,
+      "quote": "4.2 보충 설명 / 4.3 설정 표·CLI / 6.8 .NET 열 / 6.9 컨텍스트 문서 예제 / 6.2 단일 소스 파일 / 7.6 Sandbox.Timedout·1,000 증액",
+      "evidence": "invocation-retries.html, invocation-async-configuring.html, csharp-context.html, configuration-function-zip.html, troubleshooting-invocation.html, gettingstarted-limits.html",
+      "suggestion": "각 절에 해당 출처 줄을 더하고(ko·en 같은 URL) configuration-function-zip.html은 citations 항목으로 등록한다.",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:465-480",
+        "webapp/public/content/M09-Compute_Summary.md:1035-1074",
+        "webapp/public/content/M09-Compute_Summary.md:1165",
+        "webapp/public/content/M09-Compute_Summary.md:917",
+        "webapp/public/content/M09-Compute_Summary.md:1671-1683",
+        "en 같은 줄"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "L7",
+      "file": "pipeline/facts/citations/M09.json",
+      "line": null,
+      "quote": "function-vs-invocation-errors claim의 'lambda:InvokeFunction 권한이 없으면 … is not authorized' 문장",
+      "evidence": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html (troubleshooting-execution.html에는 없음)",
+      "suggestion": "claim에서 그 문장을 빼고 invoke-permission-required에만 둔다."
+    },
+    {
+      "severity": "advise",
+      "code": "R6",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 258,
+      "quote": "…로 나열하기도 하지만 이 목록은 현재와 다릅니다 / 전제는 맞지만 결론이 현재 권장과 반대 / 한때 '버스트 동시성' / '콘솔 인라인 편집은 3MB까지'라는 한도는 과거 이야기 / 전통적인 대응은 / 8.4 '이전 값(2021년 9월경)' 열 / en 393 'A common invoke example'",
+      "evidence": "pipeline/HANDOFF-tone-rewrite.md 1장; agent-delegation M01 지적 패턴. 명시어 없음(간접)",
+      "suggestion": "본문은 현재 사실만 서술하고 대조는 10장 표에 맡긴다. en 393은 ko 문장 구성으로 맞춘다.",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:342",
+        "webapp/public/content/M09-Compute_Summary.md:621",
+        "webapp/public/content/M09-Compute_Summary.md:910",
+        "webapp/public/content/M09-Compute_Summary.md:1019",
+        "webapp/public/content/M09-Compute_Summary.md:1775-1784",
+        "webapp/public/content/en/M09-Compute_Summary.md:393"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R3",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 578,
+      "quote": "시간 제한 문서 간 차이 반복(2.4·4.7·8.4) / 50MB 업로드 문단 반복(6.17 1394·8.2 1733)",
+      "evidence": "문서 안 반복",
+      "suggestion": "4.7·8.4는 2.4 참조로 줄이고 50MB 문단은 8.2에만 둔다.",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:1780",
+        "webapp/public/content/M09-Compute_Summary.md:1394",
+        "webapp/public/content/M09-Compute_Summary.md:1733",
+        "en 같은 줄"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R2",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 1489,
+      "quote": "AWS CodeDeploy와 AWS SAM으로 롤링 배포를 자동화할 수 있습니다 … (SAM YAML)",
+      "evidence": "webapp/public/content/M13-DevOps_Summary.md 10.4절·2245–2249행",
+      "suggestion": "한두 문장과 '모듈 13의 10.4절 참조'로 줄인다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:1489-1504"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R7",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 319,
+      "quote": "런타임 폐기는 실무에서 가장 자주 부딪히는 주제이므로 정리합니다. / 두 용어의 정의만이 아니라 … 함께 봅니다. / …를 정리합니다",
+      "evidence": "content-relevance-review R7",
+      "suggestion": "3.5·4.6 도입문은 삭제, 나머지(795·943·1312)는 윤문 단계에서 처리해도 된다.",
+      "also": [
+        "webapp/public/content/M09-Compute_Summary.md:557",
+        "webapp/public/content/M09-Compute_Summary.md:795",
+        "webapp/public/content/M09-Compute_Summary.md:943",
+        "webapp/public/content/M09-Compute_Summary.md:1312",
+        "en 같은 줄"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "notation",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 643,
+      "quote": "EventBridge 예약 규칙(scheduled rules)은 레거시 기능입니다 … Scheduler 권장",
+      "evidence": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html",
+      "suggestion": "강의에 없던 내용이므로 🆕를 붙인다(ko·en).",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:643"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "C1",
+      "file": "webapp/public/content/en/M09-Compute_Summary.md",
+      "line": 123,
+      "quote": "Beyond comparing containers with serverless, it helps to compare the two serverless options directly. Here is the comparison from the current decision guide.",
+      "evidence": "ko:123 '두 서버리스 옵션 Fargate와 Lambda 사이의 선택은 다음 비교로 판단합니다.'",
+      "suggestion": "en 123·150을 ko 문장 구성에 맞춘다(영어 윤문 때 해도 됨).",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:150"
+      ]
+    },
+    {
+      "severity": "advise",
+      "code": "R8",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 1347,
+      "quote": "그 밖의 파라미터: … DurableConfig, CapacityProviderConfig, TenancyConfig 등",
+      "evidence": "모듈 학습 목표와 무관한 이름 나열",
+      "suggestion": "행을 빼거나 API 참조 안내 한 줄로 줄인다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:1347"
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "C2",
+      "file": "README.md / M16-NewFeatures_Summary.md",
+      "line": null,
+      "quote": "M16 2.1 M09 행 문서 (27,4,15,3,5) / deprecations (22,6,10,3,3)",
+      "evidence": "python3 pipeline/check_consistency.py",
+      "suggestion": "M16 재집계 때 맞춘다(모듈 간 메모 M09-1)."
+    },
+    {
+      "severity": "note",
+      "code": "cross-module",
+      "file": "webapp/public/content/M11-Microservices_Summary.md",
+      "line": 503,
+      "quote": "실행 시간 제한 … 호출당 15분",
+      "evidence": "모듈 간 메모 M09-3은 1447행만 적음",
+      "suggestion": "M11 재검증 때 503행도 함께 처리(새 행 추가 안 함)."
+    },
+    {
+      "severity": "note",
+      "code": "L7",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 1963,
+      "quote": "달러 단가는 … 원문 HTML에 값이 들어 있지 않아 조회하지 못했습니다",
+      "evidence": "https://aws.amazon.com/lambda/pricing/ (예제 본문에 미국 동부 기준 값이 텍스트로 있음)",
+      "suggestion": "'단가 표는 동적 렌더링이라 조회하지 못했습니다'로 범위를 좁힌다.",
+      "also": [
+        "webapp/public/content/en/M09-Compute_Summary.md:1963"
+      ]
+    },
+    {
+      "severity": "note",
+      "code": "security",
+      "file": "pipeline/facts/deprecations/M09.yaml",
+      "line": null,
+      "quote": "en-dash-role-flag courseware_location의 arn:aws:iam::563926481938",
+      "evidence": "커밋 3957d69(본문 계정 ID 교체); 8e98db6부터 있던 값, webapp 미게시",
+      "suggestion": "111122223333 등으로 바꾼다."
+    },
+    {
+      "severity": "note",
+      "code": "hold",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 399,
+      "quote": "일반적으로 Lambda 함수를 직접 호출하지 않는 서비스를 위해 설계되었습니다",
+      "evidence": "pipeline/drafts/M09.stage1.md:228(교재 원문); 현재 invocation-eventsourcemapping.html에는 없음",
+      "suggestion": "그대로 두어도 된다."
+    },
+    {
+      "severity": "note",
+      "code": "scope",
+      "file": "webapp/public/content/M09-Compute_Summary.md",
+      "line": 155,
+      "quote": "(선택) 비동기 이벤트 256KB 초과분 64KB당 요청 1건 추가 과금",
+      "evidence": "https://aws.amazon.com/lambda/pricing/",
+      "suggestion": "넣을지는 범위 판단."
+    },
+    {
+      "severity": "note",
+      "code": "confirmed",
+      "file": ".agents/tasks/cross-module-notes.md",
+      "line": null,
+      "quote": "모듈 간 메모 1·2, M02 9.5 진술, M03 Node.js 일자",
+      "evidence": "configuration-timeout·gettingstarted-limits·welcome·API_Invoke·invocation-async·lambda-services·lambda-runtime-environment(30분), fargate-or-lambda(15분); M02 9.5 ↔ M09 10.5",
+      "suggestion": "조치 없음."
+    }
+  ]
+}
