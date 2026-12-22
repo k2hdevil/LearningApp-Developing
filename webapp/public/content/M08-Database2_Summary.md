@@ -160,7 +160,7 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 
 #### 용량 단위 계산 🔄
 
-2KB 항목 하나를 읽는 데 1 RCU가 부과된다고 말할 때는 **읽기 일관성 모델이 빠져 있습니다.**
+2KB 항목 하나를 읽을 때 부과되는 RCU는 **읽기 일관성 모델에 따라 달라집니다.**
 
 | 읽기 유형 | 4KB 이하 항목 1건 |
 |---|---|
@@ -175,7 +175,7 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 
 - 읽기의 항목 크기는 **4KB 배수로 올림**됩니다. 3,500바이트 항목을 읽으면 4KB 항목을 읽은 것과 같은 처리량을 씁니다.
 - 쓰기의 항목 크기는 **1KB 배수로 올림**됩니다. 500바이트 항목을 쓰면 1KB 항목을 쓴 것과 같습니다.
-- 따라서 2KB 항목 하나를 읽으면 강력한 일관성에서는 1 RCU, **기본값인 최종 일관성에서는 0.5 RCU**입니다. 2KB 쓰기는 2 WCU입니다.
+- 2KB 항목 하나를 읽으면 강력한 일관성에서는 1 RCU, **기본값인 최종 일관성에서는 0.5 RCU**입니다. 2KB 쓰기는 2 WCU입니다.
 - 🆕 **존재하지 않는 항목을 읽어도 읽기 처리량은 소비됩니다.** `Query`·`Scan`은 데이터가 없어도 읽기 일관성과 검색한 파티션 수에 따라 추가 처리량이 부과됩니다.
 
 > — 출처: [DynamoDB read and write operations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html)
@@ -202,10 +202,10 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 
 테이블 생성과 용량 모드 전환에서 두 가지에 유의합니다.
 
-| 흔한 오해 | 실제 동작 |
+| 항목 | 실제 동작 |
 |---|---|
-| 테이블을 생성할 때 반드시 용량을 프로비저닝해야 한다 | `CreateTable`의 `BillingMode`는 **필수가 아닙니다.** 유효값은 `PROVISIONED`와 `PAY_PER_REQUEST`이고, `PAY_PER_REQUEST`를 선택하면 `ProvisionedThroughput`을 **지정할 수 없습니다.** 문서는 대부분의 워크로드에 `PAY_PER_REQUEST`를 권장합니다 |
-| 24시간마다 한 번씩만 용량 모드를 전환할 수 있다 | 프로비저닝 → 온디맨드는 **24시간 롤링 윈도 안에서 최대 4번**, 온디맨드 → 프로비저닝은 **언제든** 전환할 수 있습니다 |
+| 테이블을 생성할 때 반드시 용량을 프로비저닝해야 하는가 | `CreateTable`의 `BillingMode`는 **필수가 아닙니다.** 유효값은 `PROVISIONED`와 `PAY_PER_REQUEST`이고, `PAY_PER_REQUEST`를 선택하면 `ProvisionedThroughput`을 **지정할 수 없습니다.** 문서는 대부분의 워크로드에 `PAY_PER_REQUEST`를 권장합니다 |
+| 용량 모드를 얼마나 자주 전환할 수 있는가 | 프로비저닝 → 온디맨드는 **24시간 롤링 윈도 안에서 최대 4번**, 온디맨드 → 프로비저닝은 **언제든** 전환할 수 있습니다 |
 
 전환 시 알아 둘 점: 🆕
 
@@ -251,7 +251,7 @@ Notes 애플리케이션의 일반적인 쿼리 세 가지:
 
 키 스키마와 속성 정의를 만든 뒤 `CreateTableRequest`를 빌드합니다. 아래 예제에서 한 가지 주의할 점은 응답 형식입니다.
 
-| 흔한 오해 | 올바른 방식 |
+| 잘못 쓰기 쉬운 형태 | 올바른 방식 |
 |---|---|
 | `CreateTableResult result = ddb.createTable(request);` | AWS SDK for Java 2.x의 반환 형식은 **`CreateTableResponse`** 이고 `tableDescription()` 메서드로 테이블 속성을 반환합니다. `CreateTableResult`는 1.x 클래스 이름입니다. AWS SDK for Java 1.x는 2025년 12월 31일 지원이 종료되었습니다([3.6절](#36-테이블-업데이트리스트삭제-java) 참조) |
 
@@ -394,7 +394,7 @@ aws dynamodb create-table \
   --billing-mode PAY_PER_REQUEST
 ```
 
-참고로 설계에 따라 개발자는 DynamoDB 테이블에 **키가 아닌 속성을 선언할 필요가 없습니다.** 기본 키(그리고 인덱스 키) 외에는 속성도 데이터 유형도 미리 정의할 필요가 없습니다.
+설계상 개발자는 DynamoDB 테이블에 **키가 아닌 속성을 선언할 필요가 없습니다.** 기본 키(그리고 인덱스 키) 외에는 속성도 데이터 유형도 미리 정의할 필요가 없습니다.
 
 > — 출처: [Core components of Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
 
@@ -505,7 +505,7 @@ foreach (string name in listResponse.TableNames)
 | 증가 범위 | 단일 호출에서 테이블, 그 테이블의 GSI, 또는 둘의 조합에 대해 늘릴 수 있음 |
 | 반영 시점 | 새 설정은 `UpdateTable` 작업이 완료될 때까지 효과를 발휘하지 않음 |
 
-감소는 "언제든 하루 최대 4번"이 아니라 다음 규칙을 따릅니다.
+감소는 다음 규칙을 따릅니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -723,7 +723,7 @@ aws dynamodb query \
 
 #### 필터 표현식은 읽는 양을 줄이지 않는다 🔄
 
-필터 표현식이 "읽는 양을 줄여 준다"고 오해하기 쉽지만, 실제로는 그렇지 않습니다.
+필터 표현식은 읽는 양을 줄여 주지 않습니다. 확인된 내용은 다음과 같습니다.
 
 | 항목 | 확인된 내용 |
 |---|---|
@@ -733,7 +733,7 @@ aws dynamodb query \
 | 적용 시점 | `FilterExpression`은 `Query`가 끝난 뒤 결과가 반환되기 전에 적용됩니다 |
 | 제약 | `Query`의 `FilterExpression`에는 **파티션 키·정렬 키 속성을 포함할 수 없습니다.** 그것은 `KeyConditionExpression`에 지정합니다 |
 
-정리하면 **읽는 양을 줄이는 것은 `KeyConditionExpression`, `Limit`, 보조 인덱스**이고 필터는 반환 결과만 걸러 냅니다.
+**읽는 양을 줄이는 것은 `KeyConditionExpression`, `Limit`, 보조 인덱스**이고 필터는 반환 결과만 걸러 냅니다.
 
 #### 그 밖의 `Query` 동작 🆕
 
@@ -775,7 +775,7 @@ DynamoDB는 `Query` 결과에 페이지 매김을 하며 결과는 **1MB 이하*
 
 절차는 이렇습니다. ① 결과에 `LastEvaluatedKey`가 있는지 확인 ② 있으면 같은 `KeyConditionExpression`으로 새 `Query`를 구성하고 그 값을 `ExclusiveStartKey`로 사용 ③ 실행 ④ 반복.
 
-여기에 중요한 단서가 하나 있습니다. 🆕
+페이지 끝을 판단할 때 주의할 점입니다. 🆕
 
 비어 있지 않은 `LastEvaluatedKey`는 이전 `Query`가 **페이지 경계(1MB 페이지 크기 한도 또는 `Limit` 값)에서 멈췄다**는 뜻일 뿐이며, 일치하는 항목이 더 남아 있다는 **보장이 아닙니다.** 특히 `FilterExpression`을 쓰면 필터 적용 **전에** 읽은 항목에 1MB·`Limit` 상한이 적용되므로, 한 페이지가 일치 항목 0개를 반환하면서도 `LastEvaluatedKey`를 포함할 수 있습니다. 결과 세트의 끝을 아는 유일한 방법은 `LastEvaluatedKey`가 비는 것입니다.
 
@@ -833,7 +833,7 @@ aws dynamodb scan \
 | 쿼리 | 기본 키 값을 기반으로 항목을 찾습니다 |
 | 스캔 | 테이블 또는 보조 인덱스의 **모든 항목**을 읽습니다 |
 
-스캔은 쿼리보다 효율이 떨어지지만 유일한 솔루션인 경우가 자주 있습니다. 핵심 지침은 이것입니다. **대규모 테이블에서 많은 결과를 제거하는 필터가 포함된 스캔 작업을 사용하지 마십시오.** 테이블 크기가 늘어나면 스캔이 느려지고 더 많은 용량을 사용합니다.
+스캔은 쿼리보다 효율이 떨어지지만 유일한 솔루션인 경우가 자주 있습니다. 핵심 지침은 다음과 같습니다. **대규모 테이블에서 많은 결과를 제거하는 필터가 포함된 스캔 작업을 사용하지 마십시오.** 테이블 크기가 늘어나면 스캔이 느려지고 더 많은 용량을 사용합니다.
 
 [5.4절](#54-데이터-스캔-scan)의 소비 용량 규칙이 왜 그런지를 설명해 줍니다. 필터가 많은 결과를 걸러 낸다는 것은 **읽기 용량은 이미 다 썼는데 돌려받는 항목만 적다**는 뜻입니다.
 
@@ -854,9 +854,9 @@ aws dynamodb scan \
 
 - DynamoDB는 각 항목의 **파티션 키에 해시 함수를 적용해** 세그먼트를 할당합니다. 주어진 `TotalSegments` 값에서 **같은 파티션 키를 가진 항목은 항상 같은 `Segment`** 에 할당됩니다. 정렬 키 값이나 항목 컬렉션 크기와는 무관합니다.
 - 세그먼트 할당이 파티션 키 해시만을 기준으로 하므로 **세그먼트 분포가 고르지 않을 수 있습니다.** 어떤 세그먼트에는 항목이 하나도 없고 어떤 세그먼트에는 큰 항목 컬렉션을 가진 파티션 키가 여럿 몰릴 수 있습니다.
-- 따라서 **세그먼트 수를 늘려도 스캔 성능이 빨라진다고 보장할 수 없습니다.** 파티션 키가 키 공간에 고르게 분포하지 않으면 특히 그렇습니다.
+- 이 때문에 **세그먼트 수를 늘려도 스캔 성능이 빨라진다고 보장할 수 없습니다.** 파티션 키가 키 공간에 고르게 분포하지 않으면 특히 그렇습니다.
 
-주의 사항이 하나 있습니다. 작업자가 많은 병렬 스캔은 스캔 대상 테이블·인덱스의 프로비저닝된 처리량을 모두 소비하기 쉬우므로, 다른 애플리케이션이 같은 테이블에 읽기·쓰기가 많으면 실행하지 마십시오. 요청당 반환 데이터 양을 제어하려면 `Limit` 파라미터를 씁니다.
+작업자가 많은 병렬 스캔은 스캔 대상 테이블·인덱스의 프로비저닝된 처리량을 모두 소비하기 쉬우므로, 다른 애플리케이션이 같은 테이블에 읽기·쓰기가 많으면 실행하지 마십시오. 요청당 반환 데이터 양을 제어하려면 `Limit` 파라미터를 씁니다.
 
 > — 출처: [Scanning tables in DynamoDB — Parallel scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html)
 
@@ -975,7 +975,7 @@ aws dynamodb update-item \
 | 항목 다루기 안내서(Working with items) | **기존 항목의 크기**(최소 1)를 기준으로 합니다. 기존 항목 300KB, 새 항목 310KB이면 실패할 때 300, 성공할 때 310입니다. 기존 항목이 없으면 실패할 때 **1**, 성공할 때 310입니다 |
 | 읽기·쓰기 작업 안내서(read and write operations) | **기존 항목 또는 생성·업데이트를 시도한 새 항목**의 크기를 기준으로 합니다. 같은 예(기존 300KB, 새 항목 310KB)에서 새 항목 310KB 기준이라고 적습니다 |
 
-두 문서가 공통으로 말하는 것은 조건이 실패해도 쓰기 용량이 소비되고 소비량이 항목 크기에 좌우된다는 점입니다. 기존 항목과 새 항목 중 어느 쪽 크기가 기준인지는 서술이 갈립니다.
+두 문서가 공통으로 말하는 것은 조건이 실패해도 쓰기 용량이 소비되고 소비량이 항목 크기에 좌우된다는 점입니다. 기존 항목과 새 항목 중 어느 쪽 크기가 기준인지는 서술이 다릅니다.
 
 실패한 조건부 쓰기는 `ConditionalCheckFailedException`(HTTP 400)을 반환합니다. 항목 다루기 안내서는 이때 응답에서 소비된 쓰기 용량 정보를 받지 못한다고 적고, 소비량을 요청하는 파라미터로 `ReturnConsumedCapacity`(`TOTAL`·`INDEXES`·`NONE`)를 소개합니다. 🆕 예외에는 예외를 유발한 항목(`Item`)이 함께 담길 수 있고, `ReturnValuesOnConditionCheckFailure`를 `ALL_OLD`로 설정하면 기존 항목이 예외에 담깁니다(기본값은 `NONE`).
 
@@ -1088,7 +1088,7 @@ public static class Note {    // Notes 테이블의 열에 해당하는 데이�
 }
 ```
 
-🆕 `@DynamoDbAttribute("UserId")`가 필요한 이유가 있습니다. 데이터 클래스로부터 테이블을 생성하면 **테이블 속성 이름이 소문자로 시작**하므로, 대문자로 시작하게 하려면 `@DynamoDbAttribute(NAME)`로 이름을 지정해야 합니다.
+🆕 `@DynamoDbAttribute("UserId")`가 필요한 이유는 데이터 클래스로부터 테이블을 생성하면 **테이블 속성 이름이 소문자로 시작**하기 때문입니다. 대문자로 시작하게 하려면 `@DynamoDbAttribute(NAME)`로 이름을 지정해야 합니다.
 
 `NoteId`는 `Integer`처럼 객체 타입으로 선언합니다. 개발자 안내서는 데이터 클래스 속성에 `int`·`long` 같은 기본형이 아니라 `Integer`·`Long` 같은 객체 타입을 쓰라고 하고, `Integer`·`String` 같은 여러 타입에 기본 변환기가 있다고 설명합니다.
 
@@ -1418,7 +1418,7 @@ DAX가 처리하는 작업은 다음과 같습니다.
 | TTL을 0으로 지정하면 | 항목 캐시는 LRU 축출 또는 write-through 작업으로만 갱신되고, 쿼리 캐시는 응답을 캐시하지 않습니다 |
 | 축출 | 두 캐시 모두 LRU 목록을 유지하고 캐시가 차면 만료되지 않은 항목도 축출합니다. LRU는 항상 활성화되며 사용자가 구성할 수 없습니다 |
 | 캐시 간 영향 | **항목 캐시에 대한 쓰기는 쿼리 캐시에 영향을 주지 않습니다.** `Scan`으로 항목 캐시를 예열할 수 없습니다 |
-| 노드 간 일관성 | 프라이머리 노드의 변경은 다른 노드로 복제되며 이 복제는 **최종 일관성**이고 보통 1초 이내에 완료됩니다. 따라서 두 클라이언트가 같은 키를 같은 클러스터에서 읽어도 접근한 노드에 따라 다른 값을 받을 수 있습니다 |
+| 노드 간 일관성 | 프라이머리 노드의 변경은 다른 노드로 복제되며 이 복제는 **최종 일관성**이고 보통 1초 이내에 완료됩니다. 그래서 두 클라이언트가 같은 키를 같은 클러스터에서 읽어도 접근한 노드에 따라 다른 값을 받을 수 있습니다 |
 | DAX를 우회한 변경 | 애플리케이션이 DAX를 우회해 DynamoDB 테이블을 직접 수정하면, TTL이 만료될 때까지 DAX와 DynamoDB가 같은 키에 대해 서로 다른 값을 갖습니다 |
 | 음성 캐시(negative cache) | 요청한 항목이 DynamoDB 테이블에 없으면 오류 대신 빈 결과를 캐시해 돌려줍니다. 항목 캐시에서는 항목 TTL 만료, LRU, `PutItem`·`UpdateItem`·`DeleteItem` 중 하나가 일어날 때까지 남고, 쿼리 캐시의 빈 결과 세트는 TTL이 만료될 때까지 남습니다 |
 
@@ -1515,7 +1515,7 @@ T2는 **표준(standard) 모드**, T3는 **무제한(unlimited) 모드**로 동�
 | PartiQL | 교재는 클래식 API만 다뤄 SQL 호환 쿼리 경로가 비어 있음 | SQL 호환 쿼리 언어. `ExecuteStatement`·`BatchExecuteStatement`·`ExecuteTransaction`. 콘솔·NoSQL Workbench·CLI·API로 실행. DynamoDB는 하위 집합만 지원하고 Amazon Ion은 미지원 | [PartiQL for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html) |
 | 트랜잭션 | 여러 항목·테이블에 걸친 all-or-nothing이 필요한 경우가 있는데 교재에 없음 | `TransactWriteItems`(최대 100 액션, 서로 다른 100 항목, 요청 크기 4MB), `TransactGetItems`(최대 100 액션, 항목 크기 합계 4MB). 액션은 `Put`·`Update`·`Delete`·`ConditionCheck`. 인덱스 대상 불가, 같은 항목 중복 불가, 클라이언트 토큰 10분, `TransactionCanceledException`, SERIALIZABLE 격리 | [DynamoDB 트랜잭션](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html) |
 | 보조 인덱스 할당량 | 인덱스를 설계할 때 부딪히는 개수·크기 한도가 교재에 없음 | LSI 테이블당 최대 5개, GSI 테이블당 기본 할당량 20개(조정 가능). 프로젝션 속성은 모든 인덱스 합쳐 100개(`INCLUDE`에만 적용). LSI는 파티션 키 값당 10GB | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html), [로컬 보조 인덱스](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html) |
-| GSI·LSI의 일관성 차이 | GSI에 강력한 일관성 읽기를 지정하면 오류가 나는 함정을 짚어야 함 | GSI는 최종 일관성 읽기만 지원하며 `ConsistentRead=true`를 지정하면 `ValidationException` | [Query API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) |
+| GSI·LSI의 일관성 차이 | GSI에 강력한 일관성 읽기를 지정하면 오류가 나는 함정을 알려야 함 | GSI는 최종 일관성 읽기만 지원하며 `ConsistentRead=true`를 지정하면 `ValidationException` | [Query API](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) |
 | 기타 테이블 할당량 | 교재가 값 없이 링크만 두어 실제 한도를 알 수 없음 | 테이블 크기 상한 없음, 테이블당 처리량 40,000/40,000, 계정당 프로비저닝 80,000/80,000. 이진 단위와 계정·리전당 테이블 수는 모듈 7(3.4절·3.7절)에 있음 | [DynamoDB 할당량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html) |
 | 버스트·적응형 용량의 값 | 교재가 개념만 언급하고 구체적 수치를 다루지 않음 | 버스트는 미사용 용량 최대 5분(300초) 보유. 적응형 용량은 자동·무료. 파티션 한계는 읽기 3,000회·쓰기 1,000회. LSI가 있으면 항목 컬렉션을 분할하지 않음 | [버스트·적응형 용량](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html) |
 | 온디맨드 즉시 수용 범위 | 온디맨드 스케일링의 즉시 수용 범위·스로틀링 조건을 알아야 함 | 직전 최고치의 두 배까지 즉시 수용. 최대 처리량 설정으로 비용 제한 가능. 새 테이블의 초기 처리량 수치는 모듈 7 3.7절에 있음 | [온디맨드 용량 모드](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html) |
@@ -1548,7 +1548,7 @@ T2는 **표준(standard) 모드**, T3는 **무제한(unlimited) 모드**로 동�
 
 ### 9.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+아래 항목은 AWS 문서로 확정하지 못했거나 문서로 확인할 대상이 아닙니다. 강의에서 단정적으로 말하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
