@@ -505,8 +505,8 @@ AWS 뉴스 블로그 본문은 AWS SDK가 버킷 이름에 마침표(`.`)가 없
 🆕 중요한 제약:
 
 - S3 웹사이트 엔드포인트는 **HTTPS를 지원하지 않고 액세스 포인트도 지원하지 않습니다.** HTTPS가 필요하면 다음을 사용합니다.
-  - (권장) **AWS Amplify Hosting** — S3에 저장한 정적 콘텐츠를 CloudFront 기반 CDN에 배포하고 공개 HTTPS URL을 생성하는 완전 관리형 서비스
-  - **Amazon CloudFront** — S3에 호스팅된 정적 웹 사이트를 제공. 커스텀 도메인 HTTPS는 Route 53과 함께 구성
+  - (권장) **AWS Amplify Hosting**: S3에 저장한 정적 콘텐츠를 CloudFront 기반 CDN에 배포하고 공개 HTTPS URL을 생성하는 완전 관리형 서비스
+  - **Amazon CloudFront**: S3에 호스팅된 정적 웹 사이트를 제공. 커스텀 도메인 HTTPS는 Route 53과 함께 구성
 - 웹사이트를 공개하려면 콘텐츠를 퍼블릭으로 읽을 수 있게 해야 합니다.
 - **Requester Pays 버킷은 웹사이트 엔드포인트로 접근할 수 없고 403 Access Denied를 반환합니다.**
 - 보안을 위해 S3 웹사이트 엔드포인트 도메인은 [Public Suffix List](https://publicsuffix.org/)에 등록되어 있습니다. 민감한 쿠키를 설정해야 한다면 `__Host-` 접두사 쿠키를 사용해 CSRF를 방어하는 것이 좋습니다.
@@ -539,7 +539,7 @@ AWS CLI에는 S3용 명령 집합이 두 개 있습니다.
 | 트레이드오프 | 내부적으로 여러 `s3api` 호출이 발생할 수 있음. 더 빠르지만 제어 항목이 적음 | 특정 API 호출을 정확히 수행. 고급 사용 사례에 유연 |
 | 명령 예 | `cp`, `sync`, `ls`, `mb` | `copy-object`, `create-multipart-upload`, `complete-multipart-upload`, `abort-multipart-upload`, `list-buckets`, `get-bucket-location` |
 
-두 집합은 서로 바꾸어 쓸 수 있습니다. 로컬에서 S3로 여러 파일을 업로드하려면 `aws s3 cp` 또는 `aws s3 sync`를 사용하는 편이 좋습니다. 대용량 파일 복사와 디렉터리 동기화를 처리해 줍니다.
+두 집합은 서로 바꾸어 쓸 수 있습니다. 로컬에서 S3로 여러 파일을 업로드하려면 `aws s3 cp` 또는 `aws s3 sync`가 알맞습니다. 두 명령은 대용량 파일 복사와 디렉터리 동기화를 처리해 줍니다.
 
 ### 예시: 터미널 세션
 
@@ -691,7 +691,7 @@ Boto3는 하위 수준 **클라이언트(client)** API와 상위 수준 **리소
 >
 > — 출처: [Boto3 – Resources](https://docs.aws.amazon.com/boto3/latest/guide/resources.html)
 
-새로 나오는 서비스 기능은 클라이언트 인터페이스로 제공되므로, 신규 코드는 **클라이언트 인터페이스**를 쓰는 편이 낫습니다.
+신규 코드에는 **클라이언트 인터페이스**를 쓰는 것이 좋습니다.
 
 ```python
 import boto3
@@ -785,7 +785,7 @@ if (sharedFile.TryGetProfile("basic_profile", out basicProfile) &&
 
 ### 7.4 4단계: 작업 수행
 
-SDK는 API 호출의 세부 정보를 대부분 감추지만, 요청·응답이 담는 정보의 종류를 이해하는 것이 중요합니다. 헤더가 메타데이터를 요청·응답에 연결합니다.
+SDK는 API 호출의 세부 정보를 대부분 감추지만, 요청·응답이 담는 정보의 종류는 알아 둘 필요가 있습니다. 헤더가 메타데이터를 요청·응답에 연결합니다.
 
 #### 요청: `my-image.jpg`를 `notes-bucket`에 저장하는 PutObject
 
@@ -876,25 +876,25 @@ Python·.NET 같은 다른 SDK가 클라이언트를 어떻게 정리하는지�
 
 | 더한 항목 | 왜 더했는가 | 근거 |
 |---|---|---|
-| S3 Glacier Instant Retrieval | 아카이브 데이터에도 밀리초 검색이 필요한 경우를 위한 클래스라 더했습니다. 분기 1회 액세스 아카이브용 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| S3 Express One Zone | 지연에 민감한 워크로드의 선택지라 더했습니다. 단일 AZ 한 자리 밀리초, 디렉터리 버킷 전용 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| 스토리지 클래스별 가용성 | 교재는 S3 전체를 "99.99% 가용성"으로 단일 표기합니다. 문서는 클래스마다 99.5%~99.99%로 다르게 설계했다고 설명하므로 더했습니다. 내구성은 Reduced Redundancy Storage(99.99%)를 뺀 클래스가 모두 99.999999999%로 같음 | [스토리지 클래스 비교](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| Reduced Redundancy Storage | 스토리지 클래스 목록에 남아 있으므로 상태를 알아야 해서 더했습니다. 문서는 사용하지 않기를 권장하고 S3 Standard가 더 비용 효율적이라고 설명합니다 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
-| 강력한 읽기 후 쓰기 일관성 | 교재는 "생성 후 읽기의 일관성"만 적습니다. 문서는 객체 PUT·DELETE 전반의 강력한 일관성과 버킷 구성의 최종 일관성을 함께 설명하므로 더했습니다 | [일관성 모델](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
-| ACL 기본 비활성화와 Object Ownership | 교재는 ACL을 레거시로 설명하고 IAM·버킷 정책을 권장합니다. 신규 버킷에서 ACL이 기본 비활성화라는 점과 Object Ownership 3가지 설정을 알아야 해서 더했습니다 | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
-| 기본 암호화 자동 적용 | 교재는 보안 특성으로 "기본 암호화"만 나열합니다. 2023년 1월 5일부터 모든 신규 객체에 SSE-S3(AES-256)가 추가 비용·성능 영향 없이 자동 적용되므로 더했습니다 | [기본 암호화 FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
-| 버킷 이름의 파티션 단위 고유성 | 교재는 "Amazon S3 전체에서 고유"로 적습니다. 고유성 범위가 파티션(`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`)이라 더했습니다 | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| 자격 증명 공급자 체인 | 교재는 4단계 우선순위만 제시합니다. 체인에 IAM Identity Center, 컨테이너(ECS·EKS), IMDS(EC2 인스턴스 프로파일) 등이 포함되므로 더했습니다. 공급자 목록은 모듈 4의 7.6절에서 다룹니다 | [표준 자격 증명 공급자](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
-| 웹사이트 엔드포인트 형식과 제약 | 교재는 하이픈 형식만 적습니다. 리전에 따라 하이픈·마침표 두 형식이 있고 HTTPS·액세스 포인트를 지원하지 않으므로 더했습니다 | [웹사이트 엔드포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
-| 계정 리전 네임스페이스 | 내가 삭제한 버킷 이름을 다른 계정이 다시 만들 수 있는 문제를 피하는 방법으로 문서가 권장해서 더했습니다. 내 계정만 버킷을 만들 수 있는 예약 네임스페이스(`-an` 접미사) | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
-| 조건부 요청 | last-writer-wins 경합을 애플리케이션 코드 없이 다루는 방법이라 더했습니다. 조건부 읽기·쓰기·삭제, 추가 요금 없음 | [조건부 요청](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
-| 이벤트 알림 유형 확장 | 이벤트 유형을 4종으로만 알면 수명 주기 삭제 등을 놓치므로 더했습니다. 멀티파트 업로드·수명 주기·Intelligent-Tiering·태그·주석·ACL·보존 이벤트 | [이벤트 유형](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
-| 액세스 포인트 연결 대상 | 액세스 포인트가 버킷 외 대상에도 연결되므로 더했습니다. FSx for NetApp ONTAP·OpenZFS 볼륨, AWS Backup의 S3 복구 지점 | [액세스 포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
-| 버킷 생성 시 태그 지정 | 생성 시점 태깅과 그 권한·조건을 실무에서 알아야 하므로 더했습니다. `s3:TagResource` 권한 필요, 태그 조건은 ABAC 활성화 후 적용 | [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html) |
+| S3 Glacier Instant Retrieval | 아카이브 데이터에도 밀리초 검색이 필요한 경우를 위한 클래스입니다. 분기 1회 액세스 아카이브용 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| S3 Express One Zone | 지연에 민감한 워크로드의 선택지입니다. 단일 AZ 한 자리 밀리초, 디렉터리 버킷 전용 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| 스토리지 클래스별 가용성 | 교재는 S3 전체를 "99.99% 가용성"으로 단일 표기합니다. 문서는 클래스마다 99.5%~99.99%로 다르게 설계했다고 설명합니다. 내구성은 Reduced Redundancy Storage(99.99%)를 뺀 클래스가 모두 99.999999999%로 같음 | [스토리지 클래스 비교](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| Reduced Redundancy Storage | 스토리지 클래스 목록에 남아 있어 상태를 알아야 합니다. 문서는 사용하지 않기를 권장하고 S3 Standard가 더 비용 효율적이라고 설명합니다 | [스토리지 클래스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) |
+| 강력한 읽기 후 쓰기 일관성 | 교재는 "생성 후 읽기의 일관성"만 적습니다. 문서는 객체 PUT·DELETE 전반의 강력한 일관성과 버킷 구성의 최종 일관성을 함께 설명합니다 | [일관성 모델](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| ACL 기본 비활성화와 Object Ownership | 교재는 ACL을 레거시로 설명하고 IAM·버킷 정책을 권장합니다. 신규 버킷에서 ACL이 기본 비활성화라는 점과 Object Ownership 3가지 설정을 알아야 합니다 | [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
+| 기본 암호화 자동 적용 | 교재는 보안 특성으로 "기본 암호화"만 나열합니다. 2023년 1월 5일부터 모든 신규 객체에 SSE-S3(AES-256)가 추가 비용·성능 영향 없이 자동 적용됩니다 | [기본 암호화 FAQ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html) |
+| 버킷 이름의 파티션 단위 고유성 | 교재는 "Amazon S3 전체에서 고유"로 적습니다. 고유성 범위가 파티션(`aws`, `aws-cn`, `aws-us-gov`, `aws-eusc`)입니다 | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| 자격 증명 공급자 체인 | 교재는 4단계 우선순위만 제시합니다. 체인에 IAM Identity Center, 컨테이너(ECS·EKS), IMDS(EC2 인스턴스 프로파일) 등이 포함됩니다. 공급자 목록은 모듈 4의 7.6절에서 다룹니다 | [표준 자격 증명 공급자](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) |
+| 웹사이트 엔드포인트 형식과 제약 | 교재는 하이픈 형식만 적습니다. 리전에 따라 하이픈·마침표 두 형식이 있고 HTTPS·액세스 포인트를 지원하지 않습니다 | [웹사이트 엔드포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) |
+| 계정 리전 네임스페이스 | 내가 삭제한 버킷 이름을 다른 계정이 다시 만들 수 있는 문제를 피하는 방법으로 문서가 권장합니다. 내 계정만 버킷을 만들 수 있는 예약 네임스페이스(`-an` 접미사) | [범용 버킷 네임스페이스](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html) |
+| 조건부 요청 | last-writer-wins 경합을 애플리케이션 코드 없이 다루는 방법입니다. 조건부 읽기·쓰기·삭제, 추가 요금 없음 | [조건부 요청](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html) |
+| 이벤트 알림 유형 확장 | 이벤트 유형을 4종으로만 알면 수명 주기 삭제 등을 놓칩니다. 멀티파트 업로드·수명 주기·Intelligent-Tiering·태그·주석·ACL·보존 이벤트 | [이벤트 유형](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) |
+| 액세스 포인트 연결 대상 | 액세스 포인트가 버킷 외 대상에도 연결됩니다. FSx for NetApp ONTAP·OpenZFS 볼륨, AWS Backup의 S3 복구 지점 | [액세스 포인트](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) |
+| 버킷 생성 시 태그 지정 | 생성 시점 태깅과 그 권한·조건을 실무에서 알아야 합니다. `s3:TagResource` 권한 필요, 태그 조건은 ABAC 활성화 후 적용 | [CreateBucket API](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html) |
 
 ### 8.5 검증하지 못한 항목
 
-정직하게 남겨 둡니다. 강의에서 단정적으로 말하기 전에 확인하세요.
+확인하지 못한 항목입니다. 강의에서 단정하기 전에 확인하세요.
 
 | 항목 | 상태 |
 |---|---|
