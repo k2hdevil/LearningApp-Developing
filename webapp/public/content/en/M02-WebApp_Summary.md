@@ -26,7 +26,7 @@
 
 ## 1. Module Overview
 
-This module is an **architecture walkthrough**. It lays out the full picture of Pollynotes, the application you build throughout the course, and introduces what each AWS service in that picture is responsible for. It does not go into deep technical detail; each service is covered in depth in a later module.
+This module is an **architecture walkthrough**. It lays out the full picture of Pollynotes, the application you build throughout the course, and introduces what each AWS service in that picture is responsible for. It does not go into deep technical detail. Each service is covered in depth in a later module.
 
 ### What This Module Lets You Do
 
@@ -36,7 +36,7 @@ This module is an **architecture walkthrough**. It lays out the full picture of 
 
 ### Which Module Covers Each Service in Depth
 
-This module just sets the whole picture; the detail moves to the modules below.
+This module sets only the whole picture. The modules below cover the detail.
 
 | Area | Service | Module that covers it in depth |
 |---|---|---|
@@ -98,7 +98,7 @@ You build a fully working web application. A user authenticated through Amazon C
 
 ### 3.3 Serverless Service Categories and Pollynotes 🆕
 
-The AWS serverless service decision guide (last updated September 4, 2026) divides serverless services into seven categories. Pollynotes uses five of them (compute, API layer, data storage, deployment and IaC, and observability), and its services fall into them as follows.
+The AWS serverless service decision guide (last updated September 4, 2026) divides serverless services into seven categories. Pollynotes uses five of them (compute, API layer, data storage, deployment and IaC, and observability), and the services for each category are in the table below.
 
 | Category | Purpose the guide describes | Service Pollynotes uses |
 |---|---|---|
@@ -108,13 +108,13 @@ The AWS serverless service decision guide (last updated September 4, 2026) divid
 | Deployment and IaC | Define, deploy, and manage serverless infrastructure and application code as code | AWS SAM |
 | Observability | Monitor performance, trace requests across services, and diagnose issues | Amazon CloudWatch, AWS X-Ray |
 
-The guide introduces AWS serverless services as services that let you build and run applications without provisioning or managing servers. You pay only for the resources you use, and they scale automatically with demand. For synchronous request-response workloads such as web APIs and mobile backends, it presents a setup in which API Gateway routes HTTP requests to Lambda functions and DynamoDB handles low-latency data access, and it adds that you can handle authentication with Amazon Cognito and define the resources with AWS SAM. The Pollynotes API path (API Gateway → Lambda → DynamoDB) corresponds to this setup.
+The guide introduces AWS serverless services as services that let you build and run applications without provisioning or managing servers. You pay only for the resources you use, and they scale automatically with demand. For synchronous request-response workloads such as web APIs and mobile backends, it presents a setup in which API Gateway routes HTTP requests to Lambda functions and DynamoDB handles low-latency data access, and it adds that you can handle authentication with Amazon Cognito and define the resources with AWS SAM. The Pollynotes API path, from API Gateway through Lambda to DynamoDB, corresponds to this setup.
 
 > — Source: [Choosing an AWS serverless service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-serverless-service.html)
 
 ### 3.4 You Keep Following This Architecture
 
-This module introduced the application architecture and its individual components. You keep following this picture as you develop throughout the course, and starting with the next module you begin the development journey with the **developer tools** needed to build this application.
+This module introduced the application architecture and its individual components. From here on, you develop by following this picture, and starting with the next module you begin development with the **developer tools** needed to build this application.
 
 ---
 
@@ -132,7 +132,7 @@ IAM, AWS IAM Identity Center, and AWS STS are features of your AWS account offer
 
 ### 4.2 Developing with Tools Instead of the Console 🔄
 
-You can build the application without opening the AWS Management Console. The basis for that is that **the AWS CLI provides functionality equivalent to the console** from the terminal.
+You can build the application without opening the AWS Management Console. This works because **the AWS CLI provides functionality equivalent to the console** from the terminal.
 
 | Item | What the current documentation says |
 |---|---|
@@ -248,7 +248,7 @@ A DynamoDB table's throughput is set with a capacity mode. **On-demand is the de
 | Scaling | Responds instantly up to traffic levels already reached, and auto-scales at new peaks |
 | Quality | Same single-digit-millisecond latency, SLA, and security as provisioned mode |
 
-You feel this directly in the labs. **Creating a table with default settings gives you on-demand mode.** Capacity units (RCU, WCU, RRU, WRU) and Auto Scaling are covered in modules 7 and 8.
+You can see this directly in the labs. **Creating a table with default settings gives you on-demand mode.** Capacity units (RCU, WCU, RRU, WRU) and Auto Scaling are covered in modules 7 and 8.
 
 > — Source: [DynamoDB on-demand capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html)
 
@@ -272,7 +272,7 @@ The three primitives share a common foundation: no server management, usage-base
 
 ### 6.4 Compute Choice Is Decided by the Workload 🔄
 
-The basis for this course using Lambda for the CRUD workload is the **request-driven, event-driven nature of the workload**, not that "Lambda is always cheaper and simpler." The compute service decision guide (last updated November 13, 2026) presents choosing compute as a balance of twelve factors (workload type, performance, processor architecture, programming model and isolation, scalability, management overhead, cost optimization, latency and throughput, compliance and security, integration, reliability and availability, and development and deployment experience).
+The basis for this course using Lambda for the CRUD workload is the **request-driven, event-driven nature of the workload**. Lambda is not always cheaper or simpler. The compute service decision guide (last updated November 13, 2026) presents choosing compute as a balance of twelve factors (workload type, performance, processor architecture, programming model and isolation, scalability, management overhead, cost optimization, latency and throughput, compliance and security, integration, reliability and availability, and development and deployment experience).
 
 | Perspective | What the decision guide says |
 |---|---|
@@ -294,7 +294,7 @@ Managed container services provide a middle ground between control and convenien
 
 ### 7.1 What Amazon API Gateway Does
 
-API Gateway routes event-driven requests between users and the compute, database, and storage services, and it streamlines creating, publishing, maintaining, monitoring, and securing an API suited to a specific task. The request flow is as follows.
+API Gateway routes event-driven requests between users and the compute, database, and storage services, and it simplifies creating, publishing, maintaining, monitoring, and securing an API suited to a specific task. The request flow is as follows.
 
 ```text
   user makes a request ──▶ API Gateway routes to AWS resources ──▶ response sent back to the user
@@ -310,7 +310,7 @@ API Gateway creates, publishes, maintains, monitors, and secures **REST, HTTP, a
 | HTTP | Stateless. A RESTful API product **designed with minimal features to be offered at a lower price** |
 | WebSocket | **Stateful.** Follows the WebSocket protocol to enable two-way communication and routes based on message content |
 
-Neither is recommended across the board; you choose **by feature and price**.
+Neither REST nor HTTP is recommended across the board; you choose **by feature and price**.
 
 | Feature you need | Choice |
 |---|---|
@@ -350,7 +350,7 @@ Using the two together produces the Pollynotes authentication flow.
   3) use those credentials for authorized access to Amazon S3, Amazon DynamoDB, and more
 ```
 
-The Pollynotes path of user → Cognito → API Gateway → Lambda → DynamoDB/S3 is this flow.
+In Pollynotes, the user authenticates with Cognito and reaches DynamoDB/S3 through API Gateway and Lambda. That path matches this flow.
 
 > — Source: [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
 
@@ -481,7 +481,7 @@ Each item was added because it is needed to understand the overview. The detail 
 
 ### 9.5 Items We Could Not Verify
 
-We leave these here honestly. Confirm them before stating anything definitive in class.
+We leave these unverified items as they are. Confirm them before stating anything definitive in class.
 
 | Item | Status |
 |---|---|
