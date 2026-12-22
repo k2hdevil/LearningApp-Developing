@@ -75,12 +75,13 @@
       "id": "integration-passthrough-three-options",
       "claim": "메서드 요청에 페이로드가 있고 Content-Type 헤더에 대한 매핑 템플릿이 정의되어 있지 않으면 클라이언트가 제공한 요청 페이로드를 변환 없이 백엔드로 전달할 수 있으며 이 과정을 통합 패스스루라고 한다. 실제 패스스루 동작은 설정으로 결정되고 선택지는 세 가지다. ① 'When no template matches the request Content-Type header'(API 에서 passthroughBehavior=WHEN_NO_MATCH) — 메서드 요청 콘텐츠 유형이 매핑 템플릿에 연결된 어떤 콘텐츠 유형과도 일치하지 않을 때 본문을 변환 없이 전달한다. ② 'When there are no templates defined (recommended)'(WHEN_NO_TEMPLATES) — 통합 요청에 매핑 템플릿이 정의되지 않았을 때만 변환 없이 전달하고, 템플릿이 정의되어 있는데 콘텐츠 유형이 일치하지 않으면 HTTP 415 Unsupported Media Type 으로 거부한다. ③ 'Never'(NEVER) — 매핑 템플릿이 정의되지 않아도 전달하지 않고, 매핑되지 않은 콘텐츠 유형의 요청은 415 로 거부한다. Content-Type 헤더가 없으면 API Gateway 는 application/json 으로 기본 처리한다.",
       "supports_courseware": "교재 슬라이드 14 강사 노트가 제시한 두 조건(① 페이로드의 Content-Type 이 지정된 매핑 템플릿과 일치하지 않음 ② 매핑 템플릿이 정의되지 않음)은 각각 WHEN_NO_MATCH 와 WHEN_NO_TEMPLATES 에 대응한다.",
-      "corrects_courseware": "교재는 패스스루를 '조건 두 가지' 로 서술하지만 현재 문서는 세 가지 선택지가 있는 설정으로 기술하고 WHEN_NO_TEMPLATES 를 권장 값으로 표시한다. 교재에는 NEVER 와 415 응답이 없다.",
+      "corrects_courseware": "교재의 두 조건(Content-Type 불일치, 매핑 템플릿 미정의)은 현재 문서의 WHEN_NO_MATCH·WHEN_NO_TEMPLATES 에 해당하고 지금도 참이다. 문서가 더한 것은 NEVER 선택지와 415 응답, WHEN_NO_TEMPLATES 권장 값이다. 교재가 틀린 것이 아니라 deprecations 에는 등재하지 않고 N.4(9.4)에 둔다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html",
       "fetched_with": "mcp",
       "section": "Method request behavior for payloads without mapping templates for REST APIs in API Gateway",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1: 교재의 두 조건이 지금도 참이라 deprecations(passthrough-two-conditions, changed)에서 빼고 본문 3.7 의 🔄를 🆕로, 9.2 행을 9.4 '통합 패스스루의 세 선택지와 권장값' 행으로 옮겼다. 문서 내용은 그대로 확인했다."
     },
     {
       "id": "endpoint-types",
@@ -130,14 +131,14 @@
     },
     {
       "id": "lambda-authorizer-renamed",
-      "claim": "Lambda 권한 부여자(Lambda authorizer)는 이전에 사용자 지정 권한 부여자(custom authorizer)라고 불렸다. 클라이언트가 API 메서드에 요청하면 API Gateway 가 Lambda 권한 부여자를 호출하고, 권한 부여자는 호출자의 자격 증명을 입력으로 받아 IAM 정책을 출력으로 반환한다. OAuth·SAML 같은 전달자 토큰 인증 전략이나 요청 파라미터로 호출자 신원을 판별하는 사용자 지정 권한 부여 체계를 구현할 수 있고 REST API 콘솔·AWS CLI·AWS SDK 로 만든다. 워크플로는 ① 클라이언트가 전달자 토큰 또는 요청 파라미터를 넘겨 메서드를 호출 ② API Gateway 가 메서드 요청에 Lambda 권한 부여자가 구성되어 있는지 확인하고 구성되어 있으면 함수를 호출 ③ 함수가 OAuth 공급자 호출·SAML 어설션 획득·요청 파라미터 기반 IAM 정책 생성·데이터베이스 자격 증명 조회 중 한 방법으로 호출자를 인증 ④ 함수가 IAM 정책과 프린시펄 식별자를 반환(반환하지 않으면 호출 실패) ⑤ API Gateway 가 IAM 정책을 평가해 거부면 403 ACCESS_DENIED 같은 상태 코드를 반환하고 허용이면 메서드를 호출한다. 권한 부여 캐싱을 켜면 정책이 캐시되어 권한 부여자 함수가 다시 호출되지 않는다. Lambda 권한 부여자 유형은 두 가지다. REQUEST 권한 부여자는 헤더·쿼리 문자열 파라미터·stageVariables·$context 변수 조합으로 호출자 자격 증명을 받고 여러 자격 증명 소스로 세분화된 정책을 만들 수 있으며, 캐싱을 켜면 지정된 자격 증명 소스가 모두 있는지 확인하고 없거나 null 이거나 비어 있으면 함수를 호출하지 않고 401 Unauthorized 를 반환한다. TOKEN 권한 부여자는 JWT·OAuth 토큰 같은 전달자 토큰으로 자격 증명을 받고, 캐싱을 켜면 토큰 소스에 지정한 헤더 이름이 캐시 키가 되며 정규식(IdentityValidationExpression, TOKEN 전용)으로 토큰을 미리 검증할 수 있다. 문서는 여러 자격 증명 소스를 쓸 수 있고 캐시 키를 분리할 수 있다는 이유로 REQUEST 권한 부여자를 권장한다.",
+      "claim": "Lambda 권한 부여자(Lambda authorizer)는 이전에 사용자 지정 권한 부여자(custom authorizer)라고 불렸다. 클라이언트가 API 메서드에 요청하면 API Gateway 가 Lambda 권한 부여자를 호출하고, 권한 부여자는 호출자의 자격 증명을 입력으로 받아 IAM 정책을 출력으로 반환한다. OAuth·SAML 같은 전달자 토큰 인증 전략이나 요청 파라미터로 호출자 신원을 판별하는 사용자 지정 권한 부여 체계를 구현할 수 있고 REST API 콘솔·AWS CLI·AWS SDK 로 만든다. 워크플로는 ① 클라이언트가 전달자 토큰 또는 요청 파라미터를 넘겨 메서드를 호출 ② API Gateway 가 메서드 요청에 Lambda 권한 부여자가 구성되어 있는지 확인하고 구성되어 있으면 함수를 호출 ③ 함수가 OAuth 공급자 호출·SAML 어설션 획득·요청 파라미터 기반 IAM 정책 생성·데이터베이스 자격 증명 조회 중 한 방법으로 호출자를 인증 ④ 함수가 IAM 정책과 프린시펄 식별자를 반환(반환하지 않으면 호출 실패) ⑤ API Gateway 가 IAM 정책을 평가해 거부면 403 ACCESS_DENIED 같은 상태 코드를 반환하고 허용이면 메서드를 호출한다. 권한 부여 캐싱을 켜면 정책이 캐시되어 권한 부여자 함수가 다시 호출되지 않는다. Lambda 권한 부여자 유형은 두 가지다. REQUEST 권한 부여자는 헤더·쿼리 문자열 파라미터·stageVariables·$context 변수 조합으로 호출자 자격 증명을 받고 여러 자격 증명 소스로 세분화된 정책을 만들 수 있다. 자격 증명 소스를 지정하면 권한 부여 캐싱을 켰는지와 관계없이 클라이언트가 모든 요청에 소스를 모두 포함해야 하고, 하나라도 없거나 null 이거나 비어 있으면 API Gateway 가 권한 부여자 함수를 호출하지 않고 401 Unauthorized 를 반환한다. 캐싱을 켜면 지정한 자격 증명 소스를 순서대로 써서 캐시 키를 만든다. TOKEN 권한 부여자는 JWT·OAuth 토큰 같은 전달자 토큰으로 자격 증명을 받고, 캐싱을 켜면 토큰 소스에 지정한 헤더 이름이 캐시 키가 되며 정규식(IdentityValidationExpression, TOKEN 전용)으로 토큰을 미리 검증할 수 있다. 문서는 여러 자격 증명 소스를 쓸 수 있고 캐시 키를 분리할 수 있다는 이유로 REQUEST 권한 부여자를 권장한다.",
       "corrects_courseware": "교재 슬라이드 10 강사 노트는 'Lambda 권한 부여자' 라는 현재 이름을 쓰지만 유형 구분(REQUEST·TOKEN)과 REQUEST 권장, 이전 명칭이 'custom authorizer' 였다는 사실은 다루지 않는다. 교재 슬라이드 13 의 권한 부여 유효값 목록에도 Lambda 권한 부여자(CUSTOM)가 빠져 있다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html",
       "fetched_with": "mcp",
       "section": "Use API Gateway Lambda authorizers / Lambda authorizer authorization workflow / Choosing a type of Lambda authorizer",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed",
-      "recheck_note": "문서 내용은 그대로 확인했다. 교재가 이미 'Lambda 권한 부여자'라는 현재 이름을 쓰므로 틀린 곳이 없어 deprecations(custom-authorizer-renamed)에서 뺐고 N.4(9.4)로 옮겼다. 문서가 JWT 권한 부여자 안내(함수 없이 JWT 를 검증하려면 JWT 권한 부여자)를 앞부분에 더했다."
+      "verdict": "partial",
+      "recheck_note": "전: '캐싱을 켜면 지정된 자격 증명 소스가 없거나 null 이거나 비어 있으면 함수를 호출하지 않고 401 을 반환한다'. 후: 문서가 'REQUEST 권한 부여자에 자격 증명 소스를 지정하면 권한 부여 캐싱을 켰는지와 관계없이 클라이언트가 모든 소스를 요청마다 포함해야 하며, 없거나 null 이거나 비어 있으면 함수 호출 없이 401'이라고 적는다. 본문 3.4 REQUEST 행(ko·en)을 고쳤다. 교재가 이미 'Lambda 권한 부여자'라는 현재 이름을 쓰므로 틀린 곳이 없어 deprecations(custom-authorizer-renamed)에서 뺐고 N.4(9.4)로 옮겼다. 문서가 JWT 권한 부여자 안내(함수 없이 JWT 를 검증하려면 JWT 권한 부여자)를 앞부분에 더했다."
     },
     {
       "id": "cognito-user-pool-authorizer",
@@ -165,22 +166,24 @@
       "id": "usage-plans-api-keys",
       "claim": "API 를 생성·테스트·배포한 뒤 API Gateway 사용량 계획으로 API 를 고객용 제품으로 제공할 수 있다. 사용량 계획은 배포된 하나 이상의 API 스테이지·메서드에 누가 액세스할 수 있는지 지정하고 선택적으로 요청 제한을 시작할 목표 요청 속도를 설정한다. 사용량 계획은 API 키로 API 클라이언트를 식별한다. API 키는 API 액세스를 부여하려고 애플리케이션 개발자 고객에게 배포하는 영숫자 문자열 값이며 Lambda 권한 부여자·IAM 역할·Amazon Cognito 와 함께 액세스 제어에 쓸 수 있다. API Gateway 가 API 키를 생성해 주거나 CSV 파일에서 가져올 수 있다. API 키에는 이름과 값이 있고 이름은 1,024자를 넘을 수 없으며 값은 20~128자의 영숫자 문자열이다. API 키 값은 고유해야 하며 이름이 달라도 값이 같으면 같은 키로 취급된다. 하나의 API 키를 여러 사용량 계획에 연결할 수 있고 하나의 사용량 계획을 여러 스테이지에 연결할 수 있지만, 특정 API 키는 API 의 각 스테이지에 대해 하나의 사용량 계획에만 연결될 수 있다. 제한 한도는 요청 제한을 시작할 목표 지점을, 할당량 한도는 지정된 시간 간격 안에 특정 API 키로 제출할 수 있는 목표 최대 요청 수를 설정한다. 제한과 할당량은 사용량 계획 안의 모든 API 스테이지에 걸쳐 집계된 개별 API 키 요청에 적용된다. 사용량 계획의 제한과 할당량은 하드 한도가 아니라 best-effort 로 적용되므로 클라이언트가 초과할 수 있고, 비용 통제나 API 액세스 차단에 의존해서는 안 되며 비용 모니터링에는 AWS Budgets, 요청 관리에는 AWS WAF 를 고려하라고 안내한다. 모범 사례로 문서는 'API 액세스를 제어하는 인증·권한 부여에 API 키를 쓰지 말라' 고 명시한다. 한 사용량 계획에 여러 API 가 있으면 그중 한 API 의 유효한 API 키를 가진 사용자가 그 사용량 계획의 모든 API 에 액세스할 수 있기 때문이며, 액세스 제어에는 IAM 역할·Lambda 권한 부여자·Amazon Cognito 사용자 풀을 쓰라고 안내한다. 또 API Gateway 가 생성한 API 키를 쓰고 기밀 정보를 API 키에 넣지 말라고 안내한다(클라이언트가 보통 로깅될 수 있는 헤더로 전송하기 때문). 사용량 계획에 API 키를 추가한 뒤 업데이트가 완료되기까지 몇 분이 걸릴 수 있다.",
       "supports_courseware": "교재 슬라이드 10 강사 노트의 '사용량 계획과 API 키를 구성하면 고객이 합의된 요청 속도와 할당량을 바탕으로 API 에 액세스한다' 는 서술과 일치한다.",
-      "corrects_courseware": "교재는 API 키를 'API 키 구성' 이라는 개발자 기능으로만 제시하고, 문서가 명시하는 'API 키를 인증·권한 부여에 쓰지 말라' 는 모범 사례와 사용량 계획 할당량이 하드 한도가 아니라는 경고를 다루지 않는다.",
+      "corrects_courseware": "교재는 API 키를 'API 키 구성' 이라는 개발자 기능으로만 제시하고 API Key Required 를 true 로 설정하라고 안내한다. 문서가 명시하는 'API 키를 인증·권한 부여에 쓰지 말라' 는 모범 사례와 사용량 계획 할당량이 하드 한도가 아니라는 경고는 다루지 않는다. 교재는 API 키를 인증 수단으로 권하지 않아 deprecations 에는 등재하지 않고 N.4(9.4)에 둔다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
       "fetched_with": "mcp",
       "section": "What are usage plans and API keys? / Best practices for API keys and usage plans",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1: deprecations(api-keys-for-access-control, discouraged)에서 빼고 9.3 행을 9.4 'API 키와 액세스 통제' 행으로 옮겼다. 본문 7.6 의 경고 행은 그대로다. 문서 내용은 그대로 확인했다."
     },
     {
       "id": "account-throttle-quota",
-      "claim": "계정·리전별 스로틀 할당량은 HTTP API·REST API·WebSocket API·WebSocket 콜백 API 를 합쳐 초당 10,000 요청(RPS)이고, 토큰 버킷 알고리즘이 제공하는 추가 버스트 용량의 최대 버킷 용량은 5,000 요청이다. 이 스로틀 할당량은 상향 가능하지만 버스트 할당량은 리전의 계정 전체 RPS 할당량을 기준으로 API Gateway 서비스 팀이 정하며 고객이 제어하거나 변경을 요청할 수 없다. 다음 리전에서는 기본 스로틀 할당량이 2,500 RPS, 기본 버스트 할당량이 1,250 RPS 다: 아프리카(케이프타운), 유럽(밀라노), 아시아 태평양(자카르타), 중동(UAE), 아시아 태평양(하이데라바드), 아시아 태평양(멜버른), 유럽(스페인), 유럽(취리히), 이스라엘(텔아비브), 캐나다 서부(캘거리), 아시아 태평양(말레이시아), 아시아 태평양(태국), 멕시코(중부). 관리 작업에도 별도 할당량이 있으며 모두 상향 불가다. 예: CreateDeployment 는 계정당 5초에 1회, CreateApiKey·CreateResource·DeleteApiKey·DeleteResource 는 계정당 초당 5회, 리전 또는 프라이빗 API 의 CreateRestApi·ImportRestApi 는 계정당 3초에 1회, 엣지 최적화 API 의 CreateRestApi·ImportRestApi·DeleteRestApi 는 계정당 30초에 1회, PutRestApi 는 계정당 초당 1회, UpdateUsagePlan 은 계정당 20초에 1회, GetResources 는 계정당 2초에 5회다.",
+      "claim": "계정·리전별 스로틀 할당량은 HTTP API·REST API·WebSocket API·WebSocket 콜백 API 를 합쳐 초당 10,000 요청(RPS)이고, 토큰 버킷 알고리즘이 제공하는 추가 버스트 용량의 최대 버킷 용량은 5,000 요청이다. 이 스로틀 할당량은 상향 가능하지만 버스트 할당량은 리전의 계정 전체 RPS 할당량을 기준으로 API Gateway 서비스 팀이 정하며 고객이 제어하거나 변경을 요청할 수 없다. 다음 리전에서는 기본 스로틀 할당량이 2,500 RPS, 기본 버스트 할당량이 1,250 RPS 다: 아프리카(케이프타운), 유럽(밀라노), 아시아 태평양(자카르타), 중동(UAE), 아시아 태평양(하이데라바드), 아시아 태평양(멜버른), 유럽(스페인), 유럽(취리히), 이스라엘(텔아비브), 캐나다 서부(캘거리), 아시아 태평양(말레이시아), 아시아 태평양(태국), 멕시코(중부). 관리 작업에도 별도 할당량이 있으며 모두 상향 불가다. 예: CreateDeployment 는 계정당 5초에 1회, CreateApiKey·CreateResource·DeleteApiKey·DeleteResource 는 계정당 초당 5회, 리전 또는 프라이빗 API 의 CreateRestApi·ImportRestApi 는 계정당 3초에 1회, 엣지 최적화 API 의 CreateRestApi·ImportRestApi 는 계정당 30초에 1회, DeleteRestApi 는 엔드포인트 유형 구분 없이 계정당 30초에 1회, PutRestApi 는 계정당 초당 1회, UpdateUsagePlan 은 계정당 20초에 1회, GetResources 는 계정당 2초에 5회다.",
       "corrects_courseware": "교재는 제한을 개념으로만 다루고 구체적인 할당량 값을 제시하지 않는다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html",
       "fetched_with": "mcp",
       "section": "API Gateway account-level quotas, per Region / API Gateway quotas for creating, deploying and managing an API",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "partial",
+      "recheck_note": "전: 'CreateRestApi·ImportRestApi·DeleteRestApi(엣지 최적화) 계정당 30초에 1회'. 후: 문서 표에서 '엣지 최적화 API' 한정은 CreateRestApi·ImportRestApi 에만 붙고 DeleteRestApi 는 유형 구분 없이 계정당 30초에 1회(상향 불가). 본문 3.8(ko·en)의 관리 작업 할당량 표는 학습 범위 밖의 제어 플레인 호출 빈도 나열이라 지우고 CreateDeployment 예(계정당 5초에 1회, 상향 불가)와 문서 링크 한 문장으로 줄였다."
     },
     {
       "id": "rest-api-quotas",
@@ -209,13 +212,13 @@
       "id": "stage-definition-and-settings",
       "claim": "스테이지는 API 의 스냅샷인 배포에 대한 명명된 참조다. Stage 로 특정 배포를 관리·최적화하며, 스테이지 설정을 구성해 캐싱 활성화, 요청 제한 사용자 지정, 로깅 구성, 스테이지 변수 정의, 테스트용 카나리 릴리스 첨부를 할 수 있다. 초기 배포 후 스테이지를 더 추가해 기존 배포에 연결할 수 있다. 스테이지 이름은 영숫자·하이픈·밑줄만 쓸 수 있고 최대 128자다. 스테이지 수준 제한에서 Rate 는 토큰 버킷에 토큰이 추가되는 초당 요청 수이고 Burst 는 토큰 버킷의 용량이며, 둘 다 계정 수준 값을 넘을 수 없다. 제한 속도는 하드 한도가 아니라 best-effort 로 적용되므로 비용 통제나 API 차단에 의존해서는 안 된다. 실행 로깅 수준은 Off / Errors only / Errors and info logs 세 단계이고, Data tracing 은 문제 해결에 유용하지만 민감한 데이터가 로깅될 수 있어 프로덕션 API 에는 권장하지 않는다. Detailed metrics 를 켜면 API calls·Latency·Integration latency·400 errors·500 errors 지표를 CloudWatch 에 보고하며 메서드 수준 CloudWatch 지표에는 요금이 부과된다(API 수준·스테이지 수준 지표는 무료). 액세스 로그 대상 ARN 으로 CloudWatch Logs 로그 그룹 또는 Firehose 스트림을 지정할 수 있고 Firehose 스트림 이름은 amazon-apigateway-{이름} 형식이어야 한다. X-Ray 추적도 스테이지 설정에서 켠다. 스테이지 설정을 바꾼 뒤에는 새 설정을 적용하기 위해 API 를 다시 배포한다. 웹 ACL 과 클라이언트 인증서도 스테이지 설정에서 연결한다. 스테이지 설정 문서는 'Stage editor 로 설정을 바꾸는 절차'라고 쓰면서 단계는 Stages → 스테이지 → Stage details 의 Edit 로 안내하고 마지막에 '새 설정이 적용되도록 API 를 다시 배포하라'고 안내한다. 반면 실행 로깅·액세스 로깅 문서는 스테이지 설정·로그·스테이지 변수를 업데이트할 때 재배포가 필요하지 않다고 적는다.",
       "supports_courseware": "교재 슬라이드 10·30 강사 노트의 '스테이지는 API 의 스냅샷인 배포에 대한 명명된 참조' 와 스테이지로 할 수 있는 다섯 가지(캐싱 활성화·요청 제한 사용자 지정·로깅 구성·스테이지 변수 정의·테스트를 위한 canary 릴리스 첨부)가 문서 첫 문단과 문장 단위로 일치한다.",
-      "corrects_courseware": "교재는 '배포가 끝나면 Stage Editor 창이 표시된다'고 표기하지만 현재 문서의 절차는 Stages 창에서 스테이지를 고르고 Stage details 의 Edit, Logs and tracing 의 Edit 로 나뉘어 있다. 또 교재에는 Detailed metrics 과금, Data tracing 비권장, Firehose 액세스 로그 대상, 설정 변경 후 재배포 필요가 없다.",
+      "corrects_courseware": "교재에는 Detailed metrics 과금, Data tracing 비권장, Firehose 액세스 로그 대상, 설정 변경 후 재배포 필요가 없다. 교재가 쓰는 'Stage Editor' 이름은 현재 문서에도 있어 틀린 서술이 아니다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html",
       "fetched_with": "mcp",
       "section": "Set up a stage for a REST API in API Gateway / Create a new stage / Modify stage settings",
       "rechecked_on": "2026-12-22",
       "verdict": "partial",
-      "recheck_note": "본문의 '이전 콘솔 기준'이라는 단정은 근거가 없다. 현재 문서가 같은 화면을 'Stage editor'라고 부르기 때문이다. 본문 7.1·9.2 를 '현재 문서는 Stages 창에서 스테이지를 고른 뒤 설정이 두 곳으로 나뉜다'로 고치고 이름이 사라진 것은 아니라고 적었다. 재배포 필요 여부는 스테이지 설정 문서(재배포 안내)와 로깅 문서(불필요)가 달라 9.5 에 두 안내를 모두 적었다."
+      "recheck_note": "본문의 '이전 콘솔 기준'이라는 단정은 근거가 없다. 현재 문서가 같은 화면을 'Stage editor'라고 부르기 때문이다. 수정 라운드 1에서 deprecations(stage-editor-window, changed)를 빼고 본문 7.1은 🆕로 '현재 문서의 Stage editor 절차는 Stages 창에서 스테이지를 고른 뒤 Stage details 와 Logs and tracing 의 Edit 두 곳으로 나뉜다'고만 쓰고 9.2 행은 9.4 '스테이지 설정 화면(Stage editor)' 행으로 옮겼다. 재배포 필요 여부는 스테이지 설정 문서(재배포 안내)와 로깅 문서(불필요)가 달라 9.5 에 두 안내를 모두 적었다."
     },
     {
       "id": "stage-and-canary-field-types",
@@ -295,13 +298,14 @@
     },
     {
       "id": "mapping-template-lifecycle",
-      "claim": "매핑 템플릿 변환은 매핑 템플릿으로 통합 요청 또는 통합 응답을 수정한다. 매핑 템플릿은 VTL 로 표현되고 Content-Type 헤더를 기준으로 JSONPath 를 사용해 페이로드에 적용되는 스크립트다. API Gateway 는 해당 Content-Type 에 대한 매핑 템플릿이 정의되어 있을 때만 매핑 템플릿 변환을 수행한다. Content-Type 에 매핑 템플릿을 정의하지 않으면 기본적으로 본문이 통합 요청을 통해 통합 엔드포인트로 그대로 전달되며, 이 동작은 통합 패스스루 설정으로 바꾼다. 응답 쪽도 같아서, 매핑 템플릿이 정의되어 있지 않으면 통합 응답 본문이 메서드 응답으로 그대로 전달된다. 문서 예제에서 inputRoot 변수는 원본 JSON 데이터의 루트 객체를 나타내고 지시자(directive)는 # 기호로 시작한다. 문서는 '가능하면 매핑 템플릿 변환 대신 프록시 통합으로 데이터를 변환하라' 고 권장한다.",
+      "claim": "매핑 템플릿 변환은 매핑 템플릿으로 통합 요청 또는 통합 응답을 수정한다. 매핑 템플릿은 VTL 로 표현되고 Content-Type 헤더를 기준으로 JSONPath 를 사용해 페이로드에 적용되는 스크립트다. API Gateway 는 해당 Content-Type 에 대한 매핑 템플릿이 정의되어 있을 때만 매핑 템플릿 변환을 수행한다. Content-Type 에 매핑 템플릿을 정의하지 않으면 기본적으로 본문이 통합 요청을 통해 통합 엔드포인트로 그대로 전달되며, 이 동작은 통합 패스스루 설정으로 바꾼다. 응답 쪽도 같아서, 매핑 템플릿이 정의되어 있지 않으면 통합 응답 본문이 메서드 응답으로 그대로 전달된다. 문서 예제에서 inputRoot 변수는 원본 JSON 데이터의 루트 객체를 나타내고 지시자(directive)는 # 기호로 시작한다. 문서는 '가능하면 매핑 템플릿 변환 대신 프록시 통합으로 데이터를 변환하라' 고 권장한다. 같은 문서의 예제 템플릿은 foreach 없이 \"dogId\" : \"dog_\"$elem.id 를 쓰고 출력으로 \"dog_1\" 을 보여 준다.",
       "supports_courseware": "교재 슬라이드 19·20 강사 노트의 '매핑 템플릿은 VTL 로 표현되며 JSONPath 표현식을 사용하여 페이로드에 적용되는 스크립트' 와 슬라이드 16 의 두 매핑 방향(메서드 요청→통합 요청, 통합 응답→메서드 응답)이 문서와 일치한다. set 지시자로 루트를 잡는 관용구도 문서 예제와 같다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html",
       "fetched_with": "mcp",
       "section": "Mapping template transformations for REST APIs in API Gateway / Method request and integration request / Integration response and method response",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "2026-12-22 재조회에서 예제 템플릿(foreach 없이 elem 참조)과 출력(\"dog_1\")을 확인해 claim 에 더했다. 본문 9.5 의 '$elem' 행이 이 예제를 근거로 든다."
     },
     {
       "id": "mapping-template-variables",
@@ -316,13 +320,14 @@
     },
     {
       "id": "mapping-template-examples",
-      "claim": "매핑 템플릿 예제 문서는 다섯 가지 예를 제시한다. ① 여러 context 변수를 통합 엔드포인트에 전달(stage, requestId, apiId, resourcePath, resourceId, httpMethod, identity.sourceIp, identity.userAgent, identity.accountId, identity.apiKey, identity.caller, identity.user, identity.userArn). ② 모든 요청 파라미터를 JSON 페이로드로 전달 — set 지시자로 input.params() 를 받은 뒤 foreach 지시자를 중첩해 keySet() 을 순회하고 if 지시자와 foreach.hasNext 로 쉼표를 넣으며 값은 util.escapeJavaScript() 로 감싼다. ③ 메서드 요청의 일부만 전달 — input.params('name') 과 input.json 루트 표현식. ④ JSONPath 표현식으로 본문의 일부만 전달 — input.json 에 본문 속성 경로를 지정. ⑤ 메서드 요청 정보를 전달 — input.path 로 얻은 리스트에 size() 를 호출해 요소 수를 얻는다. JSON 입력에 JavaScript 가 파싱할 수 없는 이스케이프되지 않은 문자가 있으면 API Gateway 가 400 응답을 반환할 수 있으므로 util.escapeJavaScript() 를 적용하라고 안내한다. 공식 예제에서 컬렉션 순회는 항상 foreach 지시자로 시작하고 end 로 닫는다.",
-      "corrects_courseware": "교재 슬라이드 19·20 의 매핑 템플릿은 inputRoot 를 set 으로 선언하지만 쓰지 않고, elem 을 반복 지시자 없이 참조한다. 공식 예제에서 컬렉션 순회는 항상 foreach 지시자를 쓰므로 교재 템플릿을 그대로 실행하면 elem 값이 채워지지 않는다. 다만 AWS 문서의 models-mappings 예제에도 foreach 없이 elem 을 쓰는 표기가 있어, 문서가 이 패턴을 명시적으로 오류라고 서술한 문장은 찾지 못했다.",
+      "claim": "매핑 템플릿 예제 문서는 다섯 가지 예를 제시한다. ① 여러 context 변수를 통합 엔드포인트에 전달(stage, requestId, apiId, resourcePath, resourceId, httpMethod, identity.sourceIp, identity.userAgent, identity.accountId, identity.apiKey, identity.caller, identity.user, identity.userArn). ② 모든 요청 파라미터를 JSON 페이로드로 전달 — set 지시자로 input.params() 를 받은 뒤 foreach 지시자를 중첩해 keySet() 을 순회하고 if 지시자와 foreach.hasNext 로 쉼표를 넣으며 값은 util.escapeJavaScript() 로 감싼다. ③ 메서드 요청의 일부만 전달 — input.params('name') 과 input.json 루트 표현식. ④ JSONPath 표현식으로 본문의 일부만 전달 — input.json 에 본문 속성 경로를 지정. ⑤ 메서드 요청 정보를 전달 — input.path 로 얻은 리스트에 size() 를 호출해 요소 수를 얻는다. JSON 입력에 JavaScript 가 파싱할 수 없는 이스케이프되지 않은 문자가 있으면 API Gateway 가 400 응답을 반환할 수 있으므로 util.escapeJavaScript() 를 적용하라고 안내한다. 배열 순회 예(예제 2)는 foreach 지시자로 시작하고 end 로 닫으며 foreach.hasNext 로 쉼표를 넣는다.",
+      "corrects_courseware": "교재 슬라이드 19·20 의 매핑 템플릿은 inputRoot 를 set 으로 선언하지만 쓰지 않고, elem 을 반복 지시자 없이 참조한다. 이 문서의 예제 2 는 foreach 로 순회하는 형태이고, models-mappings 문서의 예제는 foreach 없이 elem 을 쓰며 출력을 보여 준다. foreach 없이 elem 을 쓴 템플릿이 어떤 값을 내는지 서술하는 문장은 찾지 못했다(본문 9.5 에 기록, deprecations 에는 등재하지 않음).",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-variable-examples.html",
       "fetched_with": "mcp",
       "section": "Example 1~5",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "partial",
+      "recheck_note": "전: '공식 예제에서 컬렉션 순회는 항상 foreach 지시자로 시작한다', 교재 템플릿을 '그대로 실행하면 값이 채워지지 않는다'. 후: 예제 문서 한 페이지(예제 2)에서 배열 순회가 foreach 인 것만 확인된다. 일반화와 실행 결과 단정은 문서 근거가 없어 거뒀다. 본문 4.5·4.6 은 'foreach 없이 elem 을 참조하는 형태'와 'foreach 로 순회하는 형태'로 서술을 줄였고(ko·en), deprecations(mapping-template-elem-undefined)에서 빼 9.5(검증하지 못한 항목)로 옮겼다."
     },
     {
       "id": "request-validation-scope",
@@ -338,12 +343,13 @@
     {
       "id": "request-validator-fields",
       "claim": "RequestValidator 는 들어오는 Method 요청에 대한 검증 규칙 집합이다. 필드는 id(String), name(String), validateRequestBody(구성된 Model 스키마에 따라 요청 본문을 검증할지 나타내는 Boolean 플래그), validateRequestParameters(요청 파라미터를 검증할지(true) 아닐지(false) 나타내는 Boolean 플래그)이며 모두 필수가 아니다.",
-      "corrects_courseware": "교재 슬라이드 18 의 구성 JSON 은 validateRequestBody 와 validateRequestParameters 값을 각각 문자열 \"false\"·\"true\" 로 표기한다. API 참조에서 두 필드는 Boolean 이므로 따옴표 없이 false·true 로 써야 한다.",
+      "corrects_courseware": "교재 슬라이드 18 의 구성 JSON 은 validateRequestBody 와 validateRequestParameters 값을 각각 문자열 \"false\"·\"true\" 로 표기한다. API 참조에서 두 필드는 Boolean 이므로 따옴표 없이 false·true 로 써야 한다. 문자열을 넣었을 때 API Gateway 가 어떻게 처리하는지는 문서에 없다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html",
       "fetched_with": "mcp",
       "section": "Contents",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1: '문자열 \"false\" 는 참으로 취급될 수 있다'는 문서 근거 없는 서술을 본문 4.4·9.1·deprecations 에서 뺐다. 교재 오류 판정은 'Boolean 타입'만으로 성립한다."
     },
     {
       "id": "model-json-schema-draft4",
@@ -536,13 +542,14 @@
     },
     {
       "id": "canary-blog",
-      "claim": "AWS 컴퓨팅 블로그 'Performing canary deployments for service integrations with Amazon API Gateway' 는 API Gateway 서비스 통합에서 카나리 릴리스를 쓰는 방법을 설명한다. Lambda 함수를 컴퓨팅 계층으로 쓸 때는 Lambda 배포 환경 설정(deployment preferences)으로 카나리 릴리스를 관리하는 것이 모범 사례이지만, Lambda 함수 대신 API Gateway 서비스 통합을 쓰면 API 수준에서 카나리 릴리스를 관리해야 한다. 카나리 배포에서는 새 소프트웨어 기능을 부분적으로 배포하고 일정 비율의 트래픽을 새 버전으로 이동해 안정성을 확인하고 새 릴리스와 관련된 위험을 줄인다. 새 버전에 확신이 생기면 모든 트래픽이 새 릴리스로 흐를 때까지 트래픽을 계속 늘린다. 카나리 배포는 블루/그린 배포 같은 다른 전략과 달리 애플리케이션 리소스를 복제할 필요가 없어 비용 효율적인 접근이 될 수 있다. 블로그 예제에서는 두 서비스 버전이 API Gateway 로 배포되고 카나리 버전이 트래픽의 10% 를, 나머지 90% 가 안정 버전으로 라우팅된다. 새 버전 배포 후 상태와 성능을 테스트하고 릴리스 준비가 되었다고 확신하면 카나리 버전을 승격해 트래픽 100% 를 이 API 버전으로 보낼 수 있다. 블로그는 AWS SAM 으로 REST API 카나리 릴리스를 만들며 AWS SAM 이 트래픽을 분할하는 카나리 설정과 API Gateway 가 쓰는 IAM 역할을 생성한다.",
+      "claim": "AWS 컴퓨팅 블로그 'Performing canary deployments for service integrations with Amazon API Gateway' 는 API Gateway 서비스 통합에서 카나리 릴리스를 쓰는 방법을 설명한다. Lambda 함수를 컴퓨팅 계층으로 쓸 때는 Lambda 배포 환경 설정(deployment preferences)으로 카나리 릴리스를 관리하는 것이 모범 사례이지만, Lambda 함수 대신 API Gateway 서비스 통합을 쓰면 API 수준에서 카나리 릴리스를 관리해야 한다. 카나리 배포에서는 새 소프트웨어 기능을 부분적으로 배포하고 일정 비율의 트래픽을 새 버전으로 이동해 안정성을 확인하고 새 릴리스와 관련된 위험을 줄인다. 새 버전에 확신이 생기면 모든 트래픽이 새 릴리스로 흐를 때까지 트래픽을 계속 늘린다. 카나리 배포는 블루/그린 배포 같은 다른 전략과 달리 애플리케이션 리소스를 복제할 필요가 없어 비용 효율적인 접근이 될 수 있다. 블로그 예제에서는 두 서비스 버전이 API Gateway 로 배포되고 카나리 버전이 트래픽의 10% 를, 나머지 90% 가 안정 버전으로 라우팅된다. 새 버전 배포 후 상태와 성능을 테스트하고 릴리스 준비가 되었다고 확신하면 카나리 버전을 승격해 트래픽 100% 를 이 API 버전으로 보낼 수 있다. 블로그는 AWS SAM 으로 REST API 카나리 릴리스를 만들며 AWS SAM 이 트래픽을 분할하는 카나리 설정과 API Gateway 가 쓰는 IAM 역할을 생성한다. 이 블로그는 REST API 실행 로그 그룹 이름 표기를 \"API-Gateway-Execution-Logs_<api id>/<api stage>\"(밑줄)로 적는다.",
       "supports_courseware": "교재 슬라이드 32·33 강사 노트가 인용한 블로그이며 '카나리 버전은 트래픽의 10% 를 수신하고 나머지 90% 는 안정 버전으로 라우팅된다', '카나리 버전을 승격하고 트래픽을 100% 이 API 버전으로 보낼 수 있다' 는 두 서술의 근거다.",
       "url": "https://aws.amazon.com/blogs/compute/performing-canary-deployments-for-service-integrations-with-amazon-api-gateway/",
       "fetched_with": "web_fetch",
       "section": "Overview / API Gateway canary deployment example",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1: 본문 9.5 '실행 로그 그룹 이름의 구분자' 행이 이 블로그의 밑줄 표기를 언급하므로 claim 에 그 표기를 더했다."
     },
     {
       "id": "slide13-resource-list-mismatch",
@@ -579,12 +586,13 @@
     },
     {
       "id": "courseware-doc-links",
-      "claim": "교재 슬라이드 10·14·27·31 강사 노트가 인용한 개발자 안내서 링크 11개는 모두 현재도 유효한 페이지를 가리킨다(ko_kr 경로 대신 언어 코드 없는 경로로 조회했다): set-up-stages.html, api-gateway-api-usage-plans.html, api-gateway-request-throttling.html, apigateway-control-access-to-api.html, rest-api-data-transformations.html, how-to-generate-sdk.html, how-to-mock-integration.html, api-gateway-caching.html, security.html, integration-passthrough-behaviors.html, stage-variables.html. 다만 교재 노트의 URL 문자열 중 여섯 개는 https://docs.aws.amazon.com/ko_kr/ 와 apigateway 사이에 공백이 들어가 있어 그대로 복사해서는 열 수 없다(api-gateway-request-throttling, apigateway-control-access-to-api, rest-api-data-transformations, how-to-generate-sdk, how-to-mock-integration, api-gateway-caching, security, integration-passthrough-behaviors, stage-variables 인용문). 두 블로그 링크(troubleshooting-amazon-api-gateway-with-enhanced-observability-variables, performing-canary-deployments-for-service-integrations-with-amazon-api-gateway)도 유효하다.",
+      "claim": "교재 슬라이드 10·14·27·31 강사 노트가 인용한 개발자 안내서 링크 11개는 모두 현재도 유효한 페이지를 가리킨다(ko_kr 경로 대신 언어 코드 없는 경로로 조회했다): set-up-stages.html, api-gateway-api-usage-plans.html, api-gateway-request-throttling.html, apigateway-control-access-to-api.html, rest-api-data-transformations.html, how-to-generate-sdk.html, how-to-mock-integration.html, api-gateway-caching.html, security.html, integration-passthrough-behaviors.html, stage-variables.html. 다만 교재 노트의 URL 문자열 중 여러 개는 https://docs.aws.amazon.com/ko_kr/ 와 apigateway 사이에 공백이 들어가 있어 그대로 복사해서는 열 수 없다(api-gateway-request-throttling, apigateway-control-access-to-api, rest-api-data-transformations, how-to-generate-sdk, how-to-mock-integration, api-gateway-caching, security, integration-passthrough-behaviors, stage-variables 인용문). 두 블로그 링크(troubleshooting-amazon-api-gateway-with-enhanced-observability-variables, performing-canary-deployments-for-service-integrations-with-amazon-api-gateway)도 유효하다.",
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html",
       "fetched_with": "mcp",
       "section": "각 페이지를 개별 조회해 확인했다. 이 항목의 url 은 대표 페이지 하나다",
       "rechecked_on": "2026-12-22",
-      "verdict": "confirmed"
+      "verdict": "confirmed",
+      "recheck_note": "수정 라운드 1: claim 안에서 '여섯 개'가 괄호 목록(9개 인용문)과 맞지 않아 본문 9.1·deprecations 와 같은 '여러 개'로 고쳤다."
     },
     {
       "id": "rest-api-jwt-authorizer",

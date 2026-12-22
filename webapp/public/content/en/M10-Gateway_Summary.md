@@ -85,7 +85,7 @@ API Gateway handles all the tasks involved in accepting and processing up to hun
 
 > — Source: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
 
-### 2.2 API Gateway Creates Three Kinds of API 🔄
+### 2.2 API Gateway Creates Three Kinds of API
 
 API Gateway can create three kinds of API: **REST, HTTP, and WebSocket.**
 
@@ -95,7 +95,7 @@ API Gateway can create three kinds of API: **REST, HTTP, and WebSocket.**
 | HTTP | Stateless. A RESTful API product **designed with minimal features so that it can be offered at a lower price** |
 | WebSocket | **Stateful.** Follows the WebSocket protocol to enable two-way communication and routes incoming messages based on message content |
 
-🔄 The claim that an "HTTP API has **lower latency** than a REST API" is common but needs care. The axes the current comparison document presents are **feature count and price**; latency does not appear as a comparison item. The lower-cost statement matches the documentation ("HTTP APIs are designed with minimal features so that they can be offered at a lower price"). The latency comparison could not be verified in that document, so it is recorded in [Section 9.5](#95-items-we-could-not-verify).
+The axes the current comparison document presents for REST APIs and HTTP APIs are **feature count and price**; latency does not appear as a comparison item. The lower-cost statement matches the documentation ("HTTP APIs are designed with minimal features so that they can be offered at a lower price"). The statement that "an HTTP API has lower latency than a REST API" could not be verified in that document, so it is recorded in [Section 9.5](#95-items-we-could-not-verify).
 
 > — Source: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
@@ -108,7 +108,7 @@ Neither one is uniformly better. The documentation **does not recommend one over
 | API keys, per-client throttling, request validation, AWS WAF integration, private API endpoints | **REST API** |
 | None of the above | **HTTP API** (cheaper) |
 
-Here is the main feature comparison. It is worth noting that most of the features this module covers are REST API only.
+Here is the main feature comparison.
 
 | Category | Feature | REST API | HTTP API |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Here is the main feature comparison. It is worth noting that most of the feature
 
 > — Source: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
-### 2.4 Working with WebSocket APIs 🔄
+### 2.4 Working with WebSocket APIs
 
 A WebSocket API is a **stateful frontend** for AWS services (such as Lambda or DynamoDB) or for an HTTP endpoint. Because it is two-way, the service can push data to the client without the client explicitly requesting it. Common uses include chat applications, collaboration platforms, multiplayer games, and financial trading platforms.
 
@@ -278,7 +278,7 @@ The default reads differently depending on the context. The endpoint types page,
 
 ### 3.4 Valid Method Authorization Values 🔄
 
-You control method access through authorization. It is easy to assume there are only two valid values (`none`, `AWS_IAM`), but 🔄 in the `PutMethod` API reference, `authorizationType` is a **required parameter** and there are five valid values.
+You control method access through authorization. 🔄 In the `PutMethod` API reference, `authorizationType` is a **required parameter** and there are five valid values.
 
 | Value | Meaning |
 |---|---|
@@ -294,7 +294,7 @@ You control method access through authorization. It is easy to assume there are 
 
 | Type | Identity source | Characteristics |
 |---|---|---|
-| `REQUEST` (**recommended by the documentation**) | A combination of headers, query string parameters, `stageVariables`, and `$context` variables | Lets you create fine-grained policies from multiple identity sources and separate cache keys. With caching on, if a specified identity source is missing, `null`, or empty, API Gateway returns `401 Unauthorized` without calling the function |
+| `REQUEST` (**recommended by the documentation**) | A combination of headers, query string parameters, `stageVariables`, and `$context` variables | Lets you create fine-grained policies from multiple identity sources and separate cache keys. If you specify identity sources, clients must include all of them in every request whether or not authorization caching is turned on, and if any is missing, `null`, or empty, API Gateway returns `401 Unauthorized` without calling the function |
 | `TOKEN` | A bearer token such as a JWT or OAuth token | With caching on, the header name in the token source becomes the cache key. You can pre-validate the token with an `IdentityValidationExpression` regular expression (TOKEN only) |
 
 The authorizer takes the caller's identity as input and returns **an IAM policy and a principal identifier**. If it does not return them, the call fails. If access is denied API Gateway returns a status code such as `403 ACCESS_DENIED`; if allowed, it invokes the method.
@@ -403,11 +403,11 @@ Proxy integration requires the client to know more about backend requirements, s
 > — Source: [Lambda proxy integrations in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html)
 > — Source: [Create AWS Lambda proxy integrations for HTTP APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
 
-### 3.7 Integration Passthrough Behavior 🔄
+### 3.7 Integration Passthrough Behavior 🆕
 
 If a method request has a payload and there is no mapping template defined for the `Content-Type` header, the client-supplied payload can pass through to the backend without transformation. This process is known as **integration passthrough**.
 
-🔄 Passthrough behavior is **a setting with three options**, and one is recommended.
+🆕 Passthrough behavior is **a setting with three options**, and one is recommended.
 
 | Console label | `passthroughBehavior` | Behavior |
 |---|---|---|
@@ -436,17 +436,7 @@ These are the quota values you run into during design.
 | API keys per account per Region | 10,000 | No |
 | Usage plans per API key | 10 | Yes |
 
-The management operations themselves also have quotas, none of which can be increased. These matter when you write automation scripts.
-
-| Operation | Quota |
-|---|---|
-| `CreateDeployment` | 1 request every 5 seconds per account |
-| `CreateRestApi` / `ImportRestApi` (Regional, private) | 1 request every 3 seconds per account |
-| `CreateRestApi` / `ImportRestApi` / `DeleteRestApi` (edge-optimized) | 1 request every 30 seconds per account |
-| `CreateApiKey` / `CreateResource` / `DeleteApiKey` / `DeleteResource` | 5 requests per second per account |
-| `PutRestApi` | 1 request per second per account |
-| `GetResources` | 5 requests every 2 seconds per account |
-| `UpdateUsagePlan` | 1 request every 20 seconds per account |
+The management API calls also have fixed quotas. For example, `CreateDeployment` is limited to 1 request every 5 seconds per account and cannot be increased. These can matter when you write automation scripts. For the value of each operation, see [Amazon API Gateway quotas](https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html).
 
 > — Source: [Quotas for configuring and running a REST API in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html)
 > — Source: [Amazon API Gateway quotas](https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html)
@@ -543,7 +533,7 @@ You can configure API Gateway to perform basic validation of an API request **be
 | Request parameters | Checks that required request parameters in the URI, query string, and headers are included and not blank. 🆕 **API Gateway only checks the existence of a parameter and does not check the type or format** |
 | Request payload | Checks that the applicable payload adheres to the configured JSON schema for the given content type. If no matching content type is found, request validation is not performed. To use the same model regardless of content type, set the data model's content type to `$default` |
 
-Here is an example request validator configuration. 🔄 In the `RequestValidator` API reference both fields are **Boolean**, so they go without quotes. Writing them as the string `"false"` can be treated as truthy in JSON and behave contrary to intent.
+Here is an example request validator configuration. 🔄 In the `RequestValidator` API reference both fields are **Boolean**, so they go without quotes.
 
 ```json
 {
@@ -579,7 +569,7 @@ The method request payload to validate writes the array element key as **`Note`*
 > — Source: [Request validation for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html)
 > — Source: [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html)
 
-### 4.5 Mapping Templates: Request Direction 🔄
+### 4.5 Mapping Templates: Request Direction 🆕
 
 A mapping template is a script expressed in **Velocity Template Language (VTL)** and applied to a payload using **JSONPath** based on the `Content-Type` header. Directives begin with the `#` symbol.
 
@@ -591,9 +581,9 @@ A mapping template does the following.
 
 The last item is realized by using a regular expression such as `2\d{2}` as a key in the `responses` object of `x-amazon-apigateway-integration`. In the low-level API, `selectionPattern` on the integration response plays the same role.
 
-🔄 The commonly seen template below will not fill in values if you run it as-is. It declares `$inputRoot` with `#set` but never uses it, and it references `$elem` **without an iteration directive**. In the official examples, collection iteration always begins with `#foreach` and closes with `#end`.
+🆕 The template below declares `$inputRoot` with `#set` but never uses it, and it references `$elem` **without an iteration directive**. `$elem` is the loop variable that `#foreach` defines, and the official example that iterates over an array (Example 2) uses `#foreach` ... `#end` and `$foreach.hasNext`. The documentation does not say what a template that uses `$elem` without `#foreach` produces ([Section 9.5](#95-items-we-could-not-verify)).
 
-The problematic form (run as-is, the `Notes` values come out empty):
+The form that references `$elem` without an iteration directive:
 
 ```text
 #set($inputRoot = $input.path('$'))
@@ -605,7 +595,7 @@ The problematic form (run as-is, the `Notes` values come out empty):
 }
 ```
 
-The corrected form (iterate `$inputRoot.Notes` with `#foreach` and insert commas with `$foreach.hasNext`):
+The form that iterates `$inputRoot.Notes` with `#foreach` (commas are inserted with `$foreach.hasNext`):
 
 ```text
 ## Take the root of the request body into $inputRoot
@@ -654,7 +644,7 @@ In the response direction you can transform a JSON payload into XML and strip en
 }
 ```
 
-The commonly seen template also leaves `$elem` undefined for the same reason as in [Section 4.5](#45-mapping-templates-request-direction). Here is the corrected form.
+Here is the form that iterates over the array. As in [Section 4.5](#45-mapping-templates-request-direction), `$elem` is used inside `#foreach`.
 
 ```text
 ## Take the root of the integration response body into $inputRoot
@@ -852,9 +842,9 @@ You can test a REST API with the invoke URL, the API Gateway console, or a third
 
 The results shown are Request (the resource path that was called), Status (the response HTTP status code), Latency (ms) (the time between receipt of the request and the returned response), Response body, Response headers, and Logs. Depending on the mapping, the status code, response body, and response headers might differ from what the Lambda function or HTTP proxy sent.
 
-An important caution: **Testing a method with the console is the same as calling the method outside of the console.** For example, if you use the console to call a method that deletes an API's resources and the call succeeds, those resources really are deleted. Changes may be impossible to undo.
+**Testing a method with the console is the same as calling the method outside of the console.** For example, if you use the console to call a method that deletes an API's resources and the call succeeds, those resources really are deleted. Changes may be impossible to undo.
 
-🆕 One thing to add is the logs. The Logs in the test result are **simulated** CloudWatch Logs entries that would have been written if the method were called outside the console. The logs are simulated, but **the results of the method call are real.**
+🆕 The Logs in the test result are **simulated** CloudWatch Logs entries that would have been written if the method were called outside the console. The logs are simulated, but **the results of the method call are real.**
 
 > — Source: [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html)
 
@@ -890,8 +880,6 @@ You can also return different status codes conditionally.
 You can also have the method return the **default integration response** (the one with an undefined HTTP status regex) without defining an integration request mapping template. In that case make sure appropriate passthrough behaviors are set.
 
 🆕 A caution from the documentation: mock integrations **are not intended to support large response templates.** For that use case, consider a Lambda integration instead.
-
-In other words, a mock integration does not respond only with a 200 status code; as the examples above show, it can also return 500 or a conditional status code.
 
 > — Source: [Mock integrations for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html)
 
@@ -946,7 +934,7 @@ The five things you can do with stage settings are as follows.
 - Define stage variables ([Section 7.2](#72-using-stage-variables))
 - Attach a canary release for testing ([Section 7.3](#73-canary-releases))
 
-🔄 The guidance that "a **Stage Editor pane** appears when deployment finishes" no longer matches the documented flow. The current documentation has you choose a stage in the **Stages** pane, where the settings are split across two places. The same page still calls this screen the "Stage editor," so the name itself has not disappeared.
+🆕 The current documentation's Stage editor procedure has you choose a stage in the **Stages** pane and then use the Edit buttons in two places, **Stage details** and **Logs and tracing**.
 
 | Location | Settings |
 |---|---|
@@ -1067,7 +1055,7 @@ aws apigateway update-stage \
 
 ### 7.4 Canary Release Steps 🔄
 
-🔄 It is easy to assume the canary goes on a **new stage**, but the canary is not a separate stage — it is **`canarySettings` on the same stage.** Here are the correct steps.
+🔄 A canary is not a separate stage. It is **`canarySettings` on the same stage.** The steps are as follows.
 
 | Step | Content |
 |---|---|
@@ -1151,7 +1139,7 @@ aws apigateway update-stage \
 
 **Both throttles and quotas are applied on a best-effort basis and should be thought of as targets rather than guaranteed request ceilings.** API Gateway throttles requests using the **token bucket algorithm**, where a token counts for a request. When submissions exceed the steady-state request rate and burst limits, clients may receive **`429 Too Many Requests`**.
 
-🔄 It is easy to think of throttling as just two types (server-side and per-client), but the current documentation presents **four** and specifies the order in which they apply.
+🔄 The current documentation divides throttling settings into **four** types and specifies the order in which they apply.
 
 | Type | Scope | Increase |
 |---|---|---|
@@ -1305,8 +1293,8 @@ With AWS X-Ray you can trace and analyze user requests as they travel through yo
 | Coverage | **All REST API endpoint types** (Regional, edge-optimized, private). All AWS Regions where X-Ray is available |
 | Benefit | Gives an end-to-end view of an entire request so you can analyze latencies in your APIs and their backend services. A service map shows the latency of the whole request and of downstream services integrated with X-Ray |
 | Sampling | Sampling rules tell X-Ray which requests to record and at what sampling rates |
-| Trace pass-through | **If you call an API Gateway API from a service that is already being traced, API Gateway passes the trace through even if X-Ray tracing is not enabled on the API** |
-| Enabling | Enabled **per API stage** through the console (Logs and tracing → X-Ray tracing), the API, or the CLI (`tracingEnabled`) |
+
+Module 14, Section 12.1 covers how to enable tracing per stage and how trace pass-through works.
 
 > — Source: [Trace user requests to REST APIs using X-Ray in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html)
 
@@ -1345,8 +1333,7 @@ Since learners may have the official courseware in front of them, this section g
 |---|---|---|---|
 | Valid method authorization values | Valid values `NONE` and `AWS_IAM`. "The default is set to none or AWS_IAM" | `authorizationType` is a **required parameter** and there are **five** valid values: `NONE`, `AWS_IAM`, `CUSTOM` (Lambda authorizer), `COGNITO_USER_POOLS`, and `JWT` (JWT authorizer). The documentation never says one of the two is a default | [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html) |
 | Mock integrations on HTTP APIs | HTTP APIs support "Mock and HTTP proxy integrations" | The integrations table in the comparison document marks **Mock integrations as REST API only.** The remaining items (Lambda proxy, AWS services, private resources in a VPC, HTTP proxy) are correct | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
-| Request validator value types | `"validateRequestBody": "false"`, `"validateRequestParameters": "true"` | Both fields are **Boolean** flags. The string `"false"` can be treated as truthy in JSON and behave contrary to intent | [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html) |
-| `$elem` in mapping templates | Declares `$inputRoot` with `#set` but never uses it, and references `$elem` without an iteration directive | In the official examples, collection iteration is always expressed with **`#foreach` ... `#end`** and commas are inserted with `$foreach.hasNext`. Pasting this template as-is leaves the values unfilled. Note, however, that the mapping template concepts page in the AWS documentation contains the same notation, so no sentence in the documentation declares this pattern an error ([Section 9.5](#95-items-we-could-not-verify)) | [Mapping template examples](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-variable-examples.html) |
+| Request validator value types | `"validateRequestBody": "false"`, `"validateRequestParameters": "true"` | Both fields are **Boolean** flags, so they go without quotes | [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html) |
 | canary and methodSettings value types | `"percentTraffic": "10"`, `"useStageCache": "False“`, `"metricsEnabled": "true"` | `percentTraffic` is a **Double** (0.0–100.0); `useStageCache` and `metricsEnabled` are **Booleans.** The code also has a left double quotation mark as a closing quote and no closing brace on the last line | [CanarySettings](https://docs.aws.amazon.com/apigateway/latest/api/API_CanarySettings.html) |
 | Creating the canary on a new stage | "Deploy to a new stage," "enable Canary on the new stage." The diagrams also separate a "stable stage" from a "new canary stage" | The canary is not a separate stage but **`canarySettings` on the same stage.** Once enabled, the stage cannot be associated with another non-canary deployment until the canary is disabled and the settings removed. This also contradicts another note in the same material ("on the same stage") | [Canary release deployment](https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html) |
 | Lambda alias notation for a stage variable | `list_function:{$stageVariables.environment}` | The documented notation is `function:<function_name>:${stageVariables.<version_variable_name>}`, so the braces must come **after** the dollar sign. The correct form is `list_function:${stageVariables.environment}` | [Stage variables reference](https://docs.aws.amazon.com/apigateway/latest/developerguide/aws-api-gateway-stage-variables-reference.html) |
@@ -1361,9 +1348,7 @@ Since learners may have the official courseware in front of them, this section g
 |---|---|---|---|
 | Specification name | "Designing APIs with Swagger," `swagger: "2.0"`, "Swagger features" | The documentation calls it **"Develop REST APIs using OpenAPI in API Gateway"** and supports **OpenAPI v2.0 and v3.0.** The extensions page is titled "OpenAPI extensions for API Gateway." The export paths split into `exports/oas30` and `exports/swagger` | [Develop REST APIs using OpenAPI](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html) |
 | Number of throttling setting types | "**Two** basic types of throttling-related settings" | **Four**: AWS throttling limits / per-account limits / per-API, per-stage limits / per-client limits. The order of application is specified, and throttles and quotas are best-effort targets rather than hard limits | [Throttle requests to your REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) |
-| Integration passthrough | "Two conditions" | A **setting** with three options: `WHEN_NO_MATCH` / `WHEN_NO_TEMPLATES` (**recommended**) / `NEVER`. The latter two reject unmapped content types with `415 Unsupported Media Type` | [Method request behavior for payloads without mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html) |
 | Console test path | "Choose TEST in the Client box of the Method Execution pane" | **Resources pane → choose the method → Test tab → Test.** The Method Execution pane and Client box do not appear in the current documentation's procedure | [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html) |
-| Stage settings UI | "Stage Editor pane" | Split across **Stages → the stage → Stage details / Logs and tracing** Edit. The definition of a stage as a named reference to a deployment and the five settings are unchanged, and the same page also calls this screen the "Stage editor." It tells you to redeploy after changing settings, but the logging documentation says otherwise, so it is recorded in [Section 9.5](#95-items-we-could-not-verify) | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
 
 ### 9.3 Discouraged and End-of-Support Items
 
@@ -1372,7 +1357,6 @@ Since learners may have the official courseware in front of them, this section g
 | Item | Status | Replacement | Source |
 |---|---|---|---|
 | Using mapping templates as the main path for data transformation | Discouraged | The documented order is **① proxy integration → ② parameter mapping (no VTL) → ③ mapping template transformations.** Use mapping templates when you need to change the body or perform conditional overrides and cannot use a proxy integration | [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html) |
-| Using API keys to control API access | Discouraged | Use **IAM roles, Lambda authorizers, and Amazon Cognito user pools** for access control, because one API key in a usage plan grants access to every API in that plan. Use API keys only to identify clients and associate them with usage plans | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
 
 ### 9.4 What This Material Adds
 
@@ -1408,6 +1392,9 @@ Since learners may have the official courseware in front of them, this section g
 | Stage variables and sensitive data | Stage variables are not intended for sensitive data such as credentials; the documentation says to pass sensitive data to integrations in the output of a Lambda authorizer. Specifying a different backend endpoint and passing configuration through mapping templates are the use cases the documentation gives | You need to know the limits of using stage variables to pass configuration | [Use stage variables for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html) |
 | Data tracing | It logs full request and response data, which helps with troubleshooting but can log sensitive data, so the documentation recommends not using it for production APIs. Use execution logging at the `ERROR` or `INFO` level | You need to know the risk of one of the choices when you turn on stage logging | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
 | CloudWatch Logs delivery for execution logs | Standard execution logging truncates log events at 1 KB and writes only to the log group API Gateway chooses. A delivery allows log events up to 1 MB and several destinations that you own (CloudWatch Logs, Amazon S3, Firehose); once a delivery is active, the auto-managed log group receives no new events | You need to know that you can choose where execution logs go and the event size limit | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
+| The three passthrough options and the recommended value | `passthroughBehavior` is one of `WHEN_NO_MATCH`, `WHEN_NO_TEMPLATES` (recommended by the documentation), or `NEVER`. `NEVER` and `WHEN_NO_TEMPLATES` reject unmapped content types with `415 Unsupported Media Type`. The two conditions the courseware lists (a `Content-Type` mismatch, and no mapping template defined) correspond to the first two options. For proxy integrations, passthrough behavior cannot be modified | You need to know, option by option, when the body passes through untransformed and when it is rejected ([Section 3.7](#37-integration-passthrough-behavior)) | [Method request behavior for payloads without mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html) |
+| API keys and access control | The best practice in the usage plans documentation is not to use API keys for the authentication or authorization that controls API access. If a usage plan covers several APIs, a valid API key for one of them grants access to every API in that plan. The same documentation also says API keys can be used together with Lambda authorizers, IAM roles, and Amazon Cognito to control access | You need to know that requiring an API key with `apiKeyRequired` is not an authentication mechanism ([Section 7.6](#76-throttling-and-usage-plans)) | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
+| The stage settings screen (Stage editor) | The stage settings documentation walks through changing settings with the console Stage editor. The name "Stage Editor" that the courseware uses also appears in the current documentation. After you choose a stage in the Stages pane, the settings are split between Edit in Stage details (cache, throttling, firewall, certificate) and Edit in Logs and tracing (logging level, Data tracing, Detailed metrics, access logging, X-Ray). One page tells you to redeploy after changing settings and others say redeployment is not needed, so this is recorded in [Section 9.5](#95-items-we-could-not-verify) | You need to know where each setting is changed ([Section 7.1](#71-api-gateway-stages)) | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
 
 ### 9.5 Items We Could Not Verify
 
@@ -1417,7 +1404,7 @@ We leave these honestly. Confirm them before stating anything definitively in cl
 |---|---|
 | "HTTP APIs have lower latency than REST APIs" | The axes the official comparison document presents are **feature count and price**; latency does not appear as a comparison item. The lower-cost statement was verified ("designed with minimal features so that they can be offered at a lower price"). **No sentence supporting the lower-latency claim was found in that document.** We do not declare it wrong, only that we could not verify it |
 | What the console preselects as the endpoint type | What the documentation confirms is the statement that **edge-optimized is the default endpoint type for REST APIs** and the console getting-started step "Keep **API endpoint type** set to **Regional**." The documentation does not say directly that the latter means the console create screen preselects Regional, so **we could not state definitively which item the current console preselects.** In practice, choose the endpoint type explicitly |
-| The `$elem` notation in mapping templates | We confirmed that collection iteration in the official examples is expressed with `#foreach` ... `#end`. However, **the mapping template concepts page in the AWS documentation also contains a `$elem` reference without `#foreach`**, so no sentence in the documentation declares this pattern an error. This document corrects it to a working form, but there is no basis for saying "the documentation forbids it" |
+| Mapping templates that reference `$elem` without `#foreach` | In the official examples, array iteration is expressed with `#foreach` ... `#end` and separators are inserted with `$foreach.hasNext` (Example 2 of the mapping template examples page). The example on [Mapping template transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html), however, uses `"dogId" : "dog_"$elem.id` without `#foreach` and shows the output as `"dog_1"`. **We found no sentence that describes what a template produces when it uses `$elem` without `#foreach`.** This document shows the form that uses `#foreach` in Sections 4.5 and 4.6, but there is no basis for saying the documentation forbids other forms |
 | The separator in the execution log group name | The execution logging page writes `API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}` (underscore) while the canary page writes `API-Gateway-Execution-Logs/{rest-api-id}/{stage-name}` (slash), so **the two pages disagree** (the canary example in the AWS Compute Blog uses the underscore notation). Which is the actual name cannot be settled from the documentation, so the body uses the execution logging page's notation. Check the actual log group name in the console |
 | Whether a redeployment is needed after changing stage settings | The stage settings page says to redeploy the API for new settings to take effect, while the execution logging and access logging pages say you don't need to redeploy when you update stage settings, logs, or stage variables, so **the two pages disagree.** Which one applies to each setting could not be settled from the documentation, so we do not state it definitively. Check that the change takes effect after you make it |
 | `/notes/list` in the resource list | Inside the original material, one note disagrees with the diagram and the method list. **AWS documentation cannot settle** which is the correct design for this application. This document followed the majority evidence of the diagram and the method list |

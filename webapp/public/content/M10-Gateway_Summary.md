@@ -85,7 +85,7 @@ API Gateway는 최대 수십만 건의 동시 API 호출을 수락하고 처리�
 
 > — 출처: [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
 
-### 2.2 API Gateway가 만드는 API는 세 가지입니다 🔄
+### 2.2 API Gateway가 만드는 API는 세 가지입니다
 
 API Gateway는 **REST, HTTP, WebSocket** 세 종류의 API를 만들 수 있습니다.
 
@@ -95,7 +95,7 @@ API Gateway는 **REST, HTTP, WebSocket** 세 종류의 API를 만들 수 있습�
 | HTTP | 무상태. RESTful API 제품이며 **더 낮은 가격으로 제공하기 위해 최소 기능으로 설계** |
 | WebSocket | **상태 저장.** WebSocket 프로토콜을 따라 양방향 통신을 가능하게 하고 메시지 내용에 따라 라우팅 |
 
-🔄 "HTTP API가 REST API보다 **대기 시간이 짧다**"는 설명은 자주 보이지만 주의가 필요합니다. 두 API를 비교하는 현재 문서가 제시하는 축은 **기능 수와 가격**이며, 대기 시간은 비교 항목으로 나오지 않습니다. 비용이 더 낮다는 서술은 문서와 일치합니다("HTTP APIs are designed with minimal features so that they can be offered at a lower price"). 대기 시간 비교는 이 문서에서 확인하지 못했으므로 [9.5절](#95-검증하지-못한-항목)에 남겨 두었습니다.
+REST API와 HTTP API를 비교하는 현재 문서가 제시하는 축은 **기능 수와 가격**이며, 대기 시간은 비교 항목으로 나오지 않습니다. 비용이 더 낮다는 서술은 문서와 일치합니다("HTTP APIs are designed with minimal features so that they can be offered at a lower price"). "HTTP API가 REST API보다 대기 시간이 짧다"는 서술은 이 문서에서 확인하지 못했으므로 [9.5절](#95-검증하지-못한-항목)에 남겨 두었습니다.
 
 > — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
@@ -108,7 +108,7 @@ API Gateway는 **REST, HTTP, WebSocket** 세 종류의 API를 만들 수 있습�
 | API 키, 클라이언트별 스로틀링, 요청 검증, AWS WAF 통합, 프라이빗 API 엔드포인트 | **REST API** |
 | 위 기능이 필요 없음 | **HTTP API**(더 저렴) |
 
-주요 기능 대조표입니다. 이 모듈이 다루는 기능 대부분이 REST API 전용이라는 점을 확인해 두면 좋습니다.
+주요 기능 대조표입니다.
 
 | 범주 | 기능 | REST API | HTTP API |
 |---|---|---|---|
@@ -135,7 +135,7 @@ API Gateway는 **REST, HTTP, WebSocket** 세 종류의 API를 만들 수 있습�
 
 > — 출처: [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
 
-### 2.4 WebSocket API 작업 🔄
+### 2.4 WebSocket API 작업
 
 WebSocket API는 AWS 서비스(예: Lambda, DynamoDB)나 HTTP 엔드포인트를 위한 **상태 저장 프런트엔드**입니다. 양방향이므로 클라이언트가 명시적으로 요청하지 않아도 서비스가 데이터를 푸시할 수 있습니다. 대표적인 용도로 채팅 애플리케이션, 협업 플랫폼, 멀티플레이어 게임, 금융 거래 플랫폼이 있습니다.
 
@@ -278,7 +278,7 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 
 ### 3.4 메서드 권한 부여 유효값 🔄
 
-권한 부여로 메서드 액세스를 제어합니다. `none`·`AWS_IAM` 두 값만 있는 것으로 오해하기 쉽지만, 🔄 `PutMethod` API 참조에서 `authorizationType`은 **필수 파라미터**이고 유효값은 다섯 개입니다.
+권한 부여로 메서드 액세스를 제어합니다. 🔄 `PutMethod` API 참조에서 `authorizationType`은 **필수 파라미터**이고 유효값은 다섯 개입니다.
 
 | 값 | 의미 |
 |---|---|
@@ -294,7 +294,7 @@ GET https://{api-id}.execute-api.{region}.amazonaws.com/notes
 
 | 유형 | 자격 증명 출처 | 특징 |
 |---|---|---|
-| `REQUEST` (**문서 권장**) | 헤더, 쿼리 문자열 파라미터, `stageVariables`, `$context` 변수 조합 | 여러 자격 증명 소스로 세분화된 정책을 만들 수 있고 캐시 키를 분리할 수 있습니다. 캐싱을 켜면 지정된 자격 증명 소스가 없거나 `null`이거나 비어 있으면 함수를 호출하지 않고 `401 Unauthorized`를 반환합니다 |
+| `REQUEST` (**문서 권장**) | 헤더, 쿼리 문자열 파라미터, `stageVariables`, `$context` 변수 조합 | 여러 자격 증명 소스로 세분화된 정책을 만들 수 있고 캐시 키를 분리할 수 있습니다. 자격 증명 소스를 지정하면 권한 부여 캐싱 여부와 관계없이 클라이언트가 모든 요청에 소스를 모두 포함해야 하고, 하나라도 없거나 `null`이거나 비어 있으면 함수를 호출하지 않고 `401 Unauthorized`를 반환합니다 |
 | `TOKEN` | JWT·OAuth 같은 전달자 토큰 | 캐싱을 켜면 토큰 소스의 헤더 이름이 캐시 키가 됩니다. `IdentityValidationExpression` 정규식으로 토큰을 미리 검증할 수 있습니다(TOKEN 전용) |
 
 권한 부여자는 호출자의 자격 증명을 입력으로 받아 **IAM 정책과 프린시펄 식별자**를 반환합니다. 반환하지 않으면 호출이 실패합니다. 거부되면 `403 ACCESS_DENIED` 같은 상태 코드를 반환하고, 허용되면 메서드를 호출합니다.
@@ -403,11 +403,11 @@ Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되�
 > — 출처: [Lambda proxy integrations in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html)
 > — 출처: [Create AWS Lambda proxy integrations for HTTP APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
 
-### 3.7 통합 패스스루 동작 🔄
+### 3.7 통합 패스스루 동작 🆕
 
 메서드 요청에 페이로드가 있고 `Content-Type` 헤더에 대한 매핑 템플릿이 정의되어 있지 않으면 클라이언트가 제공한 페이로드를 변환 없이 백엔드로 전달할 수 있습니다. 이 과정을 **통합 패스스루**라고 합니다.
 
-🔄 패스스루 동작은 **세 가지 선택지가 있는 설정**이며 권장 값이 있습니다.
+🆕 패스스루 동작은 **세 가지 선택지가 있는 설정**이며 권장 값이 있습니다.
 
 | 콘솔 표기 | `passthroughBehavior` | 동작 |
 |---|---|---|
@@ -436,17 +436,7 @@ Mock 통합은 백엔드를 호출하지 않으므로 패스스루가 적용되�
 | 계정·리전당 API 키 | 10,000 | 불가 |
 | API 키당 사용량 계획 | 10 | 가능 |
 
-관리 작업 자체에도 할당량이 있고 모두 상향 불가입니다. 자동화 스크립트를 쓸 때 걸립니다.
-
-| 작업 | 할당량 |
-|---|---|
-| `CreateDeployment` | 계정당 5초에 1회 |
-| `CreateRestApi` / `ImportRestApi` (리전·프라이빗) | 계정당 3초에 1회 |
-| `CreateRestApi` / `ImportRestApi` / `DeleteRestApi` (엣지 최적화) | 계정당 30초에 1회 |
-| `CreateApiKey` / `CreateResource` / `DeleteApiKey` / `DeleteResource` | 계정당 초당 5회 |
-| `PutRestApi` | 계정당 초당 1회 |
-| `GetResources` | 계정당 2초에 5회 |
-| `UpdateUsagePlan` | 계정당 20초에 1회 |
+관리 API 호출에도 고정 할당량이 있습니다. 예를 들어 `CreateDeployment`는 계정당 5초에 1회이고 상향할 수 없습니다. 자동화 스크립트를 쓸 때 걸릴 수 있습니다. 작업별 값은 [Amazon API Gateway quotas](https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html)에서 확인하세요.
 
 > — 출처: [Quotas for configuring and running a REST API in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html)
 > — 출처: [Amazon API Gateway quotas](https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html)
@@ -543,7 +533,7 @@ API Gateway를 구성해 **통합 요청을 진행하기 전에** API 요청의 
 | 요청 파라미터 | URI, 쿼리 문자열, 헤더의 필수 요청 파라미터가 포함되어 있고 비어 있지 않은지 확인합니다. 🆕 **API Gateway는 파라미터의 존재만 확인하고 유형이나 형식은 확인하지 않습니다** |
 | 요청 페이로드 | 주어진 콘텐츠 유형에 대해 구성된 메서드의 JSON 스키마를 따르는지 확인합니다. 일치하는 콘텐츠 유형이 없으면 검증이 수행되지 않습니다. 콘텐츠 유형과 무관하게 같은 모델을 쓰려면 데이터 모델의 콘텐츠 유형을 `$default`로 설정합니다 |
 
-요청 검증자 구성 예입니다. 🔄 이 두 값은 `RequestValidator` API 참조에서 **Boolean** 이므로 따옴표 없이 씁니다. 문자열 `"false"`로 적으면 JSON에서 참으로 취급될 수 있어 의도와 다르게 동작할 위험이 있습니다.
+요청 검증자 구성 예입니다. 🔄 이 두 값은 `RequestValidator` API 참조에서 **Boolean** 이므로 따옴표 없이 씁니다.
 
 ```json
 {
@@ -579,7 +569,7 @@ Accept: application/json
 > — 출처: [Request validation for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html)
 > — 출처: [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html)
 
-### 4.5 매핑 템플릿: 요청 방향 🔄
+### 4.5 매핑 템플릿: 요청 방향 🆕
 
 매핑 템플릿은 **VTL(Velocity Template Language)** 로 표현되고 **JSONPath 표현식**을 사용하여 `Content-Type` 헤더를 기준으로 페이로드에 적용되는 스크립트입니다. 지시자(directive)는 `#` 기호로 시작합니다.
 
@@ -591,9 +581,9 @@ Accept: application/json
 
 마지막 항목은 `x-amazon-apigateway-integration`의 `responses` 키에 `2\d{2}` 같은 정규식을 쓰는 방식으로 확인됩니다. 하위 수준 API에서는 통합 응답의 `selectionPattern`이 같은 역할을 합니다.
 
-🔄 흔히 보이는 다음 템플릿은 그대로 실행하면 값이 채워지지 않습니다. `#set`으로 `$inputRoot`를 선언하지만 쓰지 않고, `$elem`을 **반복 지시자 없이** 참조하기 때문입니다. 공식 예제에서 컬렉션 순회는 항상 `#foreach`로 시작하고 `#end`로 닫습니다.
+🆕 다음 템플릿은 `#set`으로 `$inputRoot`를 선언하지만 쓰지 않고, `$elem`을 **반복 지시자 없이** 참조합니다. `$elem`은 `#foreach`가 정의하는 루프 변수이고, 배열을 순회하는 공식 예제(예제 2)는 `#foreach` ... `#end`와 `$foreach.hasNext`를 씁니다. `#foreach` 없이 `$elem`을 쓴 템플릿이 어떤 값을 내는지는 문서로 확인하지 못했습니다([9.5절](#95-검증하지-못한-항목)).
 
-문제가 있는 형태(그대로 실행하면 `Notes` 값이 비어 있습니다):
+`$elem`을 반복 지시자 없이 참조하는 형태:
 
 ```text
 #set($inputRoot = $input.path('$'))
@@ -605,7 +595,7 @@ Accept: application/json
 }
 ```
 
-교정한 형태(`#foreach`로 `$inputRoot.Notes`를 순회하고 `$foreach.hasNext`로 쉼표를 넣습니다):
+`#foreach`로 `$inputRoot.Notes`를 순회하는 형태(`$foreach.hasNext`로 쉼표를 넣습니다):
 
 ```text
 ## 요청 본문의 루트를 $inputRoot 로 받는다
@@ -654,7 +644,7 @@ Accept: application/json
 }
 ```
 
-흔히 보이는 템플릿도 [4.5절](#45-매핑-템플릿-요청-방향)과 같은 이유로 `$elem`이 정의되지 않습니다. 교정한 형태입니다.
+배열을 순회하는 형태입니다. [4.5절](#45-매핑-템플릿-요청-방향)과 같이 `$elem`은 `#foreach` 안에서 씁니다.
 
 ```text
 ## 통합 응답 본문의 루트를 $inputRoot 로 받는다
@@ -852,9 +842,9 @@ REST API를 테스트하는 방법은 호출 URL, API Gateway 콘솔, Postman �
 
 결과로 표시되는 항목은 Request(호출된 리소스 경로), Status(응답 HTTP 상태 코드), Latency(ms)(요청 수신부터 응답 반환까지의 시간), Response body, Response headers, Logs 입니다. 매핑에 따라 상태 코드·응답 본문·응답 헤더는 Lambda 함수나 HTTP 프록시가 보낸 것과 다를 수 있습니다.
 
-중요한 주의가 있습니다. **콘솔에서의 메서드 테스트는 콘솔 외부에서 메서드를 호출하는 것과 같습니다.** 예를 들어 API 리소스를 삭제하는 메서드를 콘솔로 호출해 성공하면 그 리소스는 실제로 삭제됩니다. 되돌릴 수 없는 변경이 발생할 수 있습니다.
+**콘솔에서의 메서드 테스트는 콘솔 외부에서 메서드를 호출하는 것과 같습니다.** 예를 들어 API 리소스를 삭제하는 메서드를 콘솔로 호출해 성공하면 그 리소스는 실제로 삭제됩니다. 되돌릴 수 없는 변경이 발생할 수 있습니다.
 
-🆕 한 가지 덧붙일 점은 로그입니다. Test 결과의 Logs는 이 메서드를 콘솔 외부에서 호출했다면 기록되었을 CloudWatch Logs 항목을 **시뮬레이션한 것**입니다. 로그는 시뮬레이션이지만 **메서드 호출 결과는 실제**입니다.
+🆕 Test 결과의 Logs는 이 메서드를 콘솔 외부에서 호출했다면 기록되었을 CloudWatch Logs 항목을 **시뮬레이션한 것**입니다. 로그는 시뮬레이션이지만 **메서드 호출 결과는 실제**입니다.
 
 > — 출처: [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html)
 
@@ -890,8 +880,6 @@ API 개발자가 API Gateway가 Mock 통합 요청에 응답하는 방법을 결
 통합 요청 매핑 템플릿을 정의하지 않고 **기본 통합 응답**(HTTP 상태 정규식이 정의되지 않은 응답)을 반환하게 할 수도 있습니다. 이때는 패스스루 동작을 적절히 설정해야 합니다.
 
 🆕 문서의 주의: Mock 통합은 **큰 응답 템플릿을 지원하도록 의도된 것이 아닙니다.** 그런 사용 사례에는 Lambda 통합을 고려하세요.
-
-즉 Mock 통합은 200 상태 코드에만 응답하는 것이 아니라, 위 예처럼 500이나 조건부 상태 코드도 반환할 수 있습니다.
 
 > — 출처: [Mock integrations for REST APIs in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html)
 
@@ -946,7 +934,7 @@ aws apigateway test-invoke-method \
 - 스테이지 변수 정의 ([7.2절](#72-스테이지-변수-사용))
 - 테스트를 위해 canary 릴리스 첨부 ([7.3절](#73-canary-릴리스))
 
-🔄 "배포가 완료되면 **Stage Editor 창**에서 설정한다"는 흐름 대신, 현재 문서는 **Stages** 창에서 스테이지를 고른 뒤 설정이 두 곳으로 나뉜다고 안내합니다. 같은 문서가 이 화면을 "Stage editor"라고도 부르므로 이름 자체가 사라진 것은 아닙니다.
+🆕 현재 문서의 Stage editor 절차는 **Stages** 창에서 스테이지를 고른 뒤 **Stage details**와 **Logs and tracing**의 Edit 두 곳으로 나뉩니다.
 
 | 위치 | 설정 |
 |---|---|
@@ -1067,7 +1055,7 @@ aws apigateway update-stage \
 
 ### 7.4 Canary 릴리스 단계 🔄
 
-🔄 카나리를 **새 스테이지**에 만든다고 오해하기 쉽지만, 카나리는 별도 스테이지가 아니라 **같은 스테이지의 `canarySettings`** 입니다. 올바른 단계는 다음과 같습니다.
+🔄 카나리는 별도 스테이지가 아니라 **같은 스테이지의 `canarySettings`** 입니다. 단계는 다음과 같습니다.
 
 | 단계 | 내용 |
 |---|---|
@@ -1151,7 +1139,7 @@ aws apigateway update-stage \
 
 **스로틀과 할당량은 모두 best-effort 로 적용되며 보장된 요청 상한이 아니라 목표로 이해해야 합니다.** API Gateway는 **토큰 버킷 알고리즘**으로 요청을 제한하고 토큰 하나가 요청 하나에 해당합니다. 정상 상태 요청 속도와 버스트 한도를 넘으면 클라이언트는 **`429 Too Many Requests`** 를 받을 수 있습니다.
 
-🔄 제한 설정을 서버 측·클라이언트당 두 가지로만 이해하기 쉽지만, 현재 문서는 **네 가지**를 제시하고 적용 순서까지 명시합니다.
+🔄 현재 문서는 제한 설정을 **네 가지**로 나누고 적용 순서까지 명시합니다.
 
 | 유형 | 적용 범위 | 상향 |
 |---|---|---|
@@ -1305,8 +1293,8 @@ AWS X-Ray로 사용자 요청이 REST API를 거쳐 하위 서비스로 이동�
 | 지원 범위 | REST API의 **모든 엔드포인트 유형**(리전, 엣지 최적화, 프라이빗). X-Ray를 쓸 수 있는 모든 AWS 리전 |
 | 효용 | 요청 전체에 대한 엔드투엔드 뷰를 제공하므로 API와 백엔드 서비스의 지연 시간을 분석할 수 있습니다. 서비스 맵으로 요청 전체와 X-Ray와 통합된 하위 서비스의 지연 시간을 봅니다 |
 | 샘플링 | 샘플링 규칙으로 어떤 요청을 어떤 비율로 기록할지 지정합니다 |
-| 추적 통과 | **이미 추적 중인 서비스에서 API를 호출하면 그 API에 X-Ray 추적이 활성화되어 있지 않아도 API Gateway가 추적을 통과시킵니다** |
-| 활성화 | **API 스테이지 단위**로 콘솔(Logs and tracing → X-Ray tracing)·API·CLI로 켭니다(`tracingEnabled`) |
+
+스테이지 단위 활성화 방법과 추적 통과 동작은 모듈 14의 12.1절에서 다룹니다.
 
 > — 출처: [Trace user requests to REST APIs using X-Ray in API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html)
 
@@ -1345,8 +1333,7 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 |---|---|---|---|
 | 메서드 권한 부여 유효값 | 유효값 `NONE`·`AWS_IAM` 두 개. "기본값은 none 또는 AWS_IAM으로 설정됩니다" | `authorizationType`은 **필수 파라미터**이고 유효값은 `NONE`·`AWS_IAM`·`CUSTOM`(Lambda 권한 부여자)·`COGNITO_USER_POOLS`·`JWT`(JWT 권한 부여자) **다섯 개**입니다. 두 값 중 하나가 기본값이라는 서술은 문서에 없습니다 | [PutMethod](https://docs.aws.amazon.com/apigateway/latest/api/API_PutMethod.html) |
 | HTTP API의 Mock 통합 | HTTP API가 "Mock 및 HTTP 프록시 통합"을 지원 | 비교 문서의 통합 표는 **Mock 통합을 REST API 전용**으로 표시합니다. 나머지 항목(Lambda 프록시, AWS 서비스, VPC 프라이빗 리소스, HTTP 프록시)은 맞습니다 | [Choose between REST APIs and HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) |
-| 요청 검증자 값 유형 | `"validateRequestBody": "false"`, `"validateRequestParameters": "true"` | 두 필드는 **Boolean** 플래그입니다. 문자열 `"false"`는 JSON에서 참으로 취급될 수 있어 의도와 다르게 동작할 위험이 있습니다 | [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html) |
-| 매핑 템플릿의 `$elem` | `#set`으로 `$inputRoot`를 선언하지만 쓰지 않고 `$elem`을 반복 지시자 없이 참조 | 공식 예제에서 컬렉션 순회는 항상 **`#foreach` ... `#end`** 로 표현하고 `$foreach.hasNext`로 구분자를 넣습니다. 이 템플릿을 그대로 붙여 넣으면 값이 채워지지 않습니다. 다만 AWS 문서의 매핑 템플릿 개념 페이지 예제에도 같은 표기가 있어, 문서가 이 패턴을 명시적으로 오류라고 서술한 문장은 찾지 못했습니다([9.5절](#95-검증하지-못한-항목)) | [Mapping template examples](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-variable-examples.html) |
+| 요청 검증자 값 유형 | `"validateRequestBody": "false"`, `"validateRequestParameters": "true"` | 두 필드는 **Boolean** 플래그이므로 따옴표 없이 씁니다 | [RequestValidator](https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html) |
 | canary·methodSettings 값 유형 | `"percentTraffic": "10"`, `"useStageCache": "False“`, `"metricsEnabled": "true"` | `percentTraffic`은 **Double**(0.0~100.0), `useStageCache`와 `metricsEnabled`는 **Boolean** 입니다. 원본 코드는 또 닫는 따옴표가 여는 큰따옴표로 깨져 있고 마지막 줄에 닫는 중괄호가 없습니다 | [CanarySettings](https://docs.aws.amazon.com/apigateway/latest/api/API_CanarySettings.html) |
 | Canary를 새 스테이지에 만든다 | "새 스테이지에 배포합니다", "새 스테이지에서 Canary를 활성화합니다". 다이어그램도 "안정적 스테이지"와 "새 canary 스테이지"를 분리 | 카나리는 별도 스테이지가 아니라 **같은 스테이지의 `canarySettings`** 입니다. 카나리를 활성화하면 비활성화하고 설정을 제거할 때까지 그 스테이지를 다른 비카나리 배포에 연결할 수 없습니다. 같은 원본 자료의 다른 노트("동일한 스테이지에서")와도 어긋납니다 | [Canary release deployment](https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html) |
 | 스테이지 변수의 Lambda 별칭 표기 | `list_function:{$stageVariables.environment}` | 문서 표기는 `function:<함수이름>:${stageVariables.<버전변수>}` 이므로 중괄호가 달러 기호 **뒤에** 와야 합니다. 올바른 형태는 `list_function:${stageVariables.environment}` 입니다 | [Stage variables reference](https://docs.aws.amazon.com/apigateway/latest/developerguide/aws-api-gateway-stage-variables-reference.html) |
@@ -1361,9 +1348,7 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 |---|---|---|---|
 | 규격 이름 | "Swagger를 사용한 API 설계", `swagger: "2.0"`, "Swagger 기능" | 문서는 **"Develop REST APIs using OpenAPI in API Gateway"** 로 부르고 **OpenAPI v2.0과 v3.0** 을 지원합니다. 확장 목록 페이지 제목도 "OpenAPI extensions for API Gateway"입니다. 내보내기 경로가 `exports/oas30`과 `exports/swagger`로 나뉩니다 | [Develop REST APIs using OpenAPI](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html) |
 | 제한 설정 유형 수 | "제한에 관한 **두 가지** 기본적인 유형" | **네 가지** 입니다: AWS 제한 한도 / 계정별 한도 / API별·스테이지별 한도 / 클라이언트별 한도. 적용 순서도 명시되어 있고, 스로틀과 할당량은 하드 한도가 아니라 best-effort 목표입니다 | [Throttle requests to your REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) |
-| 통합 패스스루 | "조건 두 가지" | 세 가지 선택지가 있는 **설정**입니다: `WHEN_NO_MATCH` / `WHEN_NO_TEMPLATES`(**권장**) / `NEVER`. `NEVER`와 `WHEN_NO_TEMPLATES`는 매핑되지 않은 콘텐츠 유형을 `415 Unsupported Media Type`으로 거부합니다 | [Method request behavior for payloads without mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html) |
 | 콘솔 테스트 경로 | "Method Execution 창의 Client 상자에서 TEST를 선택" | **Resources 창에서 메서드 선택 → Test 탭 → Test.** 현재 문서의 절차에는 Method Execution 창과 Client 상자가 나오지 않습니다 | [Use the API Gateway console to test a REST API method](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html) |
-| 스테이지 설정 UI | "Stage Editor 창" | **Stages → 스테이지 → Stage details / Logs and tracing** 의 Edit 두 곳으로 나뉩니다. 스테이지가 배포에 대한 명명된 참조라는 정의와 다섯 가지 설정 항목은 그대로이고, 같은 문서가 이 화면을 "Stage editor"라고도 부릅니다. 설정 변경 뒤 재배포를 안내하지만 로깅 문서의 안내와 달라 [9.5절](#95-검증하지-못한-항목)에 남겼습니다 | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
 
 ### 9.3 비권장·지원 종료된 항목
 
@@ -1372,7 +1357,6 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 | 항목 | 상태 | 대체 | 근거 |
 |---|---|---|---|
 | 데이터 변환의 주 경로로 매핑 템플릿 사용 | 비권장 | 문서의 권장 순서는 **① 프록시 통합 → ② 파라미터 매핑(VTL 불필요) → ③ 매핑 템플릿 변환** 입니다. 매핑 템플릿은 본문을 바꿔야 하거나 조건부 재정의가 필요하고 프록시 통합을 쓸 수 없을 때 씁니다 | [Data transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html) |
-| API 키로 API 액세스 통제 | 비권장 | 액세스 제어에는 **IAM 역할 · Lambda 권한 부여자 · Amazon Cognito 사용자 풀** 을 씁니다. 한 사용량 계획의 API 키 하나로 그 계획의 모든 API에 액세스할 수 있기 때문입니다. API 키는 클라이언트 식별과 사용량 계획 연결에만 씁니다 | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
 
 ### 9.4 이 자료에서 더한 점
 
@@ -1408,6 +1392,9 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 | 스테이지 변수와 민감한 데이터 | 스테이지 변수는 자격 증명 같은 민감한 데이터에 쓰도록 의도된 것이 아니며, 민감한 데이터는 Lambda 권한 부여자의 출력으로 통합에 넘기라고 문서가 안내합니다. 다른 백엔드 엔드포인트 지정과 매핑 템플릿으로 구성 전달은 문서가 제시하는 사용 사례입니다 | 구성 전달 용도의 한계를 알아야 하기 때문입니다 | [Use stage variables for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html) |
 | Data tracing | 전체 요청·응답 데이터를 기록하므로 문제 해결에는 유용하지만 민감한 데이터가 기록될 수 있어 문서는 프로덕션 API에서 쓰지 말라고 권장합니다. 실행 로깅은 `ERROR` 또는 `INFO` 수준으로 씁니다 | 스테이지 로깅을 켤 때 고르는 선택지의 위험을 알아야 하기 때문입니다 | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
 | 실행 로그의 CloudWatch Logs 전송(delivery) | 표준 실행 로깅은 로그 이벤트를 1KB로 자르고 API Gateway가 정한 로그 그룹에만 씁니다. 전송을 만들면 로그 이벤트가 최대 1MB이고 직접 가진 CloudWatch Logs·Amazon S3·Firehose 여러 대상으로 보낼 수 있으며, 전송이 활성화되면 자동 관리 로그 그룹은 새 이벤트를 받지 않습니다 | 실행 로그를 보낼 곳과 이벤트 크기 한도를 고를 수 있다는 점을 알아야 하기 때문입니다 | [Execution logging for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html) |
+| 통합 패스스루의 세 선택지와 권장값 | `passthroughBehavior`는 `WHEN_NO_MATCH` / `WHEN_NO_TEMPLATES`(문서 권장) / `NEVER` 세 가지입니다. `NEVER`와 `WHEN_NO_TEMPLATES`는 매핑되지 않은 콘텐츠 유형을 `415 Unsupported Media Type`으로 거부합니다. 교재가 든 두 조건(`Content-Type` 불일치, 매핑 템플릿 미정의)은 앞의 두 선택지에 해당합니다. 프록시 통합에서는 패스스루 동작을 수정할 수 없습니다 | 본문이 변환 없이 전달되는 조건과 거부되는 조건을 선택지별로 알아야 하기 때문입니다([3.7절](#37-통합-패스스루-동작)) | [Method request behavior for payloads without mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html) |
+| API 키와 액세스 통제 | 사용량 계획 문서의 모범 사례는 API 액세스를 제어하는 인증·권한 부여에 API 키를 쓰지 말라고 합니다. 한 사용량 계획에 API가 여럿이면 그중 한 API의 유효한 키로 그 계획의 모든 API에 액세스할 수 있기 때문입니다. 같은 문서는 API 키를 Lambda 권한 부여자·IAM 역할·Amazon Cognito와 함께 액세스 제어에 쓸 수 있다고도 적습니다 | `apiKeyRequired`로 API 키를 요구하는 설정이 인증 수단은 아니라는 한계를 알아야 하기 때문입니다([7.6절](#76-요청-제한과-사용량-계획)) | [Usage plans and API keys](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html) |
+| 스테이지 설정 화면(Stage editor) | 스테이지 설정 문서는 콘솔 Stage editor로 설정을 바꾸는 절차를 안내합니다. 교재가 쓰는 "Stage Editor"라는 이름은 현재 문서에도 있습니다. Stages 창에서 스테이지를 고른 뒤 Stage details의 Edit(캐시·제한·방화벽·인증서)와 Logs and tracing의 Edit(로깅 수준·Data tracing·Detailed metrics·액세스 로깅·X-Ray)로 설정이 나뉩니다. 설정을 바꾼 뒤 재배포를 안내하는 문서와 필요하지 않다고 적는 문서가 있어 [9.5절](#95-검증하지-못한-항목)에 남겼습니다 | 설정을 어디서 바꾸는지 알아야 하기 때문입니다([7.1절](#71-api-gateway-스테이지)) | [Set up a stage for a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html) |
 
 ### 9.5 검증하지 못한 항목
 
@@ -1417,7 +1404,7 @@ API Gateway는 요청을 **단계(phase)** 로 나누어 처리하며, 애플리
 |---|---|
 | "HTTP API가 REST API보다 대기 시간이 짧다" | 두 API를 비교하는 공식 문서가 제시하는 축은 **기능 수와 가격**이고 대기 시간은 비교 항목으로 나오지 않습니다. 비용이 더 낮다는 서술은 문서로 확인했습니다("designed with minimal features so that they can be offered at a lower price"). **대기 시간이 더 짧다는 서술을 뒷받침하는 문장은 이 문서에서 찾지 못했습니다.** 교재가 틀렸다고 단정하지 않고, 확인하지 못했다고만 적습니다 |
 | 콘솔이 엔드포인트 유형으로 무엇을 미리 선택하는가 | 문서로 확인한 것은 **엣지 최적화가 REST API의 기본 엔드포인트 유형**이라는 서술과, 콘솔 시작하기 절차의 "Keep **API endpoint type** set to **Regional**"(리전으로 둔 채 진행) 안내입니다. 후자가 콘솔 생성 화면이 리전을 미리 선택해 둔다는 뜻이라고 문서가 직접 말하지는 않으므로 **현재 콘솔이 어느 항목을 미리 선택해 두는지는 단정하지 못했습니다.** 실무에서는 엔드포인트 유형을 명시적으로 고르세요 |
-| 매핑 템플릿의 `$elem` 표기 | 공식 예제에서 컬렉션 순회가 `#foreach` ... `#end` 로 표현된다는 것은 확인했습니다. 그런데 **AWS 문서의 매핑 템플릿 개념 페이지 예제에도 `#foreach` 없이 `$elem`을 쓰는 표기가 있어**, 문서가 이 패턴을 명시적으로 오류라고 서술한 문장은 찾지 못했습니다. 이 문서는 동작하는 형태로 교정했지만 "문서가 금지한다"고 말할 근거는 없습니다 |
+| `#foreach` 없이 `$elem`을 참조하는 매핑 템플릿 | 공식 예제에서 배열 순회는 `#foreach` ... `#end`로 표현하고 `$foreach.hasNext`로 구분자를 넣습니다(매핑 템플릿 예제 문서의 예제 2). 한편 [Mapping template transformations for REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html) 문서의 예제는 `#foreach` 없이 `"dogId" : "dog_"$elem.id`를 쓰고 출력을 `"dog_1"`로 보여 줍니다. **`#foreach` 없이 `$elem`을 쓴 템플릿이 어떤 값을 내는지 서술하는 문장은 찾지 못했습니다.** 이 문서는 4.5·4.6절에 `#foreach`를 쓰는 형태를 실었지만 다른 형태를 문서가 금지한다고 말할 근거는 없습니다 |
 | 실행 로그 그룹 이름의 구분자 | 실행 로깅 문서는 `API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}`(밑줄), 카나리 문서는 `API-Gateway-Execution-Logs/{rest-api-id}/{stage-name}`(슬래시)로 적어 **두 페이지의 표기가 다릅니다**(AWS 컴퓨팅 블로그의 카나리 예제는 밑줄 표기를 씁니다). 어느 쪽이 실제 이름인지는 문서만으로 판별할 수 없어 실행 로깅 문서 표기를 본문에 실었습니다. 실제 로그 그룹 이름은 콘솔에서 확인하세요 |
 | 스테이지 설정 변경 뒤 재배포 필요 여부 | 스테이지 설정 문서는 설정을 저장한 뒤 새 설정을 적용하려면 API를 다시 배포하라고 안내하고, 실행 로깅·액세스 로깅 문서는 스테이지 설정·로그·스테이지 변수를 업데이트할 때 재배포가 필요하지 않다고 적어 **두 페이지의 안내가 다릅니다.** 설정마다 어느 쪽이 맞는지는 문서만으로 판별하지 못해 단정하지 않습니다. 변경한 뒤 실제로 반영되는지 확인하세요 |
 | 리소스 목록의 `/notes/list` | 원본 자료 안에서 노트와 도형·메서드 목록이 어긋납니다. 어느 쪽이 이 애플리케이션의 올바른 설계인지는 **AWS 문서로 판별할 수 없습니다.** 이 문서는 도형과 메서드 목록의 다수 근거를 따랐습니다 |

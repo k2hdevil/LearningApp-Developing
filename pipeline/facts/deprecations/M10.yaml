@@ -40,8 +40,8 @@ items:
     detail: >-
       교재 구성 JSON 은 "validateRequestBody": "false", "validateRequestParameters":
       "true" 로 두 값을 문자열로 적습니다. RequestValidator API 참조에서 두 필드는 모두
-      Boolean 플래그입니다. 따옴표로 감싼 문자열 "false" 는 JSON 에서 참으로 취급될 수
-      있는 값이므로 의도와 다르게 동작할 위험이 있습니다.
+      Boolean 플래그이므로 따옴표 없이 true·false 로 써야 합니다. 문자열을 넣었을 때
+      API Gateway 가 어떻게 처리하는지는 문서에 없습니다.
     replacement: '{"name": "params-only", "validateRequestBody": false, "validateRequestParameters": true}'
     evidence: https://docs.aws.amazon.com/apigateway/latest/api/API_RequestValidator.html
   - id: canary-settings-string-values
@@ -86,21 +86,6 @@ items:
       지원하므로 교재 목록의 나머지 항목은 맞습니다.
     replacement: 'HTTP API 통합은 Lambda 프록시 · AWS 서비스 · HTTP 프록시 · 프라이빗(NLB·ALB·Cloud Map). Mock 통합은 REST API 전용'
     evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
-  - id: mapping-template-elem-undefined
-    module: M10
-    state: incorrect
-    title: '매핑 템플릿에서 $inputRoot 를 선언하고 쓰지 않으며 $elem 을 반복 지시자 없이 참조'
-    courseware_location: '슬라이드 19~20 "매핑 템플릿(1/2)·(2/2)" 의 매핑 템플릿 코드'
-    detail: >-
-      교재 두 템플릿은 #set 으로 $inputRoot 를 선언한 뒤 쓰지 않고, $elem 을 #foreach
-      같은 반복 지시자 없이 참조합니다. 공식 매핑 템플릿 예제에서 컬렉션 순회는 항상
-      #foreach 로 시작하고 #end 로 닫으며 $foreach.hasNext 로 구분자를 넣습니다.
-      정의되지 않은 참조는 값이 채워지지 않으므로 교재 템플릿을 그대로 붙여 넣으면
-      기대한 출력이 나오지 않습니다. 다만 AWS 문서의 models-mappings 예제에도 #foreach
-      없이 $elem 을 쓰는 표기가 있어, 문서가 이 패턴을 명시적으로 오류라고 서술한 문장은
-      찾지 못했습니다.
-    replacement: '#set($inputRoot = $input.path(''$'')) 뒤에 #foreach($elem in $inputRoot.Notes) ... #end 로 순회하고 $inputRoot 를 실제로 참조'
-    evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-variable-examples.html
   - id: stage-variable-lambda-alias-syntax
     module: M10
     state: incorrect
@@ -208,43 +193,10 @@ items:
       교재는 "API Gateway 콘솔에서 REST API를 호출하려면 Method Execution 창의 Client
       상자에서 TEST를 선택합니다"라고 콘솔 경로를 기재합니다. 현재 콘솔 절차는 REST API
       선택 → Resources 창에서 테스트할 메서드 선택 → Test 탭 선택(탭이 보이지 않으면
-      오른쪽 화살표 버튼을 눌러 표시) → 값 입력 → Test 입니다. Method Execution 창과
-      Client 상자는 이전 콘솔의 UI 입니다.
+      오른쪽 화살표 버튼을 눌러 표시) → 값 입력 → Test 입니다. 현재 문서의 테스트 절차에는
+      Method Execution 창과 Client 상자가 나오지 않습니다.
     replacement: 'Resources 창에서 메서드 선택 → Test 탭 → Test'
     evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html
-  - id: stage-editor-window
-    module: M10
-    state: changed
-    title: Stage Editor 창
-    courseware_location: '슬라이드 30 "API Gateway 스테이지" 강사 노트'
-    detail: >-
-      교재는 "배포 프로세스가 완료되면 Stage Editor 창이 표시됩니다"라고 하고 Stage
-      Editor 로 캐싱·요청 제한·로깅·스테이지 변수를 설정한다고 서술합니다. 현재 콘솔에서
-      스테이지 설정은 Stages 창에서 스테이지를 고른 뒤 Stage details 의 Edit(캐시 설정,
-      제한 설정, 방화벽·인증서 설정)과 Logs and tracing 의 Edit(실행 로깅 수준,
-      Data tracing, Detailed metrics, 사용자 지정 액세스 로깅, X-Ray)으로 나뉘어
-      있습니다. 같은 문서 본문이 이 화면을 'Stage editor' 라고도 부르므로 이름 자체가
-      사라진 것은 아니고 설정 위치가 바뀐 것입니다. 스테이지가 배포에 대한 명명된 참조라는
-      정의와 스테이지로 할 수 있는 다섯 가지는 그대로입니다. 스테이지 설정 문서는 설정을
-      바꾼 뒤 API 를 다시 배포하라고 안내하지만 로깅 문서는 스테이지 설정·로그·스테이지 변수
-      업데이트에 재배포가 필요하지 않다고 적어 두 문서의 안내가 다릅니다.
-    replacement: 'Stages → 스테이지 → Stage details / Logs and tracing 의 Edit. 호출 URL 은 스테이지 상세의 Invoke URL'
-    evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html
-  - id: passthrough-two-conditions
-    module: M10
-    state: changed
-    title: 통합 패스스루 조건 두 가지
-    courseware_location: '슬라이드 14 "통합 유형" 강사 노트의 통합 패스스루 설명'
-    detail: >-
-      교재는 비프록시 통합에서 변환 없이 전달되는 조건을 두 가지로 나열합니다
-      (① Content-Type 헤더가 지정된 매핑 템플릿과 일치하지 않음 ② 매핑 템플릿이 정의되지
-      않음). 현재 문서는 이것을 세 가지 선택지가 있는 설정으로 기술합니다:
-      WHEN_NO_MATCH(교재 ①에 해당), WHEN_NO_TEMPLATES(교재 ②에 해당, 문서가 권장),
-      NEVER(전달하지 않고 매핑되지 않은 콘텐츠 유형은 HTTP 415 로 거부).
-      Content-Type 헤더가 없으면 API Gateway 는 application/json 으로 기본 처리합니다.
-      프록시 통합에서 패스스루 동작을 수정할 수 없다는 교재 서술은 맞습니다.
-    replacement: 'passthroughBehavior = WHEN_NO_MATCH / WHEN_NO_TEMPLATES(권장) / NEVER'
-    evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/integration-passthrough-behaviors.html
   - id: mapping-templates-over-proxy
     module: M10
     state: discouraged
@@ -260,18 +212,3 @@ items:
       우선순위가 다릅니다.
     replacement: '① 프록시 통합 → ② 파라미터 매핑(VTL 불필요) → ③ 매핑 템플릿 변환'
     evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html
-  - id: api-keys-for-access-control
-    module: M10
-    state: discouraged
-    title: API 키로 API 액세스를 통제한다
-    courseware_location: '슬라이드 10 "API Gateway 개발자 기능" 의 "API 키 구성" 과 슬라이드 13 강사 노트의 API Key Required'
-    detail: >-
-      교재는 API 키를 개발자 기능으로 제시하고 "API 키가 메서드를 호출하게 하려면
-      API Key Required를 true로 설정하십시오"라고 안내합니다. 사용량 계획 문서의 모범
-      사례는 "API 액세스를 제어하는 인증·권한 부여에 API 키를 쓰지 말라"고 명시합니다.
-      한 사용량 계획에 여러 API 가 있으면 그중 한 API 의 유효한 API 키를 가진 사용자가
-      그 계획의 모든 API 에 액세스할 수 있기 때문입니다. 또 API 키에 기밀 정보를 넣지
-      말고 API Gateway 가 생성한 키를 쓰라고 안내합니다. API 키 자체는 계속 동작하며
-      클라이언트 식별·사용량 추적·클라이언트별 제한에는 여전히 정당한 용도입니다.
-    replacement: '액세스 제어는 IAM 역할 · Lambda 권한 부여자 · Amazon Cognito 사용자 풀. API 키는 클라이언트 식별과 사용량 계획 연결에만'
-    evidence: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html
