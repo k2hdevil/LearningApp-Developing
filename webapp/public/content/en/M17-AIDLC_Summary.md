@@ -19,6 +19,7 @@
 > - 🆕 Content that is not in the original instructor deck. Verified against AWS official documentation and a repository that AWS operates.
 > - Verified on: December 28, 2026. The AI-DLC release consulted is **v2.12.0** (published December 9, 2026).
 > - **This whole module is outside the courseware.** The original instructor deck has no matching module. Every H2 chapter therefore carries a source, and no sentence is included unless a source supports it.
+> - The vibe coding explanation in Section 1.5 was written by this material without a basis in AWS documentation, so it has no source line.
 > - The examples in Chapters 6 and 7 are scenarios that this material made up for explanation. The stage layout follows the AI-DLC documentation (v2.12.0). The features and checks are examples.
 > - The contents of the AI-DLC repository change with each release. The commands, versions, and stage counts in this document are for v2.12.0. Before you use them, check the [release page](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.12.0) and the current documentation in the repository.
 ---
@@ -90,6 +91,24 @@ The blog lists five expected benefits. The table below gives the blog's claims. 
 | Developer Experience | The AI takes over repetitive tasks so developers can focus on core problem solving |
 
 > — Source: [AI-Driven Development Life Cycle: Reimagining Software Engineering](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
+
+### 1.5 How It Differs from Vibe Coding
+*This section is explained by this material without a basis in AWS documentation. The statements about vibe coding carry no source line (see Section 9.5).*
+
+Vibe coding is a term that Andrej Karpathy introduced in February 2025. It refers to a way of developing where you describe what you want to the AI in words, accept the generated code without reading it closely, and, when an error appears, paste the message back in and repeat until it works. AI-DLC also has the AI write the code. The difference is where a person checks and what the person checks.
+
+| Item | Vibe coding | AI-DLC |
+|---|---|---|
+| How it proceeds | You state what you want as a prompt and repeat while checking the result right away | You go through fixed stages in order. The AI asks first and drafts, and a person approves |
+| Code review | If it runs, you may move on without reading the code closely | At each stage a person reviews and approves the deliverables and code before the next stage starts |
+| Requirements | Settled on the fly during the conversation and kept only in the chat history | Written as a requirements document and approved before implementation |
+| Handling errors | You paste the error message back in and repeat until it is fixed | You trace the cause against the requirements and test criteria and verify in the Build and Test stage |
+| Testing | Often limited to running it yourself | The Build and Test stage writes and runs tests. The level depends on the test strategy of the profile |
+| Records and traceability | Little remains beyond the chat history | Deliverables, decisions, and approval history remain as files in the repository |
+| Best fit | Small prototypes, one-off scripts, exploring ideas | Software that several people build and maintain, and projects that must keep a record of their reasons |
+| Speed and overhead | Quick to start, with almost no procedure | Approvals and documents take time. A profile can reduce the procedure |
+
+The two are not opposing methods. Vibe coding is convenient for checking an idea quickly, and AI-DLC fits when a team has to understand and maintain the result. If you use AI-DLC but keep approving without reading the deliverables, saying "it works, so it is fine," you are in practice no different from vibe coding.
 
 ---
 
@@ -466,7 +485,7 @@ Construction runs 3.1 to 3.5 one Unit at a time, and a person approves each Unit
 ## 8. Before You Approve
 
 ### 8.1 Approval Means You Own the Content
-In AI-DLC, a person reviews and approves the result at every stage. The README warns that generative AI can be wrong and tells you to review the generated results and the cost before acting on them. Do not approve a deliverable you do not understand. For the parts you do not know, ask the AI for its reasons and alternatives. If you keep approving without reading the deliverables, the premise of AI-DLC, that a person validates before implementation, is gone.
+In AI-DLC, a person reviews and approves the result at every stage. The README warns that generative AI can be wrong and tells you to review the generated results and the cost before acting on them. Do not approve a deliverable you do not understand. For the parts you do not know, ask the AI for its reasons and alternatives. If you keep approving without reading the deliverables, the premise of AI-DLC, that a person validates before implementation, is gone, and the work is no different from the vibe coding in [Section 1.5](#15-how-it-differs-from-vibe-coding).
 
 Check the following before you press approve.
 
@@ -518,7 +537,7 @@ When something goes wrong, run `aidlc doctor` at the project root first. The typ
 
 | Item | Where in this document |
 |---|---|
-| The definition of AI-DLC, how it differs from existing development, its terms, and the benefits AWS describes | [Chapter 1](#1-what-is-ai-dlc) |
+| The definition of AI-DLC, how it differs from existing development and from vibe coding, its terms, and the benefits AWS describes | [Chapter 1](#1-what-is-ai-dlc) |
 | Five phases with 33 stages, responsible agents, artifacts, verification gates, approval gates, question modes, and where records live | [Chapter 2](#2-phases-stages-and-approval-gates) |
 | The 11 workflow profiles and how to choose one, and the 14 agents | [Chapter 3](#3-workflow-profiles) · [Chapter 4](#4-agents) |
 | Installation, project setup, and how to use Kiro | [Chapter 5](#5-installing-and-starting) |
@@ -529,7 +548,7 @@ When something goes wrong, run `aidlc doctor` at the project root first. The typ
 
 | Item | Why we could not verify it |
 |---|---|
-| Comparison with vibe coding | The AI-DLC documentation and the AWS blog do not define vibe coding or compare it with AI-DLC, and we could not find a definition in this project's allowed source domains. The comparison in Section 1.2 is therefore limited to the existing development, AI-assisted development, and AI-autonomous development that the blog describes |
+| Vibe coding explanation | The AI-DLC documentation and the AWS blog do not define vibe coding or compare it with AI-DLC, and we could not find a definition in this project's allowed source domains. At the user's request, Section 1.5 explains it without a source. We confirmed in outlets outside AWS (MIT Technology Review, Britannica) that Karpathy introduced the term in February 2025, but they are outside the allowed list, so we did not cite them |
 | The features and checks in the Chapter 6 and 7 examples | The favorites feature, the book loan management application, and the questions to ask before approving are scenarios this material made up for explanation. What we verified in the documentation is the stage layout of each profile |
 | AI-DLC Method Definition Paper | The method definition document that the README links is at an address outside this project's allowed source domains, so we did not read or cite it. The principles of the methodology are limited to the AWS DevOps Blog and the repository guides |
 | Official Kiro user documentation | A search of `docs.aws.amazon.com` found no Kiro page that covers the AI-DLC procedure. For the Kiro procedure we included only what is in the Kiro guide of the AI-DLC repository, and what Kiro is stays limited to one sentence from the AWS overview document |
